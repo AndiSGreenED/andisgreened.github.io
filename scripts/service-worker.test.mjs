@@ -16,6 +16,7 @@ test("loads the extracted stylesheet", () => {
 function setup({cachedHtml,networkHtml}){
   const listeners = new Map();
   const notices = [];
+  const fetchRequests = [];
   const entries = new Map([["index.html",new Response(cachedHtml)],["./",new Response(cachedHtml)]]);
   const cache = {
     match: async key => entries.get(key)?.clone(),
@@ -39,14 +40,17 @@ function setup({cachedHtml,networkHtml}){
     },
     Response,
     Date,
-    fetch: async request => new Response(networkHtml,{status:200}),
+    fetch: async request => {
+      fetchRequests.push(request.url || String(request));
+      return new Response(networkHtml,{status:200});
+    },
     caches: {
       open: async () => cache,
       keys: async () => ["andisgreened-shell-old"]
     }
   };
   const api = vm.runInNewContext(`${source}; ({revalidate,cachedVersion})`,context);
-  return {api,entries,notices,listeners};
+  return {api,entries,notices,listeners,fetchRequests};
 }
 
 test("revalidates and notifies open clients when the cached shell version changes", async () => {
@@ -73,4 +77,26 @@ test("leaves spot updates to the network instead of serving the app cache", () =
   listeners.get("fetch")(event);
 
   assert.equal(event.responded,undefined);
+});
+
+test("always fetches FIT Privacy Cleaner resources without using the domain shell cache", async () => {
+  const {listeners,entries,fetchRequests} = setup({
+    cachedHtml:"<cached shell>",
+    networkHtml:"<current cleaner response>"
+  });
+  const request = new Request("https://andisgreened.github.io/Fit-Privacy-Cleaner/version-1.2.3.json?_=fresh");
+  let responsePromise = null;
+  const event = {
+    request,
+    respondWith(promise){ responsePromise = Promise.resolve(promise); },
+    waitUntil(){}
+  };
+
+  listeners.get("fetch")(event);
+
+  assert.ok(responsePromise, "Cleaner requests must be handled as direct network requests.");
+  const response = await responsePromise;
+  assert.equal(await response.text(),"<current cleaner response>");
+  assert.deepEqual(fetchRequests,[request.url]);
+  assert.equal(entries.size,2,"Cleaner files must not be written into the shared shell cache.");
 });
