@@ -10,6 +10,8 @@ const SPOTS_FILE = resolve(ROOT, "docs/index.html");
 const SPOT_UPDATES_FILE = resolve(ROOT, "docs/spot-updates.json");
 const STATE_FILE = resolve(process.env.BENCHMARK_STATE_FILE || resolve(ROOT, ".benchmark/forecast-benchmark-pending.json"));
 const METRICS_FILE = resolve(ROOT, "docs/data/forecast-benchmark.json");
+const DIAGNOSTICS_FILE = resolve(process.env.BENCHMARK_DIAGNOSTICS_FILE ||
+  resolve(ROOT, ".benchmark/forecast-benchmark-debug.json"));
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
@@ -40,6 +42,17 @@ const MAX_LEAD_HOURS = 7 * 24;
 const MIN_REGION_SPOTS = 3;
 const MIN_OBSERVATION_COVERAGE = 0.8;
 const REQUEST_INTERVAL_MS = 1100;
+const FORECAST_REQUEST_TIMEOUT_MS = 45000;
+const FORECAST_RETRY_DELAYS_MS = [5000, 10000, 20000, 40000];
+const TRANSIENT_NETWORK_ERROR_CODES = new Set([
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_SOCKET",
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ETIMEDOUT",
+  "EAI_AGAIN"
+]);
 
 let lastRequestAt = 0;
 
@@ -278,7 +291,7 @@ async function fetchJson(url) {
 
   let response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    response = await fetch(url, { signal: AbortSignal.timeout(FORECAST_REQUEST_TIMEOUT_MS) });
   } catch (error) {
     const detail = error.cause?.code || error.cause?.message || error.message;
     throw new Error(`Network request failed for ${new URL(url).hostname}: ${detail}`, { cause: error });
@@ -292,19 +305,57 @@ async function fetchJson(url) {
   return response.json();
 }
 
+function errorCauseChain(error) {
+  const chain = [];
+  const seen = new Set();
+  let current = error;
+  while (current && typeof current === "object" && !seen.has(current) && chain.length < 6) {
+    seen.add(current);
+    chain.push(current);
+    current = current.cause;
+  }
+  return chain;
+}
+
+function isTransientForecastError(error) {
+  const chain = errorCauseChain(error);
+  if (chain.some(item => item.name === "TypeError" || item.name === "TimeoutError"))
+    return true;
+  if (chain.some(item => TRANSIENT_NETWORK_ERROR_CODES.has(item.code)))
+    return true;
+  return chain.some(item => Number.isInteger(item.status) && item.status >= 500 && item.status <= 599);
+}
+
+export function serializeForecastError(error) {
+  const causes = errorCauseChain(error).map(item => ({
+    name: String(item.name || "Error"),
+    message: String(item.message || item),
+    ...(typeof item.code === "string" ? { code: item.code } : {}),
+    ...(Number.isInteger(item.status) ? { status: item.status } : {})
+  }));
+  return {
+    name: String(error?.name || "Error"),
+    message: String(error?.message || error),
+    stack: typeof error?.stack === "string" ? error.stack : null,
+    causes
+  };
+}
+
 export async function retryForecastRequest(request, wait = sleep) {
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= FORECAST_RETRY_DELAYS_MS.length + 1; attempt++) {
     try {
       return await request();
     } catch (error) {
-      const transient = error.cause?.name === "TypeError" ||
-        error.cause?.name === "TimeoutError" || (error.status >= 500 && error.status <= 599);
-      if (!transient || attempt === 3) throw error;
-      const delay = attempt * 5000;
-      console.warn(`[Open-Meteo] ${error.message}; retry ${attempt}/2 in ${delay / 1000}s`);
+      if (!isTransientForecastError(error) || attempt > FORECAST_RETRY_DELAYS_MS.length)
+        throw error;
+      const delay = FORECAST_RETRY_DELAYS_MS[attempt - 1];
+      console.warn(
+        `[Open-Meteo] ${error.message}; retry ${attempt}/${FORECAST_RETRY_DELAYS_MS.length} in ${delay / 1000}s`
+      );
       await wait(delay);
     }
   }
+  throw new Error("Forecast retry loop exited unexpectedly");
 }
 
 function urlForBrightSky(spot, date) {
@@ -694,8 +745,32 @@ async function run() {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  run().catch(error => {
+  run().catch(async error => {
     console.error(`[Benchmark] ${error.stack || error.message}`);
+    const report = {
+      schemaVersion: 1,
+      generatedAt: new Date().toISOString(),
+      workflow: {
+        runId: process.env.GITHUB_RUN_ID || null,
+        runAttempt: process.env.GITHUB_RUN_ATTEMPT || null,
+        event: process.env.GITHUB_EVENT_NAME || null,
+        ref: process.env.GITHUB_REF || null,
+        commit: process.env.GITHUB_SHA || null
+      },
+      runtime: {
+        node: process.version,
+        platform: process.platform,
+        architecture: process.arch
+      },
+      error: serializeForecastError(error)
+    };
+    try {
+      await mkdir(dirname(DIAGNOSTICS_FILE), { recursive: true });
+      await writeFile(DIAGNOSTICS_FILE, `${JSON.stringify(report, null, 2)}\n`);
+      console.error(`[Benchmark] Debug report saved to ${DIAGNOSTICS_FILE}`);
+    } catch (reportError) {
+      console.error(`[Benchmark] Could not write debug report: ${reportError.stack || reportError.message}`);
+    }
     process.exitCode = 1;
   });
 }
