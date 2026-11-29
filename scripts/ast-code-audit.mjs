@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "acorn";
-import eslintScope from "eslint-scope";
+import * as eslintScope from "eslint-scope";
 
 const root = process.cwd();
 const htmlPath = path.join(root, "docs/index.html");
