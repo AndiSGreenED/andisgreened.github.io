@@ -1219,7 +1219,7 @@ const $ = id => document.getElementById(id);
 const SETTINGS_KEY = "andisgreened-settings-v7";
 const DAY_HOURS_KEY = "andisgreened-day-hours-v1";
 const FIELDS = ["minwind","maxwind","minwave","maxwave","distance"];
-let requestedStartHour = "";
+
 function readDayHours(){ try { return JSON.parse(localStorage.getItem(DAY_HOURS_KEY)||"{}") || {}; } catch(e){ return {}; } }
 function saveCurrentDayHour(){
   try {
@@ -1231,7 +1231,6 @@ function saveCurrentDayHour(){
 function restoreDayHour(date){
   const all=readDayHours();
   const value=Object.prototype.hasOwnProperty.call(all,date) ? String(all[date]) : "";
-  requestedStartHour=value;
   $("startHour").value=value;
 }
 function refreshHourOptions(){
@@ -1506,7 +1505,6 @@ function sunUtc(lat,lon,dateStr){
   const ha = Math.acos(c)*180/Math.PI;
   return {rise: day0 + (720-4*(lon+ha)-eot)*60000, set: day0 + (720-4*(lon-ha)-eot)*60000};
 }
-const hoursOf = iso => Number(iso.slice(11,13)) + Number(iso.slice(14,16))/60;
 
 // Initialisierung erst nach Definition der Sonnenzeitfunktionen, damit der Start nicht an der TDZ scheitert.
 loadSettings();
@@ -1665,7 +1663,6 @@ async function getAllData(spots,date){
   const byKey = new Map();
   for(let c=0; c<uniq.length; c+=100){
     const chunk = uniq.slice(c,c+100);
-    const multi = {latitude:chunk.map(x=>x.lat).join(","), longitude:chunk.map(x=>x.lon).join(",")};
     const windByModel = new Map();
     const modelErrors = [];
     // 5.17.0: Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt. Für Küstenspots nehmen ALLE Grundmodelle
@@ -2017,15 +2014,9 @@ function card(spot,r,f){
       }
     }
   }
-  const bestPointWindow=bestHours.size ? `${pad(Math.min(...bestHours))}:00–${pad((Math.max(...bestHours)+1)%24)}:00` : "kein Fenster ≥ 2 h mit Wind- und Wellendaten";
   const km = Math.round(distanceKm(HOME.lat,HOME.lon,spot.lat,spot.lon));
   const badge = `<details class="score-details" ontoggle="this.parentElement.classList.toggle('open',this.open)"><summary class="score ${r.good.length ? (r.score>=30?"good":"") : "bad"}">${r.good.length ? `${fmt(rank.score,1)} Pkt` : "Kein Treffer"}</summary><div class="score-popover"><div class="region">Fenstersumme · Es zählen nur zusammenhängende Trefferfenster ab 3 h; eine Stunde ohne Treffer unterbricht das Fenster. Hauptwindrichtung ${esc(spot.mainDir||"–")} zählt ×2 erst ab 3 zusammenhängenden Stunden aus dieser Richtung.</div><div class="score-scroll"><table><thead><tr><th>Std.</th><th>Modell</th><th>Wind</th><th>Richtung</th><th>Welle</th><th>Wind ×</th><th>Welle ×</th><th>Richtung ×</th><th>Punkte</th><th>Warum?</th></tr></thead><tbody>${rank.hourly.map(h=>{const c=h.chosen,v=c||h.info;return `<tr${c?"":' class="muted"'}><td>${pad(h.hour)}:00</td><td>${v?esc(v.label):"–"}</td><td>${v?fmt(v.wind):"–"}</td><td>${v?esc(v.dir):"–"}</td><td>${v&&Number.isFinite(v.wave)?fmt(v.wave,1):"–"}</td><td>${c?fmt(c.windFactor,2):"–"}</td><td>${c?fmt(c.waveFactor,2):"–"}</td><td>${c?"×"+c.directionFactor:"–"}</td><td class="${h.points?"positive":"muted"}">${fmt(h.points,2)}</td><td class="muted">${c?(h.scored?(c.mainQualified?"Hauptrichtung ≥3 h":"Fensterbeitrag"):"Fenster < 3 h – nicht gewertet"):esc(h.reason)}</td></tr>`}).join("")}</tbody><tfoot><tr><th colspan="8">Summe</th><th>${fmt(rank.score,2)}</th><th></th></tr></tfoot></table></div><div class="region">Für Punkte zählt je Stunde das mittlere Modell (mittlerer Windwert aller aktiven Modelle). Wellenfaktor = 1 + Wellenhöhe in m; unbekannte Welle = 1, sofern der Filter sie zulässt.</div></div></details>`;
   const best = r.windows[0];
-  const peakHour = r.peak ? r.day.find(h=>h.hour===r.peak.hour) : null;
-  const peakModels = peakHour ? Object.entries(peakHour.allModels||peakHour.models||{}).filter(([label,m])=>Number.isFinite(m.wind) || Number.isFinite(m.gust)).map(([label,m])=>`<tr><td>${esc(label)}</td><td>${Number.isFinite(m.wind)?fmt(m.wind)+" kn":"–"}</td><td>${Number.isFinite(m.gust)?fmt(m.gust)+" kn":"–"}</td><td>${Number.isFinite(m.dir)?compass(m.dir):"–"}</td></tr>`).join("") : "";
-  const status = r.peak
-    ? `<details class="peak-details"><summary>Bester Wind: <b>${fmt(r.peak.wind)} kn</b> aus ${compass(r.peak.dir)} um ${pad(r.peak.hour)}:00 Uhr</summary><div class="region">Der Spitzenwert stammt aus Modell <b>${esc(r.peak.modelLabel||"nicht zugeordnet")}</b> und ist der prognostizierte mittlere Wind, keine Böe. Modellwerte für diese Stunde:</div><div style="overflow-x:auto"><table><thead><tr><th>Modell</th><th>Wind</th><th>Böen</th><th>Richtung</th></tr></thead><tbody>${peakModels || "<tr><td colspan=\"4\">Keine Einzelmodellwerte verfügbar.</td></tr>"}</tbody></table></div></details>`
-    : "Kein passendes Stundenfenster für diese Filter.";
   // 5.9.0: bestes Zeitfenster als eigener Kasten, Windrose mit Wind des besten Fensters
   const bestArr = [...bestHours].sort((a,b) => a-b);
   const winMain = bestArr.length ? `${pad(bestArr[0])}–${pad((bestArr[bestArr.length-1]+1)%24)}` : (best ? `${pad(best.start)}–${pad(best.end)}` : "–");
@@ -2308,11 +2299,9 @@ async function showWhereAmI(){
   whereMap = L.map("whmap");
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"© OpenStreetMap"}).addTo(whereMap);
   const pts = [[HOME.lat,HOME.lon]];
-  let circle = null;
-  if(km < 99999) circle = L.circle([HOME.lat,HOME.lon], {radius:km*1000, color:"#73d8d0", weight:2, fillOpacity:.06}).addTo(whereMap);
+  if(km < 99999) L.circle([HOME.lat,HOME.lon], {radius:km*1000, color:"#73d8d0", weight:2, fillOpacity:.06}).addTo(whereMap);
   inR.forEach(s => {
     pts.push([s.lat,s.lon]);
-    const d = Math.round(distanceKm(HOME.lat,HOME.lon,s.lat,s.lon));
     L.circleMarker([s.lat,s.lon], {radius:7, color:"#06232a", weight:1.5, fillColor:"#ffcf40", fillOpacity:1}).addTo(whereMap)
       .bindTooltip(s.name).on("click", () => openSpotFromMap(s.name));
   });
@@ -2368,7 +2357,6 @@ async function run(force=false,focusSpot=""){
     try { localStorage.setItem("andisgreened-last-success", String(lastSuccessfulLoadAt)); } catch(e) {}
     const relevant = paintResults(results,errors,selected.length,f,focusSpot);
     if(focusSpot) focusSpotCard(focusSpot);
-    const hits = results.filter(x => x.res.good.length > 0).length;
     const sun = relevant[0]?.res.sun;
     const hm = h => `${pad(Math.floor(h))}:${pad(Math.round((h%1)*60)%60)}`;
     $("status").textContent = `Datenstand ${new Date(lastSuccessfulLoadAt).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} · ${CACHE_STATS.miss===0 && CACHE_STATS.hit>0 ? "aus Speicher" : "frisch geladen"} · ${modelRunText(modelSync)}${googleApiStatus ? " · "+googleApiStatus : ""} ${(() => { const miss = [...new Set(results.flatMap(x => (x.res.modelErrors||[]).map(e => String(e).split(":")[0])))]; return miss.length ? "· ⚠ Modelle fehlen: "+miss.join(", ")+" " : ""; })()}${sun && Number.isFinite(sun.sr) ? `· Tageslicht ${hm(sun.sr)}–${hm(sun.ss)} Uhr` : ""}${!f.usedir ? " · ⚠ Richtungsfilter aus" : ""}${extraNotes.length ? " · ⚠ "+extraNotes.join(" · ⚠ ") : ""}`;
