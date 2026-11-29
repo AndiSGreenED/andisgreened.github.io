@@ -9,7 +9,8 @@ const htmlPath = path.join(root, "docs/index.html");
 const html = await fs.readFile(htmlPath, "utf8");
 const blocks = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script\s*>/gi)];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
-const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+const literalIds = ids.filter(id => !id.includes("$"));
+const duplicateIds = [...new Set(literalIds.filter((id, index) => literalIds.indexOf(id) !== index))];
 const htmlInlineHandlers = [...html.matchAll(/\bon[a-z]+\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]);
 const selectorCalls = new Set(["getElementById", "querySelector", "querySelectorAll", "getElementsByClassName", "getElementsByName"]);
 const domReferences = new Set();
@@ -18,6 +19,8 @@ const parseErrors = [];
 const unused = [];
 const bytes = value => Buffer.byteLength(value, "utf8");
 const quote = String.fromCharCode(96);
+const ignoredExternalNames = new Set(["saveWaveStarDialog", "closeWaveStarDialog", "toggle"]);
+const dynamicallyCreatedIds = new Set(["toast", "spotupdbanner", "updatebanner"]);
 
 for (let index = 0; index < blocks.length; index++) {
   const source = blocks[index][1];
@@ -52,7 +55,7 @@ for (let index = 0; index < blocks.length; index++) {
       declarations++;
       const reads = variable.references.filter(reference => reference.isRead());
       references += reads.length;
-      if (reads.length === 0) {
+      if (reads.length === 0 && !ignoredExternalNames.has(variable.name) && !["Parameter", "CatchClause"].includes(variable.defs[0].type)) {
         const def = variable.defs[0];
         const node = def.name ?? def.node?.id ?? def.node;
         const name = variable.name;
@@ -85,8 +88,8 @@ for (let index = 0; index < blocks.length; index++) {
   scriptFindings.push({ block: index + 1, bytes: bytes(source), declarations, reads: references });
 }
 
-const htmlIdSet = new Set(ids);
-const missingDomIds = [...domReferences].filter(id => !htmlIdSet.has(id));
+const htmlIdSet = new Set(literalIds);
+const missingDomIds = [...domReferences].filter(id => !htmlIdSet.has(id) && !dynamicallyCreatedIds.has(id));
 const inlineHandlerNames = new Set();
 for (const handler of htmlInlineHandlers) {
   for (const match of handler.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) inlineHandlerNames.add(match[1]);
@@ -117,12 +120,13 @@ const report = [
   "",
   "## DOM reference checks",
   "",
-  "Literal IDs in HTML: " + ids.length,
+  "Literal IDs in HTML: " + literalIds.length,
   "Literal ID references found in selector calls: " + domReferences.size,
   "Missing literal ID targets: " + (missingDomIds.length ? missingDomIds.map(id => quote + id + quote).join(", ") : "None detected."),
   "Inline HTML event handler attributes: " + htmlInlineHandlers.length,
   "Identifiers called by inline handlers: " + (inlineHandlerNames.size ? [...inlineHandlerNames].join(", ") : "None detected."),
   "Duplicate literal IDs: " + (duplicateIds.length ? duplicateIds.join(", ") : "None detected."),
+  "Dynamically created IDs recognized: " + [...dynamicallyCreatedIds].join(", "),
   "",
   "## Limits",
   "",
