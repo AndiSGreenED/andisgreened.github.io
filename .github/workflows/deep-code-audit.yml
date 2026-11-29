@@ -6,12 +6,14 @@ on:
     paths:
       - "docs/**"
       - "scripts/deep-code-audit.mjs"
+      - "scripts/ast-code-audit.mjs"
       - ".github/workflows/deep-code-audit.yml"
   push:
     branches: [main]
     paths:
       - "docs/**"
       - "scripts/deep-code-audit.mjs"
+      - "scripts/ast-code-audit.mjs"
       - ".github/workflows/deep-code-audit.yml"
 
 permissions:
@@ -32,12 +34,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate audit report
+      - name: Install pinned AST analysis dependencies
+        run: npm install --no-save --package-lock=false acorn@8.15.0 eslint-scope@8.4.0
+      - name: Generate heuristic inventory
         run: node scripts/deep-code-audit.mjs
+      - name: Generate AST reference audit
+        run: node scripts/ast-code-audit.mjs
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
           name: deep-code-audit
-          path: artifacts/deep-code-audit.md
+          path: artifacts/*.md
           if-no-files-found: error
           retention-days: 30

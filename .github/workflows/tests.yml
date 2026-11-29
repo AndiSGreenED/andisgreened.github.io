@@ -41,9 +41,13 @@ jobs:
         run: node --test scripts/*.test.mjs
       - name: Run read only deep code audit
         run: node scripts/deep-code-audit.mjs
+      - name: Install pinned AST analysis dependencies
+        run: npm install --no-save --package-lock=false acorn@8.15.0 eslint-scope@8.4.0
+      - name: Run AST reference audit
+        run: node scripts/ast-code-audit.mjs
       - name: Upload audit report
         uses: actions/upload-artifact@v4
         with:
           name: deep-code-audit
-          path: artifacts/deep-code-audit.md
+          path: artifacts/*.md
           if-no-files-found: error
