@@ -14,20 +14,24 @@ import {
   regionForSpot,
   retryForecastRequest,
   selectBenchmarkSpots,
-  selectCandidateSpots
+  selectCandidateSpots,
+  serializeForecastError
 } from "./forecast-benchmark.mjs";
 
-test("retries transient forecast failures but not rate limits", async () => {
+test("retries transient forecast failures with bounded exponential backoff", async () => {
   let attempts = 0;
   const waits = [];
   const result = await retryForecastRequest(async () => {
     attempts++;
-    if (attempts < 3) throw new Error("connection failed", { cause: new TypeError("fetch failed") });
+    if (attempts < 4) {
+      const timeout = Object.assign(new Error("connect timeout"), { code: "UND_ERR_CONNECT_TIMEOUT" });
+      throw new Error("connection failed", { cause: new TypeError("fetch failed", { cause: timeout }) });
+    }
     return "ok";
   }, async delay => waits.push(delay));
   assert.equal(result, "ok");
-  assert.equal(attempts, 3);
-  assert.deepEqual(waits, [5000, 10000]);
+  assert.equal(attempts, 4);
+  assert.deepEqual(waits, [5000, 15000, 30000]);
 
   const rateLimit = Object.assign(new Error("HTTP 429"), { status: 429 });
   await assert.rejects(retryForecastRequest(async () => { throw rateLimit; }, async () => {
@@ -35,11 +39,25 @@ test("retries transient forecast failures but not rate limits", async () => {
   }), /HTTP 429/);
 
   let failures = 0;
+  const failureWaits = [];
   await assert.rejects(retryForecastRequest(async () => {
     failures++;
-    throw new Error("server error", { cause: new TypeError("fetch failed") });
-  }, async () => {}), /server error/);
-  assert.equal(failures, 3);
+    throw new Error("server unavailable", { cause: new TypeError("fetch failed") });
+  }, async delay => failureWaits.push(delay)), /server unavailable/);
+  assert.equal(failures, 5);
+  assert.deepEqual(failureWaits, [5000, 15000, 30000, 60000]);
+});
+
+test("serializes nested network causes for failure diagnostics", () => {
+  const timeout = Object.assign(new Error("socket timed out"), { code: "UND_ERR_CONNECT_TIMEOUT" });
+  const error = new Error("Open-Meteo request failed", {
+    cause: new TypeError("fetch failed", { cause: timeout })
+  });
+  const report = serializeForecastError(error);
+  assert.equal(report.message, "Open-Meteo request failed");
+  assert.equal(report.causes.length, 3);
+  assert.equal(report.causes[1].name, "TypeError");
+  assert.equal(report.causes[2].code, "UND_ERR_CONNECT_TIMEOUT");
 });
 
 test("requires usable forecasts for every region and model", async () => {
