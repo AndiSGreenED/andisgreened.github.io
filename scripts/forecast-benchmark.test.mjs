@@ -31,7 +31,19 @@ test("retries transient forecast failures with bounded exponential backoff", asy
   }, async delay => waits.push(delay));
   assert.equal(result, "ok");
   assert.equal(attempts, 4);
-  assert.deepEqual(waits, [5000, 15000, 30000]);
+  assert.deepEqual(waits, [5000, 10000, 20000]);
+
+  let serverAttempts = 0;
+  const serverWaits = [];
+  const serverResult = await retryForecastRequest(async () => {
+    serverAttempts++;
+    if (serverAttempts < 3)
+      throw Object.assign(new Error("HTTP 503"), { status: 503 });
+    return "server recovered";
+  }, async delay => serverWaits.push(delay));
+  assert.equal(serverResult, "server recovered");
+  assert.equal(serverAttempts, 3);
+  assert.deepEqual(serverWaits, [5000, 10000]);
 
   const rateLimit = Object.assign(new Error("HTTP 429"), { status: 429 });
   await assert.rejects(retryForecastRequest(async () => { throw rateLimit; }, async () => {
@@ -45,7 +57,7 @@ test("retries transient forecast failures with bounded exponential backoff", asy
     throw new Error("server unavailable", { cause: new TypeError("fetch failed") });
   }, async delay => failureWaits.push(delay)), /server unavailable/);
   assert.equal(failures, 5);
-  assert.deepEqual(failureWaits, [5000, 15000, 30000, 60000]);
+  assert.deepEqual(failureWaits, [5000, 10000, 20000, 40000]);
 });
 
 test("serializes nested network causes for failure diagnostics", () => {
