@@ -7,10 +7,10 @@ import eslintScope from "eslint-scope";
 const root = process.cwd();
 const htmlPath = path.join(root, "docs/index.html");
 const html = await fs.readFile(htmlPath, "utf8");
-const blocks = [...html.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script\\s*>/gi)];
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const blocks = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-const htmlInlineHandlers = [...html.matchAll(/\\bon[a-z]+\\s*=\\s*["']([^"']+)["']/gi)].map(match => match[1]);
+const htmlInlineHandlers = [...html.matchAll(/\bon[a-z]+\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]);
 const selectorCalls = new Set(["getElementById", "querySelector", "querySelectorAll", "getElementsByClassName", "getElementsByName"]);
 const domReferences = new Set();
 const scriptFindings = [];
@@ -71,7 +71,7 @@ for (let index = 0; index < blocks.length; index++) {
         const value = arg.value;
         if (node.callee.property.name === "getElementById") domReferences.add(value);
         else if (node.callee.property.name === "querySelector" || node.callee.property.name === "querySelectorAll") {
-          for (const match of value.matchAll(/#([A-Za-z_][\\w-]*)/g)) domReferences.add(match[1]);
+          for (const match of value.matchAll(/#([A-Za-z_][\w-]*)/g)) domReferences.add(match[1]);
         }
       }
     }
@@ -89,7 +89,7 @@ const htmlIdSet = new Set(ids);
 const missingDomIds = [...domReferences].filter(id => !htmlIdSet.has(id));
 const inlineHandlerNames = new Set();
 for (const handler of htmlInlineHandlers) {
-  for (const match of handler.matchAll(/\\b([A-Za-z_$][\\w$]*)\\s*\\(/g)) inlineHandlerNames.add(match[1]);
+  for (const match of handler.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) inlineHandlerNames.add(match[1]);
 }
 const report = [
   "# AST Reference Audit",
@@ -111,7 +111,7 @@ const report = [
   "",
   "## Variables and functions with no lexical read references",
   "",
-  unused.length ? unused.map(item => "- " + quote + item.name + quote + " (" + item.kind + ", " + item.scope + " scope, block " + item.block + (item.line ? ", line " + item.line : "") + ")").join("\\n") : "None detected.",
+  unused.length ? unused.map(item => "- " + quote + item.name + quote + " (" + item.kind + ", " + item.scope + " scope, block " + item.block + (item.line ? ", line " + item.line : "") + ")").join("\n") : "None detected.",
   "",
   "These are review candidates only. Runtime string lookups, reflection, browser globals, generated markup, and external integrations may not be visible to lexical analysis.",
   "",
@@ -127,7 +127,7 @@ const report = [
   "## Limits",
   "",
   "This pass does not prove CSS selector reachability, dynamic selector construction, fetch endpoint usage, storage key reachability, service worker behavior, or runtime event paths. No source files are modified."
-].join("\\n");
+].join("\n");
 await fs.mkdir(path.join(root, "artifacts"), { recursive: true });
-await fs.writeFile(path.join(root, "artifacts/ast-code-audit.md"), report + "\\n");
+await fs.writeFile(path.join(root, "artifacts/ast-code-audit.md"), report + "\n");
 console.log(report);
