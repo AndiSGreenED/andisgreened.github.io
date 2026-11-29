@@ -766,7 +766,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     };
     try {
       await mkdir(dirname(DIAGNOSTICS_FILE), { recursive: true });
-      await writeFile(DIAGNOSTICS_FILE, `${JSON.stringify(report, null, 2)}\\n`);
+      await writeFile(DIAGNOSTICS_FILE, `${JSON.stringify(report, null, 2)}\n`);
       console.error(`[Benchmark] Debug report saved to ${DIAGNOSTICS_FILE}`);
     } catch (reportError) {
       console.error(`[Benchmark] Could not write debug report: ${reportError.stack || reportError.message}`);
