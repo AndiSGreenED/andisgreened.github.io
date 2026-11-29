@@ -24,7 +24,7 @@ for (let index = 0; index < blocks.length; index++) {
   if (!source.trim()) continue;
   let ast;
   try {
-    ast = parse(source, { ecmaVersion: "latest", sourceType: "script", locations: true, allowHashBang: true });
+    ast = parse(source, { ecmaVersion: "latest", sourceType: "script", locations: true, ranges: true, allowHashBang: true });
   } catch (error) {
     parseErrors.push({ block: index + 1, message: error.message, line: error.loc?.line ?? null });
     continue;
