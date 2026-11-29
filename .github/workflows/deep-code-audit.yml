@@ -5,7 +5,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
-      - "scripts/deep-code-audit.mjs"
+      - "scripts/deep-code-audit.mjs"\n      - "scripts/ast-code-audit.mjs"
       - ".github/workflows/deep-code-audit.yml"
   push:
     branches: [main]
@@ -38,6 +38,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: deep-code-audit
-          path: artifacts/deep-code-audit.md
+          path: artifacts/*.md
           if-no-files-found: error
           retention-days: 30
