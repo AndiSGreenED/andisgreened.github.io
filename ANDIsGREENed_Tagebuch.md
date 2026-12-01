@@ -2,7 +2,10 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.16** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.17** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.17
+- Der AEMET-Sammler meldet Stationsabstände und Datenverfügbarkeit, um fehlende Messwerte besser eingrenzen zu können.
 
 ## 6.0.16
 - Für Cádiz werden AEMET-Windmessungen separat alle sechs Stunden abgerufen und bis zu 90 Tage archiviert. AEMET liefert hierfür stündliche Messungen der letzten zwölf Stunden; Ausfälle können dennoch Lücken verursachen.

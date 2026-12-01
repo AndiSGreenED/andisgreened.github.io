@@ -27,12 +27,37 @@ export async function fetchAemetObservations(apiKey, request = getJson) {
   return request(url.href);
 }
 
+function reportCoverage(data, spots) {
+  if (!Array.isArray(data)) throw new Error("Unexpected AEMET observation response");
+  const first = data[0];
+  console.log(`[AEMET] ${data.length} records; first coordinate types: ${typeof first?.lat}/${typeof first?.lon}; ` +
+    `first observation time: ${String(first?.fint ?? "none")}`);
+  for (const spot of spots) {
+    const candidates = data.flatMap(row => {
+      if (typeof row?.lat !== "number" || typeof row?.lon !== "number" ||
+          !Number.isFinite(row.lat) || !Number.isFinite(row.lon)) return [];
+      return [{ row, distance: distanceKm(spot, row) }];
+    }).sort((a, b) => a.distance - b.distance);
+    const nearest = candidates[0];
+    if (!nearest) {
+      console.warn(`[AEMET] ${spot.key}: no station coordinates in response`);
+      continue;
+    }
+    const nearby = candidates.filter(candidate => candidate.distance <= 25);
+    const withWind = nearby.filter(candidate => Number.isFinite(candidate.row.vv) && candidate.row.vv >= 0);
+    console.log(`[AEMET] ${spot.key}: nearest station ${nearest.row.idema} at ${nearest.distance.toFixed(1)} km; ` +
+      `${nearby.length} nearby records, ${withWind.length} with wind; ` +
+      `example time ${String(withWind[0]?.row.fint ?? "none")}`);
+  }
+}
+
 async function run() {
   const html = await readFile(resolve(ROOT, "docs/index.html"), "utf8");
   const updates = JSON.parse(await readFile(resolve(ROOT, "docs/spot-updates.json"), "utf8"));
   const spots = selectBenchmarkSpots(parseSpots(html), updates.changes)
     .filter(spot => spot.favoriteGroup === "favorites_cadiz");
   const data = await fetchAemetObservations(process.env.AEMET_API_KEY);
+  reportCoverage(data, spots);
   const rows = normalizeAemetObservations(data, spots);
   if (!rows.length) throw new Error("AEMET returned no usable wind observations within 25 km of Cádiz favorites");
   let previous = null;
