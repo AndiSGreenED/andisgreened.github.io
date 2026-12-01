@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.13</title>
+<title>ANDIsGREENed 6.0.14</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -519,7 +519,7 @@ const SPOTS_RAW = [
 {name:"Guincho",area:"Cascais, Portugal",lat:38.7333,lon:-9.4741,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Guincho",verified:false,wf:"https://www.windfinder.com/forecast/guincho"},
 {name:"Meia Praia",area:"Lagos, Portugal",lat:37.1175,lon:-8.6456,dirs:["W", "NW", "N"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Meia%20Praia",verified:false,wf:"https://www.windfinder.com/forecast/meia_praia"},
 {name:"Tätö",area:"Småland, Schweden",lat:57.8905,lon:16.7065,dirs:["W", "SW", "NW"],type:"Flachwasser",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=T%C3%A4t%C3%B6",verified:false,wf:"https://www.windfinder.com/forecast/tato"},
-{name:"Bucht von Bolonia",area:"Tarifa, Spanien",lat:36.0844,lon:-5.7669,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Bucht%20von%20Bolonia",verified:false,wf:"https://www.windfinder.com/forecast/bolonia"},
+{name:"Bolonia",area:"Cádiz, Spain",lat:36.0844,lon:-5.7669,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Bucht%20von%20Bolonia",verified:false,wf:"https://www.windfinder.com/forecast/bolonia"},
 {name:"Campo de Futbol",area:"Tarifa, Spanien",lat:36.0224,lon:-5.6172,dirs:["E", "SE", "S"],type:"Flachwasser",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Campo%20de%20Futbol",verified:false,wf:"https://www.windfinder.com/forecast/campo_futbol"},
 {name:"Marsa Alam",area:"Red Sea, Egypt",lat:24.6907,lon:35.0845,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Marsa%20Alam",verified:false,wf:"https://www.windfinder.com/forecast/marsa_alam"},
 {name:"Safaga",area:"Red Sea, Egypt",lat:26.7992,lon:33.9443,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Safaga",verified:false,wf:"https://www.windfinder.com/forecast/safaga"},
@@ -653,13 +653,14 @@ const SPOTS_RAW = [
 {name:"Vassiliki",area:"Lefkada, Greece",lat:38.63,lon:20.61,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Vassiliki",verified:false,wf:"https://www.windfinder.com/forecast/vassiliki"},
 {name:"Ponta do Ouro",area:"Mozambique",lat:-26.85,lon:32.89,dirs:["S", "SE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ponta%20do%20Ouro",verified:false,wf:"https://www.windfinder.com/forecast/ponta_do_ouro"},
 {name:"Sotavento Tarifa",area:"Tarifa, Spain",lat:36.0,lon:-5.61,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Sotavento%20Tarifa",verified:false,wf:"https://www.windfinder.com/forecast/sotavento_tarifa"},
+{name:"Conil de la Frontera",area:"Cádiz, Spain",lat:36.2734,lon:-6.0935,dirs:["NE"],type:"Wave",verified:false},
 {name:"El Cabezo South",area:"Tenerife, Spain",lat:28.04,lon:-16.54,dirs:["N", "NE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=El%20Cabezo%20South",verified:false,wf:"https://www.windfinder.com/forecast/el_cabezo_south"},
 {name:"Praia do Guincho North",area:"Cascais, Portugal",lat:38.73,lon:-9.47,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Praia%20do%20Guincho%20North",verified:false,wf:"https://www.windfinder.com/forecast/praia_do_guincho_north"},
 {name:"Viana do Castelo",area:"Portugal",lat:41.69,lon:-8.84,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Viana%20do%20Castelo",verified:false,wf:"https://www.windfinder.com/forecast/viana_do_castelo"},
 {name:"Matanzas",area:"Chile · O’Higgins",lat:-33.96,lon:-71.87,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
 {name:"Pupuya",area:"Chile · O’Higgins",lat:-33.99,lon:-71.88,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
 {name:"Roca Cuadrada",area:"Chile · O’Higgins",lat:-33.94,lon:-71.88,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
-{name:"Topocalma",area:"Chile · O’Higgins",lat:-34.11,lon:-71.98,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
+{name:"Punta Topocalma",area:"Chile · O’Higgins",lat:-34.1285,lon:-71.9917,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
 {name:"Pichilemu",area:"Chile · O’Higgins",lat:-34.39,lon:-72.01,dirs:["S","SSW","SW"],type:"Wave",verified:false},
 {name:"Punta de Lobos",area:"Chile · O’Higgins",lat:-34.43,lon:-72.04,dirs:["S","SSW","SW"],type:"Wave",verified:false},
 {name:"Llico",area:"Chile · Maule",lat:-34.77,lon:-72.08,dirs:["S","SSW","SW","WSW"],type:"Wave",verified:false},
@@ -1802,7 +1803,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.13";
+const APP_VERSION = "6.0.14";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}

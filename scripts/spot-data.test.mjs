@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { parseSpots } from "./forecast-benchmark.mjs";
 
 const source = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
 const updates = JSON.parse(readFileSync(new URL("../docs/spot-updates.json", import.meta.url), "utf8"));
@@ -18,6 +19,26 @@ test("title and visible app version use the same release number", () => {
   const apkPackage = JSON.parse(readFileSync(new URL("../apk/package.json", import.meta.url), "utf8"));
   assert.equal(manifest.version, appVersion);
   assert.equal(apkPackage.version, appVersion);
+});
+
+test("keeps the requested Chile and Spain spots available with provisional directions", () => {
+  const spots = parseSpots(source);
+  const expected = new Map([
+    ["Punta Topocalma", [-34.1285, -71.9917]],
+    ["Matanzas", [-33.96, -71.87]],
+    ["Pichilemu", [-34.39, -72.01]],
+    ["Conil de la Frontera", [36.2734, -6.0935]],
+    ["Bolonia", [36.0844, -5.7669]]
+  ]);
+  for (const [name, [lat, lon]] of expected) {
+    const matches = spots.filter(spot => spot.name === name);
+    assert.equal(matches.length, 1, `${name} should appear exactly once`);
+    assert.equal(matches[0].lat, lat, `${name} latitude`);
+    assert.equal(matches[0].lon, lon, `${name} longitude`);
+    assert.equal(matches[0].verified, false, `${name} directions remain unverified`);
+  }
+  assert.equal(spots.some(spot => spot.name === "Topocalma"), false);
+  assert.equal(spots.some(spot => spot.name === "Bucht von Bolonia"), false);
 });
 
 test("all published spot changes contain valid wave-star ranges and URLs", () => {

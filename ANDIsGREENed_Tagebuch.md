@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.13** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.14** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.14
+- Conil de la Frontera (Cádiz, Spanien) ergänzt und der bereits vorhandene Spot „Bucht von Bolonia“ auf „Bolonia“ vereinheitlicht. Matanzas und Pichilemu bleiben enthalten; Topocalma ist als Punta Topocalma mit präziserer Position aufgeführt.
+- Richtungen der neuen Spots sind noch vorläufig und deshalb nicht als geprüft markiert.
 
 ## 6.0.13
 - Der Forecast-Benchmark gruppiert neue Windvergleiche nach 0–24, 24–36, 36–48, 48–72 und 72+ Stunden und zählt eindeutige Beobachtungstage separat zu den stündlichen Stichproben.
