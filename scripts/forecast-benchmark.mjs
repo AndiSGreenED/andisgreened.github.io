@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
+import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -12,6 +13,8 @@ const STATE_FILE = resolve(process.env.BENCHMARK_STATE_FILE || resolve(ROOT, ".b
 const METRICS_FILE = resolve(ROOT, "docs/data/forecast-benchmark.json");
 const DIAGNOSTICS_FILE = resolve(process.env.BENCHMARK_DIAGNOSTICS_FILE ||
   resolve(ROOT, ".benchmark/forecast-benchmark-debug.json"));
+const PUDUMAPS_HISTORY_FILE = resolve(process.env.PUDUMAPS_HISTORY_FILE ||
+  resolve(ROOT, ".benchmark/pudumaps-observations.json"));
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
@@ -25,6 +28,16 @@ const FAVORITE_GROUPS = {
   favorites_hanstholm: {
     names: ["Hanstholm Middles", "Hanstholm Fischfabrik"],
     minSpots: 2
+  },
+  favorites_ohiggins: {
+    names: ["Punta Topocalma", "Matanzas", "Pichilemu"],
+    minSpots: 2,
+    models: ["icon_seamless", "gfs_seamless", "ecmwf_ifs025"]
+  },
+  favorites_cadiz: {
+    names: ["Conil de la Frontera", "Bolonia"],
+    minSpots: 2,
+    models: ["icon_seamless", "gfs_seamless", "ecmwf_ifs025"]
   }
 };
 const MODEL_IDS = [
@@ -479,9 +492,8 @@ function utcDate(timestamp) {
 export function leadBandForHours(hours) {
   if (!Number.isFinite(hours) || hours <= 0 || hours > MAX_LEAD_HOURS)
     throw new Error(`Invalid forecast lead time: ${hours}`);
-  if (hours <= 24) return "0-24h";
-  if (hours <= 36) return "24-36h";
-  if (hours <= 48) return "36-48h";
+  if (hours <= 30) return "0-30h";
+  if (hours <= 48) return "30-48h";
   if (hours <= 72) return "48-72h";
   return "72h+";
 }
@@ -610,15 +622,15 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
   for (const region of regions) {
     const minSpots = FAVORITE_GROUPS[region]?.minSpots ?? MIN_REGION_SPOTS;
     const extended = cohorts.get(`${region}|extended`);
-    if (!extended && FAVORITE_GROUPS[region] &&
-        !spots.some(spot => spot.favoriteGroup === region && stationData.has(spot.key))) {
-      console.warn(`[Open-Meteo] ${region}: no observations available, skipping this run`);
-      continue;
-    }
     if (!extended) {
+      if (FAVORITE_GROUPS[region]) {
+        console.warn(`[Open-Meteo] ${region}: fewer than ${minSpots} spots with nearby observations, skipping this run`);
+        continue;
+      }
       throw new Error(`[Open-Meteo] ${region}: fewer than ${minSpots} spots with nearby observations`);
     }
-    for (const model of MODEL_IDS) {
+    const models = FAVORITE_GROUPS[region]?.models ?? MODEL_IDS;
+    for (const model of models) {
       let forecasts;
       try {
         forecasts = await fetchForecasts(region, extended, model);
@@ -680,6 +692,11 @@ async function run() {
     throw error;
   });
   const publicMetrics = readMetrics(rawMetrics);
+  const rawPudumapsHistory = await readFile(PUDUMAPS_HISTORY_FILE, "utf8").catch(error => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  });
+  const pudumapsHistory = rawPudumapsHistory === null ? null : JSON.parse(rawPudumapsHistory);
   const now = Date.now();
   const today = utcDate(now);
   const yesterday = utcDate(now - 24 * 60 * 60 * 1000);
@@ -693,8 +710,13 @@ async function run() {
   const orderedDates = [...neededDates].sort((a, b) => b.localeCompare(a));
   const observationsByDate = new Map();
   for (const date of orderedDates) {
-    const germanSpots = spots.filter(spot => spot.favoriteGroup !== "favorites_hanstholm");
+    const nonEuropeanFavorites = new Set([
+      "favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"
+    ]);
+    const germanSpots = spots.filter(spot => !nonEuropeanFavorites.has(spot.favoriteGroup));
     const danishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_hanstholm");
+    const chileanSpots = spots.filter(spot => spot.favoriteGroup === "favorites_ohiggins");
+    const spanishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_cadiz");
     const observations = await loadObservationDay(germanSpots, date);
     try {
       for (const [key, value] of await loadDmiObservationDay(danishSpots, date))
@@ -703,6 +725,11 @@ async function run() {
       // DMI data can lag or have gaps; skip Hanstholm for this date instead of failing the whole run.
       console.warn(`[DMI] ${date}: skipping Hanstholm spots (${error.message})`);
     }
+    for (const [key, value] of mapPudumapsHistoryToSpots(
+      pudumapsHistory, chileanSpots, date, MAX_STATION_DISTANCE_KM
+    )) observations.set(key, value);
+    for (const spot of spanishSpots)
+      observations.set(spot.key, { distanceKm: null, hourly: new Map() });
     observationsByDate.set(date, observations);
   }
 
@@ -753,7 +780,7 @@ async function run() {
   const outputMetrics = {
     schemaVersion: 1,
     updatedAt,
-    observationSource: "DWD via Bright Sky; DMI for Hanstholm",
+    observationSource: "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins",
     forecastSource: "Open-Meteo",
     metrics: [...metrics.values()].sort((a, b) =>
       a.month.localeCompare(b.month) ||

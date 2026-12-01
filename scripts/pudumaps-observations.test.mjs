@@ -1,0 +1,119 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  mapPudumapsHistoryToSpots,
+  mergePudumapsHistory,
+  normalizePudumapsObservations,
+  normalizePudumapsStations
+} from "./pudumaps-observations.mjs";
+
+test("normalizes DMC station and latest wind observations from Pudumaps", () => {
+  const stations = normalizePudumapsStations({ data: [
+    {
+      codigo_nacional: 123,
+      nombre: "Coastal station",
+      region: "Región del Libertador General Bernardo O'Higgins",
+      lat: -34,
+      lon: -72
+    },
+    {
+      codigo_nacional: 456,
+      nombre: "Other region",
+      region: "Valparaíso",
+      lat: -33,
+      lon: -71
+    }
+  ] });
+  assert.equal(stations.length, 1);
+  assert.equal(stations[0].code, "123");
+
+  const observations = normalizePudumapsObservations({ data: [
+    {
+      codigo_nacional: 123,
+      snapshot_at: "2026-11-22T10:05:00Z",
+      viento_kt: 12,
+      viento_dir_deg: 360
+    },
+    {
+      codigo_nacional: 456,
+      snapshot_at: "2026-11-22T10:05:00Z",
+      viento_kt: 99,
+      viento_dir_deg: 90
+    },
+    {
+      codigo_nacional: 123,
+      snapshot_at: "2026-11-22T10:05:00Z",
+      viento_kt: null,
+      viento_dir_deg: null
+    }
+  ] }, stations);
+  assert.deepEqual(observations, [{
+    stationCode: "123",
+    timestamp: "2026-11-22T10:05:00.000Z",
+    windKnots: 12,
+    windDirectionDeg: 0
+  }]);
+  assert.throws(() => normalizePudumapsStations({}), /Unexpected Pudumaps station/);
+  assert.throws(() => normalizePudumapsObservations({}, stations), /Unexpected Pudumaps observation/);
+});
+
+test("archives unique snapshots and maps hourly wind to nearby Chile spots", () => {
+  const stations = [{
+    code: "123",
+    name: "Coastal station",
+    region: "O'Higgins",
+    lat: -34,
+    lon: -72
+  }];
+  const observations = [
+    {
+      stationCode: "123",
+      timestamp: "2026-11-22T10:05:00Z",
+      windKnots: 10,
+      windDirectionDeg: 350
+    },
+    {
+      stationCode: "123",
+      timestamp: "2026-11-22T10:45:00Z",
+      windKnots: 12,
+      windDirectionDeg: 10
+    }
+  ];
+  const now = Date.parse("2026-11-22T11:00:00Z");
+  const history = mergePudumapsHistory(null, stations, observations, now);
+  const deduplicated = mergePudumapsHistory(history, stations, observations, now);
+  assert.equal(deduplicated.observations.length, 2);
+
+  const spot = { key: "coast", lat: -34, lon: -72 };
+  const nearby = mapPudumapsHistoryToSpots(deduplicated, [spot], "2026-11-22").get(spot.key);
+  assert.equal(nearby.distanceKm, 0);
+  assert.equal(nearby.stationCode, "123");
+  assert.equal(nearby.hourly.get("2026-11-22T10:00:00.000Z").meanWindKnots, 11);
+  assert.ok(nearby.hourly.get("2026-11-22T10:00:00.000Z").meanDirectionDeg < 1 ||
+    nearby.hourly.get("2026-11-22T10:00:00.000Z").meanDirectionDeg > 359);
+
+  const far = mapPudumapsHistoryToSpots(
+    deduplicated, [{ key: "far", lat: -35, lon: -74 }], "2026-11-22", 1
+  ).get("far");
+  assert.equal(far.distanceKm, null);
+  assert.equal(mapPudumapsHistoryToSpots(null, [spot], "2026-11-22").get("coast").distanceKm, null);
+});
+
+test("prunes archived DMC observations older than 90 days", () => {
+  const previous = {
+    schemaVersion: 1,
+    updatedAt: "2026-08-01T00:00:00.000Z",
+    stations: [],
+    observations: [{
+      stationCode: "123",
+      timestamp: "2026-08-01T00:00:00.000Z",
+      windKnots: 5,
+      windDirectionDeg: 180
+    }]
+  };
+  const now = Date.parse("2026-11-22T00:00:00Z");
+  const history = mergePudumapsHistory(previous, [], [], now);
+  assert.deepEqual(history.observations, []);
+  assert.throws(() => mergePudumapsHistory({ schemaVersion: 2 }, [], [], now),
+    /Invalid Pudumaps observation archive/);
+});

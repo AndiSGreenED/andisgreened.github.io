@@ -21,12 +21,11 @@ import {
 } from "./forecast-benchmark.mjs";
 
 test("groups forecast verification into useful lead-time bands", () => {
-  assert.equal(leadBandForHours(1), "0-24h");
-  assert.equal(leadBandForHours(24), "0-24h");
-  assert.equal(leadBandForHours(25), "24-36h");
-  assert.equal(leadBandForHours(36), "24-36h");
-  assert.equal(leadBandForHours(37), "36-48h");
-  assert.equal(leadBandForHours(48), "36-48h");
+  assert.equal(leadBandForHours(1), "0-30h");
+  assert.equal(leadBandForHours(24), "0-30h");
+  assert.equal(leadBandForHours(30), "0-30h");
+  assert.equal(leadBandForHours(31), "30-48h");
+  assert.equal(leadBandForHours(48), "30-48h");
   assert.equal(leadBandForHours(49), "48-72h");
   assert.equal(leadBandForHours(72), "48-72h");
   assert.equal(leadBandForHours(73), "72h+");
@@ -57,7 +56,7 @@ test("counts distinct verification dates rather than treating every hour as a da
   addMetric(metrics, { ...pending, targetTime: "2026-11-22T11:00:00.000Z" },
     actual, "2026-11-23T00:00:00.000Z");
   const metric = [...metrics.values()][0];
-  assert.equal(metric.leadBand, "24-36h");
+  assert.equal(metric.leadBand, "0-30h");
   assert.equal(metric.samples, 2);
   assert.deepEqual(metric.verifiedDates, ["2026-11-22"]);
   addMetric(metrics, { ...pending, targetTime: "2026-11-23T11:00:00.000Z" },
@@ -173,6 +172,8 @@ test("adds favorite cohorts without changing regional spot selection", () => {
   assert.deepEqual(all.filter(spot => !spot.favoriteOnly).map(spot => spot.key), regional.map(spot => spot.key));
   assert.equal(all.filter(spot => spot.favoriteGroup === "favorites_baltic").length, 8);
   assert.equal(all.filter(spot => spot.favoriteGroup === "favorites_hanstholm").length, 2);
+  assert.equal(all.filter(spot => spot.favoriteGroup === "favorites_ohiggins").length, 3);
+  assert.equal(all.filter(spot => spot.favoriteGroup === "favorites_cadiz").length, 2);
   const stations = new Map(all.map(spot => [spot.key, { distanceKm: 5 }]));
   const cohorts = buildCohorts(all, stations);
   assert.equal(cohorts.get("baltic|near").length, regional.filter(spot => spot.region === "baltic").length);
@@ -184,6 +185,57 @@ test("adds favorite cohorts without changing regional spot selection", () => {
     cohortFingerprint([{ key: "a" }, { key: "c" }]));
   assert.equal(cohortFingerprint([{ key: "a" }, { key: "b" }]),
     cohortFingerprint([{ key: "b" }, { key: "a" }]));
+});
+
+test("uses global models for overseas favorites and skips groups without enough stations", async () => {
+  const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
+    [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))
+  );
+  spots.push(
+    ...[1, 2, 3].map(id => ({
+      key: `chile-${id}`, region: "inland", favoriteOnly: true, favoriteGroup: "favorites_ohiggins"
+    })),
+    ...[1, 2].map(id => ({
+      key: `spain-${id}`, region: "inland", favoriteOnly: true, favoriteGroup: "favorites_cadiz"
+    }))
+  );
+  const stations = new Map(spots
+    .filter(spot => !spot.favoriteOnly)
+    .map(spot => [spot.key, { distanceKm: 5 }]));
+  const requests = [];
+  const target = "2026-11-18T04:00:00.000Z";
+  const forecasts = await buildPendingForecasts(spots, stations, Date.parse("2026-11-18T03:00:00Z"),
+    async (region, cohort, model) => {
+      requests.push(`${region}|${model}`);
+      return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
+    });
+
+  assert.equal(forecasts.length, 30);
+  assert.equal(requests.length, 15);
+  assert.ok(requests.every(request => !request.startsWith("favorites_")));
+
+  const allStations = new Map(spots.map(spot => [spot.key, { distanceKm: 5 }]));
+  const supportedRequests = [];
+  const supportedForecasts = await buildPendingForecasts(
+    spots, allStations, Date.parse("2026-11-18T03:00:00Z"),
+    async (region, cohort, model) => {
+      supportedRequests.push(`${region}|${model}`);
+      return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
+    }
+  );
+  const overseasRequests = supportedRequests.filter(request =>
+    request.startsWith("favorites_ohiggins|") || request.startsWith("favorites_cadiz|")
+  );
+  assert.equal(overseasRequests.length, 6);
+  assert.ok(overseasRequests.every(request =>
+    ["icon_seamless", "gfs_seamless", "ecmwf_ifs025"].some(model => request.endsWith(`|${model}`))
+  ));
+  assert.ok(overseasRequests.every(request =>
+    !request.includes("icon_d2") && !request.includes("dmi_harmonie_arome_europe")
+  ));
+  assert.equal(supportedForecasts.length, 42);
+  assert.equal(supportedForecasts.filter(row => row.region === "favorites_ohiggins").length, 6);
+  assert.equal(supportedForecasts.filter(row => row.region === "favorites_cadiz").length, 6);
 });
 
 test("collects regional and favorite forecasts independently", async () => {

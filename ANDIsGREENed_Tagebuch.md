@@ -2,7 +2,13 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.14** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.15** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.15
+- Der DMC-Windbenchmark für O’Higgins nutzt einen separaten stündlichen Pudumaps-Sammler. Der tägliche Prognosebenchmark bleibt unverändert; Beobachtungen werden bis zu 90 Tage in Actions-Artefakten archiviert, damit Vorhersagen gegen Messwerte bewertet werden können.
+- O’Higgins und Cádiz sind als getrennte Favoritengruppen angelegt. Für Übersee werden zunächst nur globale Modelle verglichen; Cádiz bleibt ohne passende Stationsbeobachtungen vorerst unbewertet.
+- Die Lead-Time-Auswertung hebt den gewünschten 0–30-h-Zeitraum separat hervor; 30–48 h und längere Vorläufe bleiben getrennt.
+- Historische DMC-Windwerte entstehen erst ab Beginn der Sammlung. Ein einzelner aktueller Pudumaps-Snapshot wird nicht als historische Verifikation ausgegeben.
 
 ## 6.0.14
 - Conil de la Frontera (Cádiz, Spanien) ergänzt und der bereits vorhandene Spot „Bucht von Bolonia“ auf „Bolonia“ vereinheitlicht. Matanzas und Pichilemu bleiben enthalten; Topocalma ist als Punta Topocalma mit präziserer Position aufgeführt.

@@ -12,6 +12,7 @@ on:
       - "apk/**"
       - "scripts/**"
       - ".github/workflows/tests.yml"
+      - ".github/workflows/pudumaps-observation-sampler.yml"
   pull_request:
     paths:
       - "docs/index.html"
@@ -23,6 +24,7 @@ on:
       - "apk/**"
       - "scripts/**"
       - ".github/workflows/tests.yml"
+      - ".github/workflows/pudumaps-observation-sampler.yml"
   workflow_dispatch:
 
 permissions:

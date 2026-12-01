@@ -1,0 +1,53 @@
+name: Pudumaps DMC observation sampler
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pudumaps-observation-sampler.yml"
+      - "scripts/pudumaps-observation-sampler.mjs"
+      - "scripts/pudumaps-observations.mjs"
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pudumaps-observation-sampler
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore archive from the latest successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .benchmark
+          RUN_ID="$(gh run list --workflow pudumaps-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "${RUN_ID}" ]; then
+            gh run download "${RUN_ID}" --name pudumaps-observation-history --dir .benchmark
+          else
+            echo "No previous observation archive; starting a new history."
+          fi
+      - name: Collect current DMC observations and update archive
+        env:
+          PUDUMAPS_API_KEY: ${{ secrets.PUDUMAPS_API_KEY }}
+          PUDUMAPS_STATE_FILE: .benchmark/pudumaps-observations.json
+        run: node scripts/pudumaps-observation-sampler.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pudumaps-observation-history
+          path: .benchmark/pudumaps-observations.json
+          retention-days: 7
+          if-no-files-found: error
