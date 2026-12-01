@@ -27,7 +27,7 @@ export function normalizeAemetObservations(data, spots) {
     const speed = number(row?.vv);
     const code = typeof row?.idema === "string" ? row.idema.trim() : "";
     const rawTime = typeof row?.fint === "string" ? row.fint : "";
-    const timestamp = Date.parse(/(?:Z|[+-]\d\d:\d\d)$/.test(rawTime) ? rawTime : `${rawTime}Z`);
+    const timestamp = Date.parse(/(?:Z|[+-]\d\d:?\d\d)$/.test(rawTime) ? rawTime : `${rawTime}Z`);
     if (!code || lat === null || lon === null || Math.abs(lat) > 90 || Math.abs(lon) > 180 ||
         speed === null || speed < 0 || !Number.isFinite(timestamp) ||
         timestamp % 3600000 !== 0 ||

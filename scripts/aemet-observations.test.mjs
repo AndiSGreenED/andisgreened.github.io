@@ -16,7 +16,7 @@ const row = {
 
 test("normalizes measured hourly AEMET wind and rejects distant or incomplete readings", () => {
   const rows = normalizeAemetObservations([
-    row,
+    { ...row, fint: "2026-12-01T10:00:00+0000" },
     { ...row, fint: "2026-12-01T10:10:00" },
     { ...row, idema: "far", lat: 39 },
     { ...row, idema: "missing", vv: null },
@@ -27,6 +27,9 @@ test("normalizes measured hourly AEMET wind and rejects distant or incomplete re
   assert.ok(Math.abs(rows[0].windKnots - 5 * 3600 / 1852) < 1e-10);
   assert.equal(rows[0].direction, 350);
   assert.equal(rows[1].direction, null);
+  assert.equal(normalizeAemetObservations([row], spots)[0].timestamp, "2026-12-01T10:00:00.000Z");
+  assert.equal(normalizeAemetObservations([{ ...row, fint: "2026-12-01T11:00:00+01:00" }], spots)[0].timestamp,
+    "2026-12-01T10:00:00.000Z");
   assert.throws(() => normalizeAemetObservations({}, spots), /Unexpected AEMET/);
 });
 
