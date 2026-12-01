@@ -21,6 +21,13 @@ import {
   serializeForecastError
 } from "./forecast-benchmark.mjs";
 
+test("queued benchmark runs check out current main before restoring previous state", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/forecast-benchmark.yml", import.meta.url), "utf8");
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /- uses: actions\/checkout@v4\s+with:\s+ref: main/);
+  assert.ok(workflow.indexOf("ref: main") < workflow.indexOf("Restore pending state from the latest run"));
+});
+
 test("groups forecast verification into useful lead-time bands", () => {
   assert.equal(leadBandForHours(1), "0-30h");
   assert.equal(leadBandForHours(24), "0-30h");
