@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
 import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
+import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observations.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -15,6 +16,8 @@ const DIAGNOSTICS_FILE = resolve(process.env.BENCHMARK_DIAGNOSTICS_FILE ||
   resolve(ROOT, ".benchmark/forecast-benchmark-debug.json"));
 const PUDUMAPS_HISTORY_FILE = resolve(process.env.PUDUMAPS_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/pudumaps-observations.json"));
+const AEMET_HISTORY_FILE = resolve(process.env.AEMET_HISTORY_FILE ||
+  resolve(ROOT, ".benchmark/aemet-observations.json"));
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
@@ -193,6 +196,15 @@ export function selectBenchmarkSpots(rawSpots, updates = {}) {
 
 export function cohortFingerprint(cohort) {
   return createHash("sha256").update(cohort.map(spot => spot.key).sort().join("|")).digest("hex");
+}
+
+export function matchesPendingCohort(row, cohort, stationData) {
+  if (!cohort || cohort.length !== row.expectedCount) return false;
+  if (FAVORITE_GROUPS[row.region] && row.cohortFingerprint !== cohortFingerprint(cohort)) return false;
+  if (row.region === "favorites_cadiz")
+    return Boolean(row.stationFingerprint) &&
+      row.stationFingerprint === aemetStationFingerprint(cohort, stationData);
+  return true;
 }
 
 function parseUtcTime(value) {
@@ -663,6 +675,8 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
             expectedCount: aggregate.expectedCount
           };
           if (FAVORITE_GROUPS[region]) row.cohortFingerprint = cohortFingerprint(cohort);
+          if (region === "favorites_cadiz")
+            row.stationFingerprint = aemetStationFingerprint(cohort, stationData);
           pending.push(row);
         }
       }
@@ -697,6 +711,11 @@ async function run() {
     throw error;
   });
   const pudumapsHistory = rawPudumapsHistory === null ? null : JSON.parse(rawPudumapsHistory);
+  const rawAemetHistory = await readFile(AEMET_HISTORY_FILE, "utf8").catch(error => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  });
+  const aemetHistory = rawAemetHistory === null ? null : JSON.parse(rawAemetHistory);
   const now = Date.now();
   const today = utcDate(now);
   const yesterday = utcDate(now - 24 * 60 * 60 * 1000);
@@ -728,8 +747,9 @@ async function run() {
     for (const [key, value] of mapPudumapsHistoryToSpots(
       pudumapsHistory, chileanSpots, date, MAX_STATION_DISTANCE_KM
     )) observations.set(key, value);
-    for (const spot of spanishSpots)
-      observations.set(spot.key, { distanceKm: null, hourly: new Map() });
+    for (const [key, value] of mapAemetHistoryToSpots(
+      aemetHistory, spanishSpots, date, MAX_STATION_DISTANCE_KM
+    )) observations.set(key, value);
     observationsByDate.set(date, observations);
   }
 
@@ -751,8 +771,7 @@ async function run() {
       continue;
     }
     const cohort = buildCohorts(spots, stationData).get(`${row.region}|${row.stationTier}`);
-    if (!cohort || cohort.length !== row.expectedCount ||
-        (FAVORITE_GROUPS[row.region] && row.cohortFingerprint !== cohortFingerprint(cohort))) {
+    if (!matchesPendingCohort(row, cohort, stationData)) {
       remainingPending.push(row);
       continue;
     }
@@ -780,7 +799,7 @@ async function run() {
   const outputMetrics = {
     schemaVersion: 1,
     updatedAt,
-    observationSource: "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins",
+    observationSource: "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins; AEMET for Cádiz",
     forecastSource: "Open-Meteo",
     metrics: [...metrics.values()].sort((a, b) =>
       a.month.localeCompare(b.month) ||

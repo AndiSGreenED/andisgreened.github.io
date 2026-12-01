@@ -9,6 +9,7 @@ import {
   buildPendingForecasts,
   cohortFingerprint,
   leadBandForHours,
+  matchesPendingCohort,
   normalizeBrightSkyResponse,
   normalizeDmiObservations,
   parseSpots,
@@ -236,6 +237,22 @@ test("uses global models for overseas favorites and skips groups without enough 
   assert.equal(supportedForecasts.length, 42);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_ohiggins").length, 6);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_cadiz").length, 6);
+});
+
+test("does not compare Cádiz predictions against changed station assignments", async () => {
+  const { aemetStationFingerprint } = await import("./aemet-observations.mjs");
+  const cohort = [{ key: "a" }, { key: "b" }];
+  const stations = new Map([["a", { stationCode: "1" }], ["b", { stationCode: "2" }]]);
+  const row = {
+    region: "favorites_cadiz",
+    expectedCount: 2,
+    cohortFingerprint: cohortFingerprint(cohort),
+    stationFingerprint: aemetStationFingerprint(cohort, stations)
+  };
+  assert.equal(matchesPendingCohort(row, cohort, stations), true);
+  stations.set("b", { stationCode: "3" });
+  assert.equal(matchesPendingCohort(row, cohort, stations), false);
+  assert.equal(matchesPendingCohort({ ...row, stationFingerprint: null }, cohort, stations), false);
 });
 
 test("collects regional and favorite forecasts independently", async () => {

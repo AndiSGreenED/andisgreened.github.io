@@ -1,0 +1,52 @@
+name: AEMET observation sampler
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aemet-observation-sampler.yml"
+      - "scripts/aemet-observation-sampler.mjs"
+      - "scripts/aemet-observations.mjs"
+  schedule:
+    - cron: "31 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: aemet-observation-sampler
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore archive from the latest successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .benchmark
+          RUN_ID="$(gh run list --workflow aemet-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "${RUN_ID}" ]; then
+            gh run download "${RUN_ID}" --name aemet-observation-history --dir .benchmark
+          else
+            echo "No previous AEMET archive; starting a new history."
+          fi
+      - name: Collect AEMET observations
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: node scripts/aemet-observation-sampler.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aemet-observation-history
+          path: .benchmark/aemet-observations.json
+          retention-days: 14
+          if-no-files-found: error

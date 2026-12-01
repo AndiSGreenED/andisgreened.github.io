@@ -8,6 +8,7 @@ on:
       - "scripts/forecast-benchmark.mjs"
       - "scripts/forecast-benchmark.test.mjs"
       - "scripts/pudumaps-observations.mjs"
+      - "scripts/aemet-observations.mjs"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -47,6 +48,16 @@ jobs:
             gh run download "${RUN_ID}" --name pudumaps-observation-history --dir .benchmark
           else
             echo "No archived DMC observations are available yet."
+          fi
+      - name: Restore archived AEMET observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID="$(gh run list --workflow aemet-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "${RUN_ID}" ]; then
+            gh run download "${RUN_ID}" --name aemet-observation-history --dir .benchmark
+          else
+            echo "No archived AEMET observations are available yet."
           fi
       - name: Run aggregate benchmark
         run: node scripts/forecast-benchmark.mjs

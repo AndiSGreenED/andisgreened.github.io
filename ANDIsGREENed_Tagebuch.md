@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.15** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.16** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.16
+- Für Cádiz werden AEMET-Windmessungen separat alle sechs Stunden abgerufen und bis zu 90 Tage archiviert. AEMET liefert hierfür stündliche Messungen der letzten zwölf Stunden; Ausfälle können dennoch Lücken verursachen.
+- Der tägliche Modellbenchmark nutzt nur Messstationen innerhalb von 25 km und vergleicht dieselben Stationen wie bei der Ausgabe der Prognose. Verfügbare Stationsabdeckung und Aussagekraft müssen im Betrieb geprüft werden.
 
 ## 6.0.15
 - Der DMC-Windbenchmark für O’Higgins nutzt einen separaten stündlichen Pudumaps-Sammler. Der tägliche Prognosebenchmark bleibt unverändert; Beobachtungen werden bis zu 90 Tage in Actions-Artefakten archiviert, damit Vorhersagen gegen Messwerte bewertet werden können.
