@@ -2,11 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  addMetric,
   aggregateCohort,
   aggregateObservationRows,
   buildCohorts,
   buildPendingForecasts,
   cohortFingerprint,
+  leadBandForHours,
   normalizeBrightSkyResponse,
   normalizeDmiObservations,
   parseSpots,
@@ -16,6 +18,76 @@ import {
   selectBenchmarkSpots,
   selectCandidateSpots
 } from "./forecast-benchmark.mjs";
+
+test("groups forecast verification into useful lead-time bands", () => {
+  assert.equal(leadBandForHours(1), "0-24h");
+  assert.equal(leadBandForHours(24), "0-24h");
+  assert.equal(leadBandForHours(25), "24-36h");
+  assert.equal(leadBandForHours(36), "24-36h");
+  assert.equal(leadBandForHours(37), "36-48h");
+  assert.equal(leadBandForHours(48), "36-48h");
+  assert.equal(leadBandForHours(49), "48-72h");
+  assert.equal(leadBandForHours(72), "48-72h");
+  assert.equal(leadBandForHours(73), "72h+");
+  assert.throws(() => leadBandForHours(0), /Invalid forecast lead time/);
+  assert.throws(() => leadBandForHours(169), /Invalid forecast lead time/);
+});
+
+test("counts distinct verification dates rather than treating every hour as a day", () => {
+  const metrics = new Map();
+  const pending = {
+    targetTime: "2026-11-22T10:00:00.000Z",
+    model: "icon_seamless",
+    region: "favorites_baltic",
+    stationTier: "extended",
+    leadHours: 30,
+    leadDay: 2,
+    meanWindKnots: 12,
+    meanDirectionDeg: 270
+  };
+  const actual = {
+    meanWindKnots: 10,
+    meanDirectionDeg: 250,
+    sampleCount: 8,
+    expectedCount: 8,
+    coverage: 1
+  };
+  addMetric(metrics, pending, actual, "2026-11-23T00:00:00.000Z");
+  addMetric(metrics, { ...pending, targetTime: "2026-11-22T11:00:00.000Z" },
+    actual, "2026-11-23T00:00:00.000Z");
+  const metric = [...metrics.values()][0];
+  assert.equal(metric.leadBand, "24-36h");
+  assert.equal(metric.samples, 2);
+  assert.deepEqual(metric.verifiedDates, ["2026-11-22"]);
+  addMetric(metrics, { ...pending, targetTime: "2026-11-23T11:00:00.000Z" },
+    actual, "2026-11-24T00:00:00.000Z");
+  assert.deepEqual(metric.verifiedDates, ["2026-11-22", "2026-11-23"]);
+});
+
+test("migrates pending rows from the prior schema and leaves 72h+ lead day unset", () => {
+  const metrics = new Map();
+  const pending = {
+    issuedAt: "2026-11-20T00:00:00.000Z",
+    targetTime: "2026-11-23T01:00:00.000Z",
+    model: "icon_seamless",
+    region: "favorites_baltic",
+    stationTier: "extended",
+    leadDay: 4,
+    meanWindKnots: 12,
+    meanDirectionDeg: 270
+  };
+  const actual = {
+    meanWindKnots: 10,
+    meanDirectionDeg: 250,
+    sampleCount: 8,
+    expectedCount: 8,
+    coverage: 1
+  };
+  addMetric(metrics, pending, actual, "2026-11-24T00:00:00.000Z");
+  const metric = [...metrics.values()][0];
+  assert.equal(metric.leadBand, "72h+");
+  assert.equal(metric.leadDay, null);
+});
 
 test("retries transient forecast failures but not rate limits", async () => {
   let attempts = 0;

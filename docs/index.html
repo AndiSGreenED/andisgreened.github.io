@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.11</title>
+<title>ANDIsGREENed 6.0.12</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1535,6 +1535,13 @@ document.querySelectorAll(".step[data-step]").forEach(b => b.addEventListener("c
 
 // ---- Zusätzliche, kostenlose Windquellen (ohne API-Key) ----
 // Hochaufgelöste Küstenmodelle (Open-Meteo, Meereszelle) + DWD-Stationsprognose (Bright Sky).
+const WAVE_EWAM = "DWD EWAM (~5 km)", WAVE_BM = "Best Match", SPOT_WAVE_KEY = "andisgreened-spot-wave-v1";
+function selectWaveValue(ewam, bestMatch, preference = "ewam"){
+  const first = preference === "bm" ? [WAVE_BM,bestMatch] : [WAVE_EWAM,ewam];
+  const second = preference === "bm" ? [WAVE_EWAM,ewam] : [WAVE_BM,bestMatch];
+  const selected = Number.isFinite(first[1]) ? first : Number.isFinite(second[1]) ? second : null;
+  return selected ? {source:selected[0],value:selected[1]} : null;
+}
 const EXTRA_MODELS = [
   {id:"icon_d2", label:"ICON-D2", days:3, maxDay:2, maxCell:8,  box:[46,58,2,18]},
   {id:"dmi_harmonie_arome_europe", label:"DMI", days:3, maxDay:2, maxCell:8, box:[50,66,3,18]}
@@ -1699,18 +1706,21 @@ async function getAllData(spots,date){
       }catch(e){ if(/429|Limit/.test(e.message)) limitHit = true; modelErrors.push(model.label+": "+e.message); }
     }
     let waveNear = chunk.map(() => null), waveFallback = chunk.map(() => null);
+    const waveErrors = [];
     const waveIndices = chunk.map((_,i) => coastal && coastal[i] && !inlandWater[i] && !lagoon[i] ? i : -1).filter(i => i >= 0);
     if(windByModel.size && waveIndices.length){
       const waveSpots = waveIndices.map(i => chunk[i]);
       let nearResults = null, fallbackResults = null;
-      // Best Match ist die primäre Wellenquelle, da EWAM an manchen Spots deutlich zu hohe Werte liefert.
-      // EWAM dient nur als Ersatz, falls Best Match keine gültigen Werte liefert.
       try{ nearResults = await multiCached(CK+"m:dwd_ewam", "https://marine-api.open-meteo.com/v1/marine",
-        {...common, models:"dwd_ewam", hourly:"wave_height", cell_selection:"sea"}, waveSpots); }catch(e){}
+        {...common, models:"dwd_ewam", hourly:"wave_height", cell_selection:"sea"}, waveSpots); }
+      catch(e){ waveErrors.push(WAVE_EWAM+": "+(e.message||e)); }
       try{ fallbackResults = await multiCached(CK+"m:best_match", "https://marine-api.open-meteo.com/v1/marine",
-        {...common, models:"best_match", hourly:"wave_height", cell_selection:"sea"}, waveSpots); }catch(e){}
+        {...common, models:"best_match", hourly:"wave_height", cell_selection:"sea"}, waveSpots); }
+      catch(e){ waveErrors.push(WAVE_BM+": "+(e.message||e)); }
       if(nearResults && nearResults.length === waveIndices.length) waveIndices.forEach((i,j) => { waveNear[i] = nearResults[j]; });
+      else if(nearResults) waveErrors.push(WAVE_EWAM+": unexpected response count");
       if(fallbackResults && fallbackResults.length === waveIndices.length) waveIndices.forEach((i,j) => { waveFallback[i] = fallbackResults[j]; });
+      else if(fallbackResults) waveErrors.push(WAVE_BM+": unexpected response count");
     }
     chunk.forEach((spot,i) => {
       const k = keyOf(spot);
@@ -1749,14 +1759,13 @@ async function getAllData(spots,date){
         const waveNearValue = j!==undefined && waveNearHourly ? num(waveNearHourly.wave_height[j]) : NaN;
         const waveFallbackValue = fj!==undefined && waveFallbackHourly ? num(waveFallbackHourly.wave_height[fj]) : NaN;
         const waveModels = {"DWD EWAM (~5 km)":waveNearValue, "Best Match":waveFallbackValue};
-        const waveNearValid = Number.isFinite(waveNearValue);
-        const waveFallbackValid = Number.isFinite(waveFallbackValue);
+        const selectedWave = selectWaveValue(waveNearValue,waveFallbackValue);
         return {time, hour:Number(time.slice(11,13)), sr:d.sr, ss:d.ss, dl, temp, precip,
           wind:strongest ? strongest.wind : NaN, dir:strongest ? strongest.dir : NaN, models,
-          wave:waveFallbackValid ? waveFallbackValue : (waveNearValid ? waveNearValue : NaN), waveModels,
-          waveSource:waveFallbackValid ? "Best Match" : (waveNearValid ? "DWD EWAM (~5 km)" : "unbekannt")};
+          wave:selectedWave ? selectedWave.value : NaN, waveModels,
+          waveSource:selectedWave ? selectedWave.source : "unbekannt"};
       });
-      byKey.set(k,{rows, timezone:tz, modelNames:[...windByModel.keys()], modelErrors});
+      byKey.set(k,{rows, timezone:tz, modelNames:[...windByModel.keys()], modelErrors, waveErrors});
     });
     if(c+100 < uniq.length) await sleep(400);
   }
@@ -1793,7 +1802,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.11";
+const APP_VERSION = "6.0.12";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -1852,7 +1861,6 @@ function getFilters(){
   return f;
 }
 
-const WAVE_EWAM = "DWD EWAM (~5 km)", WAVE_BM = "Best Match", SPOT_WAVE_KEY = "andisgreened-spot-wave-v1";
 let spotWave = {};
 try { spotWave = JSON.parse(localStorage.getItem(SPOT_WAVE_KEY)||"{}") || {}; } catch(e) {}
 const waveSrcOf = name => (name && (spotWave[name]==="bm" || spotWave[name]==="ewam")) ? spotWave[name] : "ewam";
@@ -1882,10 +1890,9 @@ function scoreRows(rows,f,spot){
     if(mid) models[mid[0]]=mid[1];
     // 5.13.0: Wellenquelle je Spot (Standard DWD EWAM, sonst Best Match), jeweils mit der anderen als Ersatz
     const wm=row.waveModels||{}, ew=wm[WAVE_EWAM], bm=wm[WAVE_BM], pref=waveSrcOf(spot&&spot.name);
-    const first=pref==="bm"?[WAVE_BM,bm]:[WAVE_EWAM,ew], second=pref==="bm"?[WAVE_EWAM,ew]:[WAVE_BM,bm];
-    const wsel=Number.isFinite(first[1])?first:(Number.isFinite(second[1])?second:null);
+    const wsel=selectWaveValue(ew,bm,pref);
     return {...row,allModels,models,medLabel:mid?mid[0]:"",wind:mid?mid[1].wind:NaN,dir:mid?mid[1].dir:NaN,
-      wave:wsel?wsel[1]:row.wave,waveSource:wsel?wsel[0]:row.waveSource};
+      wave:wsel?wsel.value:row.wave,waveSource:wsel?wsel.source:row.waveSource};
   });
   // alle Stunden mit Tageslicht (inkl. Stunde von Sonnenaufgang/-untergang)
   const day = rows.filter(r => r.time.slice(0,10)===f.date && r.dl && (f.startHour===null || r.hour>=f.startHour));
@@ -2042,8 +2049,9 @@ function card(spot,r,f){
       : `<span class="win mod" style="${style}" title="Modellstatus im Dev-Modus änderbar">${label}</span>`;
   }).join("");
   const modelErrors = r.modelErrors?.length ? `<div class="warn">Nicht verfügbare Modelle: ${esc(r.modelErrors.join("; "))}</div>` : "";
+  const waveErrors = r.waveErrors?.length ? `<div class="warn">Wellenabfrage fehlgeschlagen: ${esc(r.waveErrors.join("; "))}</div>` : "";
   const warn = r.waveKnown ? "" : `<div class="warn">Keine Wellendaten für diesen Spot. Bewertung nur nach Wind${f.minwave>0?" (Wellen-Minimum verhindert Treffer)":""}.</div>`;
-  const hasWarn = !r.waveKnown || r.modelErrors?.length;
+  const hasWarn = !r.waveKnown || r.modelErrors?.length || r.waveErrors?.length;
   const q = `${spot.lat},${spot.lon}`;
   // Android: App per Intent in neuem Fenster öffnen, ANDIsGREENed bleibt im Browser stehen; ohne App öffnet sich die Webseite.
   const wfApp = safeWindfinderUrl(spot.wf) || "https://www.windfinder.com";
@@ -2100,7 +2108,7 @@ function card(spot,r,f){
       <div class="region">${spot.verified ? "Richtungen geprüft" : "Richtungen vorläufig"}: ${esc(dirsLabel(spot))} · ${esc(spot.type)}</div>
       <div class="region" style="margin-top:10px">Modellvergleich: passende Stunden · niedrigster bis höchster Tageswert</div>
       <div>${modelSummary || "Keine getrennten Modellwerte verfügbar."}${$("devmode").checked && spotModels[spot.name] ? `<button type="button" class="win mod" style="cursor:pointer;border:1px solid #73d8d0;background:#143b36;color:#a4f0ce;padding:4px 7px;border-radius:7px" data-spot-action="reset-spot-models" data-spot="${esc(spot.name)}" title="Eigene Modellwahl dieses Spots verwerfen">↺ Standardmodelle</button>` : ""}</div>
-      ${modelErrors}${warn}
+      ${modelErrors}${waveErrors}${warn}
       <div class="links">
         <a href="${esc(ddUrl)}" target="_blank" rel="noopener noreferrer">Spotguide ↗</a>
         <a href="https://www.windguru.cz/" target="_blank" rel="noopener">Windguru ↗</a>
@@ -2362,7 +2370,7 @@ async function run(force=false,focusSpot=""){
     const modelSync = await metaPromise;
     const results = [], errors = [];
     data.forEach(d => d.error ? errors.push(`${d.spot.name}: ${d.error}`)
-      : results.push({spot:d.spot, res:{...scoreRows(d.rows,f,d.spot), modelErrors:d.modelErrors||[]}}));
+      : results.push({spot:d.spot, res:{...scoreRows(d.rows,f,d.spot), modelErrors:d.modelErrors||[], waveErrors:d.waveErrors||[]}}));
     lastRaw = data; lastResults = results; lastErrors = errors; lastSelectedCount = selected.length; lastFilters = f;
     lastSuccessfulLoadAt = Number.isFinite(CACHE_STATS.oldest) ? CACHE_STATS.oldest : Date.now(); // Datenstand, nicht Anzeigezeit
     try { localStorage.setItem("andisgreened-last-success", String(lastSuccessfulLoadAt)); } catch(e) {}

@@ -425,9 +425,33 @@ function utcDate(timestamp) {
   return new Date(timestamp).toISOString().slice(0, 10);
 }
 
-function addMetric(metrics, pending, actual, verifiedAt) {
+export function leadBandForHours(hours) {
+  if (!Number.isFinite(hours) || hours <= 0 || hours > MAX_LEAD_HOURS)
+    throw new Error(`Invalid forecast lead time: ${hours}`);
+  if (hours <= 24) return "0-24h";
+  if (hours <= 36) return "24-36h";
+  if (hours <= 48) return "36-48h";
+  if (hours <= 72) return "48-72h";
+  return "72h+";
+}
+
+function metricKey(metric) {
+  return [
+    metric.month,
+    metric.model,
+    metric.region,
+    metric.stationTier,
+    metric.leadBand ?? `legacy-day-${metric.leadDay}`
+  ].join("|");
+}
+
+export function addMetric(metrics, pending, actual, verifiedAt) {
   const month = pending.targetTime.slice(0, 7);
-  const key = [month, pending.model, pending.region, pending.stationTier, pending.leadDay].join("|");
+  const leadHours = pending.leadHours ?? Math.ceil(
+    (Date.parse(pending.targetTime) - Date.parse(pending.issuedAt)) / 3600000
+  );
+  const leadBand = leadBandForHours(leadHours);
+  const key = metricKey({ ...pending, month, leadBand });
   let metric = metrics.get(key);
   if (!metric) {
     metric = {
@@ -435,8 +459,10 @@ function addMetric(metrics, pending, actual, verifiedAt) {
       model: pending.model,
       region: pending.region,
       stationTier: pending.stationTier,
-      leadDay: pending.leadDay,
+      leadBand,
+      leadDay: leadBand === "72h+" ? null : pending.leadDay,
       samples: 0,
+      verifiedDates: [],
       stationSamples: 0,
       expectedStationSamples: 0,
       sumCoverage: 0,
@@ -452,6 +478,9 @@ function addMetric(metrics, pending, actual, verifiedAt) {
 
   const error = pending.meanWindKnots - actual.meanWindKnots;
   metric.samples++;
+  const targetDate = utcDate(Date.parse(pending.targetTime));
+  if (!metric.verifiedDates.includes(targetDate)) metric.verifiedDates.push(targetDate);
+  metric.verifiedDates.sort();
   metric.stationSamples += actual.sampleCount;
   metric.expectedStationSamples += actual.expectedCount;
   metric.sumCoverage += actual.coverage;
@@ -616,10 +645,7 @@ async function run() {
     observationsByDate.set(date, observations);
   }
 
-  const metrics = new Map(publicMetrics.metrics.map(metric => [
-    [metric.month, metric.model, metric.region, metric.stationTier, metric.leadDay].join("|"),
-    metric
-  ]));
+  const metrics = new Map(publicMetrics.metrics.map(metric => [metricKey(metric), metric]));
   const remainingPending = [];
   const todayStart = Date.parse(`${today}T00:00:00Z`);
   for (const row of pending) {
@@ -673,7 +699,8 @@ async function run() {
       a.region.localeCompare(b.region) ||
       a.model.localeCompare(b.model) ||
       a.stationTier.localeCompare(b.stationTier) ||
-      a.leadDay - b.leadDay
+      (a.leadDay ?? Infinity) - (b.leadDay ?? Infinity) ||
+      (a.leadBand || "").localeCompare(b.leadBand || "")
     )
   };
 

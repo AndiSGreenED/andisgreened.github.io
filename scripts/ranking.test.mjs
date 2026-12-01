@@ -5,6 +5,11 @@ import vm from "node:vm";
 
 const source = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../docs/styles.css", import.meta.url), "utf8");
+const waveStart = source.indexOf("const WAVE_EWAM =");
+const waveEnd = source.indexOf("\nconst EXTRA_MODELS", waveStart);
+const selectWaveValue = vm.runInNewContext(
+  `${source.slice(waveStart,waveEnd)}; selectWaveValue`
+);
 const start = source.indexOf("function calculateRank(");
 const end = source.indexOf("\nfunction rankScore(", start);
 const angleInRange = (deg, min, max) => {
@@ -18,6 +23,19 @@ const calculateRank = vm.runInNewContext(`(${source.slice(start, end)})`, {
   compass: () => "WNW",
   fmt: value => String(value),
   windFactor: () => 1
+});
+test("uses one consistent per-spot wave-source preference with fallback", () => {
+  const check = (args, sourceName, value) => {
+    const result = selectWaveValue(...args);
+    if (sourceName === null) return assert.equal(result, null);
+    assert.equal(result.source, sourceName);
+    assert.equal(result.value, value);
+  };
+  check([1.2, 1.8], "DWD EWAM (~5 km)", 1.2);
+  check([NaN, 1.8], "Best Match", 1.8);
+  check([1.2, 1.8, "bm"], "Best Match", 1.8);
+  check([1.2, NaN, "bm"], "DWD EWAM (~5 km)", 1.2);
+  assert.equal(selectWaveValue(NaN, NaN), null);
 });
 const starDirsStart = source.indexOf("const starDirsOf =");
 const starDirsEnd = source.indexOf("\nconst WIND_LEVEL_COLORS", starDirsStart);
@@ -129,6 +147,7 @@ const scoreRows = vm.runInNewContext(`${source.slice(scoreRowsStart, scoreRowsEn
   getActiveModels: () => new Set(["ICON","GFS","ECMWF"]),
   WAVE_EWAM: "DWD EWAM (~5 km)",
   WAVE_BM: "Best Match",
+  selectWaveValue,
   waveSrcOf: () => "ewam",
   compass: dir => String(dir)
 });
