@@ -138,6 +138,15 @@ test("weekly bar renders the largest three-hour wave above the bar in a blue lab
   assert.match(box.innerHTML,/<em class="wk-wave">1,4<\/em><i/);
   assert.match(styles,/#week \.wk \.wk-wave\{[^}]*color:#59bfff/);
 });
+
+test("day arrow changes retain the date and trigger a forecast run", () => {
+  assert.match(source,/restoreDayHour\(\$\("date"\)\.value\);\s*refreshDate\(\);\s*run\(false\)/);
+});
+
+test("run results are guarded against a newer selected date", () => {
+  assert.match(source,/generation !== runGeneration \|\| f\.date !== \$\("date"\)\.value/);
+  assert.match(source,/generation !== runGeneration \|\| f\.date !== \$\("date"\)\.value/);
+});
 const validationStart = source.indexOf("function safeHttpsUrl(");
 const validationEnd = source.indexOf("\nconst MAIN_DIR_KEY", validationStart);
 const validation = vm.runInNewContext(`${source.slice(validationStart, validationEnd)}; ({safeWindfinderUrl,safeDailyDoseUrl,validWave})`, { URL });

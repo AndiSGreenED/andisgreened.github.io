@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.19** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.20** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.20
+- Tagespfeile laden und bewerten jetzt wieder die ausgewählte Vorhersage.
+- Veraltete Antworten schnellerer bzw. langsamer Tagessprünge können die aktuell gewählte Tagesansicht nicht mehr überschreiben. (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
 ## 6.0.19
 - Wartende Forecast-Benchmark-Läufe holen beim Start den aktuellen Stand von `main` und vermeiden so Konflikte mit den Ergebnissen des vorherigen Laufs.

@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.19</title>
+<title>ANDIsGREENed 6.0.20</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1531,6 +1531,7 @@ document.querySelectorAll(".step[data-step]").forEach(b => b.addEventListener("c
   refreshDate();
   restoreDayHour($("date").value);
   refreshDate();
+  run(false).catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
 }));
 
 
@@ -1803,7 +1804,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.19";
+const APP_VERSION = "6.0.20";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2354,7 +2355,10 @@ async function openSpotFromMap(name, edit=false){
 }
 $("whereami").addEventListener("click", () => { showWhereAmI().catch(e => { toast("Karte: " + (e && e.message || e)); }); });
 
+let runGeneration = 0;
 async function run(force=false,focusSpot=""){
+  const generation = ++runGeneration;
+  const requestedDate = $("date").value;
   const btn = $("apply");
   btn.disabled = true; btn.textContent = "Lade Vorhersagen …";
   await CACHE_READY;
@@ -2366,8 +2370,10 @@ async function run(force=false,focusSpot=""){
   try{
     const metaPromise = checkModelRuns(); // läuft parallel zum Datenabruf
     const f = getFilters(); saveSettings();
+    if(generation !== runGeneration || f.date !== $("date").value || f.date !== requestedDate) return;
     const selected = SPOTS.filter(s => distanceKm(HOME.lat,HOME.lon,s.lat,s.lon) <= f.distance);
     const data = await getAllData(selected,f.date);
+    if(generation !== runGeneration || f.date !== $("date").value) return;
     const modelSync = await metaPromise;
     const results = [], errors = [];
     data.forEach(d => d.error ? errors.push(`${d.spot.name}: ${d.error}`)
