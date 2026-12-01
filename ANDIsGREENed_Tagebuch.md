@@ -2,13 +2,16 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.12** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.13** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
-## 6.0.12
+## 6.0.13
 - Der Forecast-Benchmark gruppiert neue Windvergleiche nach 0–24, 24–36, 36–48, 48–72 und 72+ Stunden und zählt eindeutige Beobachtungstage separat zu den stündlichen Stichproben.
 - Der tägliche Lauf bleibt bestehen; zusätzliche Tagesläufe liefern keine neuen unabhängigen Beobachtungstage.
 - Die Wellenabfrage verwendet die dokumentierte Spot-Präferenz konsistent (standardmäßig EWAM, Best Match als Ersatz) und zeigt fehlgeschlagene Marine-API-Abfragen statt sie still zu verschlucken.
 - Wellenmessungen werden nicht mit Modell-/Reanalysewerten als vermeintliche Wahrheit gleichgesetzt. DMI-OceanObs bietet in der geprüften Stationsliste keine Wellenhöhen; BSH-Seegangsportal erfordert Registrierung. Eine automatische Wellenbewertung wartet auf zugängliche Bojenmessungen.
+
+## 6.0.12
+- Die GoatCounter-Aufrufübermittlung wurde korrigiert; Datenschutzhinweise und Consent-Verhalten wurden dazu angepasst.
 
 ## 6.0.11
 - Der Windbenchmark vergleicht zusätzlich die ausgewählten Ostsee-Favoriten und beide Hanstholm-Spots in getrennten Gruppen; die bisherige regionale Stichprobe bleibt unverändert.
