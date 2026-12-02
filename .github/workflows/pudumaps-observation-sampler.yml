@@ -7,8 +7,10 @@ on:
       - ".github/workflows/pudumaps-observation-sampler.yml"
       - "scripts/pudumaps-observation-sampler.mjs"
       - "scripts/pudumaps-observations.mjs"
+      - "scripts/sampler-retry.mjs"
   schedule:
     - cron: "11 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
   sample:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

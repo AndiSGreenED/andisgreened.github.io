@@ -8,6 +8,7 @@ import {
   normalizePudumapsStations,
   pudumapsOhigginsSpots
 } from "./pudumaps-observations.mjs";
+import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -36,8 +37,11 @@ async function fetchPudumapsJson(url, apiKey) {
   } catch (error) {
     throw new Error(`Pudumaps request failed: ${error.cause?.code || error.message}`, { cause: error });
   }
-  if (!response.ok)
-    throw new Error(`Pudumaps returned HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(`Pudumaps returned HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   try {
     return await response.json();
   } catch (error) {
@@ -66,7 +70,7 @@ function logStationCoverage(stations) {
 
 async function run() {
   const apiKey = process.env.PUDUMAPS_API_KEY;
-  if (!apiKey) throw new Error("PUDUMAPS_API_KEY is required");
+  if (!apiKey) throw fatalSamplerError("PUDUMAPS_API_KEY is required");
 
   const stationsUrl = new URL(`${API_BASE}/estaciones`);
   stationsUrl.searchParams.set("region", "O'Higgins");
@@ -77,9 +81,10 @@ async function run() {
 
   const stationResponse = await fetchPudumapsJson(stationsUrl, apiKey);
   const stations = normalizePudumapsStations(stationResponse);
-  if (!stations.length) throw new Error("Pudumaps returned no O'Higgins stations");
+  if (!stations.length) throw fatalSamplerError("Pudumaps returned no O'Higgins stations");
   const observationResponse = await fetchPudumapsJson(observationsUrl, apiKey);
   const observations = normalizePudumapsObservations(observationResponse, stations);
+  if (!observations.length) throw new Error("Pudumaps returned no usable O'Higgins wind observations");
   const history = mergePudumapsHistory(await readPreviousHistory(), stations, observations);
 
   await mkdir(dirname(STATE_FILE), { recursive: true });
@@ -89,7 +94,7 @@ async function run() {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  run().catch(error => {
+  runSamplerWithRetries(run).catch(error => {
     console.error(`[Pudumaps] ${error.stack || error.message}`);
     process.exitCode = 1;
   });

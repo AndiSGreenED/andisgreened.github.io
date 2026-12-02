@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.20** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.21** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.21
+- Pudumaps- und AEMET-Sammler haben versetzte zweite GitHub-Zeitpläne und wiederholen fehlgeschlagene bzw. datenlose Abfragen bis zu viermal im Abstand von 19 Minuten. Authentifizierungsfehler werden sofort gemeldet; der tägliche Forecast-Benchmark bleibt unverändert.
+- Der Tagesbenchmark protokolliert und veröffentlicht den Messwert-Zeitstempel sowie eine Frischewarnung, wenn DMC-Daten älter als vier Stunden oder AEMET-Daten älter als acht Stunden sind. GitHub-Zeitpläne bleiben best effort; verworfene Trigger können auch mit Wiederholungen innerhalb eines gestarteten Laufs nicht nachgeholt werden.
 
 ## 6.0.20
 - Tagespfeile laden und bewerten jetzt wieder die ausgewählte Vorhersage.

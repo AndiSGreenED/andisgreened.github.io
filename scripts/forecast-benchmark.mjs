@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
 import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
 import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observations.mjs";
+import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -717,6 +718,12 @@ async function run() {
   });
   const aemetHistory = rawAemetHistory === null ? null : JSON.parse(rawAemetHistory);
   const now = Date.now();
+  const observationFreshness = {
+    pudumaps: observationArchiveFreshness(pudumapsHistory, now, 4 * 60 * 60 * 1000),
+    aemet: observationArchiveFreshness(aemetHistory, now, 8 * 60 * 60 * 1000)
+  };
+  reportObservationFreshness("Pudumaps/DMC (threshold 4 h)", observationFreshness.pudumaps);
+  reportObservationFreshness("AEMET (threshold 8 h)", observationFreshness.aemet);
   const today = utcDate(now);
   const yesterday = utcDate(now - 24 * 60 * 60 * 1000);
   const pending = state.pending.filter(row => pendingStatus(row, now) !== "expired");
@@ -800,6 +807,7 @@ async function run() {
     schemaVersion: 1,
     updatedAt,
     observationSource: "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins; AEMET for Cádiz",
+    observationFreshness,
     forecastSource: "Open-Meteo",
     metrics: [...metrics.values()].sort((a, b) =>
       a.month.localeCompare(b.month) ||

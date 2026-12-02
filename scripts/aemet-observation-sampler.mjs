@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { distanceKm, mergeAemetHistory, normalizeAemetObservations } from "./aemet-observations.mjs";
+import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.AEMET_STATE_FILE || resolve(ROOT, ".benchmark/aemet-observations.json"));
@@ -11,19 +12,30 @@ const ENDPOINT = "https://opendata.aemet.es/opendata/api/observacion/convenciona
 
 async function getJson(url, options = {}) {
   const response = await fetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(45000) });
-  if (!response.ok) throw new Error(`AEMET request failed: HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(`AEMET request failed: HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 
 export async function fetchAemetObservations(apiKey, request = getJson) {
-  if (!apiKey) throw new Error("AEMET_API_KEY is required");
+  if (!apiKey) throw fatalSamplerError("AEMET_API_KEY is required");
   const envelope = await request(ENDPOINT, { headers: { api_key: apiKey } });
-  if (envelope?.estado !== 200 || typeof envelope.datos !== "string")
-    throw new Error(`AEMET response does not contain a data URL (status ${envelope?.estado ?? "missing"})`);
+  if (envelope?.estado !== 200 || typeof envelope.datos !== "string") {
+    const status = Number.isInteger(envelope?.estado) ? envelope.estado : null;
+    const message = `AEMET response does not contain a data URL (status ${envelope?.estado ?? "missing"})`;
+    if (status === 401 || status === 403 || status === 404 || status === 400)
+      throw fatalSamplerError(message, status);
+    const error = new Error(message);
+    if (status !== null) error.status = status;
+    throw error;
+  }
   const url = new URL(envelope.datos);
   if (url.protocol !== "https:" || url.hostname !== "opendata.aemet.es" ||
       url.port || url.username || url.password)
-    throw new Error("Unexpected AEMET data URL");
+    throw fatalSamplerError("Unexpected AEMET data URL");
   return request(url.href);
 }
 
@@ -80,7 +92,7 @@ async function run() {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  run().catch(error => {
+  runSamplerWithRetries(run).catch(error => {
     console.error(`[AEMET] ${error.message}`);
     process.exitCode = 1;
   });

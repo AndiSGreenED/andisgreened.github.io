@@ -9,6 +9,7 @@ on:
       - "scripts/forecast-benchmark.test.mjs"
       - "scripts/pudumaps-observations.mjs"
       - "scripts/aemet-observations.mjs"
+      - "scripts/observation-health.mjs"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
