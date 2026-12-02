@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T21:19:06.182Z",
+  "updatedAt": "2026-12-02T14:23:16.452Z",
   "observationSource": "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins; AEMET for Cádiz",
+  "observationFreshness": {
+    "pudumaps": {
+      "latestObservationAt": "2026-12-02T07:00:00.000Z",
+      "ageMinutes": 443,
+      "fresh": false
+    },
+    "aemet": {
+      "latestObservationAt": "2026-12-01T16:00:00.000Z",
+      "ageMinutes": 1343,
+      "fresh": false
+    }
+  },
   "forecastSource": "Open-Meteo",
   "metrics": [
     {
@@ -5800,19 +5812,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 2135,
-      "expectedStationSamples": 2135,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 279.4209009564948,
-      "sumSquaredErrorKnots": 1326.620495651661,
-      "sumBiasKnots": 279.4209009564948,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 213.90060108644298,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 5653,
+      "expectedStationSamples": 5670,
+      "sumCoverage": 161.5142857142857,
+      "sumAbsErrorKnots": 737.8664250322157,
+      "sumSquaredErrorKnots": 3506.9166866017144,
+      "sumBiasKnots": 737.8664250322157,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 534.5763779411324,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -5838,19 +5851,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 735,
-      "expectedStationSamples": 735,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 73.86448009873496,
-      "sumSquaredErrorKnots": 299.41527925053134,
-      "sumBiasKnots": 73.86448009873496,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 152.38722863468865,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1884,
+      "expectedStationSamples": 1890,
+      "sumCoverage": 53.828571428571415,
+      "sumAbsErrorKnots": 229.8051647095123,
+      "sumSquaredErrorKnots": 1079.6392570903818,
+      "sumBiasKnots": 229.8051647095123,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 321.6039601242021,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -5859,19 +5873,83 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 15,
+      "samples": 22,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 764,
+      "expectedStationSamples": 770,
+      "sumCoverage": 21.82857142857143,
+      "sumAbsErrorKnots": 86.3754022905058,
+      "sumSquaredErrorKnots": 363.8878182902987,
+      "sumBiasKnots": 86.3754022905058,
+      "directionSamples": 22,
+      "sumAbsDirectionErrorDeg": 115.89582440717027,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 525,
-      "expectedStationSamples": 525,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 56.57594569577289,
-      "sumSquaredErrorKnots": 233.85640420152873,
-      "sumBiasKnots": 56.57594569577289,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 83.14988687330674,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 389.4185313174946,
+      "sumSquaredErrorKnots": 1926.1795300549513,
+      "sumBiasKnots": 389.4185313174946,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 534.3643027983148,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1080,
+      "expectedStationSamples": 1080,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 204.75717062634985,
+      "sumSquaredErrorKnots": 846.5926109479441,
+      "sumBiasKnots": 204.75717062634985,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 430.3433714882318,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 21,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 420,
+      "expectedStationSamples": 420,
+      "sumCoverage": 21,
+      "sumAbsErrorKnots": 79.51196544276458,
+      "sumSquaredErrorKnots": 322.0323933439536,
+      "sumBiasKnots": 79.51196544276458,
+      "directionSamples": 21,
+      "sumAbsDirectionErrorDeg": 160.8196155395907,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -5897,19 +5975,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 2135,
-      "expectedStationSamples": 2135,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 188.10947238506628,
-      "sumSquaredErrorKnots": 632.8458350090021,
-      "sumBiasKnots": 188.10947238506628,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 528.7881158806802,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 5653,
+      "expectedStationSamples": 5670,
+      "sumCoverage": 161.5142857142857,
+      "sumAbsErrorKnots": 613.3949964607872,
+      "sumSquaredErrorKnots": 2561.264659718218,
+      "sumBiasKnots": 613.3949964607872,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 969.3309534045395,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -5935,19 +6014,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 735,
-      "expectedStationSamples": 735,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 59.78733724159205,
-      "sumSquaredErrorKnots": 188.83073728376593,
-      "sumBiasKnots": 59.78733724159205,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 204.04876564098515,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1884,
+      "expectedStationSamples": 1890,
+      "sumCoverage": 53.828571428571415,
+      "sumAbsErrorKnots": 201.0051647095122,
+      "sumSquaredErrorKnots": 834.9224924503568,
+      "sumBiasKnots": 201.0051647095122,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 346.41328924818765,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -5973,19 +6053,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 805,
-      "expectedStationSamples": 805,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 60.282147485344,
-      "sumSquaredErrorKnots": 168.10022361914375,
-      "sumBiasKnots": 60.282147485344,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 230.68241107595748,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 2476,
+      "expectedStationSamples": 2485,
+      "sumCoverage": 70.74285714285712,
+      "sumAbsErrorKnots": 228.21676280015234,
+      "sumSquaredErrorKnots": 806.0328577938288,
+      "sumBiasKnots": 228.21676280015234,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 480.31813043550824,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6062,19 +6143,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 6492,
+      "expectedStationSamples": 6510,
+      "sumCoverage": 185.48571428571424,
+      "sumAbsErrorKnots": 464.6795422618292,
+      "sumSquaredErrorKnots": 1409.4707126711357,
+      "sumBiasKnots": 460.42246111403534,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 2639.3267701143373,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 2800,
-      "expectedStationSamples": 2800,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 192.660240666461,
-      "sumSquaredErrorKnots": 596.749560797027,
-      "sumBiasKnots": 188.4031595186671,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 1081.2443146414812,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 287.1985313174946,
+      "sumSquaredErrorKnots": 1070.9587447417769,
+      "sumBiasKnots": 287.1985313174946,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 977.1313106403671,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1080,
+      "expectedStationSamples": 1080,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 207.17217062634987,
+      "sumSquaredErrorKnots": 833.6559445872539,
+      "sumBiasKnots": 207.17217062634987,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 786.2111741864976,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1000,
+      "expectedStationSamples": 1000,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 153.25235421166303,
+      "sumSquaredErrorKnots": 489.9945161639508,
+      "sumBiasKnots": 153.25235421166303,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 686.213686349817,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 2420,
+      "expectedStationSamples": 2420,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 306.37800215982713,
+      "sumSquaredErrorKnots": 925.0579419490452,
+      "sumBiasKnots": 303.96623110151177,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1400.6575701072402,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6100,19 +6266,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 2135,
-      "expectedStationSamples": 2135,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 303.0351866707806,
-      "sumSquaredErrorKnots": 1549.6720474831063,
-      "sumBiasKnots": 303.0351866707806,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 655.2945402547228,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 5653,
+      "expectedStationSamples": 5670,
+      "sumCoverage": 161.5142857142857,
+      "sumAbsErrorKnots": 914.7978536036446,
+      "sumSquaredErrorKnots": 5306.392409996558,
+      "sumBiasKnots": 914.7978536036446,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 1143.3854481818407,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6138,19 +6305,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 735,
-      "expectedStationSamples": 735,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 99.10162295587779,
-      "sumSquaredErrorKnots": 489.9694145879491,
-      "sumBiasKnots": 99.10162295587779,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 285.8175436230217,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1884,
+      "expectedStationSamples": 1890,
+      "sumCoverage": 53.828571428571415,
+      "sumAbsErrorKnots": 294.07945042379805,
+      "sumSquaredErrorKnots": 1674.6827254731552,
+      "sumBiasKnots": 294.07945042379805,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 454.6262749034289,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6176,19 +6344,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 805,
-      "expectedStationSamples": 805,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 84.90214748534402,
-      "sumSquaredErrorKnots": 334.97601883226156,
-      "sumBiasKnots": 84.90214748534402,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 226.1002196787406,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 2476,
+      "expectedStationSamples": 2485,
+      "sumCoverage": 70.74285714285712,
+      "sumAbsErrorKnots": 351.3024770858669,
+      "sumSquaredErrorKnots": 1919.6525094046237,
+      "sumBiasKnots": 351.3024770858669,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 655.6667255939022,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6265,19 +6434,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 6492,
+      "expectedStationSamples": 6510,
+      "sumCoverage": 185.48571428571424,
+      "sumAbsErrorKnots": 575.974896273844,
+      "sumSquaredErrorKnots": 2286.4869072287865,
+      "sumBiasKnots": 147.95388968546357,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 3223.8850881760563,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 2800,
-      "expectedStationSamples": 2800,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 223.04498611539643,
-      "sumSquaredErrorKnots": 823.2207291313156,
-      "sumBiasKnots": -66.87112619561884,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 1640.5409190472055,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 452.23353131749457,
+      "sumSquaredErrorKnots": 2609.3068109944757,
+      "sumBiasKnots": 452.23353131749457,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1084.773832094352,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1080,
+      "expectedStationSamples": 1080,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 308.80717062634994,
+      "sumSquaredErrorKnots": 1829.7965851380095,
+      "sumBiasKnots": 308.80717062634994,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 753.9258970350173,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1000,
+      "expectedStationSamples": 1000,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 200.1573542116631,
+      "sumSquaredErrorKnots": 840.8219694576874,
+      "sumBiasKnots": 200.1573542116631,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 622.5406555288515,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 2420,
+      "expectedStationSamples": 2420,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 279.00417926565865,
+      "sumSquaredErrorKnots": 752.2796760743158,
+      "sumBiasKnots": 20.906231101511743,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1668.6991114756486,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6303,19 +6557,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 2135,
-      "expectedStationSamples": 2135,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 220.67804381363771,
-      "sumSquaredErrorKnots": 855.9690691607193,
-      "sumBiasKnots": 220.67804381363771,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 458.6542458266489,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 5653,
+      "expectedStationSamples": 5670,
+      "sumCoverage": 161.5142857142857,
+      "sumAbsErrorKnots": 635.8407107465016,
+      "sumSquaredErrorKnots": 2649.39260312193,
+      "sumBiasKnots": 635.8407107465016,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 915.8147847216264,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6341,19 +6596,62 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 17,
+      "samples": 46,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1604,
+      "expectedStationSamples": 1610,
+      "sumCoverage": 45.82857142857143,
+      "sumAbsErrorKnots": 175.01548868359436,
+      "sumSquaredErrorKnots": 718.9513318823253,
+      "sumBiasKnots": 175.01548868359436,
+      "directionSamples": 46,
+      "sumAbsDirectionErrorDeg": 256.56435501890167,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 595,
-      "expectedStationSamples": 595,
-      "sumCoverage": 17,
-      "sumAbsErrorKnots": 54.568478864548005,
-      "sumSquaredErrorKnots": 204.387806983286,
-      "sumBiasKnots": 54.568478864548005,
-      "directionSamples": 17,
-      "sumAbsDirectionErrorDeg": 85.76164428995651,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 288.34353131749447,
+      "sumSquaredErrorKnots": 1094.1179546229864,
+      "sumBiasKnots": 288.34353131749447,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 793.8808063322681,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 48,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 960,
+      "expectedStationSamples": 960,
+      "sumCoverage": 48,
+      "sumAbsErrorKnots": 172.3271382289417,
+      "sumSquaredErrorKnots": 682.0718785462218,
+      "sumBiasKnots": 172.3271382289417,
+      "directionSamples": 48,
+      "sumAbsDirectionErrorDeg": 294.99236715796883,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6379,19 +6677,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 2135,
-      "expectedStationSamples": 2135,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 220.763758099352,
-      "sumSquaredErrorKnots": 856.3158187177341,
-      "sumBiasKnots": 220.763758099352,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 461.00088043872756,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 5653,
+      "expectedStationSamples": 5670,
+      "sumCoverage": 161.5142857142857,
+      "sumAbsErrorKnots": 635.3207107465014,
+      "sumSquaredErrorKnots": 2645.940839592155,
+      "sumBiasKnots": 635.3207107465014,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 918.2214136720329,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6417,19 +6716,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 735,
-      "expectedStationSamples": 735,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 62.444480098734935,
-      "sumSquaredErrorKnots": 223.63253369580843,
-      "sumBiasKnots": 62.444480098734935,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 122.32475836575156,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1884,
+      "expectedStationSamples": 1890,
+      "sumCoverage": 53.828571428571415,
+      "sumAbsErrorKnots": 183.34516470951223,
+      "sumSquaredErrorKnots": 714.5060213279988,
+      "sumBiasKnots": 183.34516470951223,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 300.02974845560163,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6455,19 +6755,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 805,
-      "expectedStationSamples": 805,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 53.95357605677261,
-      "sumSquaredErrorKnots": 143.0530898949846,
-      "sumBiasKnots": 53.95357605677261,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 106.12114731821646,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 2476,
+      "expectedStationSamples": 2485,
+      "sumCoverage": 70.74285714285712,
+      "sumAbsErrorKnots": 211.4367628001525,
+      "sumSquaredErrorKnots": 683.5002718568189,
+      "sumBiasKnots": 211.4367628001525,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 299.75922097744706,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6544,19 +6845,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 6492,
+      "expectedStationSamples": 6510,
+      "sumCoverage": 185.48571428571424,
+      "sumAbsErrorKnots": 291.3618879430823,
+      "sumSquaredErrorKnots": 734.1903563976554,
+      "sumBiasKnots": 57.66817539974949,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 1815.5008276616045,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 2800,
-      "expectedStationSamples": 2800,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 92.74435050910219,
-      "sumSquaredErrorKnots": 180.84235148773146,
-      "sumBiasKnots": -5.116840481333011,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 744.4713354360274,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 288.7985313174945,
+      "sumSquaredErrorKnots": 1095.93486245236,
+      "sumBiasKnots": 288.7985313174945,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 796.4938510370099,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1080,
+      "expectedStationSamples": 1080,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 183.32717062634987,
+      "sumSquaredErrorKnots": 693.1918447492408,
+      "sumBiasKnots": 183.32717062634987,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 377.79231604034294,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1000,
+      "expectedStationSamples": 1000,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 112.8117386609071,
+      "sumSquaredErrorKnots": 272.06623274062486,
+      "sumBiasKnots": 112.57735421166304,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 323.0349971343586,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 2420,
+      "expectedStationSamples": 2420,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 135.8315550755939,
+      "sumSquaredErrorKnots": 243.6180747244238,
+      "sumBiasKnots": -4.448768898488105,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1378.0414674623762,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6582,19 +6968,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 488,
-      "expectedStationSamples": 488,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 198.71506479481653,
-      "sumSquaredErrorKnots": 728.3325653531411,
-      "sumBiasKnots": 198.71506479481653,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 260.0448794415919,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1296,
+      "expectedStationSamples": 1296,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 617.507883369331,
+      "sumSquaredErrorKnots": 2614.936000144612,
+      "sumBiasKnots": 617.507883369331,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 570.4865046847649,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6620,19 +7007,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 168,
-      "expectedStationSamples": 168,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 51.87829373650109,
-      "sumSquaredErrorKnots": 168.6695655097053,
-      "sumBiasKnots": 48.995572354211674,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 184.7158453620467,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 432,
+      "expectedStationSamples": 432,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 194.22251619870408,
+      "sumSquaredErrorKnots": 913.4993974554393,
+      "sumBiasKnots": 191.3397948164147,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 347.54579099221667,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6641,19 +7029,83 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 15,
+      "samples": 22,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 176,
+      "expectedStationSamples": 176,
+      "sumCoverage": 22,
+      "sumAbsErrorKnots": 47.76036717062638,
+      "sumSquaredErrorKnots": 137.9172559057048,
+      "sumBiasKnots": 47.59400647948166,
+      "directionSamples": 22,
+      "sumAbsDirectionErrorDeg": 121.0122019783862,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 120,
-      "expectedStationSamples": 120,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 34.339686825054024,
-      "sumSquaredErrorKnots": 101.47715449470319,
-      "sumBiasKnots": 34.173326133909306,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 89.75638490813117,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 405,
+      "expectedStationSamples": 405,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 179.56267818574514,
+      "sumSquaredErrorKnots": 475.09745134044556,
+      "sumBiasKnots": 178.7860043196544,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1279.4726093870825,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 270,
+      "expectedStationSamples": 270,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 93.91192224622031,
+      "sumSquaredErrorKnots": 199.90363140006252,
+      "sumBiasKnots": 76.98863930885531,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 815.4850263838407,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 21,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 105,
+      "expectedStationSamples": 105,
+      "sumCoverage": 21,
+      "sumAbsErrorKnots": 19.89809935205183,
+      "sumSquaredErrorKnots": 22.896010981065363,
+      "sumBiasKnots": 5.238920086393096,
+      "directionSamples": 21,
+      "sumAbsDirectionErrorDeg": 364.62642034114504,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6679,19 +7131,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 488,
-      "expectedStationSamples": 488,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 158.56506479481632,
-      "sumSquaredErrorKnots": 546.515178069124,
-      "sumBiasKnots": 158.56506479481632,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 421.6913185514994,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1296,
+      "expectedStationSamples": 1296,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 545.7953833693308,
+      "sumSquaredErrorKnots": 2296.1677526419107,
+      "sumBiasKnots": 545.7953833693308,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 759.929381455355,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6717,19 +7170,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 168,
-      "expectedStationSamples": 168,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 49.583072354211694,
-      "sumSquaredErrorKnots": 154.30450105236196,
-      "sumBiasKnots": 49.583072354211694,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 194.9431040166711,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 432,
+      "expectedStationSamples": 432,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 181.55229481641476,
+      "sumSquaredErrorKnots": 785.6839800013357,
+      "sumBiasKnots": 181.55229481641476,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 315.0673796972151,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6755,19 +7209,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 184,
-      "expectedStationSamples": 184,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 42.215172786177135,
-      "sumSquaredErrorKnots": 98.91393583756287,
-      "sumBiasKnots": 41.32381209503242,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 216.83990745704102,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 568,
+      "expectedStationSamples": 568,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 207.31970842332618,
+      "sumSquaredErrorKnots": 795.0415158514643,
+      "sumBiasKnots": 206.42834773218146,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 425.4635370084287,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6844,19 +7299,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1488,
+      "expectedStationSamples": 1488,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 441.3089632829375,
+      "sumSquaredErrorKnots": 1558.492069187652,
+      "sumBiasKnots": 404.41052915766755,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 2592.3071762056566,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 640,
-      "expectedStationSamples": 640,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 143.3349622030238,
-      "sumSquaredErrorKnots": 410.84325875228603,
-      "sumBiasKnots": 111.09835313174952,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 1091.822553034747,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 405,
+      "expectedStationSamples": 405,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 169.22600431965444,
+      "sumSquaredErrorKnots": 482.9756077119364,
+      "sumBiasKnots": 169.22600431965444,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1808.551497484615,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 270,
+      "expectedStationSamples": 270,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 143.00863930885538,
+      "sumSquaredErrorKnots": 436.29186379747097,
+      "sumBiasKnots": 143.00863930885538,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 1322.4028931621874,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 250,
+      "expectedStationSamples": 250,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 62.624838012959,
+      "sumSquaredErrorKnots": 105.64655993543853,
+      "sumBiasKnots": 58.66604751619872,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 1162.4201835799581,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 605,
+      "expectedStationSamples": 605,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 182.4932613390929,
+      "sumSquaredErrorKnots": 473.53048158455766,
+      "sumBiasKnots": 118.96315334773226,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 2586.6366264166095,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6882,19 +7422,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 488,
-      "expectedStationSamples": 488,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 249.32756479481657,
-      "sumSquaredErrorKnots": 1111.638740096662,
-      "sumBiasKnots": 249.32756479481657,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 626.9393593420818,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1296,
+      "expectedStationSamples": 1296,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 879.7828833693304,
+      "sumSquaredErrorKnots": 5292.946293746124,
+      "sumBiasKnots": 879.7828833693304,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 1109.3669902837491,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6920,19 +7461,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 168,
-      "expectedStationSamples": 168,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 81.32057235421169,
-      "sumSquaredErrorKnots": 367.94855309069897,
-      "sumBiasKnots": 81.32057235421169,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 285.6658198819292,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 432,
+      "expectedStationSamples": 432,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 278.9647948164148,
+      "sumSquaredErrorKnots": 1685.8062657059795,
+      "sumBiasKnots": 278.9647948164148,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 475.8598130501739,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -6958,19 +7500,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 184,
-      "expectedStationSamples": 184,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 71.17767278617714,
-      "sumSquaredErrorKnots": 262.81064918799495,
-      "sumBiasKnots": 70.58631209503241,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 221.19436150816023,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 568,
+      "expectedStationSamples": 568,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 335.7447084233261,
+      "sumSquaredErrorKnots": 1971.3201241128038,
+      "sumBiasKnots": 335.1533477321813,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 559.8352598739946,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7047,19 +7590,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1488,
+      "expectedStationSamples": 1488,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 562.9036447084231,
+      "sumSquaredErrorKnots": 2621.8843346439135,
+      "sumBiasKnots": 127.42302915766757,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 2718.8364738689866,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 640,
-      "expectedStationSamples": 640,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 204.88706803455722,
-      "sumSquaredErrorKnots": 869.9742407987213,
-      "sumBiasKnots": -105.07664686825046,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 1349.3244014090974,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 405,
+      "expectedStationSamples": 405,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 343.1260043196544,
+      "sumSquaredErrorKnots": 1618.3328163512447,
+      "sumBiasKnots": 343.1260043196544,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1953.9050216947705,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 270,
+      "expectedStationSamples": 270,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 254.92863930885537,
+      "sumSquaredErrorKnots": 1335.2204115296524,
+      "sumBiasKnots": 254.92863930885537,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 1341.312814740224,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 250,
+      "expectedStationSamples": 250,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 137.92604751619874,
+      "sumSquaredErrorKnots": 448.2615741902982,
+      "sumBiasKnots": 137.92604751619874,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 1228.2961517092647,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 605,
+      "expectedStationSamples": 605,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 232.43507559395255,
+      "sumSquaredErrorKnots": 704.3956850402808,
+      "sumBiasKnots": -109.69684665226774,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 2330.140847001151,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7085,19 +7713,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 488,
-      "expectedStationSamples": 488,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 204.8150647948164,
-      "sumSquaredErrorKnots": 807.7044167300317,
-      "sumBiasKnots": 204.8150647948164,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 445.2170315556797,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1296,
+      "expectedStationSamples": 1296,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 659.9578833693311,
+      "sumSquaredErrorKnots": 3078.164844637052,
+      "sumBiasKnots": 659.9578833693311,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 775.3615887467835,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7123,19 +7752,62 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 17,
+      "samples": 46,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 368,
+      "expectedStationSamples": 368,
+      "sumCoverage": 46,
+      "sumAbsErrorKnots": 186.3251349892009,
+      "sumSquaredErrorKnots": 922.8979065121068,
+      "sumBiasKnots": 184.39241360691148,
+      "directionSamples": 46,
+      "sumAbsDirectionErrorDeg": 328.76358382241494,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 136,
-      "expectedStationSamples": 136,
-      "sumCoverage": 17,
-      "sumAbsErrorKnots": 45.76098812095034,
-      "sumSquaredErrorKnots": 161.75360328525238,
-      "sumBiasKnots": 43.828266738660915,
-      "directionSamples": 17,
-      "sumAbsDirectionErrorDeg": 85.67292630933571,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 405,
+      "expectedStationSamples": 405,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 134.67412526997848,
+      "sumSquaredErrorKnots": 293.04907812230334,
+      "sumBiasKnots": 128.0660043196545,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1509.5298903584617,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 48,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 240,
+      "expectedStationSamples": 240,
+      "sumCoverage": 48,
+      "sumAbsErrorKnots": 99.96911447084236,
+      "sumSquaredErrorKnots": 249.62841580825585,
+      "sumBiasKnots": 94.56453563714908,
+      "directionSamples": 48,
+      "sumAbsDirectionErrorDeg": 626.1673427495778,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7161,19 +7833,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 488,
-      "expectedStationSamples": 488,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 206.1275647948164,
-      "sumSquaredErrorKnots": 812.086506025388,
-      "sumBiasKnots": 206.1275647948164,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 447.97332005224314,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 1296,
+      "expectedStationSamples": 1296,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 659.557883369331,
+      "sumSquaredErrorKnots": 3064.2094410193413,
+      "sumBiasKnots": 659.557883369331,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 778.7521624236787,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7199,19 +7872,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 168,
-      "expectedStationSamples": 168,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 52.1782937365011,
-      "sumSquaredErrorKnots": 180.19487868465131,
-      "sumBiasKnots": 47.54557235421168,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 145.54909398642133,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 432,
+      "expectedStationSamples": 432,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 197.2600161987042,
+      "sumSquaredErrorKnots": 908.485463532653,
+      "sumBiasKnots": 192.62729481641475,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 388.36667611840335,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7237,19 +7911,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 184,
-      "expectedStationSamples": 184,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 40.674217062635016,
-      "sumSquaredErrorKnots": 90.84094346445274,
-      "sumBiasKnots": 34.66131209503242,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 124.1249994643099,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 568,
+      "expectedStationSamples": 568,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 193.7541036717064,
+      "sumSquaredErrorKnots": 689.9206775685271,
+      "sumBiasKnots": 187.72834773218148,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 284.2130859122317,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7326,19 +8001,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1488,
+      "expectedStationSamples": 1488,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 381.57321814254857,
+      "sumSquaredErrorKnots": 1158.5305991552527,
+      "sumBiasKnots": -16.23947084233251,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 1675.9950804893945,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 640,
-      "expectedStationSamples": 640,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 134.94181965442758,
-      "sumSquaredErrorKnots": 348.52198040455346,
-      "sumBiasKnots": -82.92664686825047,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 699.6089685624935,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 405,
+      "expectedStationSamples": 405,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 134.5801295896329,
+      "sumSquaredErrorKnots": 293.54511786312406,
+      "sumBiasKnots": 129.94600431965452,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 1515.3290521787344,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 270,
+      "expectedStationSamples": 270,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 106.77321814254861,
+      "sumSquaredErrorKnots": 259.23367632446866,
+      "sumBiasKnots": 99.28863930885535,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 764.1995460033665,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 250,
+      "expectedStationSamples": 250,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 58.10427645788338,
+      "sumSquaredErrorKnots": 82.80232062658318,
+      "sumBiasKnots": 51.48604751619872,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 759.0686122400765,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_baltic",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 605,
+      "expectedStationSamples": 605,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 212.84717062634977,
+      "sumSquaredErrorKnots": 660.5737066385535,
+      "sumBiasKnots": -193.77684665226778,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 2435.310049975198,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7385,19 +8145,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 40.11285097192222,
-      "sumSquaredErrorKnots": 43.17267052372308,
-      "sumBiasKnots": 2.1916846652268003,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 618.6168068199054,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 270.7774298056156,
+      "sumSquaredErrorKnots": 750.5501184289709,
+      "sumBiasKnots": -165.85907127429803,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1426.1468416223943,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7406,19 +8167,41 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 3.011015118790496,
-      "sumSquaredErrorKnots": 4.548981102678091,
-      "sumBiasKnots": -3.011015118790496,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 5.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 47.14406047516199,
+      "sumSquaredErrorKnots": 161.28524651418817,
+      "sumBiasKnots": -46.067602591792664,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 119.47725694228302,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "favorites_hanstholm",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 5.635205183585311,
+      "sumSquaredErrorKnots": 31.755537461106762,
+      "sumBiasKnots": -5.635205183585311,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 8.332278943163374,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7465,19 +8248,20 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 40.11285097192222,
-      "sumSquaredErrorKnots": 43.17267052372308,
-      "sumBiasKnots": 2.1916846652268003,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 618.6168068199054,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 270.7774298056156,
+      "sumSquaredErrorKnots": 750.5501184289709,
+      "sumBiasKnots": -165.85907127429803,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1426.1468416223943,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7486,19 +8270,41 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 3.011015118790496,
-      "sumSquaredErrorKnots": 4.548981102678091,
-      "sumBiasKnots": -3.011015118790496,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 5.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 47.14406047516199,
+      "sumSquaredErrorKnots": 161.28524651418817,
+      "sumBiasKnots": -46.067602591792664,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 119.47725694228302,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "favorites_hanstholm",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 5.635205183585311,
+      "sumSquaredErrorKnots": 31.755537461106762,
+      "sumBiasKnots": -5.635205183585311,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 8.332278943163374,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7545,19 +8351,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 430.14168466522665,
-      "sumSquaredErrorKnots": 3475.9226867224265,
-      "sumBiasKnots": 430.14168466522665,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 646.616806819905,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 1064.0409287257019,
+      "sumSquaredErrorKnots": 7600.325215621192,
+      "sumBiasKnots": 1064.0409287257019,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1450.1892217180443,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7566,19 +8373,41 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 15.688984881209503,
-      "sumSquaredErrorKnots": 123.16108693421157,
-      "sumBiasKnots": 15.688984881209503,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 5.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 75.27462203023757,
+      "sumSquaredErrorKnots": 428.7765694083565,
+      "sumBiasKnots": 69.88239740820734,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 231.18849899718987,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_hanstholm",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 0.06479481641468787,
+      "sumSquaredErrorKnots": 0.004198368234213105,
+      "sumBiasKnots": 0.06479481641468787,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 6.332278943163374,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7680,19 +8509,20 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 430.14168466522665,
-      "sumSquaredErrorKnots": 3475.9226867224265,
-      "sumBiasKnots": 430.14168466522665,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 646.616806819905,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 1064.0409287257019,
+      "sumSquaredErrorKnots": 7600.325215621192,
+      "sumBiasKnots": 1064.0409287257019,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1450.1892217180443,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7701,19 +8531,41 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 15.688984881209503,
-      "sumSquaredErrorKnots": 123.16108693421157,
-      "sumBiasKnots": 15.688984881209503,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 5.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 75.27462203023757,
+      "sumSquaredErrorKnots": 428.7765694083565,
+      "sumBiasKnots": 69.88239740820734,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 231.18849899718987,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_hanstholm",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 0.06479481641468787,
+      "sumSquaredErrorKnots": 0.004198368234213105,
+      "sumBiasKnots": 0.06479481641468787,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 6.332278943163374,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7815,19 +8667,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 459.6916846652266,
-      "sumSquaredErrorKnots": 3948.0007914740477,
-      "sumBiasKnots": 459.6916846652266,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 820.6168068199056,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 1069.5409287257007,
+      "sumSquaredErrorKnots": 8005.957224260505,
+      "sumBiasKnots": 1069.5409287257007,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1903.4905022345938,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7836,19 +8689,41 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 17.888984881209502,
-      "sumSquaredErrorKnots": 160.26839794933034,
-      "sumBiasKnots": 17.888984881209502,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 13.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 132.50237580993522,
+      "sumSquaredErrorKnots": 1116.2190478100842,
+      "sumBiasKnots": 132.43239740820732,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 220.14391608734115,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_hanstholm",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 2.564794816414688,
+      "sumSquaredErrorKnots": 6.578172450307653,
+      "sumBiasKnots": 2.564794816414688,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 1.3322789431633737,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7950,19 +8825,20 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 459.6916846652266,
-      "sumSquaredErrorKnots": 3948.0007914740477,
-      "sumBiasKnots": 459.6916846652266,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 820.6168068199056,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 1069.5409287257007,
+      "sumSquaredErrorKnots": 8005.957224260505,
+      "sumBiasKnots": 1069.5409287257007,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1903.4905022345938,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -7971,19 +8847,41 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 17.888984881209502,
-      "sumSquaredErrorKnots": 160.26839794933034,
-      "sumBiasKnots": 17.888984881209502,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 13.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 132.50237580993522,
+      "sumSquaredErrorKnots": 1116.2190478100842,
+      "sumBiasKnots": 132.43239740820732,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 220.14391608734115,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_hanstholm",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 2.564794816414688,
+      "sumSquaredErrorKnots": 6.578172450307653,
+      "sumBiasKnots": 2.564794816414688,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 1.3322789431633737,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8085,19 +8983,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 43.80172786177104,
-      "sumSquaredErrorKnots": 57.737416744025474,
-      "sumBiasKnots": 27.941684665226813,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 544.1171114837272,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 244.39589632829376,
+      "sumSquaredErrorKnots": 611.5087739365305,
+      "sumBiasKnots": -127.50907127429812,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1362.4515535604742,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8106,19 +9005,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 17,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 6.238984881209504,
-      "sumSquaredErrorKnots": 20.271221923412433,
-      "sumBiasKnots": 6.238984881209504,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 17.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 34,
+      "expectedStationSamples": 34,
+      "sumCoverage": 17,
+      "sumAbsErrorKnots": 48.74719222462204,
+      "sumSquaredErrorKnots": 171.96017499032052,
+      "sumBiasKnots": -27.351295896328303,
+      "directionSamples": 17,
+      "sumAbsDirectionErrorDeg": 206.81055266528153,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8165,19 +9065,20 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 43.80172786177104,
-      "sumSquaredErrorKnots": 57.737416744025474,
-      "sumBiasKnots": 27.941684665226813,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 544.1171114837272,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 244.39589632829376,
+      "sumSquaredErrorKnots": 611.5087739365305,
+      "sumBiasKnots": -127.50907127429812,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1362.4515535604742,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8186,19 +9087,20 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 17,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 6.238984881209504,
-      "sumSquaredErrorKnots": 20.271221923412433,
-      "sumBiasKnots": 6.238984881209504,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 17.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 34,
+      "expectedStationSamples": 34,
+      "sumCoverage": 17,
+      "sumAbsErrorKnots": 48.74719222462204,
+      "sumSquaredErrorKnots": 171.96017499032052,
+      "sumBiasKnots": -27.351295896328303,
+      "directionSamples": 17,
+      "sumAbsDirectionErrorDeg": 206.81055266528153,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8245,19 +9147,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 44.551727861771056,
-      "sumSquaredErrorKnots": 58.45706577210323,
-      "sumBiasKnots": 28.691684665226806,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 539.6171114837271,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 246.01652267818577,
+      "sumSquaredErrorKnots": 615.0079694008932,
+      "sumBiasKnots": -130.05907127429808,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1360.9515535604742,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8266,19 +9169,41 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 6.238984881209504,
-      "sumSquaredErrorKnots": 20.271221923412433,
-      "sumBiasKnots": 6.238984881209504,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 17.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 59.184125269978416,
+      "sumSquaredErrorKnots": 230.9711914385943,
+      "sumBiasKnots": -39.01760259179267,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 184.64391608734115,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_hanstholm",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 4.235205183585313,
+      "sumSquaredErrorKnots": 17.936962947067904,
+      "sumBiasKnots": -4.235205183585313,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 0.6677210568366263,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8380,19 +9305,20 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 54,
+      "samples": 156,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 108,
-      "expectedStationSamples": 108,
-      "sumCoverage": 54,
-      "sumAbsErrorKnots": 44.551727861771056,
-      "sumSquaredErrorKnots": 58.45706577210323,
-      "sumBiasKnots": 28.691684665226806,
-      "directionSamples": 54,
-      "sumAbsDirectionErrorDeg": 539.6171114837271,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 312,
+      "expectedStationSamples": 312,
+      "sumCoverage": 156,
+      "sumAbsErrorKnots": 246.01652267818577,
+      "sumSquaredErrorKnots": 615.0079694008932,
+      "sumBiasKnots": -130.05907127429808,
+      "directionSamples": 156,
+      "sumAbsDirectionErrorDeg": 1360.9515535604742,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8401,19 +9327,41 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 2,
+      "samples": 18,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 4,
-      "expectedStationSamples": 4,
-      "sumCoverage": 2,
-      "sumAbsErrorKnots": 6.238984881209504,
-      "sumSquaredErrorKnots": 20.271221923412433,
-      "sumBiasKnots": 6.238984881209504,
-      "directionSamples": 2,
-      "sumAbsDirectionErrorDeg": 17.4996699346475,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 59.184125269978416,
+      "sumSquaredErrorKnots": 230.9711914385943,
+      "sumBiasKnots": -39.01760259179267,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 184.64391608734115,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_hanstholm",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 1,
+      "verifiedDates": [
+        "2026-12-02"
+      ],
+      "stationSamples": 2,
+      "expectedStationSamples": 2,
+      "sumCoverage": 1,
+      "sumAbsErrorKnots": 4.235205183585313,
+      "sumSquaredErrorKnots": 17.936962947067904,
+      "sumBiasKnots": -4.235205183585313,
+      "directionSamples": 1,
+      "sumAbsDirectionErrorDeg": 0.6677210568366263,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8469,6 +9417,720 @@
       "directionSamples": 15,
       "sumAbsDirectionErrorDeg": 273.3669429386375,
       "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1440,
+      "expectedStationSamples": 1440,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 99.20489560835128,
+      "sumSquaredErrorKnots": 121.68755160846733,
+      "sumBiasKnots": -98.55107271418282,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 622.9297593360916,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 810,
+      "expectedStationSamples": 810,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 69.58063354931602,
+      "sumSquaredErrorKnots": 107.18349494625309,
+      "sumBiasKnots": -69.58063354931602,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 432.6113027046092,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 21,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 315,
+      "expectedStationSamples": 315,
+      "sumCoverage": 21,
+      "sumAbsErrorKnots": 32.77709143268538,
+      "sumSquaredErrorKnots": 57.35413288571471,
+      "sumBiasKnots": -32.77709143268538,
+      "directionSamples": 21,
+      "sumAbsDirectionErrorDeg": 59.98468912566091,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 729,
+      "expectedStationSamples": 729,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 109.04984401247896,
+      "sumSquaredErrorKnots": 166.48566970970597,
+      "sumBiasKnots": -109.04984401247896,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 199.51597122581018,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 486,
+      "expectedStationSamples": 486,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 90.58195344372447,
+      "sumSquaredErrorKnots": 169.73090778338863,
+      "sumBiasKnots": -90.58195344372447,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 202.30520963615515,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 21,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 189,
+      "expectedStationSamples": 189,
+      "sumCoverage": 21,
+      "sumAbsErrorKnots": 46.242404607631364,
+      "sumSquaredErrorKnots": 107.21680816492193,
+      "sumBiasKnots": -46.242404607631364,
+      "directionSamples": 21,
+      "sumAbsDirectionErrorDeg": 85.05965785866908,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1440,
+      "expectedStationSamples": 1440,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 138.27131749460045,
+      "sumSquaredErrorKnots": 228.4076634395209,
+      "sumBiasKnots": -138.1844060475162,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 897.1944425766128,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 810,
+      "expectedStationSamples": 810,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 81.21396688264933,
+      "sumSquaredErrorKnots": 141.73600456948313,
+      "sumBiasKnots": -81.21396688264933,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 522.738677434747,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 750,
+      "expectedStationSamples": 750,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 107.10069114470843,
+      "sumSquaredErrorKnots": 243.30429498937704,
+      "sumBiasKnots": -107.10069114470843,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 411.2218083585017,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1815,
+      "expectedStationSamples": 1815,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 306.5320806335493,
+      "sumSquaredErrorKnots": 831.3611419824902,
+      "sumBiasKnots": -306.5320806335493,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 941.4614244503667,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 729,
+      "expectedStationSamples": 729,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 164.47206623470117,
+      "sumSquaredErrorKnots": 359.751861747676,
+      "sumBiasKnots": -164.47206623470117,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 354.4546608851498,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 486,
+      "expectedStationSamples": 486,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 110.70417566594668,
+      "sumSquaredErrorKnots": 247.70247885770272,
+      "sumBiasKnots": -110.70417566594668,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 223.4187740876581,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 450,
+      "expectedStationSamples": 450,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 149.23393328533712,
+      "sumSquaredErrorKnots": 456.84845351867864,
+      "sumBiasKnots": -149.23393328533712,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 188.73062628133027,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1089,
+      "expectedStationSamples": 1089,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 408.95992320614334,
+      "sumSquaredErrorKnots": 1452.79282481361,
+      "sumBiasKnots": -408.95992320614334,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 718.3085520465221,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1440,
+      "expectedStationSamples": 1440,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 62.58328293736502,
+      "sumSquaredErrorKnots": 49.57130519618043,
+      "sumBiasKnots": -60.59773938084954,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 942.0267760518999,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 810,
+      "expectedStationSamples": 810,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 45.99396688264933,
+      "sumSquaredErrorKnots": 48.135164540685494,
+      "sumBiasKnots": -45.99396688264933,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 539.1952594501788,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 750,
+      "expectedStationSamples": 750,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 70.07402447804176,
+      "sumSquaredErrorKnots": 105.69484723319752,
+      "sumBiasKnots": -70.07402447804176,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 371.4512096091728,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1815,
+      "expectedStationSamples": 1815,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 398.9787473002159,
+      "sumSquaredErrorKnots": 1484.1967986179586,
+      "sumBiasKnots": -398.9787473002159,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1218.5348646080834,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 729,
+      "expectedStationSamples": 729,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 96.94984401247892,
+      "sumSquaredErrorKnots": 127.17505375898199,
+      "sumBiasKnots": -96.94984401247892,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 461.9669437067022,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 486,
+      "expectedStationSamples": 486,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 77.1152867770578,
+      "sumSquaredErrorKnots": 122.76432377677591,
+      "sumBiasKnots": -77.1152867770578,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 296.1584375311253,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 450,
+      "expectedStationSamples": 450,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 107.96726661867048,
+      "sumSquaredErrorKnots": 242.59292249449413,
+      "sumBiasKnots": -107.96726661867048,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 179.51262474016607,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1089,
+      "expectedStationSamples": 1089,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 519.4488120950319,
+      "sumSquaredErrorKnots": 2446.6258605707494,
+      "sumBiasKnots": -519.4488120950319,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1354.8890197564351,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1440,
+      "expectedStationSamples": 1440,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 145.04440604751616,
+      "sumSquaredErrorKnots": 237.59376883908894,
+      "sumBiasKnots": -145.04440604751616,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 900.6279459410218,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 48,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 720,
+      "expectedStationSamples": 720,
+      "sumCoverage": 48,
+      "sumAbsErrorKnots": 95.83255579553636,
+      "sumSquaredErrorKnots": 203.6016649515554,
+      "sumBiasKnots": -95.83255579553636,
+      "directionSamples": 48,
+      "sumAbsDirectionErrorDeg": 249.65028880977297,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 729,
+      "expectedStationSamples": 729,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 144.97206623470115,
+      "sumSquaredErrorKnots": 278.886961606354,
+      "sumBiasKnots": -144.97206623470115,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 279.95303162746836,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 48,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 432,
+      "expectedStationSamples": 432,
+      "sumCoverage": 48,
+      "sumAbsErrorKnots": 114.34650827933764,
+      "sumSquaredErrorKnots": 283.12329890786543,
+      "sumBiasKnots": -114.34650827933764,
+      "directionSamples": 48,
+      "sumAbsDirectionErrorDeg": 456.0370902536753,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1440,
+      "expectedStationSamples": 1440,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 145.5377393808495,
+      "sumSquaredErrorKnots": 239.23011076373498,
+      "sumBiasKnots": -145.5377393808495,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 894.0309463476532,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 810,
+      "expectedStationSamples": 810,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 107.94063354931606,
+      "sumSquaredErrorKnots": 226.92356406072383,
+      "sumBiasKnots": -107.94063354931606,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 340.2951745035381,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 750,
+      "expectedStationSamples": 750,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 107.44069114470838,
+      "sumSquaredErrorKnots": 236.56942875467584,
+      "sumBiasKnots": -107.44069114470838,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 486.4399480666905,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "extended",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1815,
+      "expectedStationSamples": 1815,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 469.29874730021584,
+      "sumSquaredErrorKnots": 1933.5136869308928,
+      "sumBiasKnots": -469.29874730021584,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1214.3614926948435,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 81,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 729,
+      "expectedStationSamples": 729,
+      "sumCoverage": 81,
+      "sumAbsErrorKnots": 146.10539956803453,
+      "sumSquaredErrorKnots": 283.4091107677545,
+      "sumBiasKnots": -146.10539956803453,
+      "directionSamples": 81,
+      "sumAbsDirectionErrorDeg": 272.3132492278029,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 486,
+      "expectedStationSamples": 486,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 128.80417566594673,
+      "sumSquaredErrorKnots": 317.44626442152423,
+      "sumBiasKnots": -128.80417566594673,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 452.34221579334053,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 450,
+      "expectedStationSamples": 450,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 122.54504439644826,
+      "sumSquaredErrorKnots": 302.9276743810098,
+      "sumBiasKnots": -122.54504439644826,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 206.61670430768788,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 1089,
+      "expectedStationSamples": 1089,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 551.8043676505882,
+      "sumSquaredErrorKnots": 2677.22292267245,
+      "sumBiasKnots": -551.8043676505882,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1134.0980179621563,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8494,19 +10156,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 366,
-      "expectedStationSamples": 366,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 246.5467602591793,
-      "sumSquaredErrorKnots": 1016.1099912935697,
-      "sumBiasKnots": 246.5467602591793,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 247.4627138031367,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 972,
+      "expectedStationSamples": 972,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 484.90925125989935,
+      "sumSquaredErrorKnots": 1657.5801943261401,
+      "sumBiasKnots": 484.90925125989935,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 854.330618171832,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8532,19 +10195,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 126,
-      "expectedStationSamples": 126,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 93.69622030237583,
-      "sumSquaredErrorKnots": 430.2949174178377,
-      "sumBiasKnots": 93.69622030237583,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 61.01143133010828,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 324,
+      "expectedStationSamples": 324,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 165.87026637868973,
+      "sumSquaredErrorKnots": 625.2687440944248,
+      "sumBiasKnots": 163.3772498200144,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 253.83989786847656,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8553,19 +10217,83 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 15,
+      "samples": 22,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 132,
+      "expectedStationSamples": 132,
+      "sumCoverage": 22,
+      "sumAbsErrorKnots": 71.28585313174948,
+      "sumSquaredErrorKnots": 285.9538415859778,
+      "sumBiasKnots": 71.28585313174948,
+      "directionSamples": 22,
+      "sumAbsDirectionErrorDeg": 104.10926292821625,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 90,
-      "expectedStationSamples": 90,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 62.55521958243341,
-      "sumSquaredErrorKnots": 271.92598860946424,
-      "sumBiasKnots": 62.55521958243341,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 78.98816876712601,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 384,
+      "expectedStationSamples": 384,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 174.5163066954645,
+      "sumSquaredErrorKnots": 346.36012049899955,
+      "sumBiasKnots": 174.5163066954645,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 405.81423575101917,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 216,
+      "expectedStationSamples": 216,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 85.20140388768907,
+      "sumSquaredErrorKnots": 182.46913878056074,
+      "sumBiasKnots": 78.95107991360702,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 317.84980839818786,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "dmi_harmonie_arome_europe",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 21,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 84,
+      "expectedStationSamples": 84,
+      "sumCoverage": 21,
+      "sumAbsErrorKnots": 43.17024838012961,
+      "sumSquaredErrorKnots": 100.03567035403915,
+      "sumBiasKnots": 43.17024838012961,
+      "directionSamples": 21,
+      "sumAbsDirectionErrorDeg": 112.71269272377947,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8591,19 +10319,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 366,
-      "expectedStationSamples": 366,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 327.23009359251256,
-      "sumSquaredErrorKnots": 1847.8264341781394,
-      "sumBiasKnots": 327.23009359251256,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 648.4834647105904,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 972,
+      "expectedStationSamples": 972,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 892.0259179265662,
+      "sumSquaredErrorKnots": 5106.892912708669,
+      "sumBiasKnots": 892.0259179265662,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 1717.5522620041545,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8629,19 +10358,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 126,
-      "expectedStationSamples": 126,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 106.39622030237582,
-      "sumSquaredErrorKnots": 560.1088531029831,
-      "sumBiasKnots": 106.39622030237582,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 193.1382469378143,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 324,
+      "expectedStationSamples": 324,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 283.3272498200144,
+      "sumSquaredErrorKnots": 1568.9643806435015,
+      "sumBiasKnots": 283.3272498200144,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 587.2933575631914,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8667,19 +10397,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 138,
-      "expectedStationSamples": 138,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 103.68984881209506,
-      "sumSquaredErrorKnots": 482.3496115317257,
-      "sumBiasKnots": 103.68984881209506,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 190.99767341310564,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 426,
+      "expectedStationSamples": 426,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 341.88113750899936,
+      "sumSquaredErrorKnots": 1795.659114411237,
+      "sumBiasKnots": 341.88113750899936,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 504.77569257766686,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8756,19 +10487,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1116,
+      "expectedStationSamples": 1116,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 740.9130669546438,
+      "sumSquaredErrorKnots": 3521.0849607335945,
+      "sumBiasKnots": 730.2479121670269,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 1964.376333286289,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 480,
-      "expectedStationSamples": 480,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 358.2527717782578,
-      "sumSquaredErrorKnots": 1787.2937011570402,
-      "sumBiasKnots": 357.85032397408213,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 1141.8069443262075,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 384,
+      "expectedStationSamples": 384,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 288.21630669546454,
+      "sumSquaredErrorKnots": 951.7275125076397,
+      "sumBiasKnots": 288.21630669546454,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 1109.0505147783927,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 216,
+      "expectedStationSamples": 216,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 158.751079913607,
+      "sumSquaredErrorKnots": 495.0124541153341,
+      "sumBiasKnots": 158.751079913607,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 687.9340670943453,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 200,
+      "expectedStationSamples": 200,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 106.20653347732187,
+      "sumSquaredErrorKnots": 259.3517969803239,
+      "sumBiasKnots": 106.20653347732187,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 551.8567226978081,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 484,
+      "expectedStationSamples": 484,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 224.25674946004332,
+      "sumSquaredErrorKnots": 595.4805909349074,
+      "sumBiasKnots": 210.65901727861788,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1300.6563664651449,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8794,19 +10610,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 366,
-      "expectedStationSamples": 366,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 418.91342692584607,
-      "sumSquaredErrorKnots": 2915.4029166595406,
-      "sumBiasKnots": 418.91342692584607,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 788.5664218100738,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 972,
+      "expectedStationSamples": 972,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 1018.5759179265658,
+      "sumSquaredErrorKnots": 6594.473771239987,
+      "sumBiasKnots": 1018.5759179265658,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 1699.0992322117745,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8832,19 +10649,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 126,
-      "expectedStationSamples": 126,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 130.89622030237587,
-      "sumSquaredErrorKnots": 824.9061473194461,
-      "sumBiasKnots": 130.89622030237587,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 301.9758410874714,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 324,
+      "expectedStationSamples": 324,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 306.67724982001454,
+      "sumSquaredErrorKnots": 1810.3269658366855,
+      "sumBiasKnots": 306.67724982001454,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 612.9779380371355,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8870,19 +10688,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 138,
-      "expectedStationSamples": 138,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 125.65651547876173,
-      "sumSquaredErrorKnots": 711.18154097737,
-      "sumBiasKnots": 125.65651547876173,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 257.66993269215027,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 426,
+      "expectedStationSamples": 426,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 413.1144708423327,
+      "sumSquaredErrorKnots": 2565.8363366334574,
+      "sumBiasKnots": 413.1144708423327,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 433.2681685675228,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8959,19 +10778,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1116,
+      "expectedStationSamples": 1116,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 838.0067314614828,
+      "sumSquaredErrorKnots": 4731.109930735993,
+      "sumBiasKnots": 137.08124550036024,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 3375.2235044400422,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 480,
-      "expectedStationSamples": 480,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 387.83621310295155,
-      "sumSquaredErrorKnots": 2273.8042207154745,
-      "sumBiasKnots": -83.18300935925116,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 2251.694548004973,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 384,
+      "expectedStationSamples": 384,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 414.39130669546444,
+      "sumSquaredErrorKnots": 1824.3913610497566,
+      "sumBiasKnots": 414.39130669546444,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 1253.6261097377133,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 216,
+      "expectedStationSamples": 216,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 193.65107991360702,
+      "sumSquaredErrorKnots": 728.6173947200862,
+      "sumBiasKnots": 193.65107991360702,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 744.4278341506674,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 200,
+      "expectedStationSamples": 200,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 139.40653347732191,
+      "sumSquaredErrorKnots": 431.17354644036726,
+      "sumBiasKnots": 139.40653347732191,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 597.86586425278,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 484,
+      "expectedStationSamples": 484,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 446.7030237580993,
+      "sumSquaredErrorKnots": 3073.7984513560727,
+      "sumBiasKnots": -333.5659827213822,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 2068.4463608703722,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -8997,19 +10901,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 366,
-      "expectedStationSamples": 366,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 254.03009359251263,
-      "sumSquaredErrorKnots": 1110.2952090761469,
-      "sumBiasKnots": 254.03009359251263,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 381.5123121659259,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 972,
+      "expectedStationSamples": 972,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 501.6759179265661,
+      "sumSquaredErrorKnots": 1773.3557630806386,
+      "sumBiasKnots": 501.6759179265661,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 889.1169595890013,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -9035,19 +10940,62 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 17,
+      "samples": 46,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 276,
+      "expectedStationSamples": 276,
+      "sumCoverage": 46,
+      "sumAbsErrorKnots": 135.19125269978403,
+      "sumSquaredErrorKnots": 469.0495935837014,
+      "sumBiasKnots": 135.14474442044641,
+      "directionSamples": 46,
+      "sumAbsDirectionErrorDeg": 321.8273766870964,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 102,
-      "expectedStationSamples": 102,
-      "sumCoverage": 17,
-      "sumAbsErrorKnots": 66.79438444924408,
-      "sumSquaredErrorKnots": 275.87514317990644,
-      "sumBiasKnots": 66.79438444924408,
-      "directionSamples": 17,
-      "sumAbsDirectionErrorDeg": 73.16875312971615,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 384,
+      "expectedStationSamples": 384,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 164.31630669546436,
+      "sumSquaredErrorKnots": 323.6876204989996,
+      "sumBiasKnots": 164.31630669546436,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 689.2896731686307,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 48,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 192,
+      "expectedStationSamples": 192,
+      "sumCoverage": 48,
+      "sumAbsErrorKnots": 59.325917926565936,
+      "sumSquaredErrorKnots": 105.20064760996237,
+      "sumBiasKnots": 59.295032397408264,
+      "directionSamples": 48,
+      "sumAbsDirectionErrorDeg": 277.33865195079636,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -9073,19 +11021,20 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 61,
+      "samples": 162,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 366,
-      "expectedStationSamples": 366,
-      "sumCoverage": 61,
-      "sumAbsErrorKnots": 254.73009359251262,
-      "sumSquaredErrorKnots": 1117.187728874563,
-      "sumBiasKnots": 254.73009359251262,
-      "directionSamples": 61,
-      "sumAbsDirectionErrorDeg": 378.0098734966432,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 972,
+      "expectedStationSamples": 972,
+      "sumCoverage": 162,
+      "sumAbsErrorKnots": 503.15925125989935,
+      "sumSquaredErrorKnots": 1783.0458548732952,
+      "sumBiasKnots": 503.15925125989935,
+      "directionSamples": 162,
+      "sumAbsDirectionErrorDeg": 878.2772190300075,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -9111,19 +11060,20 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 21,
+      "samples": 54,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 126,
-      "expectedStationSamples": 126,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 77.92955363570915,
-      "sumSquaredErrorKnots": 300.2831355603864,
-      "sumBiasKnots": 77.92955363570915,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 75.30072255219045,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 324,
+      "expectedStationSamples": 324,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 149.35709143268545,
+      "sumSquaredErrorKnots": 489.26502439200135,
+      "sumBiasKnots": 149.3105831533478,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 358.6407413410442,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -9149,19 +11099,20 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 23,
+      "samples": 71,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "stationSamples": 138,
-      "expectedStationSamples": 138,
-      "sumCoverage": 23,
-      "sumAbsErrorKnots": 75.3731821454284,
-      "sumSquaredErrorKnots": 278.555599652676,
-      "sumBiasKnots": 75.3731821454284,
-      "directionSamples": 23,
-      "sumAbsDirectionErrorDeg": 106.79702330692066,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 426,
+      "expectedStationSamples": 426,
+      "sumCoverage": 71,
+      "sumAbsErrorKnots": 183.76447084233263,
+      "sumSquaredErrorKnots": 563.8603569118362,
+      "sumBiasKnots": 183.76447084233263,
+      "directionSamples": 71,
+      "sumAbsDirectionErrorDeg": 444.12146001766473,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     },
     {
       "month": "2026-12",
@@ -9238,19 +11189,104 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 80,
+      "samples": 186,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "stationSamples": 1116,
+      "expectedStationSamples": 1116,
+      "sumCoverage": 186,
+      "sumAbsErrorKnots": 371.03434125269985,
+      "sumSquaredErrorKnots": 1128.1375387273547,
+      "sumBiasKnots": -17.335421166306446,
+      "directionSamples": 186,
+      "sumAbsDirectionErrorDeg": 1848.22780550767,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 96,
       "verifiedDates": [
         "2026-12-01"
       ],
-      "stationSamples": 480,
-      "expectedStationSamples": 480,
-      "sumCoverage": 80,
-      "sumAbsErrorKnots": 185.68776097912178,
-      "sumSquaredErrorKnots": 530.6696874781336,
-      "sumBiasKnots": 38.75032397408217,
-      "directionSamples": 80,
-      "sumAbsDirectionErrorDeg": 754.743898595427,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 384,
+      "expectedStationSamples": 384,
+      "sumCoverage": 96,
+      "sumAbsErrorKnots": 164.99130669546437,
+      "sumSquaredErrorKnots": 326.69400413830846,
+      "sumBiasKnots": 164.99130669546437,
+      "directionSamples": 96,
+      "sumAbsDirectionErrorDeg": 686.2894532211361,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 54,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 216,
+      "expectedStationSamples": 216,
+      "sumCoverage": 54,
+      "sumAbsErrorKnots": 57.9371490280778,
+      "sumSquaredErrorKnots": 93.37533748466439,
+      "sumBiasKnots": 54.75107991360696,
+      "directionSamples": 54,
+      "sumAbsDirectionErrorDeg": 288.81246832389354,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "48-72h",
+      "leadDay": 3,
+      "samples": 50,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 200,
+      "expectedStationSamples": 200,
+      "sumCoverage": 50,
+      "sumAbsErrorKnots": 43.06295896328293,
+      "sumSquaredErrorKnots": 47.006074788099006,
+      "sumBiasKnots": -0.9184665226781448,
+      "directionSamples": 50,
+      "sumAbsDirectionErrorDeg": 288.20583716386966,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "north_sea",
+      "stationTier": "near",
+      "leadBand": "72h+",
+      "leadDay": null,
+      "samples": 121,
+      "verifiedDates": [
+        "2026-12-01"
+      ],
+      "stationSamples": 484,
+      "expectedStationSamples": 484,
+      "sumCoverage": 121,
+      "sumAbsErrorKnots": 264.3892548596111,
+      "sumSquaredErrorKnots": 938.8309473063966,
+      "sumBiasKnots": -249.74098272138224,
+      "directionSamples": 121,
+      "sumAbsDirectionErrorDeg": 1092.7403058258815,
+      "lastVerifiedAt": "2026-12-02T14:23:16.452Z"
     }
   ]
 }
