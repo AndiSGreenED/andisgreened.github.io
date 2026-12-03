@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.22** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.23** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.23
+- Wochenbalken behalten beim Vor- und Zurückblättern ihre tagesbezogenen Daten und verwenden für jeden Tag dessen eigene Startzeit. Nach dem ersten Besuch eines Tages wird seine Vorhersage für zehn Minuten wiederverwendet; „Suchen“ und „Neu laden“ aktualisieren die Ansicht.
+- Kurzfristige Zusatzmodelle werden auch bei Auswahl weiter entfernter Tage für die Wochenvorschau geladen. Fehlende Modelle bleiben als Warnung sichtbar; neue Vorhersagen oder geänderte Filter können die Balken weiterhin verändern.
 
 ## 6.0.22
 - Ein GitHub-interner Forecast-Wächter prüft mehrfach pro Stunde und zusätzlich nach der Download-Statistik, ob Pudumaps, AEMET oder der tägliche Benchmark fällig sind. Die bestehenden Zeitpläne bleiben als zusätzliche Startmöglichkeiten erhalten.

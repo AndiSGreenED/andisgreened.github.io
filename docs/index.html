@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.22</title>
+<title>ANDIsGREENed 6.0.23</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1531,7 +1531,7 @@ document.querySelectorAll(".step[data-step]").forEach(b => b.addEventListener("c
   refreshDate();
   restoreDayHour($("date").value);
   refreshDate();
-  run(false).catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
+  run(false,"",true).catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
 }));
 
 
@@ -1545,8 +1545,8 @@ function selectWaveValue(ewam, bestMatch, preference = "ewam"){
   return selected ? {source:selected[0],value:selected[1]} : null;
 }
 const EXTRA_MODELS = [
-  {id:"icon_d2", label:"ICON-D2", days:3, maxDay:2, maxCell:8,  box:[46,58,2,18]},
-  {id:"dmi_harmonie_arome_europe", label:"DMI", days:3, maxDay:2, maxCell:8, box:[50,66,3,18]}
+  {id:"icon_d2", label:"ICON-D2", days:3, maxCell:8, box:[46,58,2,18]},
+  {id:"dmi_harmonie_arome_europe", label:"DMI", days:3, maxCell:8, box:[50,66,3,18]}
 ];
 let extraNotes = [];
 let googleApiStatus = "";
@@ -1557,7 +1557,6 @@ async function fetchExtras(spots,date,out){
   const off = Math.round((new Date(date+"T12:00:00") - todayNoon())/864e5);
   const put = (k,label,map) => { if(!map.size) return; if(!out.has(k)) out.set(k,{}); out.get(k)[label] = map; };
   for(const m of EXTRA_MODELS){
-    if(off > m.maxDay) continue;
     const list = uniq.filter(s => !m.box || (s.lat>=m.box[0] && s.lat<=m.box[1] && s.lon>=m.box[2] && s.lon<=m.box[3]));
     let got = 0;
     for(let c=0; c<list.length; c+=100){
@@ -1804,7 +1803,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.22";
+const APP_VERSION = "6.0.23";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2213,14 +2212,34 @@ function best3Median(rows){
   return best;
 }
 const WEEK_KEY = "andisgreened-week-v5";
+let weekReferenceRaw = null, weekContext = "";
+const weekDataByDate = new Map(), dayDataCache = new Map();
+function weekContextOf(f,selected){
+  const {date,startHour,...filters} = f;
+  return JSON.stringify([filters,selected.map(s => [s.name,s.lat,s.lon])]);
+}
+function rememberWeekData(data,f,selected,navigating){
+  const date = f.date, context = weekContextOf(f,selected);
+  if(!navigating || context !== weekContext || !weekReferenceRaw){
+    weekReferenceRaw = data;
+    weekDataByDate.clear();
+    weekContext = context;
+  }
+  const dayData = data.map(d => d.rows ? {...d,rows:d.rows.filter(r => r.time.slice(0,10) === date)} : d);
+  weekDataByDate.set(date,dayData);
+  return dayData;
+}
 function weekModel(){
   if(!lastRaw || !lastFilters) return null;
-  const t = todayNoon(), nowH = new Date().getHours(), days = [];
+  const t = todayNoon(), nowH = new Date().getHours(), days = [], dayHours = readDayHours();
   for(let i=0; i<=MAX_DAYS; i++){
     const date = dateISO(addDays(t,i));
-    const f = {...lastFilters, date, minwind:0, minwave:0};
+    const savedHour = dayHours[date];
+    const startHour = date === lastFilters.date ? lastFilters.startHour :
+      savedHour !== "" && savedHour != null && Number.isFinite(Number(savedHour)) ? Number(savedHour) : null;
+    const f = {...lastFilters, date, startHour, minwind:0, minwave:0};
     const vals = [];
-    lastRaw.forEach(d => {
+    (weekDataByDate.get(date) || weekReferenceRaw || lastRaw).forEach(d => {
       if(!d.rows) return;
       let day = scoreRows(d.rows,f,d.spot).good;
       if(i === 0) day = day.filter(r => r.hour >= nowH); // heute nur noch die kommenden Stunden
@@ -2269,7 +2288,7 @@ function goToDate(iso,spotName=""){
   $("date").value = iso;
   try{ localStorage.setItem(DAY_KEY, iso); }catch(e){}
   refreshDate(); restoreDayHour(iso); refreshDate();
-  run(false,spotName).catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
+  run(false,spotName,true).catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
 }
 $("week").addEventListener("click", e => { const b = e.target.closest(".wk"); if(b && b.dataset.date) goToDate(b.dataset.date,b.dataset.spot||""); });
 
@@ -2356,13 +2375,14 @@ async function openSpotFromMap(name, edit=false){
 $("whereami").addEventListener("click", () => { showWhereAmI().catch(e => { toast("Karte: " + (e && e.message || e)); }); });
 
 let runGeneration = 0;
-async function run(force=false,focusSpot=""){
+async function run(force=false,focusSpot="",navigating=false){
   const generation = ++runGeneration;
   const requestedDate = $("date").value;
   const btn = $("apply");
   btn.disabled = true; btn.textContent = "Lade Vorhersagen …";
   await CACHE_READY;
   if(force){ API_CACHE.clear(); LOC_CACHE.clear(); META_CACHE.clear(); idbClear(); }
+  if(!navigating) dayDataCache.clear();
   CACHE_STATS = {hit:0, miss:0, oldest:Infinity};
   const previousStamp = lastSuccessfulLoadAt;
   $("status").textContent = "Lade Vorhersagen …";
@@ -2372,13 +2392,29 @@ async function run(force=false,focusSpot=""){
     const f = getFilters(); saveSettings();
     if(generation !== runGeneration || f.date !== $("date").value || f.date !== requestedDate) return;
     const selected = SPOTS.filter(s => distanceKm(HOME.lat,HOME.lon,s.lat,s.lon) <= f.distance);
-    const data = await getAllData(selected,f.date);
+    const cacheKey = JSON.stringify([f.date,selected.map(s => [s.name,s.lat,s.lon]),
+      [...getActiveModels()],spotModels,($("googleApiKey")?.value||"").trim()]);
+    const cached = navigating && weekReferenceRaw && weekContextOf(f,selected) === weekContext
+      ? dayDataCache.get(cacheKey) : null;
+    const useCache = cached && Date.now()-cached.time < API_CACHE_TTL;
+    let data;
+    if(useCache){
+      data = cached.data;
+      extraNotes = cached.extraNotes.slice(); googleApiStatus = cached.googleApiStatus;
+      CACHE_STATS = {...cached.cacheStats, hit:cached.cacheStats.hit+1, miss:0};
+    }else{
+      data = await getAllData(selected,f.date);
+    }
     if(generation !== runGeneration || f.date !== $("date").value) return;
     const modelSync = await metaPromise;
+    if(generation !== runGeneration || f.date !== $("date").value) return;
     const results = [], errors = [];
     data.forEach(d => d.error ? errors.push(`${d.spot.name}: ${d.error}`)
       : results.push({spot:d.spot, res:{...scoreRows(d.rows,f,d.spot), modelErrors:d.modelErrors||[], waveErrors:d.waveErrors||[]}}));
     lastRaw = data; lastResults = results; lastErrors = errors; lastSelectedCount = selected.length; lastFilters = f;
+    const dayData = rememberWeekData(data,f,selected,navigating);
+    if(!useCache && data.some(d => d.rows && d.rows.length))
+      dayDataCache.set(cacheKey,{time:Date.now(),data:dayData,extraNotes:extraNotes.slice(),googleApiStatus,cacheStats:{...CACHE_STATS}});
     lastSuccessfulLoadAt = Number.isFinite(CACHE_STATS.oldest) ? CACHE_STATS.oldest : Date.now(); // Datenstand, nicht Anzeigezeit
     try { localStorage.setItem("andisgreened-last-success", String(lastSuccessfulLoadAt)); } catch(e) {}
     const relevant = paintResults(results,errors,selected.length,f,focusSpot);
@@ -2389,6 +2425,7 @@ async function run(force=false,focusSpot=""){
     $("status").textContent = `Datenstand ${new Date(lastSuccessfulLoadAt).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} · ${CACHE_STATS.miss===0 && CACHE_STATS.hit>0 ? "aus Speicher" : "frisch geladen"} · ${modelRunText(modelSync)}${googleApiStatus ? " · "+googleApiStatus : ""} ${(() => { const miss = [...new Set(results.flatMap(x => (x.res.modelErrors||[]).map(e => String(e).split(":")[0])))]; return miss.length ? "· ⚠ Modelle fehlen: "+miss.join(", ")+" " : ""; })()}${sun && Number.isFinite(sun.sr) ? `· Tageslicht ${hm(sun.sr)}–${hm(sun.ss)} Uhr` : ""}${!f.usedir ? " · ⚠ Richtungsfilter aus" : ""}${extraNotes.length ? " · ⚠ "+extraNotes.join(" · ⚠ ") : ""}`;
     if(!results.length && errors.length) $("status").textContent = "Keine Daten: "+errors[0]+" · Verbindung prüfen unter „Hinweise & Datenquellen“.";
   }catch(e){
+    if(generation !== runGeneration || requestedDate !== $("date").value) return;
     if(lastResults && previousStamp){
       $("status").textContent = `Aktualisierung fehlgeschlagen: ${e.message || "Fehler beim Laden."} Angezeigte Ergebnisse sind vom ${new Date(previousStamp).toLocaleString("de-DE")}.`;
     } else {
@@ -2397,7 +2434,7 @@ async function run(force=false,focusSpot=""){
       $("count").textContent = "Nicht geladen";
     }
   }finally{
-    btn.disabled = false; btn.textContent = "Suchen";
+    if(generation === runGeneration){ btn.disabled = false; btn.textContent = "Suchen"; }
   }
 }
 // 5.6.0: Datenstand eingeklappt; Warnungen (⚠) stehen in der Kurzzeile

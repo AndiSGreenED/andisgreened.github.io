@@ -62,12 +62,13 @@ test("weekly bars ignore minimum wind and wave but retain the other filters", ()
       MAX_DAYS:0,
       Date:FakeDate,
       MS_TO_KN:1.943844,
-      lastFilters:{date:"2030-05-31",startHour:6,usedir:false,minwind:15,maxwind:25,minwave:0.5,maxwave:2},
+      lastFilters:{date:"2030-06-01",startHour:6,usedir:false,minwind:15,maxwind:25,minwave:0.5,maxwave:2},
       lastRaw:[
         {spot:{name:"Gold",dirs:["W"]},rows:[{models:{ICON:{wind:22},DMI:{wind:12}},hour:12}]},
         {spot:{name:"Treff",dirs:["W"]},rows:[{models:{ICON:{wind:22},DMI:{wind:21}},hour:12}]}
       ],
       todayNoon:() => new FakeDate("2030-06-01T12:00:00Z"),
+      readDayHours:() => ({}),
       addDays:(date,count) => { const d = new FakeDate(date); d.setUTCDate(d.getUTCDate()+count); return d; },
       dateISO:date => date.toISOString().slice(0,10),
       scoreRows:(rows,f,spot) => {
@@ -95,6 +96,93 @@ test("weekly bars ignore minimum wind and wave but retain the other filters", ()
   assert.equal(result.days[0].name,"Treff");
   assert.equal(result.days[0].kn,22);
   assert.equal(result.days[0].wave,1.4);
+});
+test("day navigation preserves other bars and uses each day's own start hour", () => {
+  const weekStart = source.indexOf("const WEEK_SCALE =");
+  const weekEnd = source.indexOf("\nfunction distLabel(", weekStart);
+  const NativeDate = Date;
+  const FakeDate = class extends NativeDate {
+    constructor(...args){ super(...(args.length ? args : ["2030-06-01T08:00:00Z"])); }
+    static now(){ return NativeDate.UTC(2030,5,1,8); }
+  };
+  const spot = {name:"Test",lat:54,lon:11,dirs:["W"]};
+  const makeData = (first,second) => [{spot,rows:[
+    ...[9,10,11,15,16,17].map(hour => ({
+      time:`2030-06-01T${String(hour).padStart(2,"0")}:00`,hour,wind:hour < 12 ? first : first-2
+    })),
+    ...[9,10,11,15,16,17].map(hour => ({
+      time:`2030-06-02T${String(hour).padStart(2,"0")}:00`,hour,wind:hour < 12 ? second : second-2
+    }))
+  ]}];
+  const context = vm.createContext({
+    MAX_DAYS:1, Date:FakeDate, MS_TO_KN:1.943844,
+    lastRaw:null, lastFilters:null,
+    todayNoon:() => new FakeDate("2030-06-01T12:00:00Z"),
+    addDays:(date,count) => {const d = new FakeDate(date); d.setUTCDate(d.getUTCDate()+count); return d;},
+    dateISO:date => date.toISOString().slice(0,10),
+    readDayHours:() => ({"2030-06-01":"15","2030-06-02":""}),
+    scoreRows:(rows,f) => ({good:rows.filter(r => r.time.startsWith(f.date) &&
+      (f.startHour === null || r.hour >= f.startHour))})
+  });
+  const api = vm.runInContext(`${source.slice(weekStart,weekEnd)}; ({rememberWeekData,weekModel})`,context);
+  const firstFilters = {date:"2030-06-01",startHour:15,distance:100};
+  context.lastFilters = firstFilters;
+  context.lastRaw = makeData(20,30);
+  api.rememberWeekData(context.lastRaw,firstFilters,[spot],false);
+  const before = api.weekModel();
+  assert.deepEqual(Array.from(before.days,d => d.kn),[18,30]);
+
+  const secondFilters = {...firstFilters,date:"2030-06-02",startHour:null};
+  context.lastFilters = secondFilters;
+  context.lastRaw = makeData(50,35);
+  api.rememberWeekData(context.lastRaw,secondFilters,[spot],true);
+  const forward = api.weekModel();
+  assert.deepEqual(Array.from(forward.days,d => d.kn),[18,35]);
+
+  context.lastFilters = firstFilters;
+  context.lastRaw = makeData(20,99);
+  api.rememberWeekData(context.lastRaw,firstFilters,[spot],true);
+  const back = api.weekModel();
+  assert.deepEqual(Array.from(back.days,d => d.kn),[18,35]);
+});
+test("returning to a visited day reuses its forecast until an explicit refresh", async () => {
+  const runStart = source.indexOf("let runGeneration = 0;");
+  const runEnd = source.indexOf("\n// 5.6.0:", runStart);
+  const spot = {name:"Test",lat:54,lon:11};
+  const elements = {
+    date:{value:"2030-06-01"}, apply:{}, status:{}, cards:{}, count:{}, googleApiKey:{value:""}
+  };
+  let requests = 0;
+  const context = vm.createContext({
+    $: id => elements[id], CACHE_READY:Promise.resolve(), API_CACHE:new Map(), LOC_CACHE:new Map(),
+    META_CACHE:new Map(), dayDataCache:new Map(), API_CACHE_TTL:600000,
+    CACHE_STATS:{}, extraNotes:[], googleApiStatus:"", spotModels:{},
+    lastSuccessfulLoadAt:null, lastRaw:null, lastResults:null, lastErrors:[], lastSelectedCount:0,
+    lastFilters:null, weekReferenceRaw:null, weekContext:"",
+    SPOTS:[spot], HOME:{lat:54,lon:11}, distanceKm:() => 0,
+    getActiveModels:() => new Set(["ICON"]),
+    getFilters:() => ({date:elements.date.value,startHour:null,distance:100,usedir:false}),
+    saveSettings(){}, idbClear(){}, localStorage:{setItem(){}},
+    checkModelRuns:async () => ({}), modelRunText:() => "",
+    getAllData:async (_spots,date) => {
+      requests++;
+      return [{spot,rows:[{time:`${date}T12:00`,wind:requests}]}];
+    },
+    weekContextOf:() => "same-settings",
+    rememberWeekData:(data) => {context.weekReferenceRaw = data; context.weekContext = "same-settings"; return data;},
+    scoreRows:() => ({good:[],sun:null}), paintResults:() => [], focusSpotCard(){}, pad:String
+  });
+  const run = vm.runInContext(`${source.slice(runStart,runEnd)}; run`,context);
+  await run(false,"",true);
+  elements.date.value = "2030-06-02";
+  await run(false,"",true);
+  elements.date.value = "2030-06-01";
+  await run(false,"",true);
+  assert.equal(requests,2);
+  assert.equal(context.lastRaw[0].rows[0].wind,1);
+  await run(true);
+  assert.equal(requests,3);
+  assert.equal(context.lastRaw[0].rows[0].wind,3);
 });
 test("card wind median uses the same active models as ranking", () => {
   const helperStart = source.indexOf("function getActiveModels(");
@@ -140,7 +228,7 @@ test("weekly bar renders the largest three-hour wave above the bar in a blue lab
 });
 
 test("day arrow changes retain the date and trigger a forecast run", () => {
-  assert.match(source,/restoreDayHour\(\$\("date"\)\.value\);\s*refreshDate\(\);\s*run\(false\)/);
+  assert.match(source,/restoreDayHour\(\$\("date"\)\.value\);\s*refreshDate\(\);\s*run\(false,"",true\)/);
 });
 
 test("run results are guarded against a newer selected date", () => {
