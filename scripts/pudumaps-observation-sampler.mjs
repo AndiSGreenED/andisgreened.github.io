@@ -9,6 +9,7 @@ import {
   pudumapsOhigginsSpots
 } from "./pudumaps-observations.mjs";
 import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
+import { requireFreshObservations } from "./forecast-watchdog.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -81,10 +82,11 @@ async function run() {
 
   const stationResponse = await fetchPudumapsJson(stationsUrl, apiKey);
   const stations = normalizePudumapsStations(stationResponse);
-  if (!stations.length) throw fatalSamplerError("Pudumaps returned no O'Higgins stations");
+  if (!stations.length) throw new Error("Pudumaps returned no O'Higgins stations");
   const observationResponse = await fetchPudumapsJson(observationsUrl, apiKey);
   const observations = normalizePudumapsObservations(observationResponse, stations);
   if (!observations.length) throw new Error("Pudumaps returned no usable O'Higgins wind observations");
+  requireFreshObservations("pudumaps", observations);
   const history = mergePudumapsHistory(await readPreviousHistory(), stations, observations);
 
   await mkdir(dirname(STATE_FILE), { recursive: true });

@@ -8,10 +8,17 @@ on:
       - "scripts/aemet-observation-sampler.mjs"
       - "scripts/aemet-observations.mjs"
       - "scripts/sampler-retry.mjs"
+      - "scripts/forecast-watchdog.mjs"
+      - "scripts/observation-health.mjs"
   schedule:
     - cron: "31 */6 * * *"
     - cron: "2 1,7,13,19 * * *"
   workflow_dispatch:
+    inputs:
+      only_if_due:
+        description: Skip when the archive is recent
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -28,6 +35,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,7 +51,18 @@ jobs:
           else
             echo "No previous AEMET archive; starting a new history."
           fi
+      - name: Check whether collection is due
+        id: due
+        env:
+          ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
+        run: |
+          due=true
+          if [ "$ONLY_IF_DUE" = "true" ]; then
+            due="$(node scripts/forecast-watchdog.mjs aemet .benchmark/aemet-observations.json)"
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
       - name: Collect AEMET observations
+        if: steps.due.outputs.due == 'true'
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
         run: node scripts/aemet-observation-sampler.mjs

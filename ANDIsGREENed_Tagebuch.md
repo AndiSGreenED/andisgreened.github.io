@@ -2,7 +2,12 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.21** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.22** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.22
+- Ein GitHub-interner Forecast-Wächter prüft mehrfach pro Stunde und zusätzlich nach der Download-Statistik, ob Pudumaps, AEMET oder der tägliche Benchmark fällig sind. Die bestehenden Zeitpläne bleiben als zusätzliche Startmöglichkeiten erhalten.
+- Unter der jeweiligen Workflow-Sperre wird die Fälligkeit erneut geprüft: Nach einer erfolgreichen Sammlung wird Pudumaps für eine Stunde, AEMET für sechs Stunden und der Benchmark für 24 Stunden zurückgestellt. Manuelle Starts und Push-Starts bleiben erzwungen.
+- Messungen müssen auch tatsächlich aktuell sein: Pudumaps höchstens vier Stunden, AEMET höchstens acht Stunden alt. Fehlende oder alte Winddaten lösen die vorhandenen Wiederholungen aus. GitHub-Zeitpläne bleiben Best Effort und garantieren keine lückenlose Sammlung.
 
 ## 6.0.21
 - Pudumaps- und AEMET-Sammler haben versetzte zweite GitHub-Zeitpläne und wiederholen fehlgeschlagene bzw. datenlose Abfragen bis zu viermal im Abstand von 19 Minuten. Authentifizierungsfehler werden sofort gemeldet; der tägliche Forecast-Benchmark bleibt unverändert.

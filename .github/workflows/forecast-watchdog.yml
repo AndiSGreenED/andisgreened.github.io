@@ -1,0 +1,90 @@
+name: Forecast observation watchdog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/forecast-watchdog.yml"
+      - "scripts/forecast-watchdog.mjs"
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_run:
+    workflows: ["APK Download Statistik"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: forecast-observation-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dispatch only due workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .benchmark
+          failed=0
+          for source in pudumaps aemet benchmark; do
+            case "$source" in
+              pudumaps)
+                workflow=pudumaps-observation-sampler.yml
+                file=.benchmark/pudumaps-observations.json
+                artifact=pudumaps-observation-history
+                ;;
+              aemet)
+                workflow=aemet-observation-sampler.yml
+                file=.benchmark/aemet-observations.json
+                artifact=aemet-observation-history
+                ;;
+              benchmark)
+                workflow=forecast-benchmark.yml
+                file=docs/data/forecast-benchmark.json
+                artifact=
+                ;;
+            esac
+            if ! runs="$(gh run list --workflow "$workflow" --limit 100 --json databaseId,status,conclusion)"; then
+              echo "::error::Could not list $workflow runs."
+              failed=1
+              continue
+            fi
+            if [ "$(printf '%s' "$runs" | jq '[.[] | select(.status != "completed")] | length')" -gt 0 ]; then
+              echo "$workflow is already active."
+              continue
+            fi
+            if [ -n "$artifact" ]; then
+              run_id="$(printf '%s' "$runs" | jq -r '[.[] | select(.status == "completed" and .conclusion == "success")][0].databaseId // empty')"
+              if [ -n "$run_id" ] && ! gh run download "$run_id" --name "$artifact" --dir .benchmark; then
+                echo "::error::Could not restore $artifact from run $run_id."
+                failed=1
+                continue
+              fi
+            fi
+            if ! due="$(node scripts/forecast-watchdog.mjs "$source" "$file")"; then
+              echo "::error::Could not check $source freshness."
+              failed=1
+              continue
+            fi
+            if [ "$due" = "true" ]; then
+              if ! gh workflow run "$workflow" --ref main -f only_if_due=true; then
+                echo "::error::Could not dispatch $workflow."
+                failed=1
+              fi
+            fi
+          done
+          exit "$failed"

@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { distanceKm, mergeAemetHistory, normalizeAemetObservations } from "./aemet-observations.mjs";
 import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
+import { requireFreshObservations } from "./forecast-watchdog.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.AEMET_STATE_FILE || resolve(ROOT, ".benchmark/aemet-observations.json"));
@@ -72,6 +73,7 @@ async function run() {
   reportCoverage(data, spots);
   const rows = normalizeAemetObservations(data, spots);
   if (!rows.length) throw new Error("AEMET returned no usable wind observations within 25 km of Cádiz favorites");
+  requireFreshObservations("aemet", rows);
   let previous = null;
   try {
     previous = JSON.parse(await readFile(STATE_FILE, "utf8"));
