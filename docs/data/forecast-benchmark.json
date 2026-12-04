@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T10:00:25.728Z",
+  "updatedAt": "2026-12-04T15:52:11.757Z",
   "observationSource": "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins; AEMET for Cádiz",
   "observationFreshness": {
     "pudumaps": {
-      "latestObservationAt": "2026-12-03T07:00:00.000Z",
-      "ageMinutes": 180,
-      "fresh": true
+      "latestObservationAt": "2026-12-04T07:00:00.000Z",
+      "ageMinutes": 532,
+      "fresh": false
     },
     "aemet": {
-      "latestObservationAt": "2026-12-02T14:00:00.000Z",
-      "ageMinutes": 1200,
-      "fresh": false
+      "latestObservationAt": "2026-12-04T12:00:00.000Z",
+      "ageMinutes": 232,
+      "fresh": true
     }
   },
   "forecastSource": "Open-Meteo",
@@ -5812,21 +5812,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 7884,
-      "expectedStationSamples": 7945,
-      "sumCoverage": 225.25714285714238,
-      "sumAbsErrorKnots": 866.2802040038474,
-      "sumSquaredErrorKnots": 3845.9404076182373,
-      "sumBiasKnots": 861.7627094034154,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1105.0413956264526,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 10051,
+      "expectedStationSamples": 10150,
+      "sumCoverage": 287.17142857142807,
+      "sumAbsErrorKnots": 901.5029678566889,
+      "sumSquaredErrorKnots": 3880.9030700070007,
+      "sumBiasKnots": 850.7656195437137,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 1966.3714132665957,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5852,21 +5853,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4659,
-      "expectedStationSamples": 4690,
-      "sumCoverage": 133.11428571428573,
-      "sumAbsErrorKnots": 332.2913116866617,
-      "sumSquaredErrorKnots": 1285.0259099121354,
-      "sumBiasKnots": 300.69633337568314,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1148.4896115073932,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 6483,
+      "expectedStationSamples": 6545,
+      "sumCoverage": 185.22857142857112,
+      "sumAbsErrorKnots": 379.23036753362226,
+      "sumSquaredErrorKnots": 1345.773371730259,
+      "sumBiasKnots": 305.66067626186555,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 2062.071390096514,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5875,21 +5877,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 37,
+      "samples": 82,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1275,
-      "expectedStationSamples": 1295,
-      "sumCoverage": 36.428571428571416,
-      "sumAbsErrorKnots": 136.8777853603644,
-      "sumSquaredErrorKnots": 548.3162385192863,
-      "sumBiasKnots": 136.34298745848227,
-      "directionSamples": 37,
-      "sumAbsDirectionErrorDeg": 157.32513676298902,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2812,
+      "expectedStationSamples": 2870,
+      "sumCoverage": 80.34285714285707,
+      "sumAbsErrorKnots": 187.81412635896675,
+      "sumSquaredErrorKnots": 632.374754540962,
+      "sumBiasKnots": 142.9115625170153,
+      "directionSamples": 82,
+      "sumAbsDirectionErrorDeg": 1097.2526031076104,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5898,20 +5901,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4120,
-      "expectedStationSamples": 4120,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 836.0486582073438,
-      "sumSquaredErrorKnots": 3744.4538704833903,
-      "sumBiasKnots": 826.8426754859615,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 978.9394721945548,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4880,
+      "expectedStationSamples": 4880,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 864.9623407127433,
+      "sumSquaredErrorKnots": 3775.155693891276,
+      "sumBiasKnots": 837.0609584233264,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 1651.1045310225286,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5920,20 +5924,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2084,
-      "expectedStationSamples": 2084,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 383.26923056155505,
-      "sumSquaredErrorKnots": 1639.4492838607637,
-      "sumBiasKnots": 350.5779616630669,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 978.6954115787572,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3624,
+      "expectedStationSamples": 3624,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 466.3483666306692,
+      "sumSquaredErrorKnots": 1760.0715246465118,
+      "sumBiasKnots": 390.35701133909294,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 2069.3745821683574,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5942,20 +5947,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 36,
+      "samples": 66,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 720,
-      "expectedStationSamples": 720,
-      "sumCoverage": 36,
-      "sumAbsErrorKnots": 126.25487041036718,
-      "sumSquaredErrorKnots": 469.0833795750553,
-      "sumBiasKnots": 126.25487041036718,
-      "directionSamples": 36,
-      "sumAbsDirectionErrorDeg": 201.0679161990662,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1320,
+      "expectedStationSamples": 1320,
+      "sumCoverage": 66,
+      "sumAbsErrorKnots": 166.68812095032393,
+      "sumSquaredErrorKnots": 544.7421009940803,
+      "sumBiasKnots": 138.6131749460043,
+      "directionSamples": 66,
+      "sumAbsDirectionErrorDeg": 910.5689940262329,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -5981,21 +5987,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 7884,
-      "expectedStationSamples": 7945,
-      "sumCoverage": 225.25714285714238,
-      "sumAbsErrorKnots": 782.8141379748446,
-      "sumSquaredErrorKnots": 3136.6486197303807,
-      "sumBiasKnots": 782.8141379748446,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1584.513658476479,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 10051,
+      "expectedStationSamples": 10150,
+      "sumCoverage": 287.17142857142807,
+      "sumAbsErrorKnots": 853.444227090405,
+      "sumSquaredErrorKnots": 3249.4538986308035,
+      "sumBiasKnots": 831.1656195437141,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3450.8997622535976,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6021,21 +6028,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4659,
-      "expectedStationSamples": 4690,
-      "sumCoverage": 133.11428571428573,
-      "sumAbsErrorKnots": 394.4449048042545,
-      "sumSquaredErrorKnots": 1377.0584714340212,
-      "sumBiasKnots": 394.4449048042545,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1468.7625611530093,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 6483,
+      "expectedStationSamples": 6545,
+      "sumCoverage": 185.22857142857112,
+      "sumAbsErrorKnots": 448.9682055284318,
+      "sumSquaredErrorKnots": 1456.4594199817836,
+      "sumBiasKnots": 435.45210483329413,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 3045.86326953303,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6061,21 +6069,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4129,
-      "expectedStationSamples": 4165,
-      "sumCoverage": 117.97142857142865,
-      "sumAbsErrorKnots": 376.85314481732223,
-      "sumSquaredErrorKnots": 1316.9049859806537,
-      "sumBiasKnots": 376.85314481732223,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 894.2275985136444,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 9036,
+      "expectedStationSamples": 9135,
+      "sumCoverage": 258.1714285714281,
+      "sumAbsErrorKnots": 628.0633755013884,
+      "sumSquaredErrorKnots": 1865.0357857300608,
+      "sumBiasKnots": 626.8169207034865,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 4878.75104748506,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6152,21 +6161,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 12464,
-      "expectedStationSamples": 12565,
-      "sumCoverage": 356.1142857142854,
-      "sumAbsErrorKnots": 1260.2788594660335,
-      "sumSquaredErrorKnots": 6195.472201681469,
-      "sumBiasKnots": 1256.0032016262237,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 6538.035517922239,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 20108,
+      "expectedStationSamples": 20300,
+      "sumCoverage": 574.5142857142863,
+      "sumAbsErrorKnots": 2136.655715919197,
+      "sumSquaredErrorKnots": 11355.891190679224,
+      "sumBiasKnots": 2132.3800580793873,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 13722.904242208015,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6175,20 +6185,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4120,
-      "expectedStationSamples": 4120,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 810.1062904967605,
-      "sumSquaredErrorKnots": 3532.343973240549,
-      "sumBiasKnots": 801.9689254859613,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 1902.7291793749769,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4880,
+      "expectedStationSamples": 4880,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 856.2963876889854,
+      "sumSquaredErrorKnots": 3612.2125680307236,
+      "sumBiasKnots": 843.3672084233264,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 2840.105957347736,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6197,20 +6208,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2084,
-      "expectedStationSamples": 2084,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 412.109867710583,
-      "sumSquaredErrorKnots": 1803.9312434247502,
-      "sumBiasKnots": 410.3154616630668,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1485.629518734554,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3624,
+      "expectedStationSamples": 3624,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 521.0171247300211,
+      "sumSquaredErrorKnots": 1991.9159198476466,
+      "sumBiasKnots": 517.5645113390925,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3014.309839042367,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6219,20 +6231,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2320,
-      "expectedStationSamples": 2320,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 388.60913606911447,
-      "sumSquaredErrorKnots": 1439.3560528117403,
-      "sumBiasKnots": 386.69334773218145,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 889.8559455169583,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3700,
+      "expectedStationSamples": 3700,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 521.899211663067,
+      "sumSquaredErrorKnots": 1741.3485736178034,
+      "sumBiasKnots": 519.983423326134,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 2418.211202819692,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6241,20 +6254,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 5840,
-      "expectedStationSamples": 5840,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 831.0442548596119,
-      "sumSquaredErrorKnots": 2843.040928932123,
-      "sumBiasKnots": 826.8424838012965,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 3943.55080905025,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 8660,
+      "expectedStationSamples": 8660,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1498.0827753779706,
+      "sumSquaredErrorKnots": 7700.787275065076,
+      "sumBiasKnots": 1493.8810043196552,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 8154.242824553028,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6280,21 +6294,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 7884,
-      "expectedStationSamples": 7945,
-      "sumCoverage": 225.25714285714238,
-      "sumAbsErrorKnots": 1178.736995117702,
-      "sumSquaredErrorKnots": 6657.882449037137,
-      "sumBiasKnots": 1178.736995117702,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 2293.7308943931057,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 10051,
+      "expectedStationSamples": 10150,
+      "sumCoverage": 287.17142857142807,
+      "sumAbsErrorKnots": 1279.6984365754943,
+      "sumSquaredErrorKnots": 6858.309459900152,
+      "sumBiasKnots": 1278.185619543714,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 4247.536175007014,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6320,21 +6335,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4659,
-      "expectedStationSamples": 4690,
-      "sumCoverage": 133.11428571428573,
-      "sumAbsErrorKnots": 645.5991905185404,
-      "sumSquaredErrorKnots": 3281.97137598729,
-      "sumBiasKnots": 645.5991905185404,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1267.3086909148778,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 6483,
+      "expectedStationSamples": 6545,
+      "sumCoverage": 185.22857142857112,
+      "sumAbsErrorKnots": 779.6835334047228,
+      "sumSquaredErrorKnots": 3679.24497969232,
+      "sumBiasKnots": 779.6835334047228,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 2053.0217561584145,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6360,21 +6376,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4129,
-      "expectedStationSamples": 4165,
-      "sumCoverage": 117.97142857142865,
-      "sumAbsErrorKnots": 570.7931448173221,
-      "sumSquaredErrorKnots": 2976.3435373303514,
-      "sumBiasKnots": 570.7931448173221,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 1125.3840800437497,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 9036,
+      "expectedStationSamples": 9135,
+      "sumCoverage": 258.1714285714281,
+      "sumAbsErrorKnots": 990.6083492749159,
+      "sumSquaredErrorKnots": 4298.561715518305,
+      "sumBiasKnots": 990.6083492749159,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 5813.835213638103,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6451,21 +6468,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 12464,
-      "expectedStationSamples": 12565,
-      "sumCoverage": 356.1142857142854,
-      "sumAbsErrorKnots": 1659.844716046245,
-      "sumSquaredErrorKnots": 12196.785990474744,
-      "sumBiasKnots": 1184.9689159119368,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 8248.90570286785,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 20108,
+      "expectedStationSamples": 20300,
+      "sumCoverage": 574.5142857142863,
+      "sumAbsErrorKnots": 2721.492205020237,
+      "sumSquaredErrorKnots": 20690.10021002846,
+      "sumBiasKnots": 2229.5114866508147,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 22851.208636723793,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6474,20 +6492,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4120,
-      "expectedStationSamples": 4120,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 1173.0826754859618,
-      "sumSquaredErrorKnots": 7004.487235460446,
-      "sumBiasKnots": 1173.0826754859618,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 2176.013936582383,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4880,
+      "expectedStationSamples": 4880,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 1216.1474379049678,
+      "sumSquaredErrorKnots": 7089.1956436415485,
+      "sumBiasKnots": 1211.8009584233264,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 3422.376026956016,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6496,20 +6515,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2084,
-      "expectedStationSamples": 2084,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 592.7817116630671,
-      "sumSquaredErrorKnots": 3541.23640133849,
-      "sumBiasKnots": 592.7817116630671,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1357.773382361078,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3624,
+      "expectedStationSamples": 3624,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 844.7557613390928,
+      "sumSquaredErrorKnots": 4394.230753409335,
+      "sumBiasKnots": 844.7557613390928,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 2077.0059197708756,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6518,20 +6538,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2320,
-      "expectedStationSamples": 2320,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 558.1983477321816,
-      "sumSquaredErrorKnots": 2988.372796602235,
-      "sumBiasKnots": 558.1983477321816,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1071.2833221693736,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3700,
+      "expectedStationSamples": 3700,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 789.0734233261339,
+      "sumSquaredErrorKnots": 3799.984964438534,
+      "sumBiasKnots": 789.0734233261339,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 3208.797705898285,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6540,20 +6561,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 5840,
-      "expectedStationSamples": 5840,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 922.161619870411,
-      "sumSquaredErrorKnots": 3986.2847239645184,
-      "sumBiasKnots": 515.7624838012957,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4847.847635630085,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 8660,
+      "expectedStationSamples": 8660,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 2086.275140388771,
+      "sumSquaredErrorKnots": 15588.438465183852,
+      "sumBiasKnots": 1679.876004319653,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 9609.36034259007,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6579,21 +6601,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 7884,
-      "expectedStationSamples": 7945,
-      "sumCoverage": 225.25714285714238,
-      "sumAbsErrorKnots": 731.7534039965882,
-      "sumSquaredErrorKnots": 2863.9741391047846,
-      "sumBiasKnots": 699.1369951177015,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1878.9330441132875,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 10051,
+      "expectedStationSamples": 10150,
+      "sumCoverage": 287.17142857142807,
+      "sumAbsErrorKnots": 773.2537586438466,
+      "sumSquaredErrorKnots": 2906.347765219339,
+      "sumBiasKnots": 659.5656195437139,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3225.0074292896466,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6619,21 +6642,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 121,
+      "samples": 165,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4204,
-      "expectedStationSamples": 4235,
-      "sumCoverage": 120.11428571428569,
-      "sumAbsErrorKnots": 246.08495743869906,
-      "sumSquaredErrorKnots": 830.8964203321448,
-      "sumBiasKnots": 212.62887888632787,
-      "directionSamples": 121,
-      "sumAbsDirectionErrorDeg": 1558.011396133638,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 5720,
+      "expectedStationSamples": 5775,
+      "sumCoverage": 163.42857142857127,
+      "sumAbsErrorKnots": 281.20818265967324,
+      "sumSquaredErrorKnots": 868.8990557890285,
+      "sumBiasKnots": 180.4944298237653,
+      "directionSamples": 165,
+      "sumAbsDirectionErrorDeg": 2627.262659239068,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6642,20 +6666,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4120,
-      "expectedStationSamples": 4120,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 682.914562634989,
-      "sumSquaredErrorKnots": 2535.1936070823413,
-      "sumBiasKnots": 640.428925485961,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 1598.8372493396637,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4880,
+      "expectedStationSamples": 4880,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 711.2957397408209,
+      "sumSquaredErrorKnots": 2566.5422626716518,
+      "sumBiasKnots": 614.9572084233259,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 2855.456250154509,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6664,20 +6689,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 96,
+      "samples": 163,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1884,
-      "expectedStationSamples": 1884,
-      "sumCoverage": 96,
-      "sumAbsErrorKnots": 297.68824244060477,
-      "sumSquaredErrorKnots": 1122.3362287818477,
-      "sumBiasKnots": 288.2566657667387,
-      "directionSamples": 96,
-      "sumAbsDirectionErrorDeg": 683.7155065897269,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3224,
+      "expectedStationSamples": 3224,
+      "sumCoverage": 163,
+      "sumAbsErrorKnots": 362.51634179265665,
+      "sumSquaredErrorKnots": 1204.517656903451,
+      "sumBiasKnots": 230.4507262419007,
+      "directionSamples": 163,
+      "sumAbsDirectionErrorDeg": 2585.464093086359,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6703,21 +6729,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 7884,
-      "expectedStationSamples": 7945,
-      "sumCoverage": 225.25714285714238,
-      "sumAbsErrorKnots": 730.8705468537304,
-      "sumSquaredErrorKnots": 2858.1859392359806,
-      "sumBiasKnots": 698.0198522605582,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1875.763533495844,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 10051,
+      "expectedStationSamples": 10150,
+      "sumCoverage": 287.17142857142807,
+      "sumAbsErrorKnots": 773.1966157867031,
+      "sumSquaredErrorKnots": 2901.642907768452,
+      "sumBiasKnots": 658.0113338294276,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3263.502420466221,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6743,21 +6770,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4659,
-      "expectedStationSamples": 4690,
-      "sumCoverage": 133.11428571428573,
-      "sumAbsErrorKnots": 258.54488955841526,
-      "sumSquaredErrorKnots": 831.6369329597985,
-      "sumBiasKnots": 220.93919051854004,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1742.162558556676,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 6483,
+      "expectedStationSamples": 6545,
+      "sumCoverage": 185.22857142857112,
+      "sumAbsErrorKnots": 306.08360854493026,
+      "sumSquaredErrorKnots": 888.9155298555401,
+      "sumBiasKnots": 174.61210483329393,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 3210.6043701938033,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6783,21 +6811,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 4129,
-      "expectedStationSamples": 4165,
-      "sumCoverage": 117.97142857142865,
-      "sumAbsErrorKnots": 258.6189807067536,
-      "sumSquaredErrorKnots": 762.5336141144136,
-      "sumBiasKnots": 255.7531448173221,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 889.1502130095732,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 9036,
+      "expectedStationSamples": 9135,
+      "sumCoverage": 258.1714285714281,
+      "sumAbsErrorKnots": 431.6344849991833,
+      "sumSquaredErrorKnots": 1046.198927983594,
+      "sumBiasKnots": 124.79692070348611,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 6535.888839690471,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6874,21 +6903,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 12464,
-      "expectedStationSamples": 12565,
-      "sumCoverage": 356.1142857142854,
-      "sumAbsErrorKnots": 776.6396163130476,
-      "sumSquaredErrorKnots": 2693.9596600839286,
-      "sumBiasKnots": 259.2003444833655,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 7157.498035977032,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 20108,
+      "expectedStationSamples": 20300,
+      "sumCoverage": 574.5142857142863,
+      "sumAbsErrorKnots": 1358.7999168738738,
+      "sumSquaredErrorKnots": 5119.935758954914,
+      "sumBiasKnots": 800.2886295079594,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 10720.80624028769,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6897,20 +6927,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4120,
-      "expectedStationSamples": 4120,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 682.1345626349892,
-      "sumSquaredErrorKnots": 2529.8295668690585,
-      "sumBiasKnots": 639.138925485961,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 1599.772640761717,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4880,
+      "expectedStationSamples": 4880,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 710.750739740821,
+      "sumSquaredErrorKnots": 2561.477416464849,
+      "sumBiasKnots": 613.4322084233258,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 2857.1640025068573,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6919,20 +6950,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2084,
-      "expectedStationSamples": 2084,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 311.7945383369331,
-      "sumSquaredErrorKnots": 1123.7892459287996,
-      "sumBiasKnots": 302.36296166306704,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 779.4427292830512,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3624,
+      "expectedStationSamples": 3624,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 394.8248515118791,
+      "sumSquaredErrorKnots": 1240.17136830202,
+      "sumBiasKnots": 222.99701133909298,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3171.3551756794586,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6941,20 +6973,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2320,
-      "expectedStationSamples": 2320,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 284.3765442764578,
-      "sumSquaredErrorKnots": 826.7451748419782,
-      "sumBiasKnots": 273.1333477321814,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 545.2263835559804,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3700,
+      "expectedStationSamples": 3700,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 353.7887041036717,
+      "sumSquaredErrorKnots": 920.767339978495,
+      "sumBiasKnots": 210.95842332613398,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 3726.605411197809,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -6963,20 +6996,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 5840,
-      "expectedStationSamples": 5840,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 477.6116306695458,
-      "sumSquaredErrorKnots": 1262.7292013403287,
-      "sumBiasKnots": -28.862516198704107,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 5062.321814604387,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 8660,
+      "expectedStationSamples": 8660,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 918.9472462203018,
+      "sumSquaredErrorKnots": 3132.9728680456387,
+      "sumBiasKnots": 390.79100431965446,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 7854.78654530501,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7002,21 +7036,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1816,
-      "expectedStationSamples": 1816,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 808.6584773218149,
-      "sumSquaredErrorKnots": 3343.699533513186,
-      "sumBiasKnots": 797.4392548596118,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1001.8834274889629,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2320,
+      "expectedStationSamples": 2320,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 906.7709773218144,
+      "sumSquaredErrorKnots": 3560.0576344141164,
+      "sumBiasKnots": 855.8950593952484,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 2957.818168104681,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7042,21 +7077,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1072,
-      "expectedStationSamples": 1072,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 327.15159287257046,
-      "sumSquaredErrorKnots": 1284.5841053590718,
-      "sumBiasKnots": 302.2213552915768,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1330.757777114041,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1496,
+      "expectedStationSamples": 1496,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 424.2791846652269,
+      "sumSquaredErrorKnots": 1532.5525847640354,
+      "sumBiasKnots": 366.6421976241901,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 2392.889984663249,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7065,21 +7101,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 37,
+      "samples": 82,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 296,
-      "expectedStationSamples": 296,
-      "sumCoverage": 37,
-      "sumAbsErrorKnots": 115.07081533477329,
-      "sumSquaredErrorKnots": 466.8368542596238,
-      "sumBiasKnots": 114.07016738660913,
-      "directionSamples": 37,
-      "sumAbsDirectionErrorDeg": 172.07714540098277,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 656,
+      "expectedStationSamples": 656,
+      "sumCoverage": 82,
+      "sumAbsErrorKnots": 206.35720842332628,
+      "sumSquaredErrorKnots": 716.4224836168885,
+      "sumBiasKnots": 200.4888498920088,
+      "directionSamples": 82,
+      "sumAbsDirectionErrorDeg": 1369.4765658741444,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7088,20 +7125,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1030,
-      "expectedStationSamples": 1030,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 520.8339092872573,
-      "sumSquaredErrorKnots": 1615.021382859929,
-      "sumBiasKnots": 519.1497624190067,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 2573.148442812315,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1220,
+      "expectedStationSamples": 1220,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 583.4246652267817,
+      "sumSquaredErrorKnots": 1750.4984653634624,
+      "sumBiasKnots": 580.9323110151187,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 3716.9889008983714,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7110,20 +7148,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 521,
-      "expectedStationSamples": 521,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 250.07766738660925,
-      "sumSquaredErrorKnots": 762.2540828359042,
-      "sumBiasKnots": 219.04099352051847,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1743.0820097765009,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 906,
+      "expectedStationSamples": 906,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 430.37045356371516,
+      "sumSquaredErrorKnots": 1338.8391258225297,
+      "sumBiasKnots": 397.3129589632831,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3312.744572901045,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7132,20 +7171,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 36,
+      "samples": 66,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 180,
-      "expectedStationSamples": 180,
-      "sumCoverage": 36,
-      "sumAbsErrorKnots": 62.22095032397408,
-      "sumSquaredErrorKnots": 149.0611756494643,
-      "sumBiasKnots": 47.56177105831536,
-      "directionSamples": 36,
-      "sumAbsDirectionErrorDeg": 488.6551641493079,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 330,
+      "expectedStationSamples": 330,
+      "sumCoverage": 66,
+      "sumAbsErrorKnots": 126.13075593952483,
+      "sumSquaredErrorKnots": 321.7353696271383,
+      "sumBiasKnots": 111.47157667386607,
+      "directionSamples": 66,
+      "sumAbsDirectionErrorDeg": 1422.125647535156,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7171,21 +7211,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1816,
-      "expectedStationSamples": 1816,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 754.0197894168473,
-      "sumSquaredErrorKnots": 3197.3705692178273,
-      "sumBiasKnots": 751.3517548596117,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1248.3004224352778,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2320,
+      "expectedStationSamples": 2320,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 894.1552915766744,
+      "sumSquaredErrorKnots": 3584.9120279751282,
+      "sumBiasKnots": 875.5575593952489,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3644.2448851444924,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7211,21 +7252,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1072,
-      "expectedStationSamples": 1072,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 376.1431425485963,
-      "sumSquaredErrorKnots": 1477.8605359071303,
-      "sumBiasKnots": 375.7588552915769,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1280.5634298961827,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1496,
+      "expectedStationSamples": 1496,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 483.7355831533478,
+      "sumSquaredErrorKnots": 1765.324658535635,
+      "sumBiasKnots": 481.70469762419026,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 3034.315989800768,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7251,21 +7293,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 952,
-      "expectedStationSamples": 952,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 368.8390118790499,
-      "sumSquaredErrorKnots": 1474.8848759374905,
-      "sumBiasKnots": 367.94765118790514,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 762.0846626614189,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2088,
+      "expectedStationSamples": 2088,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 768.517359611232,
+      "sumSquaredErrorKnots": 2799.5918542508794,
+      "sumBiasKnots": 767.1348002159835,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 5909.964608880242,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7342,21 +7385,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2872,
-      "expectedStationSamples": 2872,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 1277.5473812095029,
-      "sumSquaredErrorKnots": 6909.554392916685,
-      "sumBiasKnots": 1237.647813174946,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 6620.508989359671,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4640,
+      "expectedStationSamples": 4640,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 2338.891981641469,
+      "sumSquaredErrorKnots": 14175.535241277175,
+      "sumBiasKnots": 2298.992413606914,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 15358.267637320592,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7365,20 +7409,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1030,
-      "expectedStationSamples": 1030,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 660.5122030237584,
-      "sumSquaredErrorKnots": 2673.8612053221336,
-      "sumBiasKnots": 658.8597624190066,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 3873.3657566815637,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1220,
+      "expectedStationSamples": 1220,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 740.2747516198705,
+      "sumSquaredErrorKnots": 2879.6786532684323,
+      "sumBiasKnots": 738.6223110151187,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 5203.991260144674,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7387,20 +7432,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 521,
-      "expectedStationSamples": 521,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 344.7696544276461,
-      "sumSquaredErrorKnots": 1357.2732900713263,
-      "sumBiasKnots": 342.99099352051866,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 2383.410966510259,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 906,
+      "expectedStationSamples": 906,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 533.9216198704106,
+      "sumSquaredErrorKnots": 1868.048242345209,
+      "sumBiasKnots": 532.1429589632831,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 4361.766117329658,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7409,20 +7455,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 580,
-      "expectedStationSamples": 580,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 266.56574514038886,
-      "sumSquaredErrorKnots": 814.1020947002603,
-      "sumBiasKnots": 262.60695464362857,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1859.4799183822104,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 925,
+      "expectedStationSamples": 925,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 473.01399568034583,
+      "sumSquaredErrorKnots": 1497.7921633743686,
+      "sumBiasKnots": 469.05520518358554,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 4192.835701460572,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7431,20 +7478,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1460,
-      "expectedStationSamples": 1460,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 622.2359827213828,
-      "sumSquaredErrorKnots": 1868.737036995089,
-      "sumBiasKnots": 552.7703239740825,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4544.0525694205835,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2165,
+      "expectedStationSamples": 2165,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1417.5135205183583,
+      "sumSquaredErrorKnots": 8675.342333456798,
+      "sumBiasKnots": 1348.0478617710583,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 9797.26405601554,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7470,21 +7518,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1816,
-      "expectedStationSamples": 1816,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 1211.691846652268,
-      "sumSquaredErrorKnots": 7485.00849679612,
-      "sumBiasKnots": 1210.5642548596115,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 2069.7224253671616,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2320,
+      "expectedStationSamples": 2320,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 1368.3601511879049,
+      "sumSquaredErrorKnots": 7928.323367742944,
+      "sumBiasKnots": 1367.2325593952485,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 4497.172092586843,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7510,21 +7559,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1072,
-      "expectedStationSamples": 1072,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 679.933855291577,
-      "sumSquaredErrorKnots": 3883.820396868253,
-      "sumBiasKnots": 679.933855291577,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1453.8846865616656,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1496,
+      "expectedStationSamples": 1496,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 873.7171976241907,
+      "sumSquaredErrorKnots": 4782.639359197085,
+      "sumBiasKnots": 873.7171976241907,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 2661.9114660656132,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7550,21 +7600,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 952,
-      "expectedStationSamples": 952,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 590.7515118790495,
-      "sumSquaredErrorKnots": 3449.0668498170817,
-      "sumBiasKnots": 590.1601511879047,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 978.218641925621,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2088,
+      "expectedStationSamples": 2088,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 1126.863660907128,
+      "sumSquaredErrorKnots": 5736.099022514919,
+      "sumBiasKnots": 1126.272300215983,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 6799.740460361473,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7641,21 +7692,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2872,
-      "expectedStationSamples": 2872,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 1763.6446814254869,
-      "sumSquaredErrorKnots": 14034.040301394001,
-      "sumBiasKnots": 1297.697813174946,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 7955.0859397735885,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4640,
+      "expectedStationSamples": 4640,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 3014.605372570198,
+      "sumSquaredErrorKnots": 26149.262886390537,
+      "sumBiasKnots": 2548.342413606913,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 23925.891577831997,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7664,20 +7716,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1030,
-      "expectedStationSamples": 1030,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 1108.5547624190078,
-      "sumSquaredErrorKnots": 6503.331869954962,
-      "sumBiasKnots": 1108.5547624190078,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 3950.9910555516467,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1220,
+      "expectedStationSamples": 1220,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 1184.1286717062644,
+      "sumSquaredErrorKnots": 6718.175236691757,
+      "sumBiasKnots": 1184.05731101512,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 5573.693907495296,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7686,20 +7739,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 521,
-      "expectedStationSamples": 521,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 564.1609935205184,
-      "sumSquaredErrorKnots": 3321.691328300269,
-      "sumBiasKnots": 564.1609935205184,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 2302.8241229371206,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 906,
+      "expectedStationSamples": 906,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 952.5129589632836,
+      "sumSquaredErrorKnots": 5354.813674094671,
+      "sumBiasKnots": 952.5129589632836,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3425.861430888966,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7708,20 +7762,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 580,
-      "expectedStationSamples": 580,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 480.12695464362844,
-      "sumSquaredErrorKnots": 2353.82555733525,
-      "sumBiasKnots": 480.12695464362844,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1796.9723378577287,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 925,
+      "expectedStationSamples": 925,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 803.5752051835856,
+      "sumSquaredErrorKnots": 3915.0783318408944,
+      "sumBiasKnots": 803.5752051835856,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 4668.747663138009,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7730,20 +7785,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1460,
-      "expectedStationSamples": 1460,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 863.0571922246224,
-      "sumSquaredErrorKnots": 3813.488873712151,
-      "sumBiasKnots": 358.11032397408223,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4763.604465819333,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2165,
+      "expectedStationSamples": 2165,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 2226.8547300215996,
+      "sumSquaredErrorKnots": 19731.94811574621,
+      "sumBiasKnots": 1721.9078617710586,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 10843.339241499592,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7769,21 +7825,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1816,
-      "expectedStationSamples": 1816,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 835.535151187906,
-      "sumSquaredErrorKnots": 3777.7862978220364,
-      "sumBiasKnots": 806.989254859612,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1563.4222978342332,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2320,
+      "expectedStationSamples": 2320,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 893.4669276457894,
+      "sumSquaredErrorKnots": 3850.2780825782565,
+      "sumBiasKnots": 820.3700593952494,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3515.843678474054,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7809,21 +7866,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 121,
+      "samples": 165,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 968,
-      "expectedStationSamples": 968,
-      "sumCoverage": 121,
-      "sumAbsErrorKnots": 326.04816414686815,
-      "sumSquaredErrorKnots": 1374.0827001440862,
-      "sumBiasKnots": 271.5609611231104,
-      "directionSamples": 121,
-      "sumAbsDirectionErrorDeg": 1510.3754018235957,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1320,
+      "expectedStationSamples": 1320,
+      "sumCoverage": 165,
+      "sumAbsErrorKnots": 371.0952483801294,
+      "sumSquaredErrorKnots": 1441.1749660077955,
+      "sumBiasKnots": 284.14481641468706,
+      "directionSamples": 165,
+      "sumAbsDirectionErrorDeg": 2824.2941054599114,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7832,20 +7890,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1030,
-      "expectedStationSamples": 1030,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 496.8615550755941,
-      "sumSquaredErrorKnots": 1529.001502622347,
-      "sumBiasKnots": 477.9897624190065,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 3042.7757910269765,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1220,
+      "expectedStationSamples": 1220,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 525.4866522678186,
+      "sumSquaredErrorKnots": 1563.037271087005,
+      "sumBiasKnots": 486.59231101511904,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 4666.620027743165,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7854,20 +7913,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 96,
+      "samples": 163,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 471,
-      "expectedStationSamples": 471,
-      "sumCoverage": 96,
-      "sumAbsErrorKnots": 233.1072138228942,
-      "sumSquaredErrorKnots": 697.2975097126921,
-      "sumBiasKnots": 224.17641468682513,
-      "directionSamples": 96,
-      "sumAbsDirectionErrorDeg": 1216.0287176685042,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 806,
+      "expectedStationSamples": 806,
+      "sumCoverage": 163,
+      "sumAbsErrorKnots": 294.5554643628512,
+      "sumSquaredErrorKnots": 786.2447784558404,
+      "sumBiasKnots": 255.99563714902814,
+      "directionSamples": 163,
+      "sumAbsDirectionErrorDeg": 3475.0665877405745,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7893,21 +7953,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1816,
-      "expectedStationSamples": 1816,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 833.947651187906,
-      "sumSquaredErrorKnots": 3752.5961098495754,
-      "sumBiasKnots": 805.401754859612,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 1555.5788514332248,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2320,
+      "expectedStationSamples": 2320,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 892.6451133909299,
+      "sumSquaredErrorKnots": 3825.8803544465086,
+      "sumBiasKnots": 818.5950593952495,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 3522.7435582583134,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7933,21 +7994,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1072,
-      "expectedStationSamples": 1072,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 341.6638768898486,
-      "sumSquaredErrorKnots": 1368.072151052916,
-      "sumBiasKnots": 277.4838552915771,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1695.2805344827987,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1496,
+      "expectedStationSamples": 1496,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 389.4115820734341,
+      "sumSquaredErrorKnots": 1435.99052482883,
+      "sumBiasKnots": 283.0921976241904,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 3470.5437326383126,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -7973,21 +8035,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 952,
-      "expectedStationSamples": 952,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 281.5869330453565,
-      "sumSquaredErrorKnots": 925.4679236561731,
-      "sumBiasKnots": 258.6351511879052,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 769.0606589519178,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2088,
+      "expectedStationSamples": 2088,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 478.10059395248413,
+      "sumSquaredErrorKnots": 1350.0169045343541,
+      "sumBiasKnots": 206.3473002159827,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 7948.233073260345,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8064,21 +8127,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2872,
-      "expectedStationSamples": 2872,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 845.357532397408,
-      "sumSquaredErrorKnots": 2975.8494205894676,
-      "sumBiasKnots": 214.84781317494625,
-      "directionSamples": 356,
-      "sumAbsDirectionErrorDeg": 6764.872072248139,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 4640,
+      "expectedStationSamples": 4640,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 1574.0616360691176,
+      "sumSquaredErrorKnots": 6512.459525834398,
+      "sumBiasKnots": 926.0424136069117,
+      "directionSamples": 577,
+      "sumAbsDirectionErrorDeg": 11959.888400258242,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8087,20 +8151,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1030,
-      "expectedStationSamples": 1030,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 496.34755939524837,
-      "sumSquaredErrorKnots": 1525.8359020823902,
-      "sumBiasKnots": 478.6497624190066,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 3037.359108933879,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1220,
+      "expectedStationSamples": 1220,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 524.6926565874729,
+      "sumSquaredErrorKnots": 1559.4350692511516,
+      "sumBiasKnots": 486.97231101511915,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 4662.4048586059325,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8109,20 +8174,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 521,
-      "expectedStationSamples": 521,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 246.57179265658755,
-      "sumSquaredErrorKnots": 708.6665827279136,
-      "sumBiasKnots": 235.56099352051848,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1395.0556745301278,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 906,
+      "expectedStationSamples": 906,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 317.20198704103683,
+      "sumSquaredErrorKnots": 801.8459937490968,
+      "sumBiasKnots": 252.17295896328298,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 4313.522979535167,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8131,20 +8197,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 580,
-      "expectedStationSamples": 580,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 239.92518358531333,
-      "sumSquaredErrorKnots": 661.6145482639745,
-      "sumBiasKnots": 233.30695464362867,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1348.9994661271667,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 925,
+      "expectedStationSamples": 925,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 311.7516198704106,
+      "sumSquaredErrorKnots": 770.3766039791202,
+      "sumBiasKnots": 228.7352051835856,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 5447.576206053914,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8153,20 +8220,156 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1460,
-      "expectedStationSamples": 1460,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 553.3214686825053,
-      "sumSquaredErrorKnots": 1700.7798473622577,
-      "sumBiasKnots": -216.92967602591793,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 5976.263986682404,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2165,
+      "expectedStationSamples": 2165,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1226.3132613390924,
+      "sumSquaredErrorKnots": 5905.624888964352,
+      "sumBiasKnots": 456.00786177105846,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 10112.499128732454,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 78,
+      "verifiedDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 156,
+      "expectedStationSamples": 156,
+      "sumCoverage": 78,
+      "sumAbsErrorKnots": 647.4571274298055,
+      "sumSquaredErrorKnots": 5851.065974103064,
+      "sumBiasKnots": 647.4571274298055,
+      "directionSamples": 78,
+      "sumAbsDirectionErrorDeg": 1207,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "ecmwf_ifs025",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 18,
+      "verifiedDates": [
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 156.10593952483802,
+      "sumSquaredErrorKnots": 1402.4913988846336,
+      "sumBiasKnots": 156.10593952483802,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 320,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 78,
+      "verifiedDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 156,
+      "expectedStationSamples": 156,
+      "sumCoverage": 78,
+      "sumAbsErrorKnots": 869.8571274298055,
+      "sumSquaredErrorKnots": 10157.094840193779,
+      "sumBiasKnots": 869.8571274298055,
+      "directionSamples": 78,
+      "sumAbsDirectionErrorDeg": 1252,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "gfs_seamless",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 18,
+      "verifiedDates": [
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 177.35593952483802,
+      "sumSquaredErrorKnots": 1781.2296548241584,
+      "sumBiasKnots": 177.35593952483802,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 271,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 78,
+      "verifiedDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 156,
+      "expectedStationSamples": 156,
+      "sumCoverage": 78,
+      "sumAbsErrorKnots": 354.1571274298057,
+      "sumSquaredErrorKnots": 1844.096913627903,
+      "sumBiasKnots": 354.1571274298057,
+      "directionSamples": 78,
+      "sumAbsDirectionErrorDeg": 998.5,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_seamless",
+      "region": "favorites_cadiz",
+      "stationTier": "extended",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 18,
+      "verifiedDates": [
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "stationSamples": 36,
+      "expectedStationSamples": 36,
+      "sumCoverage": 18,
+      "sumAbsErrorKnots": 83.05593952483802,
+      "sumSquaredErrorKnots": 394.7048600077437,
+      "sumBiasKnots": 83.05593952483802,
+      "directionSamples": 18,
+      "sumAbsDirectionErrorDeg": 233.5,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8213,21 +8416,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 424.9787257019438,
-      "sumSquaredErrorKnots": 1233.642159628958,
-      "sumBiasKnots": -320.0603671706264,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1785.3351330818368,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 491.18671706263495,
+      "sumSquaredErrorKnots": 1350.0709671990824,
+      "sumBiasKnots": -339.0994600431964,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2428.501063388836,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8236,21 +8440,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 265.6866090712742,
-      "sumSquaredErrorKnots": 911.2351648326016,
-      "sumBiasKnots": -264.6101511879048,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 926.106598391692,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 359.62980561555065,
+      "sumSquaredErrorKnots": 1147.9002977109562,
+      "sumBiasKnots": -306.8470842332611,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1300.2793113731725,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8259,20 +8464,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 8,
+      "samples": 53,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 16,
-      "expectedStationSamples": 16,
-      "sumCoverage": 8,
-      "sumAbsErrorKnots": 25.028509719222455,
-      "sumSquaredErrorKnots": 97.27775555234196,
-      "sumBiasKnots": -25.028509719222455,
-      "directionSamples": 8,
-      "sumAbsDirectionErrorDeg": 57.70731297946884,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 106,
+      "expectedStationSamples": 106,
+      "sumCoverage": 53,
+      "sumAbsErrorKnots": 96.23887688984877,
+      "sumSquaredErrorKnots": 273.82425677220107,
+      "sumBiasKnots": -43.61295896328292,
+      "directionSamples": 53,
+      "sumAbsDirectionErrorDeg": 329.2006770594071,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8319,21 +8525,22 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 424.9787257019438,
-      "sumSquaredErrorKnots": 1233.642159628958,
-      "sumBiasKnots": -320.0603671706264,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1785.3351330818368,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 491.18671706263495,
+      "sumSquaredErrorKnots": 1350.0709671990824,
+      "sumBiasKnots": -339.0994600431964,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2428.501063388836,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8342,21 +8549,22 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 265.6866090712742,
-      "sumSquaredErrorKnots": 911.2351648326016,
-      "sumBiasKnots": -264.6101511879048,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 926.106598391692,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 359.62980561555065,
+      "sumSquaredErrorKnots": 1147.9002977109562,
+      "sumBiasKnots": -306.8470842332611,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1300.2793113731725,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8365,20 +8573,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 8,
+      "samples": 53,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 16,
-      "expectedStationSamples": 16,
-      "sumCoverage": 8,
-      "sumAbsErrorKnots": 25.028509719222455,
-      "sumSquaredErrorKnots": 97.27775555234196,
-      "sumBiasKnots": -25.028509719222455,
-      "directionSamples": 8,
-      "sumAbsDirectionErrorDeg": 57.70731297946884,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 106,
+      "expectedStationSamples": 106,
+      "sumCoverage": 53,
+      "sumAbsErrorKnots": 96.23887688984877,
+      "sumSquaredErrorKnots": 273.82425677220107,
+      "sumBiasKnots": -43.61295896328292,
+      "directionSamples": 53,
+      "sumAbsDirectionErrorDeg": 329.2006770594071,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8425,21 +8634,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 1245.1896328293735,
-      "sumSquaredErrorKnots": 8231.472402609517,
-      "sumBiasKnots": 1245.1896328293735,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1717.148111435405,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 1482.4793736501078,
+      "sumSquaredErrorKnots": 9272.413656183959,
+      "sumBiasKnots": 1481.7005399568034,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2521.6529916946893,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8448,21 +8658,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 368.3320734341253,
-      "sumSquaredErrorKnots": 1665.3902458261227,
-      "sumBiasKnots": 362.939848812095,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 591.4291007033353,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 564.9451403887691,
+      "sumSquaredErrorKnots": 2489.637533132124,
+      "sumBiasKnots": 559.5529157667389,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1310.7539164960465,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8471,20 +8682,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 63.05755939524838,
-      "sumSquaredErrorKnots": 237.61123878685814,
-      "sumBiasKnots": 63.05755939524838,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 90.18784904868699,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 401.67829373650125,
+      "sumSquaredErrorKnots": 1646.3623828422024,
+      "sumBiasKnots": 356.18779697624234,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 2074.7536861961544,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8527,19 +8739,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 103.61241900647948,
-      "sumSquaredErrorKnots": 869.2662669392497,
-      "sumBiasKnots": 103.61241900647948,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 517.6340571139821,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 210.61079913606903,
+      "sumSquaredErrorKnots": 1260.5028200439444,
+      "sumBiasKnots": 159.007343412527,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 905.985028670514,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8586,21 +8800,22 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 1245.1896328293735,
-      "sumSquaredErrorKnots": 8231.472402609517,
-      "sumBiasKnots": 1245.1896328293735,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1717.148111435405,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 1482.4793736501078,
+      "sumSquaredErrorKnots": 9272.413656183959,
+      "sumBiasKnots": 1481.7005399568034,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2521.6529916946893,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8609,21 +8824,22 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 368.3320734341253,
-      "sumSquaredErrorKnots": 1665.3902458261227,
-      "sumBiasKnots": 362.939848812095,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 591.4291007033353,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 564.9451403887691,
+      "sumSquaredErrorKnots": 2489.637533132124,
+      "sumBiasKnots": 559.5529157667389,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1310.7539164960465,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8632,20 +8848,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 63.05755939524838,
-      "sumSquaredErrorKnots": 237.61123878685814,
-      "sumBiasKnots": 63.05755939524838,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 90.18784904868699,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 401.67829373650125,
+      "sumSquaredErrorKnots": 1646.3623828422024,
+      "sumBiasKnots": 356.18779697624234,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 2074.7536861961544,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8688,19 +8905,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 103.61241900647948,
-      "sumSquaredErrorKnots": 869.2662669392497,
-      "sumBiasKnots": 103.61241900647948,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 517.6340571139821,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 210.61079913606903,
+      "sumSquaredErrorKnots": 1260.5028200439444,
+      "sumBiasKnots": 159.007343412527,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 905.985028670514,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8747,21 +8966,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 1362.4396328293726,
-      "sumSquaredErrorKnots": 9621.879351853582,
-      "sumBiasKnots": 1362.4396328293726,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 2064.614744326885,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 1752.1005399568028,
+      "sumSquaredErrorKnots": 12144.857943440986,
+      "sumBiasKnots": 1752.1005399568028,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2890.135615506707,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8770,21 +8990,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 719.0598272138228,
-      "sumSquaredErrorKnots": 5557.862205869319,
-      "sumBiasKnots": 718.9898488120949,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 580.0381688084104,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 1013.3228941684663,
+      "sumSquaredErrorKnots": 7320.908008294106,
+      "sumBiasKnots": 1013.2529157667384,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1419.5415485330498,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8793,20 +9014,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 115.10755939524839,
-      "sumSquaredErrorKnots": 685.1365681605082,
-      "sumBiasKnots": 115.10755939524839,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 134.51621538323343,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 983.7377969762414,
+      "sumSquaredErrorKnots": 6383.78309018562,
+      "sumBiasKnots": 983.7377969762414,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 2149.2550088829826,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8849,19 +9071,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 147.63758099352052,
-      "sumSquaredErrorKnots": 1503.5433349738069,
-      "sumBiasKnots": -147.63758099352052,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 530.8659428860178,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 339.30604751619876,
+      "sumSquaredErrorKnots": 2591.5681872145683,
+      "sumBiasKnots": 42.70734341252698,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 1223.2047158334235,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8908,21 +9132,22 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 1362.4396328293726,
-      "sumSquaredErrorKnots": 9621.879351853582,
-      "sumBiasKnots": 1362.4396328293726,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 2064.614744326885,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 1752.1005399568028,
+      "sumSquaredErrorKnots": 12144.857943440986,
+      "sumBiasKnots": 1752.1005399568028,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2890.135615506707,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8931,21 +9156,22 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 719.0598272138228,
-      "sumSquaredErrorKnots": 5557.862205869319,
-      "sumBiasKnots": 718.9898488120949,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 580.0381688084104,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 1013.3228941684663,
+      "sumSquaredErrorKnots": 7320.908008294106,
+      "sumBiasKnots": 1013.2529157667384,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1419.5415485330498,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -8954,20 +9180,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 115.10755939524839,
-      "sumSquaredErrorKnots": 685.1365681605082,
-      "sumBiasKnots": 115.10755939524839,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 134.51621538323343,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 983.7377969762414,
+      "sumSquaredErrorKnots": 6383.78309018562,
+      "sumBiasKnots": 983.7377969762414,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 2149.2550088829826,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9010,19 +9237,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 147.63758099352052,
-      "sumSquaredErrorKnots": 1503.5433349738069,
-      "sumBiasKnots": -147.63758099352052,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 530.8659428860178,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 339.30604751619876,
+      "sumSquaredErrorKnots": 2591.5681872145683,
+      "sumBiasKnots": 42.70734341252698,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 1223.2047158334235,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9069,21 +9298,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 317.55097192224605,
-      "sumSquaredErrorKnots": 754.3627589810098,
-      "sumBiasKnots": -77.71036717062637,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1548.907865263568,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 411.3807775377969,
+      "sumSquaredErrorKnots": 948.4141367455187,
+      "sumBiasKnots": 0.5505399568034886,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2299.094504091345,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9092,21 +9322,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 92,
+      "samples": 136,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 184,
-      "expectedStationSamples": 184,
-      "sumCoverage": 92,
-      "sumAbsErrorKnots": 142.92429805615555,
-      "sumSquaredErrorKnots": 351.6414611837532,
-      "sumBiasKnots": 27.49838012958967,
-      "directionSamples": 92,
-      "sumAbsDirectionErrorDeg": 517.7478119938925,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 272,
+      "expectedStationSamples": 272,
+      "sumCoverage": 136,
+      "sumAbsErrorKnots": 201.42602591792664,
+      "sumSquaredErrorKnots": 467.6922168900354,
+      "sumBiasKnots": 74.17375809935213,
+      "directionSamples": 136,
+      "sumAbsDirectionErrorDeg": 1016.7553649665606,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9153,21 +9384,22 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 317.55097192224605,
-      "sumSquaredErrorKnots": 754.3627589810098,
-      "sumBiasKnots": -77.71036717062637,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1548.907865263568,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 411.3807775377969,
+      "sumSquaredErrorKnots": 948.4141367455187,
+      "sumBiasKnots": 0.5505399568034886,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2299.094504091345,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9176,21 +9408,22 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 92,
+      "samples": 136,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 184,
-      "expectedStationSamples": 184,
-      "sumCoverage": 92,
-      "sumAbsErrorKnots": 142.92429805615555,
-      "sumSquaredErrorKnots": 351.6414611837532,
-      "sumBiasKnots": 27.49838012958967,
-      "directionSamples": 92,
-      "sumAbsDirectionErrorDeg": 517.7478119938925,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 272,
+      "expectedStationSamples": 272,
+      "sumCoverage": 136,
+      "sumAbsErrorKnots": 201.42602591792664,
+      "sumSquaredErrorKnots": 467.6922168900354,
+      "sumBiasKnots": 74.17375809935213,
+      "directionSamples": 136,
+      "sumAbsDirectionErrorDeg": 1016.7553649665606,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9237,21 +9470,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 316.87570194384443,
-      "sumSquaredErrorKnots": 744.7974188082234,
-      "sumBiasKnots": -83.06036717062634,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1543.407865263568,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 411.8344492440605,
+      "sumSquaredErrorKnots": 943.947047112689,
+      "sumBiasKnots": -3.09946004319651,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2301.594504091345,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9260,21 +9494,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 169.05518358531316,
-      "sumSquaredErrorKnots": 445.4093386986925,
-      "sumBiasKnots": -4.460151187904932,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 525.406375412942,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 230.56403887688978,
+      "sumSquaredErrorKnots": 552.5187696332027,
+      "sumBiasKnots": 23.00291576673871,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1197.9059119201142,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9283,20 +9518,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 31.798920086393082,
-      "sumSquaredErrorKnots": 81.78414915402878,
-      "sumBiasKnots": -28.992440604751607,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 96.11855064582574,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 298.35658747300204,
+      "sumSquaredErrorKnots": 769.2199152396099,
+      "sumBiasKnots": -263.76220302375793,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 1746.8699687013145,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9339,19 +9575,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 71.43758099352051,
-      "sumSquaredErrorKnots": 391.5084321660314,
-      "sumBiasKnots": -71.43758099352051,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 273.3669429386375,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 148.24535637149032,
+      "sumSquaredErrorKnots": 581.3055306270961,
+      "sumBiasKnots": -141.99265658747305,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 688.7105354148514,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9398,21 +9636,22 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 215,
+      "samples": 278,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 430,
-      "expectedStationSamples": 430,
-      "sumCoverage": 215,
-      "sumAbsErrorKnots": 316.87570194384443,
-      "sumSquaredErrorKnots": 744.7974188082234,
-      "sumBiasKnots": -83.06036717062634,
-      "directionSamples": 215,
-      "sumAbsDirectionErrorDeg": 1543.407865263568,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 556,
+      "expectedStationSamples": 556,
+      "sumCoverage": 278,
+      "sumAbsErrorKnots": 411.8344492440605,
+      "sumSquaredErrorKnots": 943.947047112689,
+      "sumBiasKnots": -3.09946004319651,
+      "directionSamples": 278,
+      "sumAbsDirectionErrorDeg": 2301.594504091345,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9421,21 +9660,22 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 98,
+      "samples": 151,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 196,
-      "expectedStationSamples": 196,
-      "sumCoverage": 98,
-      "sumAbsErrorKnots": 169.05518358531316,
-      "sumSquaredErrorKnots": 445.4093386986925,
-      "sumBiasKnots": -4.460151187904932,
-      "directionSamples": 98,
-      "sumAbsDirectionErrorDeg": 525.406375412942,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 302,
+      "expectedStationSamples": 302,
+      "sumCoverage": 151,
+      "sumAbsErrorKnots": 230.56403887688978,
+      "sumSquaredErrorKnots": 552.5187696332027,
+      "sumBiasKnots": 23.00291576673871,
+      "directionSamples": 151,
+      "sumAbsDirectionErrorDeg": 1197.9059119201142,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9444,20 +9684,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 21,
+      "samples": 160,
       "verifiedDates": [
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 42,
-      "expectedStationSamples": 42,
-      "sumCoverage": 21,
-      "sumAbsErrorKnots": 31.798920086393082,
-      "sumSquaredErrorKnots": 81.78414915402878,
-      "sumBiasKnots": -28.992440604751607,
-      "directionSamples": 21,
-      "sumAbsDirectionErrorDeg": 96.11855064582574,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 320,
+      "expectedStationSamples": 320,
+      "sumCoverage": 160,
+      "sumAbsErrorKnots": 298.35658747300204,
+      "sumSquaredErrorKnots": 769.2199152396099,
+      "sumBiasKnots": -263.76220302375793,
+      "directionSamples": 160,
+      "sumAbsDirectionErrorDeg": 1746.8699687013145,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9500,19 +9741,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 15,
+      "samples": 59,
       "verifiedDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 30,
-      "expectedStationSamples": 30,
-      "sumCoverage": 15,
-      "sumAbsErrorKnots": 71.43758099352051,
-      "sumSquaredErrorKnots": 391.5084321660314,
-      "sumBiasKnots": -71.43758099352051,
-      "directionSamples": 15,
-      "sumAbsDirectionErrorDeg": 273.3669429386375,
-      "lastVerifiedAt": "2026-12-01T21:19:06.182Z"
+      "stationSamples": 118,
+      "expectedStationSamples": 118,
+      "sumCoverage": 59,
+      "sumAbsErrorKnots": 148.24535637149032,
+      "sumSquaredErrorKnots": 581.3055306270961,
+      "sumBiasKnots": -141.99265658747305,
+      "directionSamples": 59,
+      "sumAbsDirectionErrorDeg": 688.7105354148514,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9521,20 +9764,21 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 3104,
-      "expectedStationSamples": 3360,
-      "sumCoverage": 206.9333333333338,
-      "sumAbsErrorKnots": 169.21048900703317,
-      "sumSquaredErrorKnots": 180.5250775503412,
-      "sumBiasKnots": -155.52251869081238,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 1879.3025645989487,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 3989,
+      "expectedStationSamples": 4245,
+      "sumCoverage": 265.9333333333338,
+      "sumAbsErrorKnots": 196.48444149083448,
+      "sumSquaredErrorKnots": 198.4657036491604,
+      "sumBiasKnots": -180.23419615661507,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 3199.191035263833,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9543,20 +9787,21 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1486,
-      "expectedStationSamples": 1590,
-      "sumCoverage": 99.0666666666664,
-      "sumAbsErrorKnots": 118.58686382012516,
-      "sumSquaredErrorKnots": 164.17670481818257,
-      "sumBiasKnots": -116.8247062081187,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1232.5233491512263,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2776,
+      "expectedStationSamples": 2880,
+      "sumCoverage": 185.0666666666664,
+      "sumAbsErrorKnots": 170.7799091764967,
+      "sumSquaredErrorKnots": 211.03791145388502,
+      "sumBiasKnots": -165.56986099573572,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 2888.294856101124,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9565,20 +9810,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 36,
+      "samples": 75,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 510,
-      "expectedStationSamples": 540,
-      "sumCoverage": 34.00000000000001,
-      "sumAbsErrorKnots": 38.48664229938528,
-      "sumSquaredErrorKnots": 60.68957840058939,
-      "sumBiasKnots": -35.21895442210777,
-      "directionSamples": 36,
-      "sumAbsDirectionErrorDeg": 121.73830036810534,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1095,
+      "expectedStationSamples": 1125,
+      "sumCoverage": 73,
+      "sumAbsErrorKnots": 62.81610234258185,
+      "sumSquaredErrorKnots": 81.34358567319983,
+      "sumBiasKnots": -58.07008473168302,
+      "directionSamples": 75,
+      "sumAbsDirectionErrorDeg": 1337.5873354361229,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9587,20 +9833,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1836,
-      "expectedStationSamples": 1836,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 316.56006719462425,
-      "sumSquaredErrorKnots": 549.4095252592892,
-      "sumBiasKnots": -316.54422846172287,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 724.5200754204196,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2178,
+      "expectedStationSamples": 2178,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 345.6100551955844,
+      "sumSquaredErrorKnots": 580.0793341523317,
+      "sumBiasKnots": -342.1517878569715,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 1592.4540105286455,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9609,20 +9856,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 927,
-      "expectedStationSamples": 927,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 209.66342692584587,
-      "sumSquaredErrorKnots": 466.88161947764075,
-      "sumBiasKnots": -209.66342692584587,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 633.2177057415228,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 304.6799136069112,
+      "sumSquaredErrorKnots": 608.4076377601804,
+      "sumBiasKnots": -304.030189584833,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 2700.938881651421,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9631,20 +9879,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 36,
+      "samples": 66,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 324,
-      "expectedStationSamples": 324,
-      "sumCoverage": 36,
-      "sumAbsErrorKnots": 70.46515478761695,
-      "sumSquaredErrorKnots": 147.1611566055276,
-      "sumBiasKnots": -70.46515478761695,
-      "directionSamples": 36,
-      "sumAbsDirectionErrorDeg": 125.20431333751753,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 594,
+      "expectedStationSamples": 594,
+      "sumCoverage": 66,
+      "sumAbsErrorKnots": 96.96357091432684,
+      "sumSquaredErrorKnots": 179.28674767847207,
+      "sumBiasKnots": -95.75622750179984,
+      "directionSamples": 66,
+      "sumAbsDirectionErrorDeg": 1361.4780994255684,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9653,20 +9902,21 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 3104,
-      "expectedStationSamples": 3360,
-      "sumCoverage": 206.9333333333338,
-      "sumAbsErrorKnots": 247.829646120618,
-      "sumSquaredErrorKnots": 345.45622683685934,
-      "sumBiasKnots": -246.76251869081239,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2433.683767087823,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 3989,
+      "expectedStationSamples": 4245,
+      "sumCoverage": 265.9333333333338,
+      "sumAbsErrorKnots": 282.3580406490557,
+      "sumSquaredErrorKnots": 370.61516260690485,
+      "sumBiasKnots": -280.81419615661497,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 3248.6906674508164,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9675,20 +9925,21 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1486,
-      "expectedStationSamples": 1590,
-      "sumCoverage": 99.0666666666664,
-      "sumAbsErrorKnots": 120.20038876889836,
-      "sumSquaredErrorKnots": 178.6784517233531,
-      "sumBiasKnots": -119.87137287478527,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1369.78617783049,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2776,
+      "expectedStationSamples": 2880,
+      "sumCoverage": 185.0666666666664,
+      "sumAbsErrorKnots": 152.51030957523383,
+      "sumSquaredErrorKnots": 196.05597638161387,
+      "sumBiasKnots": -144.92986099573545,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 3079.1576532370227,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9697,20 +9948,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1608,
-      "expectedStationSamples": 1740,
-      "sumCoverage": 107.19999999999968,
-      "sumAbsErrorKnots": 156.91263997341747,
-      "sumSquaredErrorKnots": 294.30169501913946,
-      "sumBiasKnots": -153.24019604585482,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 965.2944771623045,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2868,
+      "expectedStationSamples": 3000,
+      "sumCoverage": 191.19999999999968,
+      "sumAbsErrorKnots": 185.65043694965934,
+      "sumSquaredErrorKnots": 307.3933668141387,
+      "sumBiasKnots": -155.2399368665892,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 3599.117835639863,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9719,20 +9971,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4038,
-      "expectedStationSamples": 4380,
-      "sumCoverage": 269.2000000000012,
-      "sumAbsErrorKnots": 547.5184560004435,
-      "sumSquaredErrorKnots": 1282.124349901287,
-      "sumBiasKnots": -419.66611951043916,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 2396.5209348867074,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 6153,
+      "expectedStationSamples": 6495,
+      "sumCoverage": 410.2000000000012,
+      "sumAbsErrorKnots": 770.9086359860443,
+      "sumSquaredErrorKnots": 2053.5631572545476,
+      "sumBiasKnots": -222.4775521958244,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 9096.61505428467,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9741,20 +9994,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1836,
-      "expectedStationSamples": 1836,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 468.56645068394505,
-      "sumSquaredErrorKnots": 1129.6258492867,
-      "sumBiasKnots": -468.56645068394505,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 1078.1868367268278,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2178,
+      "expectedStationSamples": 2178,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 506.18207343412496,
+      "sumSquaredErrorKnots": 1172.898726734258,
+      "sumBiasKnots": -506.1740100791934,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 1738.1906781098442,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9763,20 +10017,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 927,
-      "expectedStationSamples": 927,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 228.43564914806805,
-      "sumSquaredErrorKnots": 536.7290914798807,
-      "sumBiasKnots": -228.43564914806805,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 692.7638343400697,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 289.6808615310774,
+      "sumSquaredErrorKnots": 601.249539274727,
+      "sumBiasKnots": -287.45796736261104,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 2004.8878158898647,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9785,20 +10040,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1044,
-      "expectedStationSamples": 1044,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 301.9463882889367,
-      "sumSquaredErrorKnots": 843.5528879907027,
-      "sumBiasKnots": -301.81396688264925,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 435.5992057990833,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1665,
+      "expectedStationSamples": 1665,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 338.28812095032373,
+      "sumSquaredErrorKnots": 869.8841970494053,
+      "sumBiasKnots": -326.3894888408925,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 2208.902702845463,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9807,20 +10063,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2628,
-      "expectedStationSamples": 2628,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 837.2901607871371,
-      "sumSquaredErrorKnots": 2795.331842929308,
-      "sumBiasKnots": -799.6289656827454,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 2423.9874022369304,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3897,
+      "expectedStationSamples": 3897,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1052.9070314374844,
+      "sumSquaredErrorKnots": 3427.516849817455,
+      "sumBiasKnots": -643.3653467722579,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 10921.446544982618,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9829,20 +10086,21 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 3104,
-      "expectedStationSamples": 3360,
-      "sumCoverage": 206.9333333333338,
-      "sumAbsErrorKnots": 111.17969097856788,
-      "sumSquaredErrorKnots": 80.71078142880016,
-      "sumBiasKnots": -36.629185357479045,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2520.404575235035,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 3989,
+      "expectedStationSamples": 4245,
+      "sumCoverage": 265.9333333333338,
+      "sumAbsErrorKnots": 133.60278673090775,
+      "sumSquaredErrorKnots": 91.44505725164146,
+      "sumBiasKnots": -38.4875294899484,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 3590.607829683592,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9851,20 +10109,21 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1486,
-      "expectedStationSamples": 1590,
-      "sumCoverage": 99.0666666666664,
-      "sumAbsErrorKnots": 68.64566982333722,
-      "sumSquaredErrorKnots": 62.01690090095737,
-      "sumBiasKnots": -40.68470620811869,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1242.0983819034493,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2776,
+      "expectedStationSamples": 2880,
+      "sumCoverage": 185.0666666666664,
+      "sumAbsErrorKnots": 119.80942792268937,
+      "sumSquaredErrorKnots": 111.53523640635022,
+      "sumBiasKnots": 3.596805670931017,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 4027.87515250835,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9873,20 +10132,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1608,
-      "expectedStationSamples": 1740,
-      "sumCoverage": 107.19999999999968,
-      "sumAbsErrorKnots": 122.77695741263776,
-      "sumSquaredErrorKnots": 175.14441175687745,
-      "sumBiasKnots": -36.233529379188134,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 810.0066954905391,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2868,
+      "expectedStationSamples": 3000,
+      "sumCoverage": 191.19999999999968,
+      "sumAbsErrorKnots": 198.63296893171625,
+      "sumSquaredErrorKnots": 267.1435836238713,
+      "sumBiasKnots": 38.393396466744235,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 3674.2423709069953,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9895,20 +10155,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4038,
-      "expectedStationSamples": 4380,
-      "sumCoverage": 269.2000000000012,
-      "sumAbsErrorKnots": 759.380075317051,
-      "sumSquaredErrorKnots": 2647.937968929919,
-      "sumBiasKnots": -430.85945284377254,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 3813.0213798065306,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 6153,
+      "expectedStationSamples": 6495,
+      "sumCoverage": 410.2000000000012,
+      "sumAbsErrorKnots": 1347.9503416957411,
+      "sumSquaredErrorKnots": 5593.464071027605,
+      "sumBiasKnots": 156.94911447084252,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 11195.905970673251,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9917,20 +10178,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1836,
-      "expectedStationSamples": 1836,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 257.0777777777775,
-      "sumSquaredErrorKnots": 372.2540836946143,
-      "sumBiasKnots": -255.88867290616727,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 1314.0268888253352,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2178,
+      "expectedStationSamples": 2178,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 279.552027837773,
+      "sumSquaredErrorKnots": 389.51201273804446,
+      "sumBiasKnots": -267.6184545236379,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 2135.854173322213,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9939,20 +10201,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 927,
-      "expectedStationSamples": 927,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 149.09822414206857,
-      "sumSquaredErrorKnots": 249.3088067693242,
-      "sumBiasKnots": -147.974538036957,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 718.425229571197,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 192.47537796976243,
+      "sumSquaredErrorKnots": 286.0676994885764,
+      "sumBiasKnots": -151.37463402927764,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3000.5219585123405,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9961,20 +10224,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1044,
-      "expectedStationSamples": 1044,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 190.16529877609767,
-      "sumSquaredErrorKnots": 376.56213311775934,
-      "sumBiasKnots": -176.39174466042695,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 464.6331248198553,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1665,
+      "expectedStationSamples": 1665,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 232.3637149028076,
+      "sumSquaredErrorKnots": 424.3494110322862,
+      "sumBiasKnots": -145.87837772978128,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 3086.3296301705814,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -9983,20 +10247,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2628,
-      "expectedStationSamples": 2628,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 1005.4414686825057,
-      "sumSquaredErrorKnots": 4356.142433282083,
-      "sumBiasKnots": -827.128965682745,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4142.206595410923,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3897,
+      "expectedStationSamples": 3897,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1579.4676265898725,
+      "sumSquaredErrorKnots": 7222.799364282966,
+      "sumBiasKnots": -256.07645788336885,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 13694.601148996702,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10005,20 +10270,21 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 3104,
-      "expectedStationSamples": 3360,
-      "sumCoverage": 206.9333333333338,
-      "sumAbsErrorKnots": 303.3225186908124,
-      "sumSquaredErrorKnots": 451.9764042897402,
-      "sumBiasKnots": -303.3225186908124,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2199.0613588163333,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 3989,
+      "expectedStationSamples": 4245,
+      "sumCoverage": 265.9333333333338,
+      "sumAbsErrorKnots": 356.91255468793275,
+      "sumSquaredErrorKnots": 509.85433319633466,
+      "sumBiasKnots": -356.6608628232819,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 3153.7845255321936,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10027,64 +10293,67 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 96,
+      "samples": 170,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1344,
+      "stationSamples": 2454,
+      "expectedStationSamples": 2550,
+      "sumCoverage": 163.5999999999998,
+      "sumAbsErrorKnots": 231.44904801462025,
+      "sumSquaredErrorKnots": 376.9793353321572,
+      "sumBiasKnots": -231.44904801462025,
+      "directionSamples": 170,
+      "sumAbsDirectionErrorDeg": 2294.2974214454293,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "0-30h",
+      "leadDay": 1,
+      "samples": 247,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "stationSamples": 2178,
+      "expectedStationSamples": 2178,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 525.126517878569,
+      "sumSquaredErrorKnots": 1246.7612759969827,
+      "sumBiasKnots": -525.0740100791928,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 1417.7127216662475,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
+    },
+    {
+      "month": "2026-12",
+      "model": "icon_d2",
+      "region": "inland",
+      "stationTier": "near",
+      "leadBand": "30-48h",
+      "leadDay": 2,
+      "samples": 163,
+      "verifiedDates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "stationSamples": 1440,
       "expectedStationSamples": 1440,
-      "sumCoverage": 89.59999999999981,
-      "sumAbsErrorKnots": 150.34701777703935,
-      "sumSquaredErrorKnots": 275.69203428935555,
-      "sumBiasKnots": -150.34701777703935,
-      "directionSamples": 96,
-      "sumAbsDirectionErrorDeg": 777.6154621121444,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
-    },
-    {
-      "month": "2026-12",
-      "model": "icon_d2",
-      "region": "inland",
-      "stationTier": "near",
-      "leadBand": "0-30h",
-      "leadDay": 1,
-      "samples": 209,
-      "verifiedDates": [
-        "2026-12-01",
-        "2026-12-02"
-      ],
-      "stationSamples": 1836,
-      "expectedStationSamples": 1836,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 476.77756179505604,
-      "sumSquaredErrorKnots": 1167.9458056901872,
-      "sumBiasKnots": -476.77756179505604,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 707.4819579655986,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
-    },
-    {
-      "month": "2026-12",
-      "model": "icon_d2",
-      "region": "inland",
-      "stationTier": "near",
-      "leadBand": "30-48h",
-      "leadDay": 2,
-      "samples": 96,
-      "verifiedDates": [
-        "2026-12-01",
-        "2026-12-02"
-      ],
-      "stationSamples": 837,
-      "expectedStationSamples": 837,
-      "sumCoverage": 96,
-      "sumAbsErrorKnots": 236.48438924886,
-      "sumSquaredErrorKnots": 613.3260523997528,
-      "sumBiasKnots": -236.48438924886,
-      "directionSamples": 96,
-      "sumAbsDirectionErrorDeg": 831.000033639557,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "sumCoverage": 163,
+      "sumAbsErrorKnots": 334.18803695704327,
+      "sumSquaredErrorKnots": 778.8156233103939,
+      "sumBiasKnots": -334.18803695704327,
+      "directionSamples": 163,
+      "sumAbsDirectionErrorDeg": 3285.0395821392467,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10093,20 +10362,21 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 3104,
-      "expectedStationSamples": 3360,
-      "sumCoverage": 206.9333333333338,
-      "sumAbsErrorKnots": 303.0558520241457,
-      "sumSquaredErrorKnots": 451.555448811717,
-      "sumBiasKnots": -303.0558520241457,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2192.253774778311,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 3989,
+      "expectedStationSamples": 4245,
+      "sumCoverage": 265.9333333333338,
+      "sumAbsErrorKnots": 356.73255468793275,
+      "sumSquaredErrorKnots": 509.5100564800105,
+      "sumBiasKnots": -356.4808628232819,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 3147.189939497607,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10115,20 +10385,21 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1486,
-      "expectedStationSamples": 1590,
-      "sumCoverage": 99.0666666666664,
-      "sumAbsErrorKnots": 169.46470620811874,
-      "sumSquaredErrorKnots": 309.7769525669778,
-      "sumBiasKnots": -169.46470620811874,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 901.3615106112685,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2776,
+      "expectedStationSamples": 2880,
+      "sumCoverage": 185.0666666666664,
+      "sumAbsErrorKnots": 262.92319432906885,
+      "sumSquaredErrorKnots": 425.0161064069035,
+      "sumBiasKnots": -262.92319432906885,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 2611.5107659708715,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10137,20 +10408,21 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1608,
-      "expectedStationSamples": 1740,
-      "sumCoverage": 107.19999999999968,
-      "sumAbsErrorKnots": 170.5401960458547,
-      "sumSquaredErrorKnots": 307.44033754742946,
-      "sumBiasKnots": -170.5401960458547,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1378.4139597845221,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 2868,
+      "expectedStationSamples": 3000,
+      "sumCoverage": 191.19999999999968,
+      "sumAbsErrorKnots": 233.1916287312398,
+      "sumSquaredErrorKnots": 367.0927400359732,
+      "sumBiasKnots": -232.9132701999223,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 3253.2200685070484,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10159,20 +10431,21 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 4038,
-      "expectedStationSamples": 4380,
-      "sumCoverage": 269.2000000000012,
-      "sumAbsErrorKnots": 866.1072559118339,
-      "sumSquaredErrorKnots": 3200.389071379568,
-      "sumBiasKnots": -847.7461195104387,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4228.74583596657,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 6153,
+      "expectedStationSamples": 6495,
+      "sumCoverage": 410.2000000000012,
+      "sumAbsErrorKnots": 1000.1595237304091,
+      "sumSquaredErrorKnots": 3375.0820585264423,
+      "sumBiasKnots": -838.9308855291558,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 13527.013068805369,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10181,20 +10454,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 209,
+      "samples": 247,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1836,
-      "expectedStationSamples": 1836,
-      "sumCoverage": 209,
-      "sumAbsErrorKnots": 476.9720062395005,
-      "sumSquaredErrorKnots": 1166.3873295016158,
-      "sumBiasKnots": -476.9720062395005,
-      "directionSamples": 209,
-      "sumAbsDirectionErrorDeg": 690.8799194538967,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 2178,
+      "expectedStationSamples": 2178,
+      "sumCoverage": 247,
+      "sumAbsErrorKnots": 525.2542956563467,
+      "sumSquaredErrorKnots": 1245.121268197607,
+      "sumBiasKnots": -525.2017878569706,
+      "directionSamples": 247,
+      "sumAbsDirectionErrorDeg": 1430.3950105772487,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10203,20 +10477,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 183,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 927,
-      "expectedStationSamples": 927,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 262.3245380369569,
-      "sumSquaredErrorKnots": 680.9163111689718,
-      "sumBiasKnots": -262.3245380369569,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 842.2448505329737,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1620,
+      "expectedStationSamples": 1620,
+      "sumCoverage": 183,
+      "sumAbsErrorKnots": 371.92463402927746,
+      "sumSquaredErrorKnots": 862.1414124582049,
+      "sumBiasKnots": -371.92463402927746,
+      "directionSamples": 183,
+      "sumAbsDirectionErrorDeg": 3331.7801966542484,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10225,20 +10500,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 185,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1044,
-      "expectedStationSamples": 1044,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 284.35841132709373,
-      "sumSquaredErrorKnots": 713.7624842896653,
-      "sumBiasKnots": -284.35841132709373,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 574.0236069145873,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1665,
+      "expectedStationSamples": 1665,
+      "sumCoverage": 185,
+      "sumAbsErrorKnots": 359.6561555075593,
+      "sumSquaredErrorKnots": 809.9692089151222,
+      "sumBiasKnots": -359.6561555075593,
+      "directionSamples": 185,
+      "sumAbsDirectionErrorDeg": 2021.5126560523556,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10247,20 +10523,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 2628,
-      "expectedStationSamples": 2628,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 1202.7734101271906,
-      "sumSquaredErrorKnots": 5607.264691234783,
-      "sumBiasKnots": -1202.7734101271906,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 4221.8788213825055,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3897,
+      "expectedStationSamples": 3897,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 1334.4927525797941,
+      "sumSquaredErrorKnots": 5776.332851470658,
+      "sumBiasKnots": -1255.776457883371,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 15282.102385482536,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10286,21 +10563,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1362,
-      "expectedStationSamples": 1362,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 606.5133549316059,
-      "sumSquaredErrorKnots": 1935.9804753239637,
-      "sumBiasKnots": 600.9619510439169,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 2111.7445349192194,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1740,
+      "expectedStationSamples": 1740,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 668.5082073434127,
+      "sumSquaredErrorKnots": 2017.9000109287178,
+      "sumBiasKnots": 660.4139668826498,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 4907.951567147115,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10326,21 +10604,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 804,
-      "expectedStationSamples": 804,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 280.1836573074153,
-      "sumSquaredErrorKnots": 860.1853087614759,
-      "sumBiasKnots": 212.8696184305257,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 2545.6085967960717,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1122,
+      "expectedStationSamples": 1122,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 315.6221022318212,
+      "sumSquaredErrorKnots": 904.2801394506149,
+      "sumBiasKnots": 239.38632109431265,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 5213.554939865067,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10349,21 +10628,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 37,
+      "samples": 82,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 222,
-      "expectedStationSamples": 222,
-      "sumCoverage": 37,
-      "sumAbsErrorKnots": 110.2475521958244,
-      "sumSquaredErrorKnots": 399.51980920360097,
-      "sumBiasKnots": 110.2475521958244,
-      "directionSamples": 37,
-      "sumAbsDirectionErrorDeg": 366.0405054466538,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 492,
+      "expectedStationSamples": 492,
+      "sumCoverage": 82,
+      "sumAbsErrorKnots": 139.53830093592518,
+      "sumSquaredErrorKnots": 427.5314636781547,
+      "sumBiasKnots": 112.54672426205914,
+      "directionSamples": 82,
+      "sumAbsDirectionErrorDeg": 2607.7148927683265,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10372,20 +10652,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 896,
-      "expectedStationSamples": 896,
-      "sumCoverage": 224,
-      "sumAbsErrorKnots": 453.6886609071278,
-      "sumSquaredErrorKnots": 1081.347974024929,
-      "sumBiasKnots": 449.50388768898523,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 1783.3450557957387,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1132,
+      "expectedStationSamples": 1132,
+      "sumCoverage": 283,
+      "sumAbsErrorKnots": 513.7096112311019,
+      "sumSquaredErrorKnots": 1171.1367844114598,
+      "sumBiasKnots": 497.2138228941688,
+      "directionSamples": 282,
+      "sumAbsDirectionErrorDeg": 4904.8431874284615,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10394,20 +10675,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 424,
-      "expectedStationSamples": 424,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 194.1578833693306,
-      "sumSquaredErrorKnots": 464.152396387771,
-      "sumBiasKnots": 109.7795896328295,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1120.8978720994546,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 768,
+      "expectedStationSamples": 768,
+      "sumCoverage": 192,
+      "sumAbsErrorKnots": 271.6595032397409,
+      "sumSquaredErrorKnots": 587.943784957247,
+      "sumBiasKnots": 148.0409287257021,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 3780.6992971173086,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10416,20 +10698,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 36,
+      "samples": 75,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 144,
-      "expectedStationSamples": 144,
-      "sumCoverage": 36,
-      "sumAbsErrorKnots": 80.36679265658749,
-      "sumSquaredErrorKnots": 208.557188594783,
-      "sumBiasKnots": 80.36679265658749,
-      "directionSamples": 36,
-      "sumAbsDirectionErrorDeg": 262.0085870686686,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 300,
+      "expectedStationSamples": 300,
+      "sumCoverage": 75,
+      "sumAbsErrorKnots": 102.95091792656592,
+      "sumSquaredErrorKnots": 226.37359065734825,
+      "sumBiasKnots": 74.9309395248381,
+      "directionSamples": 75,
+      "sumAbsDirectionErrorDeg": 2123.987325762193,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10455,21 +10738,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1362,
-      "expectedStationSamples": 1362,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 1148.9555795536364,
-      "sumSquaredErrorKnots": 6270.531576235891,
-      "sumBiasKnots": 1145.4452843772503,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 3342.9987108646,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1740,
+      "expectedStationSamples": 1740,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 1235.85759539237,
+      "sumSquaredErrorKnots": 6413.615916856247,
+      "sumBiasKnots": 1232.347300215984,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 6295.829462604264,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10495,21 +10779,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 804,
-      "expectedStationSamples": 804,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 584.0299136069117,
-      "sumSquaredErrorKnots": 2834.5000945786105,
-      "sumBiasKnots": 579.2862850971925,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 2494.3523810544093,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1122,
+      "expectedStationSamples": 1122,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 646.7281137509003,
+      "sumSquaredErrorKnots": 2929.7613279555317,
+      "sumBiasKnots": 641.7029877609796,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 4108.097012741616,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10535,21 +10820,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 714,
-      "expectedStationSamples": 714,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 556.6110871130312,
-      "sumSquaredErrorKnots": 2827.0987129150626,
-      "sumBiasKnots": 556.6110871130312,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 1364.2192229881748,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1566,
+      "expectedStationSamples": 1566,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 692.318322534198,
+      "sumSquaredErrorKnots": 3035.274227874728,
+      "sumBiasKnots": 687.5512239020883,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 8080.00179526577,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10626,21 +10912,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2154,
-      "expectedStationSamples": 2154,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 2116.6963642908568,
-      "sumSquaredErrorKnots": 17379.71357254832,
-      "sumBiasKnots": 2091.0660547156226,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 7125.350921099137,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3480,
+      "expectedStationSamples": 3480,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 3011.728113750896,
+      "sumSquaredErrorKnots": 23737.437164775856,
+      "sumBiasKnots": 2938.712347012235,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 27389.97151639346,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10649,20 +10936,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 896,
-      "expectedStationSamples": 896,
-      "sumCoverage": 224,
-      "sumAbsErrorKnots": 890.99989200864,
-      "sumSquaredErrorKnots": 4054.299955666403,
-      "sumBiasKnots": 884.9038876889856,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 3076.0317658535364,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1132,
+      "expectedStationSamples": 1132,
+      "sumCoverage": 283,
+      "sumAbsErrorKnots": 986.9696004319659,
+      "sumSquaredErrorKnots": 4263.872247424422,
+      "sumBiasKnots": 977.7888228941689,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 6662.781111006367,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10671,20 +10959,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 424,
-      "expectedStationSamples": 424,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 372.600593952484,
-      "sumSquaredErrorKnots": 1536.155956052998,
-      "sumBiasKnots": 360.70458963282954,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 2071.785863862754,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 768,
+      "expectedStationSamples": 768,
+      "sumCoverage": 192,
+      "sumAbsErrorKnots": 575.8645788336931,
+      "sumSquaredErrorKnots": 2118.0262147628628,
+      "sumBiasKnots": 560.6409287257014,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 3901.57551848818,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10693,20 +10982,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 464,
-      "expectedStationSamples": 464,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 402.34913606911454,
-      "sumSquaredErrorKnots": 1718.1965061762667,
-      "sumBiasKnots": 402.34913606911454,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1154.3274545847205,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 800,
+      "expectedStationSamples": 800,
+      "sumCoverage": 200,
+      "sumAbsErrorKnots": 579.7877429805613,
+      "sumSquaredErrorKnots": 2270.4214169288707,
+      "sumBiasKnots": 572.6186285097193,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 4626.474947920124,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10715,20 +11005,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1168,
-      "expectedStationSamples": 1168,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 975.8366090712744,
-      "sumSquaredErrorKnots": 5101.4904800309305,
-      "sumBiasKnots": 948.9760259179269,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 3733.951299351681,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1732,
+      "expectedStationSamples": 1732,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 2017.8775377969769,
+      "sumSquaredErrorKnots": 15348.65743312932,
+      "sumBiasKnots": 1989.66393088553,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 10905.60852665364,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10754,21 +11045,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1362,
-      "expectedStationSamples": 1362,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 1288.7119510439168,
-      "sumSquaredErrorKnots": 7968.578023320124,
-      "sumBiasKnots": 1288.7119510439168,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 4110.842322870579,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1740,
+      "expectedStationSamples": 1740,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 1386.3634629229662,
+      "sumSquaredErrorKnots": 8159.7827341108605,
+      "sumBiasKnots": 1385.5973002159828,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 6802.965409774028,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10794,21 +11086,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 804,
-      "expectedStationSamples": 804,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 683.6196184305257,
-      "sumSquaredErrorKnots": 3670.034276244077,
-      "sumBiasKnots": 683.6196184305257,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 2951.658887754783,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1122,
+      "expectedStationSamples": 1122,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 789.652447804176,
+      "sumSquaredErrorKnots": 3967.3946012936653,
+      "sumBiasKnots": 789.1363210943128,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 4786.804176192875,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10834,21 +11127,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 714,
-      "expectedStationSamples": 714,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 679.144420446364,
-      "sumSquaredErrorKnots": 4086.5658451444842,
-      "sumBiasKnots": 679.144420446364,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 1337.7937546415574,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1566,
+      "expectedStationSamples": 1566,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 889.9048596112312,
+      "sumSquaredErrorKnots": 4697.046738073907,
+      "sumBiasKnots": 870.5512239020883,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 15930.324959271144,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10925,21 +11219,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2154,
-      "expectedStationSamples": 2154,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 2454.9203383729296,
-      "sumSquaredErrorKnots": 24384.002895802456,
-      "sumBiasKnots": 1708.3660547156232,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 11764.830934053763,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3480,
+      "expectedStationSamples": 3480,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 3851.999244060482,
+      "sumSquaredErrorKnots": 40323.724756568525,
+      "sumBiasKnots": 3045.545680345575,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 32482.24401029055,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10948,20 +11243,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 896,
-      "expectedStationSamples": 896,
-      "sumCoverage": 224,
-      "sumAbsErrorKnots": 1065.0254319654427,
-      "sumSquaredErrorKnots": 5598.038086065963,
-      "sumBiasKnots": 1064.5788876889847,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 3714.6085522601247,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1132,
+      "expectedStationSamples": 1132,
+      "sumCoverage": 283,
+      "sumAbsErrorKnots": 1199.5433045356374,
+      "sumSquaredErrorKnots": 5954.626274152279,
+      "sumBiasKnots": 1197.2138228941687,
+      "directionSamples": 283,
+      "sumAbsDirectionErrorDeg": 7069.538001538687,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10970,20 +11266,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 424,
-      "expectedStationSamples": 424,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 433.90458963282947,
-      "sumSquaredErrorKnots": 1955.8408021653083,
-      "sumBiasKnots": 433.90458963282947,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 2073.4012160853213,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 768,
+      "expectedStationSamples": 768,
+      "sumCoverage": 192,
+      "sumAbsErrorKnots": 746.6389308855288,
+      "sumSquaredErrorKnots": 3209.9954358751747,
+      "sumBiasKnots": 743.1159287257016,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 3957.2915150411236,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -10992,20 +11289,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 464,
-      "expectedStationSamples": 464,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 520.4491360691147,
-      "sumSquaredErrorKnots": 2714.2294111438705,
-      "sumBiasKnots": 520.4491360691147,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1276.4124713003553,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 800,
+      "expectedStationSamples": 800,
+      "sumCoverage": 200,
+      "sumAbsErrorKnots": 805.7936285097185,
+      "sumSquaredErrorKnots": 3857.70580542779,
+      "sumBiasKnots": 805.7936285097185,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 6392.440475011897,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11014,20 +11312,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1168,
-      "expectedStationSamples": 1168,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 1288.3143088552918,
-      "sumSquaredErrorKnots": 8536.101137428333,
-      "sumBiasKnots": 266.90102591792714,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 6028.591515299187,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1732,
+      "expectedStationSamples": 1732,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 2928.252213822894,
+      "sumSquaredErrorKnots": 31072.910288150928,
+      "sumBiasKnots": 1906.8389308855312,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 14259.488349708305,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11053,21 +11352,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1362,
-      "expectedStationSamples": 1362,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 593.5532397408209,
-      "sumSquaredErrorKnots": 1929.2836790676618,
-      "sumBiasKnots": 544.4286177105836,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 2569.3321414574,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1740,
+      "expectedStationSamples": 1740,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 643.2641828653713,
+      "sumSquaredErrorKnots": 1983.5919973698,
+      "sumBiasKnots": 588.1306335493165,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 4944.623628941738,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11093,21 +11393,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 121,
+      "samples": 165,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 726,
-      "expectedStationSamples": 726,
-      "sumCoverage": 121,
-      "sumAbsErrorKnots": 270.9587113030958,
-      "sumSquaredErrorKnots": 783.6308345591535,
-      "sumBiasKnots": 270.35460763138957,
-      "directionSamples": 121,
-      "sumAbsDirectionErrorDeg": 1558.1793790093966,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 990,
+      "expectedStationSamples": 990,
+      "sumCoverage": 165,
+      "sumAbsErrorKnots": 315.16738660907157,
+      "sumSquaredErrorKnots": 853.9059194633766,
+      "sumBiasKnots": 310.9183585313177,
+      "directionSamples": 165,
+      "sumAbsDirectionErrorDeg": 2962.934165641478,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11116,20 +11417,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 896,
-      "expectedStationSamples": 896,
-      "sumCoverage": 224,
-      "sumAbsErrorKnots": 427.49703023758104,
-      "sumSquaredErrorKnots": 954.3834856340006,
-      "sumBiasKnots": 364.52888768898515,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2390.132027753585,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1132,
+      "expectedStationSamples": 1132,
+      "sumCoverage": 283,
+      "sumAbsErrorKnots": 463.786555075594,
+      "sumSquaredErrorKnots": 988.3799175108111,
+      "sumBiasKnots": 388.78882289416873,
+      "directionSamples": 282,
+      "sumAbsDirectionErrorDeg": 5498.380525828504,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11138,20 +11440,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 96,
+      "samples": 170,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 384,
-      "expectedStationSamples": 384,
-      "sumCoverage": 96,
-      "sumAbsErrorKnots": 151.11965442764588,
-      "sumSquaredErrorKnots": 316.5931421812393,
-      "sumBiasKnots": 150.4922246220303,
-      "directionSamples": 96,
-      "sumAbsDirectionErrorDeg": 957.1896043876052,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 680,
+      "expectedStationSamples": 680,
+      "sumCoverage": 170,
+      "sumAbsErrorKnots": 204.57354211663062,
+      "sumSquaredErrorKnots": 385.64172929621407,
+      "sumBiasKnots": 196.38293736501078,
+      "directionSamples": 170,
+      "sumAbsDirectionErrorDeg": 3309.599176095716,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11177,21 +11480,22 @@
       "stationTier": "extended",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 227,
+      "samples": 290,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 1362,
-      "expectedStationSamples": 1362,
-      "sumCoverage": 227,
-      "sumAbsErrorKnots": 594.4699064074879,
-      "sumSquaredErrorKnots": 1938.162592554583,
-      "sumBiasKnots": 546.7452843772497,
-      "directionSamples": 227,
-      "sumAbsDirectionErrorDeg": 2537.90629560662,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1740,
+      "expectedStationSamples": 1740,
+      "sumCoverage": 290,
+      "sumAbsErrorKnots": 644.4475161987048,
+      "sumSquaredErrorKnots": 1992.5921491576573,
+      "sumBiasKnots": 590.7139668826494,
+      "directionSamples": 290,
+      "sumAbsDirectionErrorDeg": 4940.697128256884,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11217,21 +11521,22 @@
       "stationTier": "extended",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 134,
+      "samples": 187,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 804,
-      "expectedStationSamples": 804,
-      "sumCoverage": 134,
-      "sumAbsErrorKnots": 292.74038876889864,
-      "sumSquaredErrorKnots": 811.0411726923619,
-      "sumBiasKnots": 292.13628509719234,
-      "directionSamples": 134,
-      "sumAbsDirectionErrorDeg": 1835.784059033324,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1122,
+      "expectedStationSamples": 1122,
+      "sumCoverage": 187,
+      "sumAbsErrorKnots": 345.34780417566634,
+      "sumSquaredErrorKnots": 892.1586671683978,
+      "sumBiasKnots": 342.0529877609794,
+      "directionSamples": 187,
+      "sumAbsDirectionErrorDeg": 3594.105709292503,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11257,21 +11562,22 @@
       "stationTier": "extended",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 119,
+      "samples": 261,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 714,
-      "expectedStationSamples": 714,
-      "sumCoverage": 119,
-      "sumAbsErrorKnots": 266.2005759539238,
-      "sumSquaredErrorKnots": 740.7971002440761,
-      "sumBiasKnots": 249.87775377969768,
-      "directionSamples": 119,
-      "sumAbsDirectionErrorDeg": 1573.6130565967562,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 1566,
+      "expectedStationSamples": 1566,
+      "sumCoverage": 261,
+      "sumAbsErrorKnots": 448.1466522678189,
+      "sumSquaredErrorKnots": 1047.5217254749223,
+      "sumBiasKnots": 402.2012239020881,
+      "directionSamples": 261,
+      "sumAbsDirectionErrorDeg": 8003.260376298152,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11348,21 +11654,22 @@
       "stationTier": "extended",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 359,
+      "samples": 580,
       "verifiedDates": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
-      "stationSamples": 2154,
-      "expectedStationSamples": 2154,
-      "sumCoverage": 359,
-      "sumAbsErrorKnots": 889.1266738660913,
-      "sumSquaredErrorKnots": 3434.646075548082,
-      "sumBiasKnots": 329.39938804895644,
-      "directionSamples": 359,
-      "sumAbsDirectionErrorDeg": 11174.993637734533,
-      "lastVerifiedAt": "2026-12-03T10:00:25.728Z"
+      "stationSamples": 3480,
+      "expectedStationSamples": 3480,
+      "sumCoverage": 580,
+      "sumAbsErrorKnots": 1209.005327573792,
+      "sumSquaredErrorKnots": 4506.135498709129,
+      "sumBiasKnots": 612.8290136789062,
+      "directionSamples": 580,
+      "sumAbsDirectionErrorDeg": 28460.966935640103,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11371,20 +11678,21 @@
       "stationTier": "near",
       "leadBand": "0-30h",
       "leadDay": 1,
-      "samples": 224,
+      "samples": 283,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 896,
-      "expectedStationSamples": 896,
-      "sumCoverage": 224,
-      "sumAbsErrorKnots": 429.0970302375812,
-      "sumSquaredErrorKnots": 960.8795196512795,
-      "sumBiasKnots": 365.92888768898524,
-      "directionSamples": 224,
-      "sumAbsDirectionErrorDeg": 2331.7683987608116,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1132,
+      "expectedStationSamples": 1132,
+      "sumCoverage": 283,
+      "sumAbsErrorKnots": 464.7865550755941,
+      "sumSquaredErrorKnots": 993.7029817656709,
+      "sumBiasKnots": 389.5888228941688,
+      "directionSamples": 282,
+      "sumAbsDirectionErrorDeg": 5443.537210212645,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11393,20 +11701,21 @@
       "stationTier": "near",
       "leadBand": "30-48h",
       "leadDay": 2,
-      "samples": 106,
+      "samples": 192,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 424,
-      "expectedStationSamples": 424,
-      "sumCoverage": 106,
-      "sumAbsErrorKnots": 150.96220302375818,
-      "sumSquaredErrorKnots": 297.95783915234983,
-      "sumBiasKnots": 147.17958963282942,
-      "directionSamples": 106,
-      "sumAbsDirectionErrorDeg": 1002.4258889744763,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 768,
+      "expectedStationSamples": 768,
+      "sumCoverage": 192,
+      "sumAbsErrorKnots": 214.72624190064795,
+      "sumSquaredErrorKnots": 377.70337189029254,
+      "sumBiasKnots": 203.14092872570194,
+      "directionSamples": 192,
+      "sumAbsDirectionErrorDeg": 4256.7782419171635,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11415,20 +11724,21 @@
       "stationTier": "near",
       "leadBand": "48-72h",
       "leadDay": 3,
-      "samples": 116,
+      "samples": 200,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 464,
-      "expectedStationSamples": 464,
-      "sumCoverage": 116,
-      "sumAbsErrorKnots": 163.01663066954632,
-      "sumSquaredErrorKnots": 322.10114980477573,
-      "sumBiasKnots": 104.84913606911454,
-      "directionSamples": 116,
-      "sumAbsDirectionErrorDeg": 1333.3251657239703,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 800,
+      "expectedStationSamples": 800,
+      "sumCoverage": 200,
+      "sumAbsErrorKnots": 241.43623110151177,
+      "sumSquaredErrorKnots": 419.8013818316779,
+      "sumBiasKnots": 164.8186285097194,
+      "directionSamples": 200,
+      "sumAbsDirectionErrorDeg": 5994.450679896905,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     },
     {
       "month": "2026-12",
@@ -11437,20 +11747,21 @@
       "stationTier": "near",
       "leadBand": "72h+",
       "leadDay": null,
-      "samples": 292,
+      "samples": 433,
       "verifiedDates": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ],
-      "stationSamples": 1168,
-      "expectedStationSamples": 1168,
-      "sumCoverage": 292,
-      "sumAbsErrorKnots": 567.530345572354,
-      "sumSquaredErrorKnots": 1805.811889318185,
-      "sumBiasKnots": -343.22397408207314,
-      "directionSamples": 292,
-      "sumAbsDirectionErrorDeg": 6419.969612917555,
-      "lastVerifiedAt": "2026-12-03T02:29:52.754Z"
+      "stationSamples": 1732,
+      "expectedStationSamples": 1732,
+      "sumCoverage": 433,
+      "sumAbsErrorKnots": 896.7926565874728,
+      "sumSquaredErrorKnots": 3035.8617743820237,
+      "sumBiasKnots": -30.086069114470497,
+      "directionSamples": 433,
+      "sumAbsDirectionErrorDeg": 13795.918162970202,
+      "lastVerifiedAt": "2026-12-04T15:52:11.757Z"
     }
   ]
 }
