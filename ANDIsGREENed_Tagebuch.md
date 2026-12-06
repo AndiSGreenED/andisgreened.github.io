@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.24** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.25** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.25
+- Der Wellensammler fragt zusätzlich die offiziell gelisteten dänischen Kystatlas-Stationen Agger (1053) und Hirtshals W (1043) ab. Ob sie aktuell liefern, ist noch nicht bestätigt; sie sind keine Hanstholm-Spotmessungen. Die Abfrage umfasst überlappend 30 Tage und dokumentiert leere, ungültige und fehlgeschlagene Antworten.
+- Plausible Daten werden nach Station und ursprünglicher Messzeit monatsweise archiviert. Die Zeitzone des CSV-Zeitstempels ist noch ungeklärt und wird nicht erfunden; aktuelle Werte sind laut [Quelle](https://mst.dk/erhverv/kyster-og-klimatilpasning/hav-og-anlaeg/maalinger-og-data/boelgemaalinger/webtjeneste-for-boelgedata) zunächst nicht qualitätsgeprüft. Ein automatischer Vorhersagevergleich bleibt bis zur Klärung von Zeit, Stationsstatus und Eignung deaktiviert.
 
 ## 6.0.24
 - Ein separater Wellen-Sammler prüft stündlich fünf REOLA-Bojen in Andalusien und protokolliert je Station leere, fehlerhafte, veraltete und verfügbare Antworten. GitHub-Zeitpläne und der Wächter sind Best Effort; die Zeitstempel zeigen tatsächliche Abfragen und mögliche Lücken.

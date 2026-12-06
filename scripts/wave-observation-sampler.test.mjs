@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { danishProbe, mergeObservations, normalizeReola, reolaStatus } from "./wave-observation-sampler.mjs";
+import {
+  danishProbe, danishUrl, mergeDanishObservations, mergeObservations,
+  normalizeDanishCsv, normalizeReola, reolaStatus
+} from "./wave-observation-sampler.mjs";
 import { isDue } from "./forecast-watchdog.mjs";
 
 const now = Date.parse("2026-12-06T12:00:00Z");
@@ -43,6 +46,38 @@ test("historical Danish probe distinguishes CSV from errors without treating it 
   assert.equal(danishProbe("Datotid, H_M0\n2018-10-01 00:00:00,1.82\n").status, "reachable");
   assert.throws(() => danishProbe("<html>error</html>"), /CSV/);
   assert.throws(() => danishProbe("Datotid, H_M0\n"), /CSV/);
+});
+
+test("Danish CSV stores plausible recent measurements without inventing a timezone", () => {
+  const header = "Datotid, H_M0, T_s, Dir, East, North, slut_dato";
+  const data = [
+    "2026-12-06 11:30:00,1.82,6.7,286.9,441896,6259258,",
+    "2026-12-06 12:00:00,,6.7,286.9,441896,6259258,",
+    "2018-10-01 00:00:00,1.82,6.7,286.9,441896,6259258,",
+    "2026-02-30 00:00:00,1.82,6.7,286.9,441896,6259258,",
+    "broken,row"
+  ];
+  const result = normalizeDanishCsv([header, ...data].join("\n"), { id: 1053 }, now);
+  assert.equal(result.invalid, 4);
+  assert.equal(result.observations.length, 1);
+  assert.equal(result.observations[0].sourceTime, "2026-12-06 11:30:00");
+  assert.equal(result.observations[0].heightM, 1.82);
+  assert.equal(result.observations[0].stationEndTime, null);
+  assert.equal("timestamp" in result.observations[0], false);
+  assert.equal(normalizeDanishCsv(header, { id: 1053 }, now).total, 0);
+  assert.throws(() => normalizeDanishCsv("<html>Error</html>", { id: 1053 }, now), /header/);
+  const hS = normalizeDanishCsv("Datotid,H_s,slut_dato\n2026-12-06 11:30:00,1.1,2026-12-06", { id: 1053 }, now);
+  assert.equal(hS.observations[0].stationEndTime, "2026-12-06");
+});
+
+test("Danish observations deduplicate by station and unmodified source time", () => {
+  const row = { stationId: 1053, sourceTime: "2026-12-06 11:30:00", heightM: 1 };
+  assert.deepEqual(mergeDanishObservations([row], [{ ...row, heightM: 2 }, { ...row, stationId: 1043 }]), [
+    { ...row, stationId: 1043 }, { ...row, heightM: 2 }
+  ]);
+  const url = new URL(danishUrl(1053, now));
+  assert.equal(url.searchParams.get("startdate"), "20261106");
+  assert.equal(url.searchParams.get("enddate"), "20261207");
 });
 
 test("wave watchdog uses last check even if sources were empty", () => {
