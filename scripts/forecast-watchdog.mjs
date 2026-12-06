@@ -7,6 +7,7 @@ const HOUR = 60 * 60 * 1000;
 const SOURCES = {
   pudumaps: { interval: HOUR, maxObservationAge: 4 * HOUR },
   aemet: { interval: 6 * HOUR, maxObservationAge: 8 * HOUR },
+  waves: { interval: HOUR },
   benchmark: { interval: 24 * HOUR }
 };
 
@@ -16,7 +17,7 @@ export function isDue(source, data, now = Date.now()) {
   const updatedAt = Date.parse(data?.updatedAt);
   if (!Number.isFinite(updatedAt) || updatedAt > now || now - updatedAt >= config.interval)
     return true;
-  if (source === "benchmark") return false;
+  if (!config.maxObservationAge) return false;
   const observations = Array.isArray(data?.observations)
     ? data.observations.filter(row => Number.isFinite(row?.windKnots) && row.windKnots >= 0)
     : [];

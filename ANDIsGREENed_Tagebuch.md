@@ -2,7 +2,12 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.23** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.24** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.24
+- Ein separater Wellen-Sammler prüft stündlich fünf REOLA-Bojen in Andalusien und protokolliert je Station leere, fehlerhafte, veraltete und verfügbare Antworten. GitHub-Zeitpläne und der Wächter sind Best Effort; die Zeitstempel zeigen tatsächliche Abfragen und mögliche Lücken.
+- Plausible, nicht als ungültig markierte REOLA-Wellenmessungen werden nach Station und Messzeit dedupliziert dauerhaft monatsweise unter `docs/data/waves/` archiviert. Quelle: Junta de Andalucía, REOLA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Datensatz und Felder](https://ws229.juntadeandalucia.es/agenciaagrariaypesquera/pleamar/marabierto/dataset/boyas-del-proyecto-reola). Prüfprotokolle in `status.json` bleiben 90 Tage erhalten.
+- Der dänische Kystatlas wird mit einem historischen Beispiel auf Erreichbarkeit geprüft; es ist keine aktuelle Hanstholm-Messung. REOLA-Hafenmessungen sind nicht automatisch repräsentativ für Surfspots. Ohne bestätigte Stationen, Datenqualität und ausreichende Vergleichsreihe gibt es noch keine automatische Wellen-Modellbewertung.
 
 ## 6.0.23
 - Wochenbalken behalten beim Vor- und Zurückblättern ihre tagesbezogenen Daten und verwenden für jeden Tag dessen eigene Startzeit. Nach dem ersten Besuch eines Tages wird seine Vorhersage für zehn Minuten wiederverwendet; „Suchen“ und „Neu laden“ aktualisieren die Ansicht.

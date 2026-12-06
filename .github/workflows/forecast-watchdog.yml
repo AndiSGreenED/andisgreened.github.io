@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p .benchmark
           failed=0
-          for source in pudumaps aemet benchmark; do
+          for source in pudumaps aemet benchmark waves; do
             case "$source" in
               pudumaps)
                 workflow=pudumaps-observation-sampler.yml
@@ -55,6 +55,11 @@ jobs:
               benchmark)
                 workflow=forecast-benchmark.yml
                 file=docs/data/forecast-benchmark.json
+                artifact=
+                ;;
+              waves)
+                workflow=wave-observation-sampler.yml
+                file=docs/data/waves/status.json
                 artifact=
                 ;;
             esac
