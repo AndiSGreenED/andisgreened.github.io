@@ -2,7 +2,10 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.27** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.28** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.28
+- Die Sammlerstatus-Seite versieht die Statusdaten-Abfrage mit einer eindeutigen URL, damit ein vorgeschalteter CDN-Cache keine veralteten JSON-Daten ausliefert.
 
 ## 6.0.27
 - Pudumaps liefert nun auch gültige, aber veraltete Wind-Snapshots ins deduplizierte 90-Tage-Archiv. Leere/veraltete/futuristische Messzeiten werden als eigener letzter Abrufzustand dokumentiert; eine erfolgreiche HTTP-Antwort mit altem Snapshot löst keine drei erfolglosen 19-Minuten-Wiederholungen mehr aus. Netzwerk-/HTTP-Fehler behalten ihre begrenzten Wiederholungen.
