@@ -4,7 +4,8 @@ import {
   mapPudumapsHistoryToSpots,
   mergePudumapsHistory,
   normalizePudumapsObservations,
-  normalizePudumapsStations
+  normalizePudumapsStations,
+  summarizePudumapsAttempt
 } from "./pudumaps-observations.mjs";
 
 test("normalizes DMC station and latest wind observations from Pudumaps", () => {
@@ -116,4 +117,25 @@ test("prunes archived DMC observations older than 90 days", () => {
   assert.deepEqual(history.observations, []);
   assert.throws(() => mergePudumapsHistory({ schemaVersion: 2 }, [], [], now),
     /Invalid Pudumaps observation archive/);
+});
+
+test("records stale and empty Pudumaps responses once without misreporting fresh data", () => {
+  const now = Date.parse("2026-12-08T12:00:00Z");
+  const observations = [{ timestamp: "2026-12-08T07:00:00Z", windKnots: 5 }];
+  assert.deepEqual(summarizePudumapsAttempt(observations, now, {
+    data: [{}, {}], updated_at: "2026-12-08T07:01:00Z"
+  }), {
+    status: "stale", checkedAt: "2026-12-08T12:00:00.000Z",
+    responseRecords: 2, usableObservations: 1,
+    latestObservationAt: "2026-12-08T07:00:00.000Z", ageMinutes: 300,
+    sourceUpdatedAt: "2026-12-08T07:01:00Z"
+  });
+  assert.equal(summarizePudumapsAttempt([], now, { data: [] }).status, "empty");
+  assert.equal(summarizePudumapsAttempt([
+    { timestamp: "2026-12-08T13:00:00Z", windKnots: 5 }
+  ], now).status, "future");
+  const history = mergePudumapsHistory(null, [], [
+    { stationCode: "123", timestamp: "2026-12-08T14:00:00Z", windKnots: 5 }
+  ], now);
+  assert.deepEqual(history.observations, []);
 });

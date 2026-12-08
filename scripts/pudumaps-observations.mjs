@@ -1,5 +1,8 @@
+import { observationArchiveFreshness } from "./observation-health.mjs";
+
 const OHIGGINS_REGION = "ohiggins";
 const MAX_ARCHIVE_AGE_MS = 90 * 24 * 60 * 60 * 1000;
+const MAX_OBSERVATION_AGE_MS = 4 * 60 * 60 * 1000;
 
 const OHIGGINS_SPOTS = [
   { name: "Punta Topocalma", lat: -34.1285, lon: -71.9917 },
@@ -102,7 +105,7 @@ export function mergePudumapsHistory(previous, stations, observations, nowMs = D
     const timestamp = parseUtcTime(observation?.timestamp);
     const code = stationCode(observation?.stationCode);
     const windKnots = finiteNumber(observation?.windKnots);
-    if (!code || timestamp === null || timestamp < cutoff ||
+    if (!code || timestamp === null || timestamp < cutoff || timestamp > nowMs + 60 * 60 * 1000 ||
         windKnots === null || windKnots < 0) continue;
     const rawDirection = finiteNumber(observation?.windDirectionDeg);
     const windDirectionDeg = rawDirection !== null && rawDirection >= 0 && rawDirection <= 360
@@ -123,6 +126,23 @@ export function mergePudumapsHistory(previous, stations, observations, nowMs = D
     stations: [...mergedStations.values()].sort((a, b) => a.code.localeCompare(b.code)),
     observations: [...mergedObservations.values()].sort((a, b) =>
       a.timestamp.localeCompare(b.timestamp) || a.stationCode.localeCompare(b.stationCode))
+  };
+}
+
+export function summarizePudumapsAttempt(observations, nowMs = Date.now(), response = null) {
+  const freshness = observationArchiveFreshness({ observations }, nowMs, MAX_OBSERVATION_AGE_MS);
+  const status = freshness.latestObservationAt === null
+    ? "empty"
+    : freshness.ageMinutes < 0 ? "future"
+      : freshness.fresh ? "fresh" : "stale";
+  return {
+    status,
+    checkedAt: new Date(nowMs).toISOString(),
+    responseRecords: Array.isArray(response?.data) ? response.data.length : null,
+    usableObservations: observations.length,
+    latestObservationAt: freshness.latestObservationAt,
+    ageMinutes: freshness.ageMinutes,
+    ...(typeof response?.updated_at === "string" ? { sourceUpdatedAt: response.updated_at } : {})
   };
 }
 

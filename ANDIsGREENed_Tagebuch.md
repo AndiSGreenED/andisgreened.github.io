@@ -2,7 +2,12 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.26** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.27** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.27
+- Pudumaps liefert nun auch gültige, aber veraltete Wind-Snapshots ins deduplizierte 90-Tage-Archiv. Leere/veraltete/futuristische Messzeiten werden als eigener letzter Abrufzustand dokumentiert; eine erfolgreiche HTTP-Antwort mit altem Snapshot löst keine drei erfolglosen 19-Minuten-Wiederholungen mehr aus. Netzwerk-/HTTP-Fehler behalten ihre begrenzten Wiederholungen.
+- Die öffentliche Sammlerstatus-Seite zeigt Pudumaps-Antwortzeit, Antwortanzahl, Messalter und den vom Dienst gemeldeten Aktualisierungszeitpunkt, sofern geliefert.
+- Der Wächter aktualisiert den Status zusätzlich nach Abschluss von AEMET-, Pudumaps-, Wellen- und Benchmark-Läufen. Diese Ereignisse aktualisieren nur die Statusseite; die Fälligkeitsdispatches bleiben dem Zeitplan, Push und APK-Statistiklauf vorbehalten.
 
 ## 6.0.26
 - AEMET- und Pudumaps-Windarchive sowie ausstehende Benchmark-Vorhersagen werden im Repository-Zweig `sampler-state` gesichert; bestehende Actions-Artefakte dienen zur einmaligen Übernahme und bleiben zusätzliche Kopien. Die Wind-Arbeitsarchive enthalten weiterhin 90 Tage, ältere Zustände bleiben in der Git-Historie. Bei fehlgeschlagener Wiederherstellung wird nicht still ein leeres Archiv angelegt.

@@ -63,7 +63,12 @@
       for (const [key, title, threshold] of [["pudumaps", "Chile – Pudumaps/DMC Wind", 4], ["aemet", "Spanien – AEMET Wind", 8]]) {
         const source = data.sources[key], section = box(title);
         runLine(section, source);
-        line(section, `Letzte tatsächliche Sammlung: ${time(source.lastCollectedAt)} (${age(source.lastCollectedAt)}).`);
+        line(section, `Letzter Abruf: ${time(source.lastCollectedAt)} (${age(source.lastCollectedAt)}).`);
+        if (key === "pudumaps" && source.lastAttempt) {
+          const attempt = source.lastAttempt;
+          line(section, `Letzte Quellantwort: ${time(attempt.checkedAt)} – ${attempt.status}; ${attempt.responseRecords ?? 0} Datensätze, ${attempt.usableObservations} verwendbar${attempt.ageMinutes === null ? "" : `, neueste Messung ${attempt.ageMinutes} Min. alt`}${attempt.sourceUpdatedAt ? `, Quellenaktualisierung ${attempt.sourceUpdatedAt}` : ""}.`,
+            attempt.status !== "fresh");
+        }
         const freshness = Date.now() - Date.parse(source.latestObservationAt);
         line(section, `Neueste Messung: ${time(source.latestObservationAt)} (${age(source.latestObservationAt)}); ${source.archivedObservations} Messwerte im Arbeitsarchiv.`,
           !Number.isFinite(freshness) || freshness < 0 || freshness > threshold * 3600000);

@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { isDue, requireFreshObservations } from "./forecast-watchdog.mjs";
-import { runSamplerWithRetries } from "./sampler-retry.mjs";
 
 const now = Date.parse("2026-12-03T12:00:00Z");
 const observation = (time, windKnots = 10) => ({ timestamp: time, windKnots });
@@ -39,17 +38,4 @@ test("sampler attempts reject old, missing and future wind measurements", () => 
   assert.throws(() => requireFreshObservations("aemet", [], now), /no fresh usable wind/);
   assert.throws(() => requireFreshObservations("aemet",
     [observation("2026-12-03T13:00:00Z")], now), /no fresh usable wind/);
-});
-
-test("a stale snapshot triggers a retry and a fresh snapshot ends it", async () => {
-  let attempts = 0;
-  const waits = [];
-  await runSamplerWithRetries(async () => {
-    attempts++;
-    requireFreshObservations("pudumaps", [
-      observation(attempts === 1 ? "2026-12-03T07:00:00Z" : "2026-12-03T11:00:00Z")
-    ], now);
-  }, { wait: async delay => waits.push(delay), warn() {} });
-  assert.equal(attempts, 2);
-  assert.deepEqual(waits, [19 * 60 * 1000]);
 });

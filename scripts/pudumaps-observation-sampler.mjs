@@ -6,10 +6,10 @@ import {
   mergePudumapsHistory,
   normalizePudumapsObservations,
   normalizePudumapsStations,
-  pudumapsOhigginsSpots
+  pudumapsOhigginsSpots,
+  summarizePudumapsAttempt
 } from "./pudumaps-observations.mjs";
 import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
-import { requireFreshObservations } from "./forecast-watchdog.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -85,14 +85,20 @@ async function run() {
   if (!stations.length) throw new Error("Pudumaps returned no O'Higgins stations");
   const observationResponse = await fetchPudumapsJson(observationsUrl, apiKey);
   const observations = normalizePudumapsObservations(observationResponse, stations);
-  if (!observations.length) throw new Error("Pudumaps returned no usable O'Higgins wind observations");
-  requireFreshObservations("pudumaps", observations);
-  const history = mergePudumapsHistory(await readPreviousHistory(), stations, observations);
+  const now = Date.now();
+  const history = mergePudumapsHistory(await readPreviousHistory(), stations, observations, now);
+  history.lastAttempt = summarizePudumapsAttempt(observations, now, observationResponse);
 
   await mkdir(dirname(STATE_FILE), { recursive: true });
   await writeFile(STATE_FILE, `${JSON.stringify(history, null, 2)}\n`);
   logStationCoverage(stations);
-  console.log(`[Pudumaps] Archived ${observations.length} new wind snapshots; ${history.observations.length} retained over 90 days.`);
+  const attempt = history.lastAttempt;
+  const freshness = attempt.ageMinutes === null
+    ? "no usable measurement"
+    : `${attempt.ageMinutes} minutes old`;
+  if (attempt.status !== "fresh")
+    console.warn(`[Pudumaps] API responded, but measurement is ${freshness} (${attempt.status}); saved diagnostic and any unique snapshots without retrying.`);
+  console.log(`[Pudumaps] ${observations.length} usable wind snapshots (${freshness}); ${history.observations.length} retained over 90 days.`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

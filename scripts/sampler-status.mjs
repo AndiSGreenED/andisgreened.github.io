@@ -24,6 +24,7 @@ export function windSummary(archive) {
   const times = observations.map(row => row.timestamp).filter(time => Number.isFinite(Date.parse(time))).sort();
   return {
     lastCollectedAt: archive?.updatedAt || null,
+    lastAttempt: archive?.lastAttempt || null,
     latestObservationAt: times.at(-1) || null,
     archivedObservations: observations.length
   };
