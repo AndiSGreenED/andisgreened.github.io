@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.28** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.29** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.29
+- Der Forecast-Benchmark archiviert passende Vorhersage-/Messwertpaare für O’Higgins einschließlich UTC-Zielstunde, Ausgabezeit, Messalter, Windwerten und Stationsabdeckung. Veraltete DMC-Snapshots können so rückblickend mit der zu genau dieser Stunde ausgegebenen Prognose verglichen werden, ohne sie als aktuelle Messung zu behandeln.
+- Verifizierte Paare bleiben 90 Tage erhalten und werden nach Modell, Vorhersagehorizont, Region und Stationsnähe nachvollziehbar.
 
 ## 6.0.28
 - Die Sammlerstatus-Seite versieht die Statusdaten-Abfrage mit einer eindeutigen URL, damit ein vorgeschalteter CDN-Cache keine veralteten JSON-Daten ausliefert.

@@ -90,6 +90,10 @@ test("archives unique snapshots and maps hourly wind to nearby Chile spots", () 
   assert.equal(nearby.distanceKm, 0);
   assert.equal(nearby.stationCode, "123");
   assert.equal(nearby.hourly.get("2026-11-22T10:00:00.000Z").meanWindKnots, 11);
+  assert.equal(nearby.hourly.get("2026-11-22T10:00:00.000Z").observationStartAt,
+    "2026-11-22T10:05:00.000Z");
+  assert.equal(nearby.hourly.get("2026-11-22T10:00:00.000Z").observationEndAt,
+    "2026-11-22T10:45:00.000Z");
   assert.ok(nearby.hourly.get("2026-11-22T10:00:00.000Z").meanDirectionDeg < 1 ||
     nearby.hourly.get("2026-11-22T10:00:00.000Z").meanDirectionDeg > 359);
 

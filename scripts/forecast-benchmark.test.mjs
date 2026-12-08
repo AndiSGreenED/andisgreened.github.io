@@ -9,11 +9,13 @@ import {
   buildPendingForecasts,
   cohortFingerprint,
   leadBandForHours,
+  makeVerifiedPair,
   matchesPendingCohort,
   normalizeBrightSkyResponse,
   normalizeDmiObservations,
   parseSpots,
   pendingStatus,
+  retainVerifiedPairs,
   regionForSpot,
   retryForecastRequest,
   selectBenchmarkSpots,
@@ -95,6 +97,66 @@ test("migrates pending rows from the prior schema and leaves 72h+ lead day unset
   const metric = [...metrics.values()][0];
   assert.equal(metric.leadBand, "72h+");
   assert.equal(metric.leadDay, null);
+});
+
+test("archives stale DMC observations against the forecast for the same UTC hour", () => {
+  const pending = {
+    issuedAt: "2026-12-07T03:00:00.000Z",
+    targetTime: "2026-12-08T07:00:00.000Z",
+    model: "icon_seamless",
+    region: "favorites_ohiggins",
+    stationTier: "extended",
+    leadHours: 28,
+    meanWindKnots: 12,
+    meanDirectionDeg: 270
+  };
+  const actual = {
+    meanWindKnots: 10,
+    meanDirectionDeg: 250,
+    sampleCount: 3,
+    expectedCount: 3,
+    coverage: 1,
+    observationStartAt: "2026-12-08T07:05:00.000Z",
+    observationEndAt: "2026-12-08T07:45:00.000Z"
+  };
+  const pair = makeVerifiedPair(pending, actual, "2026-12-08T19:14:00.000Z");
+  assert.equal(pair.observationHour, pending.targetTime);
+  assert.equal(pair.observationAgeMinutes, 689);
+  assert.equal(pair.observationStartAt, actual.observationStartAt);
+  assert.equal(pair.observationEndAt, actual.observationEndAt);
+  assert.equal(pair.forecastWindKnots, 12);
+  assert.equal(pair.observedWindKnots, 10);
+  assert.equal(makeVerifiedPair({ ...pending, region: "baltic" }, actual,
+    "2026-12-08T19:14:00.000Z"), null);
+  assert.throws(() => makeVerifiedPair({
+    ...pending, issuedAt: "2026-12-08T08:00:00.000Z"
+  }, actual, "2026-12-08T19:14:00.000Z"), /Invalid timestamps/);
+});
+
+test("keeps unique verified DMC pairs for 90 days", () => {
+  const now = Date.parse("2026-12-08T19:00:00.000Z");
+  const retained = {
+    issuedAt: "2026-12-08T03:00:00.000Z",
+    targetTime: "2026-12-08T07:00:00.000Z",
+    observationHour: "2026-12-08T07:00:00.000Z",
+    model: "icon_seamless",
+    region: "favorites_ohiggins",
+    stationTier: "extended"
+  };
+  const nearCutoff = {
+    ...retained,
+    issuedAt: "2026-09-09T00:00:00.000Z",
+    targetTime: "2026-09-10T00:00:00.000Z",
+    observationHour: "2026-09-10T00:00:00.000Z"
+  };
+  const expired = {
+    ...retained,
+    issuedAt: "2026-09-09T00:00:00.000Z",
+    targetTime: "2026-09-09T18:00:00.000Z",
+    observationHour: "2026-09-09T18:00:00.000Z"
+  };
+  assert.deepEqual(retainVerifiedPairs([retained, nearCutoff, expired, retained], now),
+    [nearCutoff, retained]);
 });
 
 test("retries transient forecast failures with bounded exponential backoff", async () => {
@@ -341,6 +403,8 @@ test("aggregates Bright Sky km/h readings into UTC hourly knots", () => {
   ]);
   const value = hourly.get("2026-11-18T10:00:00.000Z");
   assert.equal(value.meanWindKnots, 10);
+  assert.equal(value.observationStartAt, "2026-11-18T10:05:00.000Z");
+  assert.equal(value.observationEndAt, "2026-11-18T10:45:00.000Z");
   assert.ok(value.meanDirectionDeg < 1 || value.meanDirectionDeg > 359);
   assert.equal(hourly.size, 1);
 });

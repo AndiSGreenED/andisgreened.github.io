@@ -179,9 +179,12 @@ function hourlyReadings(rows) {
     const directions = values
       .filter(value => value.windKnots >= 2 && Number.isFinite(value.windDirectionDeg))
       .map(value => value.windDirectionDeg);
+    const timestamps = values.map(value => parseUtcTime(value.timestamp));
     return [hour, {
       meanWindKnots: speeds.reduce((sum, speed) => sum + speed, 0) / speeds.length,
-      meanDirectionDeg: meanDirection(directions)
+      meanDirectionDeg: meanDirection(directions),
+      observationStartAt: new Date(Math.min(...timestamps)).toISOString(),
+      observationEndAt: new Date(Math.max(...timestamps)).toISOString()
     }];
   }));
 }

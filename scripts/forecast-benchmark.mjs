@@ -55,6 +55,7 @@ const MAX_STATION_DISTANCE_KM = 25;
 const STATION_TIERS = { near: 10, extended: MAX_STATION_DISTANCE_KM };
 const MAX_SPOTS = 60;
 const MAX_PENDING_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_VERIFIED_PAIR_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 const MAX_LEAD_HOURS = 7 * 24;
 const MIN_REGION_SPOTS = 3;
 const MIN_OBSERVATION_COVERAGE = 0.8;
@@ -251,13 +252,20 @@ export function aggregateObservationRows(rows) {
     const key = hour.toISOString();
     if (!byHour.has(key)) byHour.set(key, []);
     byHour.get(key).push({
+      timestamp: new Date(timestamp).toISOString(),
       speed: speedKmh / 1.852,
       direction: finiteNumber(row?.wind_direction)
     });
   }
   return new Map([...byHour.entries()].flatMap(([hour, values]) => {
     const average = meanWind(values);
-    return average ? [[hour, average]] : [];
+    if (!average) return [];
+    const timestamps = values.map(value => Date.parse(value.timestamp));
+    return [[hour, {
+      ...average,
+      observationStartAt: new Date(Math.min(...timestamps)).toISOString(),
+      observationEndAt: new Date(Math.max(...timestamps)).toISOString()
+    }]];
   }));
 }
 
@@ -294,11 +302,20 @@ export function aggregateCohort(cohort, valuesBySpot, timeKey, minSpots = MIN_RE
   const coverage = cohort.length ? values.length / cohort.length : 0;
   if (values.length < minSpots || coverage < MIN_OBSERVATION_COVERAGE) return null;
   const average = meanWind(values);
+  const observationTimes = values.flatMap(value =>
+    [value.observationStartAt, value.observationEndAt]
+      .filter(time => typeof time === "string")
+      .map(Date.parse)
+      .filter(Number.isFinite));
   return average ? {
     ...average,
     sampleCount: values.length,
     expectedCount: cohort.length,
-    coverage
+    coverage,
+    ...(observationTimes.length ? {
+      observationStartAt: new Date(Math.min(...observationTimes)).toISOString(),
+      observationEndAt: new Date(Math.max(...observationTimes)).toISOString()
+    } : {})
   } : null;
 }
 
@@ -572,6 +589,59 @@ export function addMetric(metrics, pending, actual, verifiedAt) {
   }
 }
 
+export function makeVerifiedPair(pending, actual, verifiedAt) {
+  if (pending.region !== "favorites_ohiggins") return null;
+  const issuedAtMs = Date.parse(pending.issuedAt);
+  const targetMs = Date.parse(pending.targetTime);
+  const verifiedAtMs = Date.parse(verifiedAt);
+  const observationStartMs = Date.parse(actual.observationStartAt);
+  const observationEndMs = Date.parse(actual.observationEndAt);
+  if (!Number.isFinite(issuedAtMs) || !Number.isFinite(targetMs) ||
+      !Number.isFinite(verifiedAtMs) || !Number.isFinite(observationStartMs) ||
+      !Number.isFinite(observationEndMs) || issuedAtMs >= targetMs ||
+      observationStartMs < targetMs || observationEndMs >= targetMs + 3600000 ||
+      observationStartMs > observationEndMs || observationEndMs > verifiedAtMs)
+    throw new Error("Invalid timestamps for verified forecast pair");
+
+  const leadHours = pending.leadHours ?? Math.ceil((targetMs - issuedAtMs) / 3600000);
+  return {
+    issuedAt: new Date(issuedAtMs).toISOString(),
+    targetTime: new Date(targetMs).toISOString(),
+    observationHour: new Date(targetMs).toISOString(),
+    observationStartAt: new Date(observationStartMs).toISOString(),
+    observationEndAt: new Date(observationEndMs).toISOString(),
+    observationAgeMinutes: Math.floor((verifiedAtMs - observationEndMs) / 60000),
+    model: pending.model,
+    region: pending.region,
+    observationSource: "Pudumaps/DMC",
+    stationTier: pending.stationTier,
+    leadHours,
+    forecastWindKnots: pending.meanWindKnots,
+    forecastDirectionDeg: pending.meanDirectionDeg,
+    observedWindKnots: actual.meanWindKnots,
+    observedDirectionDeg: actual.meanDirectionDeg,
+    sampleCount: actual.sampleCount,
+    expectedCount: actual.expectedCount,
+    coverage: actual.coverage,
+    verifiedAt: new Date(verifiedAtMs).toISOString()
+  };
+}
+
+export function retainVerifiedPairs(pairs, nowMs) {
+  const cutoff = nowMs - MAX_VERIFIED_PAIR_AGE_MS;
+  const unique = new Map();
+  for (const pair of pairs) {
+    const targetMs = Date.parse(pair.observationHour);
+    if (!Number.isFinite(targetMs) || targetMs < cutoff || targetMs > nowMs) continue;
+    unique.set(pendingKey(pair), pair);
+  }
+  return [...unique.values()].sort((a, b) =>
+    a.observationHour.localeCompare(b.observationHour) ||
+    a.issuedAt.localeCompare(b.issuedAt) ||
+    a.model.localeCompare(b.model) ||
+    a.stationTier.localeCompare(b.stationTier));
+}
+
 function readState(raw) {
   if (!raw) return { schemaVersion: 1, updatedAt: null, pending: [] };
   const state = JSON.parse(raw);
@@ -583,7 +653,8 @@ function readState(raw) {
 function readMetrics(raw) {
   if (!raw) return { schemaVersion: 1, updatedAt: null, metrics: [] };
   const data = JSON.parse(raw);
-  if (data.schemaVersion !== 1 || !Array.isArray(data.metrics))
+  if (data.schemaVersion !== 1 || !Array.isArray(data.metrics) ||
+      (data.verifiedPairs !== undefined && !Array.isArray(data.verifiedPairs)))
     throw new Error("Unexpected forecast benchmark metrics schema");
   return data;
 }
@@ -761,6 +832,7 @@ async function run() {
   }
 
   const metrics = new Map(publicMetrics.metrics.map(metric => [metricKey(metric), metric]));
+  const verifiedPairs = [...(publicMetrics.verifiedPairs ?? [])];
   const remainingPending = [];
   const todayStart = Date.parse(`${today}T00:00:00Z`);
   for (const row of pending) {
@@ -790,6 +862,8 @@ async function run() {
       continue;
     }
     addMetric(metrics, row, actual, new Date(now).toISOString());
+    const verifiedPair = makeVerifiedPair(row, actual, new Date(now).toISOString());
+    if (verifiedPair) verifiedPairs.push(verifiedPair);
   }
 
   const yesterdayData = observationsByDate.get(yesterday);
@@ -809,6 +883,7 @@ async function run() {
     observationSource: "DWD via Bright Sky; DMI for Hanstholm; DMC via archived Pudumaps snapshots for O'Higgins; AEMET for Cádiz",
     observationFreshness,
     forecastSource: "Open-Meteo",
+    verifiedPairs: retainVerifiedPairs(verifiedPairs, now),
     metrics: [...metrics.values()].sort((a, b) =>
       a.month.localeCompare(b.month) ||
       a.region.localeCompare(b.region) ||
