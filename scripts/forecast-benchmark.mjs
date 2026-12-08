@@ -35,7 +35,7 @@ const FAVORITE_GROUPS = {
   },
   favorites_ohiggins: {
     names: ["Punta Topocalma", "Matanzas", "Pichilemu"],
-    minSpots: 2,
+    minSpots: 1,
     models: ["icon_seamless", "gfs_seamless", "ecmwf_ifs025"]
   },
   favorites_cadiz: {

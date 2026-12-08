@@ -2,7 +2,10 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.29** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.30
+- O’Higgins kann jetzt mit einem einzigen Spot bewertet werden, wenn dafür eine geeignete nahe Messstation existiert. Die DMC-Station Pichilemu aeródromo liegt rund 0,92 km vom Spot Pichilemu entfernt; weiter entfernte Spots werden nicht in diesen Messvergleich aufgenommen.
 
 ## 6.0.29
 - Der Forecast-Benchmark archiviert passende Vorhersage-/Messwertpaare für O’Higgins einschließlich UTC-Zielstunde, Ausgabezeit, Messalter, Windwerten und Stationsabdeckung. Veraltete DMC-Snapshots können so rückblickend mit der zu genau dieser Stunde ausgegebenen Prognose verglichen werden, ohne sie als aktuelle Messung zu behandeln.

@@ -306,6 +306,20 @@ test("uses global models for overseas favorites and skips groups without enough 
   assert.equal(supportedForecasts.length, 42);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_ohiggins").length, 6);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_cadiz").length, 6);
+
+  const oneNearbyChileStation = new Map([
+    ...stations,
+    ["chile-3", { distanceKm: 5 }]
+  ]);
+  const singleSpotForecasts = await buildPendingForecasts(
+    spots, oneNearbyChileStation, Date.parse("2026-11-18T03:00:00Z"),
+    async (region, cohort, model) => new Map(
+      cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])])
+    )
+  );
+  const singleSpotChile = singleSpotForecasts.filter(row => row.region === "favorites_ohiggins");
+  assert.equal(singleSpotChile.length, 6);
+  assert.ok(singleSpotChile.every(row => row.expectedCount === 1));
 });
 
 test("does not compare Cádiz predictions against changed station assignments", async () => {
