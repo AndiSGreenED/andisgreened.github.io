@@ -11,6 +11,8 @@ on:
       - "scripts/aemet-observations.mjs"
       - "scripts/observation-health.mjs"
       - "scripts/forecast-watchdog.mjs"
+      - "scripts/sampler-state.sh"
+      - "scripts/coordinate-samplers.mjs"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -21,7 +23,7 @@ on:
         default: false
 
 permissions:
-  actions: read
+  actions: write
   contents: write
 
 concurrency:
@@ -44,11 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p .benchmark
-          RUN_ID="$(gh run list --workflow forecast-benchmark.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -n "${RUN_ID}" ]; then
-            gh run download "${RUN_ID}" --name forecast-benchmark-pending --dir .benchmark
-          fi
+          bash scripts/sampler-state.sh restore forecast-benchmark-pending.json
       - name: Check whether benchmark is due
         id: due
         env:
@@ -64,26 +62,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RUN_ID="$(gh run list --workflow pudumaps-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -n "${RUN_ID}" ]; then
-            gh run download "${RUN_ID}" --name pudumaps-observation-history --dir .benchmark
-          else
-            echo "No archived DMC observations are available yet."
-          fi
+          bash scripts/sampler-state.sh restore pudumaps-observations.json
       - name: Restore archived AEMET observations
         if: steps.due.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RUN_ID="$(gh run list --workflow aemet-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -n "${RUN_ID}" ]; then
-            gh run download "${RUN_ID}" --name aemet-observation-history --dir .benchmark
-          else
-            echo "No archived AEMET observations are available yet."
-          fi
+          bash scripts/sampler-state.sh restore aemet-observations.json
+      - name: Coordinate wind samplers
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/coordinate-samplers.mjs
+      - name: Reload latest wind archives
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/sampler-state.sh restore pudumaps-observations.json
+          bash scripts/sampler-state.sh restore aemet-observations.json
       - name: Run aggregate benchmark
         if: steps.due.outputs.due == 'true'
         run: node scripts/forecast-benchmark.mjs
+      - name: Persist benchmark pending state
+        run: bash scripts/sampler-state.sh publish forecast-benchmark-pending.json
       - name: Upload failure diagnostics
         if: always()
         uses: actions/upload-artifact@v4

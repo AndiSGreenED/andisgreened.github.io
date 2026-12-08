@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/forecast-watchdog.yml"
       - "scripts/forecast-watchdog.mjs"
+      - "scripts/sampler-state.sh"
+      - "scripts/sampler-status.mjs"
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_run:
@@ -16,7 +18,7 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
 
 concurrency:
   group: forecast-observation-watchdog
@@ -73,9 +75,8 @@ jobs:
               continue
             fi
             if [ -n "$artifact" ]; then
-              run_id="$(printf '%s' "$runs" | jq -r '[.[] | select(.status == "completed" and .conclusion == "success")][0].databaseId // empty')"
-              if [ -n "$run_id" ] && ! gh run download "$run_id" --name "$artifact" --dir .benchmark; then
-                echo "::error::Could not restore $artifact from run $run_id."
+              if ! bash scripts/sampler-state.sh restore "$(basename "$file")"; then
+                echo "::error::Could not restore $artifact."
                 failed=1
                 continue
               fi
@@ -93,3 +94,28 @@ jobs:
             fi
           done
           exit "$failed"
+      - name: Publish sampler status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .benchmark docs/data
+          bash scripts/sampler-state.sh restore pudumaps-observations.json
+          bash scripts/sampler-state.sh restore aemet-observations.json
+          git fetch origin main
+          git show origin/main:docs/data/waves/status.json > .benchmark/current-waves.json
+          git show origin/main:docs/data/forecast-benchmark.json > .benchmark/current-benchmark.json
+          node scripts/sampler-status.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/sampler-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update sampler status"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          echo "Could not publish sampler status." >&2
+          exit 1

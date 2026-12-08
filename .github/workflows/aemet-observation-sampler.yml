@@ -10,6 +10,7 @@ on:
       - "scripts/sampler-retry.mjs"
       - "scripts/forecast-watchdog.mjs"
       - "scripts/observation-health.mjs"
+      - "scripts/sampler-state.sh"
   schedule:
     - cron: "31 */6 * * *"
     - cron: "2 1,7,13,19 * * *"
@@ -22,7 +23,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 concurrency:
   group: aemet-observation-sampler
@@ -44,13 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p .benchmark
-          RUN_ID="$(gh run list --workflow aemet-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -n "${RUN_ID}" ]; then
-            gh run download "${RUN_ID}" --name aemet-observation-history --dir .benchmark
-          else
-            echo "No previous AEMET archive; starting a new history."
-          fi
+          bash scripts/sampler-state.sh restore aemet-observations.json
       - name: Check whether collection is due
         id: due
         env:
@@ -66,6 +61,8 @@ jobs:
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
         run: node scripts/aemet-observation-sampler.mjs
+      - name: Persist observation archive
+        run: bash scripts/sampler-state.sh publish aemet-observations.json
       - uses: actions/upload-artifact@v4
         with:
           name: aemet-observation-history

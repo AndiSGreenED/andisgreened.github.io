@@ -2,7 +2,14 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.25** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.26** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.26
+- AEMET- und Pudumaps-Windarchive sowie ausstehende Benchmark-Vorhersagen werden im Repository-Zweig `sampler-state` gesichert; bestehende Actions-Artefakte dienen zur einmaligen Übernahme und bleiben zusätzliche Kopien. Die Wind-Arbeitsarchive enthalten weiterhin 90 Tage, ältere Zustände bleiben in der Git-Historie. Bei fehlgeschlagener Wiederherstellung wird nicht still ein leeres Archiv angelegt.
+- Vor einem fälligen Benchmark werden aktive Wind-Sammler abgewartet und fällige Sammler gegebenenfalls angefordert. Nach höchstens drei Minuten wird mit den verfügbaren Daten und den bestehenden Frischewarnungen gerechnet; GitHub-Zeitpläne bleiben unverbindlich.
+- Die neue [Sammlerstatus-Seite](docs/sammler.html) zeigt Workflow-Läufe getrennt von tatsächlichen Sammlungen, Messzeitpunkten, Wellenquellen und Benchmark-Frische. Ein veralteter Statusstand weist darauf hin, dass auch der Wächter nicht gestartet wurde.
+- Die dänischen Stationen Agger 1053 und Hirtshals W 1043 sind laut [amtlicher Stationskarte](https://gisportal.mst.dk/server/rest/services/ekstern/KDI_Boelgemaalere/MapServer/0) stillgelegt. Ersetzt durch Nymindegab 2041 und Fanø Bugt 3071, die aktuelle Messdaten liefern; beide liegen weit von Hanstholm entfernt. Quellzeit und Datenqualität sind weiterhin ungeprüft.
+- Für Chile ist eine [historische SHOA-Boje-Sammlung von 2024/25](https://www.armada.cl/tecnologia-al-servicio-de-la-navegacion-shoa-monitorea-oleaje-en-tiempo) öffentlich verfügbar, aber keine aktuelle geeignete, frei abrufbare Wellenquelle für die Favoriten bestätigt. IFOP bietet öffentliche Bojen, jedoch keine nachgewiesenen spotnahen Wellenmessungen; Modellwerte werden nicht als Messwerte ausgegeben.
 
 ## 6.0.25
 - Der Wellensammler fragt zusätzlich die offiziell gelisteten dänischen Kystatlas-Stationen Agger (1053) und Hirtshals W (1043) ab. Ob sie aktuell liefern, ist noch nicht bestätigt; sie sind keine Hanstholm-Spotmessungen. Die Abfrage umfasst überlappend 30 Tage und dokumentiert leere, ungültige und fehlgeschlagene Antworten.

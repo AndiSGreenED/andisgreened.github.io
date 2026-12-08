@@ -13,8 +13,8 @@ const STATIONS = [
   { id: 4480, name: "Camposoto" }
 ];
 const DK_STATIONS = [
-  { id: 1053, name: "Agger" },
-  { id: 1043, name: "Hirtshals W" }
+  { id: 2041, name: "Nymindegab" },
+  { id: 3071, name: "Fanø Bugt" }
 ];
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(process.env.WAVE_DATA_DIR || resolve(ROOT, "docs/data/waves"));

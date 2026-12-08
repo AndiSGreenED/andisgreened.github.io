@@ -1,0 +1,77 @@
+import { execFileSync } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const workflows = {
+  pudumaps: "pudumaps-observation-sampler.yml",
+  aemet: "aemet-observation-sampler.yml",
+  waves: "wave-observation-sampler.yml",
+  benchmark: "forecast-benchmark.yml"
+};
+async function optionalJson(path) {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+export function windSummary(archive) {
+  if (archive !== null && !Array.isArray(archive?.observations))
+    throw new Error("Invalid wind observation archive");
+  const observations = archive?.observations || [];
+  const times = observations.map(row => row.timestamp).filter(time => Number.isFinite(Date.parse(time))).sort();
+  return {
+    lastCollectedAt: archive?.updatedAt || null,
+    latestObservationAt: times.at(-1) || null,
+    archivedObservations: observations.length
+  };
+}
+
+export async function makeStatus({ runs, archives, waves, benchmark, now = Date.now() }) {
+  const cutoff = now - 24 * 3600000;
+  const sources = {};
+  for (const name of Object.keys(workflows)) {
+    const sourceRuns = runs[name];
+    if (!Array.isArray(sourceRuns)) throw new Error(`Missing runs for ${name}`);
+    const latest = sourceRuns[0] || null;
+    sources[name] = {
+      lastRun: latest ? {
+        id: latest.databaseId, createdAt: latest.createdAt,
+        status: latest.status, conclusion: latest.conclusion, event: latest.event
+      } : null,
+      runsLast24h: sourceRuns.filter(run => Date.parse(run.createdAt) >= cutoff).length
+    };
+  }
+  Object.assign(sources.pudumaps, windSummary(archives.pudumaps));
+  Object.assign(sources.aemet, windSummary(archives.aemet));
+  sources.waves.lastCheckedAt = waves?.updatedAt || null;
+  sources.waves.lastChecks = waves?.checks?.at(-1)?.sources || [];
+  sources.waves.checksLast24h = (waves?.checks || []).filter(check => Date.parse(check.checkedAt) >= cutoff).length;
+  sources.benchmark.lastCalculatedAt = benchmark?.updatedAt || null;
+  sources.benchmark.observationFreshness = benchmark?.observationFreshness || null;
+  return { updatedAt: new Date(now).toISOString(), sources };
+}
+
+async function main() {
+  const runs = {};
+  for (const [name, workflow] of Object.entries(workflows)) {
+    runs[name] = JSON.parse(execFileSync("gh", [
+      "run", "list", "--workflow", workflow, "--limit", "100",
+      "--json", "databaseId,createdAt,status,conclusion,event"
+    ], { encoding: "utf8" }));
+  }
+  const archives = {
+    pudumaps: await optionalJson(".benchmark/pudumaps-observations.json"),
+    aemet: await optionalJson(".benchmark/aemet-observations.json")
+  };
+  const status = await makeStatus({
+    runs, archives, waves: await optionalJson(".benchmark/current-waves.json"),
+    benchmark: await optionalJson(".benchmark/current-benchmark.json")
+  });
+  await writeFile("docs/data/sampler-status.json", `${JSON.stringify(status, null, 2)}\n`);
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url)
+  main().catch(error => { console.error(`[Status] ${error.stack || error.message}`); process.exitCode = 1; });

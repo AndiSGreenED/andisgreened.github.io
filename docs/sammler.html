@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sammlerstatus – ANDIsGREENed</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 900px; margin: auto; padding: 1rem; color: #173d32; background: #f4faf6; }
+    section { background: white; border: 1px solid #c9ded0; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+    h2 { margin: 0 0 .4rem; } p { margin: .4rem 0; } a { color: #087147; }
+    .warning { color: #a13a12; font-weight: 600; } ul { padding-left: 1.4rem; }
+  </style>
+</head>
+<body>
+  <h1>Sammlerstatus</h1>
+  <p><a href="./">Zurück zur App</a> · <a href="data/sampler-status.json">Statusdaten</a> · <a href="data/waves/status.json">Wellenprotokoll</a></p>
+  <p>Alle Zeiten werden in deiner lokalen Zeitzone angezeigt. Ein erfolgreicher Workflow kann auch eine übersprungene oder leere Abfrage sein. Die Statusseite wird nur aktualisiert, wenn der GitHub-Wächter tatsächlich startet.</p>
+  <main id="status" aria-live="polite">Status wird geladen …</main>
+  <script>
+    const root = document.getElementById("status");
+    const time = value => {
+      const date = new Date(value);
+      return value && Number.isFinite(date.getTime()) ? date.toLocaleString("de-DE") : "nicht bekannt";
+    };
+    const age = value => {
+      const elapsed = Date.now() - Date.parse(value);
+      if (!Number.isFinite(elapsed) || elapsed < 0) return "Alter unbekannt";
+      return `vor ${Math.floor(elapsed / 60000)} Min.`;
+    };
+    const line = (parent, text, warning = false) => {
+      const element = document.createElement("p");
+      element.textContent = text;
+      if (warning) element.className = "warning";
+      parent.append(element);
+    };
+    const box = title => {
+      const section = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      section.append(heading);
+      root.append(section);
+      return section;
+    };
+    const runLine = (section, source) => {
+      const run = source.lastRun;
+      line(section, run
+        ? `Letzter Workflow: ${time(run.createdAt)} – ${run.status === "completed" ? run.conclusion : run.status}; ${source.runsLast24h} Starts in 24 Stunden.`
+        : "Kein Workflow-Lauf bekannt.");
+      if (run && Number.isSafeInteger(run.id) && run.id > 0) {
+        const link = document.createElement("a");
+        link.href = `https://github.com/AndiSGreenED/andisgreened.github.io/actions/runs/${run.id}`;
+        link.textContent = "Workflow-Details";
+        section.append(link);
+      }
+    };
+    fetch("data/sampler-status.json", { cache: "no-store" }).then(response => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).then(data => {
+      root.replaceChildren();
+      const elapsed = Date.now() - Date.parse(data.updatedAt);
+      line(root, `Statusstand: ${time(data.updatedAt)} (${age(data.updatedAt)})`, !Number.isFinite(elapsed) || elapsed > 2 * 3600000);
+      for (const [key, title, threshold] of [["pudumaps", "Chile – Pudumaps/DMC Wind", 4], ["aemet", "Spanien – AEMET Wind", 8]]) {
+        const source = data.sources[key], section = box(title);
+        runLine(section, source);
+        line(section, `Letzte tatsächliche Sammlung: ${time(source.lastCollectedAt)} (${age(source.lastCollectedAt)}).`);
+        const freshness = Date.now() - Date.parse(source.latestObservationAt);
+        line(section, `Neueste Messung: ${time(source.latestObservationAt)} (${age(source.latestObservationAt)}); ${source.archivedObservations} Messwerte im Arbeitsarchiv.`,
+          !Number.isFinite(freshness) || freshness < 0 || freshness > threshold * 3600000);
+      }
+      const waves = data.sources.waves, waveBox = box("Wellenmessungen");
+      runLine(waveBox, waves);
+      line(waveBox, `Letzte Quellenprüfung: ${time(waves.lastCheckedAt)} (${age(waves.lastCheckedAt)}); ${waves.checksLast24h} tatsächliche Prüfungen in 24 Stunden.`);
+      const list = document.createElement("ul");
+      for (const item of waves.lastChecks) {
+        const row = document.createElement("li");
+        row.textContent = `${item.name || item.source} (${item.stationId}): ${item.status}${item.error ? ` – ${item.error}` : ""}${item.latestObservationAt ? `, Messung ${time(item.latestObservationAt)}` : ""}${item.latestSourceTime ? `, Quellzeit ${item.latestSourceTime} (Zeitzone ungeklärt)` : ""}`;
+        list.append(row);
+      }
+      waveBox.append(list);
+      const benchmark = data.sources.benchmark, section = box("Wind-Benchmark");
+      runLine(section, benchmark);
+      line(section, `Letzte Berechnung: ${time(benchmark.lastCalculatedAt)} (${age(benchmark.lastCalculatedAt)}).`);
+      for (const [name, freshness] of Object.entries(benchmark.observationFreshness || {}))
+        line(section, `${name}: Messung beim Benchmark ${time(freshness.latestObservationAt)} – ${freshness.fresh ? "aktuell" : "veraltet oder fehlend"}.`, !freshness.fresh);
+    }).catch(error => {
+      root.textContent = `Status konnte nicht geladen werden: ${error.message}`;
+      root.className = "warning";
+    });
+  </script>
+</body>
+</html>

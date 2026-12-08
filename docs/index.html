@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.25</title>
+<title>ANDIsGREENed 6.0.26</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -136,7 +136,7 @@
   </div>
   <details class="sub"><summary>Datenquellen und Infos</summary>
   <p class="note">Es werden nur Spots mit mindestens einer passenden Stunde angezeigt. Für die Trefferwertung zählt je Stunde der Median aller aktiven Modelle. Wochenbalken, Stundenleiste, Windbereich und Windrose verwenden denselben Median der aktiven Modelle. Bei einer geraden Modellanzahl wird der Mittelwert der beiden mittleren Modelle verwendet. Für den Ranking-Score zählen nur zusammenhängende Trefferfenster ab 3 Stunden; eine Stunde ohne Treffer unterbricht das Fenster. Innerhalb dieser Fenster werden die stündlichen Beiträge aus Windfaktor × Wellenfaktor × Richtungsfaktor addiert. Die Hauptwindrichtung erhält ×2 ab 3 zusammenhängenden Stunden aus dieser Richtung. Der Wellenstern ★ erhält pro Stunde im exakten Winkelbereich ×2, ohne eigene 3-h-Serie. Als „möglich“ markierte Richtungen zählen ×0,5.</p>
-  <p class="note legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> · Wetterdaten: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), DWD/Bright Sky</p>
+  <p class="note legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> · <a href="sammler.html" target="_blank" rel="noopener">Sammlerstatus</a> · Wetterdaten: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), DWD/Bright Sky</p>
   </details>
   <div class="diagrow"><button type="button" id="diag">Verbindung prüfen</button><span class="note" id="appver"></span></div>
   <div class="note" id="diagout"></div>
@@ -1803,7 +1803,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.25";
+const APP_VERSION = "6.0.26";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}

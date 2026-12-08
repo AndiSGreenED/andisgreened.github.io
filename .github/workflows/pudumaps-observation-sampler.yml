@@ -10,6 +10,7 @@ on:
       - "scripts/sampler-retry.mjs"
       - "scripts/forecast-watchdog.mjs"
       - "scripts/observation-health.mjs"
+      - "scripts/sampler-state.sh"
   schedule:
     - cron: "11 * * * *"
     - cron: "41 * * * *"
@@ -22,7 +23,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 concurrency:
   group: pudumaps-observation-sampler
@@ -44,13 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p .benchmark
-          RUN_ID="$(gh run list --workflow pudumaps-observation-sampler.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -n "${RUN_ID}" ]; then
-            gh run download "${RUN_ID}" --name pudumaps-observation-history --dir .benchmark
-          else
-            echo "No previous observation archive; starting a new history."
-          fi
+          bash scripts/sampler-state.sh restore pudumaps-observations.json
       - name: Check whether collection is due
         id: due
         env:
@@ -67,6 +62,8 @@ jobs:
           PUDUMAPS_API_KEY: ${{ secrets.PUDUMAPS_API_KEY }}
           PUDUMAPS_STATE_FILE: .benchmark/pudumaps-observations.json
         run: node scripts/pudumaps-observation-sampler.mjs
+      - name: Persist observation archive
+        run: bash scripts/sampler-state.sh publish pudumaps-observations.json
       - uses: actions/upload-artifact@v4
         with:
           name: pudumaps-observation-history
