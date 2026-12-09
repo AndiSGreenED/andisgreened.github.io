@@ -38,7 +38,7 @@ jobs:
       - name: Restore RUC history and control state
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/sampler-state.sh restore-ruc-history 14
+        run: bash scripts/sampler-state.sh restore-ruc-history 2
       - name: Fetch newly available RUC model run
         run: node scripts/ruc-forecast-sampler.mjs
       - name: Persist every changed RUC daily archive
@@ -54,7 +54,7 @@ jobs:
         if: always() && hashFiles('.benchmark/ruc-sampler-state.json') != ''
         run: bash scripts/sampler-state.sh publish ruc-sampler-state.json
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('.benchmark/ruc-forecast-archive.json') != ''
+        if: always() && hashFiles('.benchmark/ruc-sampler-state.json') != ''
         with:
           name: ruc-forecast-history
           path: |
