@@ -25,6 +25,7 @@ test("normalizes official RUC metadata using model initialization and availabili
   assert.equal(metadata.availableAt, "2026-12-09T10:42:00.000Z");
   assert.equal(metadata.updateIntervalSeconds, 3600);
   assert.equal(metadata.temporalResolutionSeconds, 3600);
+  assert.equal(metadata.dataEndAt, "2026-12-10T13:00:00.000Z");
   assert.equal(RUC_MODEL_ID, "dwd_icon_d2_ruc_native");
   assert.throws(() => normalizeRucMetadata({}), /invalid initialisation time/);
 });
@@ -66,8 +67,8 @@ test("normalizes per spot forecast series and stores the snapped grid coordinate
     { latitude: 54.01, longitude: 8.02, hourly: {
       time: times, wind_speed_10m: [4, 8, 10, 12, 14], wind_direction_10m: [180, 270, 280, 360, 90]
     } },
-    { latitude: 49.02, longitude: 11.01, hourly: {
-      time: times, wind_speed_10m: [null, null, null, null, null], wind_direction_10m: [null, null, null, null, null]
+    { latitude: 49.02, longitude: 12.0, hourly: {
+      time: times, wind_speed_10m: [null, null, 7, 8, 9], wind_direction_10m: [null, null, 270, 270, 270]
     } }
   ];
   const result = normalizeRucForecastResponse(response, spots, metadata);
@@ -98,7 +99,7 @@ test("rejects inconsistent time axes instead of silently shifting values", () =>
 
 test("deduplicates model runs and prunes the archive by issue time", () => {
   const now = Date.parse("2026-12-09T12:00:00Z");
-  const oldRun = { issuedAt: "2026-12-04T10:00:00Z", status: "complete" };
+  const oldRun = { issuedAt: "2026-12-01T10:00:00Z", status: "complete" };
   const recentRun = { issuedAt: "2026-12-08T10:00:00Z", status: "complete" };
   const first = mergeRucArchive({ schemaVersion: 1, runs: [oldRun] }, recentRun, now);
   assert.deepEqual(first.runs.map(run => run.issuedAt), [recentRun.issuedAt]);
