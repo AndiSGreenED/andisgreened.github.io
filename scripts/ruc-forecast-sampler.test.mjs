@@ -46,7 +46,7 @@ test("selects only supported German benchmark spots and excludes overseas favori
     { key: "chile", lat: -34, lon: -72, region: "inland", favoriteGroup: "favorites_ohiggins" },
     { key: "cadiz", lat: 36, lon: -6, region: "inland", favoriteGroup: "favorites_cadiz" }
   ];
-  assert.deepEqual(selectRucSpots(spots).map(spot => spot.key), ["north", "baltic", "inland"]);
+  assert.deepEqual(selectRucSpots(spots).map(spot => spot.key), ["baltic", "inland", "north"]);
 });
 
 test("normalizes per spot forecast series and stores the snapped grid coordinates", () => {
@@ -97,8 +97,8 @@ test("rejects inconsistent time axes instead of silently shifting values", () =>
     { key: "two", lat: 49, lon: 11, region: "inland" }
   ];
   const response = [
-    { hourly: { time: ["2026-12-09T11:00:00Z"], wind_speed_10m: [10] } },
-    { hourly: { time: ["2026-12-09T12:00:00Z"], wind_speed_10m: [12] } }
+    { latitude: 54.01, longitude: 8.02, hourly: { time: ["2026-12-09T11:00:00Z"], wind_speed_10m: [10] } },
+    { latitude: 49.02, longitude: 11.01, hourly: { time: ["2026-12-09T12:00:00Z"], wind_speed_10m: [12] } }
   ];
   assert.throws(() => normalizeRucForecastResponse(response, spots, metadata), /same forecast time axis/);
 });
