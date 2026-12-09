@@ -64,15 +64,13 @@ export function normalizeRucMetadata(raw) {
     issuedAt: isoFromUnix(raw.last_run_initialisation_time, "initialisation time"),
     availableAt: isoFromUnix(raw.last_run_availability_time, "availability time"),
     modifiedAt: isoFromUnix(raw.last_run_modification_time, "modification time"),
-    dataEndAt: isoFromUnix(raw.data_end_time, "data end time"),
+    dataEndAt: new Date(unixMilliseconds(raw.last_run_initialisation_time, "initialisation time") + RUC_FORECAST_HOURS * 3600000).toISOString(),
     temporalResolutionSeconds: finiteNumber(raw.temporal_resolution_seconds),
     updateIntervalSeconds: finiteNumber(raw.update_interval_seconds)
   };
   if (!metadata.temporalResolutionSeconds || metadata.temporalResolutionSeconds <= 0 ||
       !metadata.updateIntervalSeconds || metadata.updateIntervalSeconds <= 0)
     throw new Error("RUC metadata has invalid temporal or update resolution");
-  if (Date.parse(metadata.dataEndAt) <= Date.parse(metadata.issuedAt))
-    throw new Error("RUC metadata data end does not follow model initialisation");
   if (Date.parse(metadata.availableAt) < Date.parse(metadata.issuedAt))
     throw new Error("RUC metadata availability precedes model initialisation");
   return metadata;
