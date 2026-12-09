@@ -22,7 +22,7 @@ const AEMET_HISTORY_FILE = resolve(process.env.AEMET_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/aemet-observations.json"));
 const RUC_ARCHIVE_FILE = resolve(process.env.RUC_ARCHIVE_FILE ||
   resolve(ROOT, ".benchmark/ruc-forecast-archive.json"));
-const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
+export const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
 const MAX_RUC_LEAD_HOURS = 27;
 const MAX_RUC_VERIFICATION_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
@@ -36,7 +36,6 @@ const BASE_MODEL_IDS = [
   "icon_d2",
   "dmi_harmonie_arome_europe"
 ];
-export const RUC_FORECAST_MODEL_ID = RUC_MODEL_ID;
 const MODEL_IDS = BASE_MODEL_IDS;
 
 const FAVORITE_GROUPS = {
@@ -918,6 +917,22 @@ async function run() {
     throw error;
   });
   const aemetHistory = rawAemetHistory === null ? null : JSON.parse(rawAemetHistory);
+  let rucArchive = null;
+  try {
+    const rawRucArchive = await readFile(RUC_ARCHIVE_FILE, "utf8").catch(error => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+    if (rawRucArchive !== null) {
+      const parsed = JSON.parse(rawRucArchive);
+      if (parsed.schemaVersion !== 1 || !Array.isArray(parsed.runs))
+        throw new Error("Invalid RUC forecast archive schema");
+      rucArchive = parsed;
+    }
+  } catch (error) {
+    console.warn(`[RUC benchmark] Archive could not be read; skipping RUC evaluation: ${error.message}`);
+  }
+  const verifiedRucKeys = new Set(publicMetrics.verifiedRucKeys ?? []);
   const now = Date.now();
   const observationFreshness = {
     pudumaps: observationArchiveFreshness(pudumapsHistory, now, 4 * 60 * 60 * 1000),
@@ -961,8 +976,56 @@ async function run() {
     observationsByDate.set(date, observations);
   }
 
+  const rucTargetDates = new Set();
+  if (rucArchive) {
+    for (const run of rucArchive.runs) {
+      if (!Array.isArray(run?.times)) continue;
+      for (const targetTime of run.times) {
+        const targetMs = Date.parse(targetTime);
+        if (!Number.isFinite(targetMs) || targetMs >= now ||
+            now - targetMs > MAX_RUC_VERIFICATION_AGE_MS) continue;
+        const needsVerification = ["north_sea", "baltic", "inland", "favorites_baltic"]
+          .some(region => Object.keys(STATION_TIERS).some(stationTier =>
+            !verifiedRucKeys.has(rucVerificationKey(run.issuedAt, targetTime, region, stationTier))
+          ));
+        if (needsVerification) rucTargetDates.add(utcDate(targetMs));
+      }
+    }
+  }
+
+  const germanSpotsForRuc = spots.filter(spot =>
+    !["favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"].includes(spot.favoriteGroup)
+  );
+  for (const date of rucTargetDates) {
+    if (observationsByDate.has(date)) continue;
+    try {
+      observationsByDate.set(date, await loadObservationDay(germanSpotsForRuc, date));
+      console.log(`[RUC benchmark] Loaded DWD observations for ${date}.`);
+    } catch (error) {
+      console.warn(`[RUC benchmark] DWD observations for ${date} unavailable; RUC verification will remain pending: ${error.message}`);
+    }
+  }
+
   const metrics = new Map(publicMetrics.metrics.map(metric => [metricKey(metric), metric]));
   const verifiedPairs = [...(publicMetrics.verifiedPairs ?? [])];
+  if (rucArchive) {
+    const verifiedAt = new Date(now).toISOString();
+    for (const run of rucArchive.runs) {
+      const dates = [...new Set((run.times ?? [])
+        .filter(time => Date.parse(time) < now && now - Date.parse(time) <= MAX_RUC_VERIFICATION_AGE_MS)
+        .map(time => utcDate(Date.parse(time))))];
+      for (const date of dates) {
+        const stationData = observationsByDate.get(date);
+        if (!stationData) continue;
+        try {
+          const count = evaluateRucForecastRun(run, spots, stationData, metrics, verifiedRucKeys, verifiedAt);
+          if (count) console.log(`[RUC benchmark] ${run.issuedAt}, ${date}: verified ${count} region and lead time aggregates.`);
+        } catch (error) {
+          console.warn(`[RUC benchmark] ${run.issuedAt}, ${date}: evaluation skipped without affecting other models: ${error.message}`);
+        }
+      }
+    }
+  }
   const remainingPending = [];
   const todayStart = Date.parse(`${today}T00:00:00Z`);
   for (const row of pending) {
@@ -1015,6 +1078,7 @@ async function run() {
     observationFreshness,
     forecastSource: "Open-Meteo",
     verifiedPairs: retainVerifiedPairs(verifiedPairs, now),
+    verifiedRucKeys: retainRucVerificationKeys([...verifiedRucKeys], now),
     metrics: [...metrics.values()].sort((a, b) =>
       a.month.localeCompare(b.month) ||
       a.region.localeCompare(b.region) ||
