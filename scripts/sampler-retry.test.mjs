@@ -46,6 +46,19 @@ test("retries temporary 404, rate limits and server errors, but not permanent cl
   }
 });
 
+test("honors provider Retry After when it exceeds the one minute minimum", async () => {
+  let attempts = 0;
+  const waits = [];
+  const result = await runSamplerWithRetries(async () => {
+    attempts++;
+    if (attempts === 1)
+      throw Object.assign(new Error("rate limited"), { status: 429, retryAfterMs: 90000 });
+    return "ok";
+  }, { wait: async delay => waits.push(delay), warn() {} });
+  assert.equal(result, "ok");
+  assert.equal(attempts, 2);
+  assert.deepEqual(waits, [90000]);
+});
 test("records a one-hour cooldown after the final failed attempt", () => {
   const now = Date.parse("2026-12-09T12:00:00Z");
   assert.equal(SAMPLER_BACKOFF_MS, 3600000);
