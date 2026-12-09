@@ -144,7 +144,7 @@ export function normalizeRucForecastResponse(response, spots, metadata) {
     if (!Array.isArray(hourly?.time) ||
         !Array.isArray(hourly?.wind_speed_10m) ||
         hourly.time.length !== hourly.wind_speed_10m.length)
-      continue;
+      throw new Error("RUC location has malformed hourly time or wind speed data at index " + index);
     if (hourly.time.length !== firstTimes.length ||
         hourly.time.some((time, timeIndex) =>
           new Date(Date.parse(String(time))).getTime() !==
