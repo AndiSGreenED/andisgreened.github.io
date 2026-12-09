@@ -36,19 +36,19 @@ test("durable state survives separate checkouts and preserves other sources", ()
     assert.deepEqual(JSON.parse(readFileSync(join(first, ".benchmark/aemet-observations.json"))), { observations: [1] });
     assert.throws(() => run("bash", [script, "publish", "../unsafe"], first));
     const today = new Date().toISOString().slice(0, 10);
-    const todayArchive = \`ruc-forecast-\${today}.json\`;
+    const todayArchive = `ruc-forecast-\${today}.json`;
     const oldDate = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    const oldArchive = \`ruc-forecast-\${oldDate}.json\`;
-    writeFileSync(join(first, \`.benchmark/\${todayArchive}\`), '{"runs":[{"issuedAt":"today"}]}\n');
-    writeFileSync(join(first, \`.benchmark/\${oldArchive}\`), '{"runs":[{"issuedAt":"historic"}]}\n');
+    const oldArchive = `ruc-forecast-\${oldDate}.json`;
+    writeFileSync(join(first, `.benchmark/\${todayArchive}`), '{"runs":[{"issuedAt":"today"}]}\n');
+    writeFileSync(join(first, `.benchmark/\${oldArchive}`), '{"runs":[{"issuedAt":"historic"}]}\n');
     writeFileSync(join(first, ".benchmark/ruc-sampler-state.json"), '{"schemaVersion":1,"archivedRuns":40}\n');
     run("bash", [script, "publish", todayArchive], first, { RUNNER_TEMP: tmp });
     run("bash", [script, "publish", oldArchive], first, { RUNNER_TEMP: tmp });
     run("bash", [script, "publish", "ruc-sampler-state.json"], first, { RUNNER_TEMP: tmp });
     run("bash", [script, "restore-ruc-history", "1"], second);
-    assert.deepEqual(JSON.parse(readFileSync(join(second, \`.benchmark/\${todayArchive}\`))), { runs: [{ issuedAt: "today" }] });
+    assert.deepEqual(JSON.parse(readFileSync(join(second, `.benchmark/\${todayArchive}`))), { runs: [{ issuedAt: "today" }] });
     assert.equal(readFileSync(join(second, ".benchmark/ruc-sampler-state.json"), "utf8").includes("archivedRuns"), true);
-    assert.throws(() => readFileSync(join(second, \`.benchmark/\${oldArchive}\`)));
+    assert.throws(() => readFileSync(join(second, `.benchmark/\${oldArchive}`)));
 
   } finally {
     rmSync(resolve(tmp), { recursive: true, force: true });
