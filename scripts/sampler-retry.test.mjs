@@ -34,14 +34,14 @@ test("retries temporary 404, rate limits and server errors, but not permanent cl
     let attempts = 0;
     const waits = [];
     await assert.rejects(runSamplerWithRetries(async () => { attempts++; throw Object.assign(new Error(`HTTP ${status}`), { status }); },
-      { wait: async delay => waits.push(delay), warn() {} }), `HTTP ${status}`);
+      { wait: async delay => waits.push(delay), warn() {} }), new RegExp(`HTTP ${status}`));
     assert.equal(attempts, 3);
     assert.deepEqual(waits, [60000, 60000]);
   }
   for (const status of [400, 401, 403]) {
     const waits = [];
     await assert.rejects(runSamplerWithRetries(async () => { throw Object.assign(new Error(`HTTP ${status}`), { status }); },
-      { wait: async delay => waits.push(delay), warn() {} }), `HTTP ${status}`);
+      { wait: async delay => waits.push(delay), warn() {} }), new RegExp(`HTTP ${status}`));
     assert.equal(waits.length, 0);
   }
 });
