@@ -263,25 +263,29 @@ async function writeControl(control) {
 }
 
 async function migrateLegacyArchive(changedFiles, control) {
+  if (control.legacyArchiveMigrated) return;
   const legacy = await readJsonFile(LEGACY_STATE_FILE, null);
-  if (!legacy) return;
+  if (!legacy) {
+    control.legacyArchiveMigrated = true;
+    return;
+  }
   if (legacy.schemaVersion !== 1 || !Array.isArray(legacy.runs))
     throw new Error("Invalid legacy RUC archive schema");
-  const grouped = new Map();
+  let migrated = 0;
   for (const run of legacy.runs) {
     const filename = rucArchiveFilename(run.issuedAt);
-    if (!grouped.has(filename)) grouped.set(filename, []);
-    grouped.get(filename).push(run);
-  }
-  for (const [filename, runs] of grouped) {
-    let archive = await readArchive(filename);
-    for (const run of runs) archive = mergeRucArchive(archive, run);
-    await writeArchive(filename, archive);
+    const archive = await readArchive(filename);
+    if (hasRucRun(archive, run.issuedAt)) continue;
+    const updated = mergeRucArchive(archive, run);
+    await writeArchive(filename, updated);
     changedFiles.add(filename);
+    migrated++;
   }
   control.archivedRuns = Math.max(control.archivedRuns || 0, legacy.runs.length);
   if (!control.lastAttempt && legacy.lastAttempt) control.lastAttempt = legacy.lastAttempt;
-  console.log("[RUC] Migrated " + legacy.runs.length + " legacy runs into permanent daily archives.");
+  control.legacyArchiveMigrated = true;
+  if (migrated)
+    console.log("[RUC] Migrated " + migrated + " legacy runs into permanent daily archives.");
 }
 
 async function writeUpdatedFileList(changedFiles) {
@@ -349,6 +353,7 @@ async function run() {
   const changedFiles = new Set();
   try {
     await migrateLegacyArchive(changedFiles, control);
+    await writeControl(control);
     const html = await readFile(SPOTS_FILE, "utf8");
     const updates = JSON.parse(await readFile(SPOT_UPDATES_FILE, "utf8"));
     const allSpots = selectBenchmarkSpots(parseSpots(html), updates.changes);
