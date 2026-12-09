@@ -288,7 +288,7 @@ test("keeps RUC verification keys indefinitely and migrates legacy full length k
   const targetTime = "2026-01-04T06:00:00.000Z";
   const legacy = [issuedAt, targetTime, "favorites_baltic", "extended"].join("|");
   const compact = rucVerificationKey(issuedAt, targetTime, "favorites_baltic", "extended");
-  assert.match(compact, /^[0-9a-z]+\\.[0-9a-z]+\\.fe$/);
+  assert.match(compact, /^[0-9a-z]+\.[0-9a-z]+\.fe$/);
   assert.deepEqual(retainRucVerificationKeys([legacy], Date.parse("2036-01-01T00:00:00Z")), [compact]);
   assert.deepEqual(retainRucVerificationKeys([compact], Date.parse("2036-01-01T00:00:00Z")), [compact]);
 });
