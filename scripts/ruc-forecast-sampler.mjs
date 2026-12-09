@@ -298,6 +298,17 @@ async function migrateLegacyArchive(changedFiles, control) {
     migrated++;
   }
   control.archivedRuns = Math.max(control.archivedRuns || 0, legacy.runs.length);
+  const latest = [...legacy.runs].sort((a, b) => a.issuedAt.localeCompare(b.issuedAt)).at(-1);
+  if (latest) {
+    control.latestModelRunInitializedAt ||= latest.issuedAt;
+    control.latestModelRunAvailableAt ||= latest.availableAt || null;
+    control.updateIntervalSeconds ??= latest.updateIntervalSeconds ?? null;
+    control.temporalResolutionSeconds ??= latest.temporalResolutionSeconds ?? null;
+    control.latestRunStatus ||= latest.status || null;
+    control.requestedLocations ??= latest.requestedLocations ?? 0;
+    control.storedLocations ??= latest.storedLocations ?? 0;
+    control.updatedAt ||= legacy.updatedAt || latest.fetchedAt || null;
+  }
   if (!control.lastAttempt && legacy.lastAttempt) control.lastAttempt = legacy.lastAttempt;
   control.legacyArchiveMigrated = true;
   if (migrated)
