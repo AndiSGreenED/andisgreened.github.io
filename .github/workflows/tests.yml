@@ -15,6 +15,7 @@ on:
       - ".github/workflows/tests.yml"
       - ".github/workflows/pudumaps-observation-sampler.yml"
       - ".github/workflows/wave-observation-sampler.yml"
+      - ".github/workflows/ruc-forecast-sampler.yml"
   pull_request:
     paths:
       - "docs/index.html"
@@ -29,6 +30,7 @@ on:
       - ".github/workflows/tests.yml"
       - ".github/workflows/pudumaps-observation-sampler.yml"
       - ".github/workflows/wave-observation-sampler.yml"
+      - ".github/workflows/ruc-forecast-sampler.yml"
   workflow_dispatch:
 
 permissions:

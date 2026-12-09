@@ -8,6 +8,8 @@ on:
       - "scripts/forecast-watchdog.mjs"
       - "scripts/sampler-state.sh"
       - "scripts/sampler-status.mjs"
+      - ".github/workflows/ruc-forecast-sampler.yml"
+      - "scripts/ruc-forecast-sampler.mjs"
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_run:
@@ -108,6 +110,7 @@ jobs:
           mkdir -p .benchmark docs/data
           bash scripts/sampler-state.sh restore pudumaps-observations.json
           bash scripts/sampler-state.sh restore aemet-observations.json
+          bash scripts/sampler-state.sh restore ruc-forecast-archive.json
           git fetch origin main
           git show origin/main:docs/data/waves/status.json > .benchmark/current-waves.json
           git show origin/main:docs/data/forecast-benchmark.json > .benchmark/current-benchmark.json
