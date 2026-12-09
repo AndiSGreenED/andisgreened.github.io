@@ -42,6 +42,7 @@ jobs:
         with:
           node-version: 22
       - name: Restore archive from the latest successful run
+        id: restore
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,7 +50,7 @@ jobs:
       - name: Check whether collection is due
         id: due
         env:
-          ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
+          ONLY_IF_DUE: ${{ github.event_name != 'workflow_dispatch' || inputs.only_if_due == true }}
         run: |
           due=true
           if [ "$ONLY_IF_DUE" = "true" ]; then
@@ -57,14 +58,17 @@ jobs:
           fi
           echo "due=$due" >> "$GITHUB_OUTPUT"
       - name: Collect current DMC observations and update archive
+        id: collect
         if: steps.due.outputs.due == 'true'
         env:
           PUDUMAPS_API_KEY: ${{ secrets.PUDUMAPS_API_KEY }}
           PUDUMAPS_STATE_FILE: .benchmark/pudumaps-observations.json
         run: node scripts/pudumaps-observation-sampler.mjs
       - name: Persist observation archive
+        if: always() && steps.restore.outcome == 'success' && hashFiles('.benchmark/pudumaps-observations.json') != ''
         run: bash scripts/sampler-state.sh publish pudumaps-observations.json
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.benchmark/pudumaps-observations.json') != ''
         with:
           name: pudumaps-observation-history
           path: .benchmark/pudumaps-observations.json
