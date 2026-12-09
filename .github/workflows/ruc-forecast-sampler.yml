@@ -35,19 +35,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Restore RUC forecast archive
+      - name: Restore RUC history and control state
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/sampler-state.sh restore ruc-forecast-archive.json
+        run: bash scripts/sampler-state.sh restore-ruc-history 2
       - name: Fetch newly available RUC model run
         run: node scripts/ruc-forecast-sampler.mjs
-      - name: Persist RUC forecast archive
-        if: always() && hashFiles('.benchmark/ruc-forecast-archive.json') != ''
-        run: bash scripts/sampler-state.sh publish ruc-forecast-archive.json
-      - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('.benchmark/ruc-forecast-archive.json') != ''
-        with:
-          name: ruc-forecast-history
-          path: .benchmark/ruc-forecast-archive.json
-          retention-days: 7
-          if-no-files-found: error
+      - name: Persist every changed RUC daily archive
+        if: always() && hashFiles('.benchmark/ruc-updated-files.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            bash scripts/sampler-state.sh publish "$file"
+          done < .benchmark/ruc-updated-files.txt
+      - name: Persist RUC sampler control state
+        if: always() && hashFiles('.benchmark/ruc-sampler-state.json') != ''
+        run: bash scripts/sampler-state.sh publish ruc-sampler-state.json

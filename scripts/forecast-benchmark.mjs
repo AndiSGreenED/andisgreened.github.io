@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,11 +20,10 @@ const PUDUMAPS_HISTORY_FILE = resolve(process.env.PUDUMAPS_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/pudumaps-observations.json"));
 const AEMET_HISTORY_FILE = resolve(process.env.AEMET_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/aemet-observations.json"));
-const RUC_ARCHIVE_FILE = resolve(process.env.RUC_ARCHIVE_FILE ||
-  resolve(ROOT, ".benchmark/ruc-forecast-archive.json"));
+const RUC_ARCHIVE_DIR = resolve(ROOT, ".benchmark");
 export const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
 const MAX_RUC_LEAD_HOURS = 27;
-const MAX_RUC_VERIFICATION_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_RUC_BACKFILL_DATES_PER_RUN = 4;
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
@@ -675,8 +674,17 @@ function readState(raw) {
   return state;
 }
 
+const RUC_REGION_CODES = { north_sea: "n", baltic: "b", inland: "i", favorites_baltic: "f" };
+const RUC_TIER_CODES = { near: "n", extended: "e" };
+
 export function rucVerificationKey(issuedAt, targetTime, region, stationTier) {
-  return [issuedAt, targetTime, region, stationTier].join("|");
+  const issuedHour = Date.parse(issuedAt) / 3600000;
+  const targetHour = Date.parse(targetTime) / 3600000;
+  const regionCode = RUC_REGION_CODES[region];
+  const tierCode = RUC_TIER_CODES[stationTier];
+  if (!Number.isInteger(issuedHour) || !Number.isInteger(targetHour) || !regionCode || !tierCode)
+    throw new Error("Invalid RUC verification key fields");
+  return issuedHour.toString(36) + "." + targetHour.toString(36) + "." + regionCode + tierCode;
 }
 
 export function evaluateRucForecastRun(run, spots, stationData, metrics, verifiedKeys, verifiedAt) {
@@ -767,16 +775,18 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
   return verifiedCount;
 }
 
-export function retainRucVerificationKeys(keys, nowMs = Date.now()) {
-  const cutoff = nowMs - MAX_RUC_VERIFICATION_AGE_MS;
+export function retainRucVerificationKeys(keys) {
   const unique = new Set();
   for (const key of keys ?? []) {
     if (typeof key !== "string") continue;
-    const parts = key.split("|");
-    if (parts.length !== 4) continue;
-    const targetMs = Date.parse(parts[1]);
-    if (Number.isFinite(targetMs) && targetMs >= cutoff && targetMs <= nowMs)
+    if (/^[0-9a-z]+\.[0-9a-z]+\.[nbif][ne]$/.test(key)) {
       unique.add(key);
+      continue;
+    }
+    const legacy = key.split("|");
+    if (legacy.length !== 4) continue;
+    try { unique.add(rucVerificationKey(legacy[0], legacy[1], legacy[2], legacy[3])); }
+    catch { /* Invalid legacy keys are discarded. */ }
   }
   return [...unique].sort();
 }
@@ -922,20 +932,22 @@ async function run() {
   const aemetHistory = rawAemetHistory === null ? null : JSON.parse(rawAemetHistory);
   let rucArchive = null;
   try {
-    const rawRucArchive = await readFile(RUC_ARCHIVE_FILE, "utf8").catch(error => {
-      if (error.code === "ENOENT") return null;
-      throw error;
-    });
-    if (rawRucArchive !== null) {
-      const parsed = JSON.parse(rawRucArchive);
+    const files = (await readdir(RUC_ARCHIVE_DIR))
+      .filter(name => /^ruc-forecast-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+      .sort();
+    const runs = [];
+    for (const filename of files) {
+      const parsed = JSON.parse(await readFile(resolve(RUC_ARCHIVE_DIR, filename), "utf8"));
       if (parsed.schemaVersion !== 1 || !Array.isArray(parsed.runs))
-        throw new Error("Invalid RUC forecast archive schema");
-      rucArchive = parsed;
+        throw new Error("Invalid RUC forecast archive schema in " + filename);
+      runs.push(...parsed.runs);
     }
+    runs.sort((a, b) => a.issuedAt.localeCompare(b.issuedAt));
+    rucArchive = { schemaVersion: 1, runs, filesRead: files.length };
   } catch (error) {
-    console.warn(`[RUC benchmark] Archive could not be read; skipping RUC evaluation: ${error.message}`);
+    console.warn(`[RUC benchmark] Daily archives could not be read; skipping RUC evaluation: ${error.message}`);
   }
-  const verifiedRucKeys = new Set(publicMetrics.verifiedRucKeys ?? []);
+  const verifiedRucKeys = new Set(retainRucVerificationKeys(publicMetrics.verifiedRucKeys ?? []));
   const now = Date.now();
   const observationFreshness = {
     pudumaps: observationArchiveFreshness(pudumapsHistory, now, 4 * 60 * 60 * 1000),
@@ -985,8 +997,7 @@ async function run() {
       if (!Array.isArray(run?.times)) continue;
       for (const targetTime of run.times) {
         const targetMs = Date.parse(targetTime);
-        if (!Number.isFinite(targetMs) || targetMs >= now ||
-            now - targetMs > MAX_RUC_VERIFICATION_AGE_MS) continue;
+        if (!Number.isFinite(targetMs) || targetMs >= now) continue;
         const needsVerification = ["north_sea", "baltic", "inland", "favorites_baltic"]
           .some(region => Object.keys(STATION_TIERS).some(stationTier =>
             !verifiedRucKeys.has(rucVerificationKey(run.issuedAt, targetTime, region, stationTier))
@@ -996,10 +1007,20 @@ async function run() {
     }
   }
 
+  const sortedRucTargetDates = [...rucTargetDates].sort();
+  const rucDatesToLoad = sortedRucTargetDates.length <= MAX_RUC_BACKFILL_DATES_PER_RUN
+    ? sortedRucTargetDates
+    : [...new Set([
+      ...sortedRucTargetDates.slice(0, 2),
+      ...sortedRucTargetDates.slice(-2)
+    ])];
+  if (rucDatesToLoad.length < sortedRucTargetDates.length)
+    console.warn(`[RUC benchmark] ${sortedRucTargetDates.length - rucDatesToLoad.length} older or newer dates remain queued for later backfill.`);
+
   const germanSpotsForRuc = spots.filter(spot =>
     !["favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"].includes(spot.favoriteGroup)
   );
-  for (const date of rucTargetDates) {
+  for (const date of rucDatesToLoad) {
     if (observationsByDate.has(date)) continue;
     try {
       observationsByDate.set(date, await loadObservationDay(germanSpotsForRuc, date));
@@ -1017,7 +1038,7 @@ async function run() {
     const verifiedAt = new Date(now).toISOString();
     for (const run of rucArchive.runs) {
       const dates = [...new Set((run.times ?? [])
-        .filter(time => Date.parse(time) < now && now - Date.parse(time) <= MAX_RUC_VERIFICATION_AGE_MS)
+        .filter(time => Date.parse(time) < now)
         .map(time => utcDate(Date.parse(time))))];
       for (const date of dates) {
         const stationData = observationsByDate.get(date);

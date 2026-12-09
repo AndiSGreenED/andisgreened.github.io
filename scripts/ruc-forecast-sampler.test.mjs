@@ -8,7 +8,8 @@ import {
   rucMetadataReady,
   selectRucSpots,
   RUC_AVAILABILITY_BUFFER_MS,
-  RUC_MODEL_ID
+  RUC_MODEL_ID,
+  rucArchiveFilename
 } from "./ruc-forecast-sampler.mjs";
 
 const unix = value => Math.floor(Date.parse(value) / 1000);
@@ -103,15 +104,17 @@ test("rejects inconsistent time axes instead of silently shifting values", () =>
   assert.throws(() => normalizeRucForecastResponse(response, spots, metadata), /same forecast time axis/);
 });
 
-test("deduplicates model runs and prunes the archive by issue time", () => {
+test("keeps all historical model runs and deduplicates by initialization time", () => {
   const now = Date.parse("2026-12-09T12:00:00Z");
   const oldRun = { issuedAt: "2026-12-01T10:00:00Z", status: "complete" };
   const recentRun = { issuedAt: "2026-12-08T10:00:00Z", status: "complete" };
   const first = mergeRucArchive({ schemaVersion: 1, runs: [oldRun] }, recentRun, now);
-  assert.deepEqual(first.runs.map(run => run.issuedAt), [recentRun.issuedAt]);
+  assert.deepEqual(first.runs.map(run => run.issuedAt), [oldRun.issuedAt, recentRun.issuedAt]);
   const replaced = mergeRucArchive(first, { ...recentRun, status: "partial", storedLocations: 59 }, now);
-  assert.equal(replaced.runs.length, 1);
-  assert.equal(replaced.runs[0].status, "partial");
+  assert.equal(replaced.runs.length, 2);
+  assert.equal(replaced.runs[0].issuedAt, oldRun.issuedAt);
+  assert.equal(rucArchiveFilename(oldRun.issuedAt), "ruc-forecast-2026-12-01.json");
+  assert.equal(replaced.runs[1].status, "partial");
   assert.equal(hasRucRun(replaced, recentRun.issuedAt), true);
   assert.equal(hasRucRun(replaced, "2026-12-09T10:00:00Z"), false);
 });

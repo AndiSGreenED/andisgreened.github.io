@@ -280,9 +280,18 @@ test("evaluates archived RUC runs against matching DWD observations once", () =>
     "2026-12-08T03:00:00.000Z"), 0);
   assert.equal(verified.has(rucVerificationKey(issuedAt, targetTimes[0], "north_sea", "near")), true);
   assert.equal(retainRucVerificationKeys([...verified], Date.parse("2026-12-08T03:00:00Z")).length, 16);
-  assert.equal(retainRucVerificationKeys([...verified], Date.parse("2026-12-20T03:00:00Z")).length, 0);
+  assert.equal(retainRucVerificationKeys([...verified], Date.parse("2026-12-20T03:00:00Z")).length, 16);
 });
 
+test("keeps RUC verification keys indefinitely and migrates legacy full length keys", () => {
+  const issuedAt = "2026-01-03T04:00:00.000Z";
+  const targetTime = "2026-01-04T06:00:00.000Z";
+  const legacy = [issuedAt, targetTime, "favorites_baltic", "extended"].join("|");
+  const compact = rucVerificationKey(issuedAt, targetTime, "favorites_baltic", "extended");
+  assert.match(compact, /^[0-9a-z]+\.[0-9a-z]+\.fe$/);
+  assert.deepEqual(retainRucVerificationKeys([legacy], Date.parse("2036-01-01T00:00:00Z")), [compact]);
+  assert.deepEqual(retainRucVerificationKeys([compact], Date.parse("2036-01-01T00:00:00Z")), [compact]);
+});
 test("requires usable forecasts for every region and model", async () => {
   const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
     [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))

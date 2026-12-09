@@ -32,20 +32,21 @@ export function windSummary(archive) {
 }
 
 export function rucSummary(archive) {
-  if (archive !== null && (archive?.schemaVersion !== 1 || !Array.isArray(archive?.runs)))
-    throw new Error("Invalid RUC forecast archive");
+  if (archive !== null && (archive?.schemaVersion !== 1 ||
+      (!Array.isArray(archive?.runs) && !Number.isInteger(archive?.archivedRuns))))
+    throw new Error("Invalid RUC forecast archive or sampler state");
   const latest = archive?.runs?.at(-1) || null;
   return {
     lastCollectedAt: archive?.updatedAt || null,
     lastAttempt: archive?.lastAttempt || null,
-    latestModelRunInitializedAt: latest?.issuedAt || null,
-    latestModelRunAvailableAt: latest?.availableAt || null,
-    updateIntervalSeconds: latest?.updateIntervalSeconds ?? null,
-    temporalResolutionSeconds: latest?.temporalResolutionSeconds ?? null,
-    latestRunStatus: latest?.status || null,
-    requestedLocations: latest?.requestedLocations ?? 0,
-    storedLocations: latest?.storedLocations ?? 0,
-    archivedRuns: archive?.runs?.length || 0
+    latestModelRunInitializedAt: archive?.latestModelRunInitializedAt || latest?.issuedAt || null,
+    latestModelRunAvailableAt: archive?.latestModelRunAvailableAt || latest?.availableAt || null,
+    updateIntervalSeconds: archive?.updateIntervalSeconds ?? latest?.updateIntervalSeconds ?? null,
+    temporalResolutionSeconds: archive?.temporalResolutionSeconds ?? latest?.temporalResolutionSeconds ?? null,
+    latestRunStatus: archive?.latestRunStatus || latest?.status || null,
+    requestedLocations: archive?.requestedLocations ?? latest?.requestedLocations ?? 0,
+    storedLocations: archive?.storedLocations ?? latest?.storedLocations ?? 0,
+    archivedRuns: archive?.archivedRuns ?? archive?.runs?.length ?? 0
   };
 }
 
@@ -86,7 +87,8 @@ async function main() {
   const archives = {
     pudumaps: await optionalJson(".benchmark/pudumaps-observations.json"),
     aemet: await optionalJson(".benchmark/aemet-observations.json"),
-    ruc: await optionalJson(".benchmark/ruc-forecast-archive.json")
+    ruc: await optionalJson(".benchmark/ruc-sampler-state.json") ||
+      await optionalJson(".benchmark/ruc-forecast-archive.json")
   };
   const status = await makeStatus({
     runs, archives, waves: await optionalJson(".benchmark/current-waves.json"),

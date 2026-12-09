@@ -30,6 +30,7 @@ test("status distinguishes measurements, actual collection and workflow runs", a
   assert.equal(result.sources.ruc.storedLocations, 58);
   assert.equal(result.sources.ruc.archivedRuns, 1);
   assert.deepEqual(rucSummary(null), { lastCollectedAt: null, lastAttempt: null, latestModelRunInitializedAt: null, latestModelRunAvailableAt: null, updateIntervalSeconds: null, temporalResolutionSeconds: null, latestRunStatus: null, requestedLocations: 0, storedLocations: 0, archivedRuns: 0 });
+  assert.deepEqual(rucSummary({ schemaVersion: 1, updatedAt: "2026-12-09T12:00:00Z", archivedRuns: 2160, latestModelRunInitializedAt: "2026-12-09T11:00:00Z", latestModelRunAvailableAt: "2026-12-09T11:48:00Z", updateIntervalSeconds: 3600, temporalResolutionSeconds: 3600, latestRunStatus: "complete", requestedLocations: 66, storedLocations: 66 }), { lastCollectedAt: "2026-12-09T12:00:00Z", lastAttempt: null, latestModelRunInitializedAt: "2026-12-09T11:00:00Z", latestModelRunAvailableAt: "2026-12-09T11:48:00Z", updateIntervalSeconds: 3600, temporalResolutionSeconds: 3600, latestRunStatus: "complete", requestedLocations: 66, storedLocations: 66, archivedRuns: 2160 });
   assert.throws(() => rucSummary({ runs: {} }), /Invalid RUC forecast archive/);
   assert.deepEqual(windSummary(null), {
     lastCollectedAt: null, lastAttempt: null, latestObservationAt: null, archivedObservations: 0
