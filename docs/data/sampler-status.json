@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:17:00.019Z",
+  "updatedAt": "2026-12-09T18:26:54.427Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -144,21 +144,21 @@
       "lastRun": {
         "id": 48371756988,
         "createdAt": "2026-12-09T18:16:14Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 6,
-      "lastCalculatedAt": "2026-12-09T17:38:14.231Z",
+      "lastCalculatedAt": "2026-12-09T18:16:46.085Z",
       "observationFreshness": {
         "pudumaps": {
           "latestObservationAt": "2026-12-09T07:00:00.000Z",
-          "ageMinutes": 638,
+          "ageMinutes": 676,
           "fresh": false
         },
         "aemet": {
           "latestObservationAt": "2026-12-09T17:00:00.000Z",
-          "ageMinutes": 38,
+          "ageMinutes": 76,
           "fresh": true
         }
       }
@@ -167,21 +167,31 @@
       "lastRun": {
         "id": 48371756964,
         "createdAt": "2026-12-09T18:16:14Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 1,
-      "lastCollectedAt": null,
-      "lastAttempt": null,
-      "latestModelRunInitializedAt": null,
-      "latestModelRunAvailableAt": null,
-      "updateIntervalSeconds": null,
-      "temporalResolutionSeconds": null,
-      "latestRunStatus": null,
-      "requestedLocations": 0,
-      "storedLocations": 0,
-      "archivedRuns": 0
+      "lastCollectedAt": "2026-12-09T18:18:34.108Z",
+      "lastAttempt": {
+        "status": "complete",
+        "checkedAt": "2026-12-09T18:18:34.108Z",
+        "issuedAt": "2026-12-09T13:00:00.000Z",
+        "availableAt": "2026-12-09T13:48:50.000Z",
+        "updateIntervalSeconds": 3600,
+        "temporalResolutionSeconds": 3600,
+        "requestedLocations": 66,
+        "storedLocations": 66,
+        "archivedRuns": 1
+      },
+      "latestModelRunInitializedAt": "2026-12-09T13:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-09T13:48:50.000Z",
+      "updateIntervalSeconds": 3600,
+      "temporalResolutionSeconds": 3600,
+      "latestRunStatus": "complete",
+      "requestedLocations": 66,
+      "storedLocations": 66,
+      "archivedRuns": 1
     }
   }
 }
