@@ -574,6 +574,7 @@ export function addMetric(metrics, pending, actual, verifiedAt) {
     metric = {
       month,
       model: pending.model,
+      ...(pending.dataSource ? { dataSource: pending.dataSource } : {}),
       region: pending.region,
       stationTier: pending.stationTier,
       leadBand,
@@ -747,6 +748,7 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
           issuedAt: run.issuedAt,
           targetTime,
           model: RUC_MODEL_ID,
+          dataSource: "hourly_archive",
           region,
           stationTier,
           leadHours,
@@ -1006,7 +1008,9 @@ async function run() {
     }
   }
 
-  const metrics = new Map(publicMetrics.metrics.map(metric => [metricKey(metric), metric]));
+  const metrics = new Map(publicMetrics.metrics
+    .filter(metric => metric.model !== RUC_MODEL_ID || metric.dataSource === "hourly_archive")
+    .map(metric => [metricKey(metric), metric]));
   const verifiedPairs = [...(publicMetrics.verifiedPairs ?? [])];
   if (rucArchive) {
     const verifiedAt = new Date(now).toISOString();
