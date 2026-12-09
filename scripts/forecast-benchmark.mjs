@@ -692,6 +692,7 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
   const forecastsBySpot = new Map();
   for (const location of run.locations) {
     if (!location || typeof location.key !== "string" ||
+        !Number.isFinite(location.gridDistanceKm) || location.gridDistanceKm > MAX_STATION_DISTANCE_KM ||
         !Array.isArray(location.windSpeedKnots) ||
         location.windSpeedKnots.length !== run.times.length)
       continue;
