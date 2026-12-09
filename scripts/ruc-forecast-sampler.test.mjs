@@ -80,6 +80,7 @@ test("normalizes per spot forecast series and stores the snapped grid coordinate
   assert.deepEqual(result.locations[0].windDirectionDeg, [280, 0]);
   assert.equal(result.locations[0].gridLatitude, 54.01);
   assert.equal(result.locations[0].gridLongitude, 8.02);
+  assert.ok(result.locations[0].gridDistanceKm < 2);
 });
 
 test("rejects inconsistent time axes instead of silently shifting values", () => {
