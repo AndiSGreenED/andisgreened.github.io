@@ -15,7 +15,8 @@ export const RUC_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 export const RUC_AVAILABILITY_BUFFER_MS = 10 * 60 * 1000;
 export const RUC_ARCHIVE_MAX_AGE_MS = 96 * 60 * 60 * 1000;
 export const RUC_REQUEST_INTERVAL_MS = 60 * 1000;
-export const RUC_FORECAST_HOURS = 48;
+export const RUC_FORECAST_HOURS = 27;
+export const RUC_MAX_GRID_DISTANCE_KM = 25;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -47,6 +48,15 @@ function unixMilliseconds(value, field) {
 
 function isoFromUnix(value, field) {
   return new Date(unixMilliseconds(value, field)).toISOString();
+}
+
+function distanceKm(lat1, lon1, lat2, lon2) {
+  const radians = value => value * Math.PI / 180;
+  const dLat = radians(lat2 - lat1);
+  const dLon = radians(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function retryAfterMilliseconds(value) {
@@ -155,14 +165,20 @@ export function normalizeRucForecastResponse(response, spots, metadata) {
     if (!windSpeedKnots.some(value => value !== null)) continue;
 
     const spot = spots[index];
+    const gridLatitude = finiteNumber(location.latitude);
+    const gridLongitude = finiteNumber(location.longitude);
+    if (gridLatitude === null || gridLongitude === null) continue;
+    const gridDistanceKm = distanceKm(spot.lat, spot.lon, gridLatitude, gridLongitude);
+    if (gridDistanceKm > RUC_MAX_GRID_DISTANCE_KM) continue;
     normalizedLocations.push({
       key: spot.key,
       region: spot.region,
       favoriteGroup: spot.favoriteGroup || null,
       latitude: spot.lat,
       longitude: spot.lon,
-      gridLatitude: finiteNumber(location.latitude),
-      gridLongitude: finiteNumber(location.longitude),
+      gridLatitude,
+      gridLongitude,
+      gridDistanceKm,
       windSpeedKnots,
       windDirectionDeg
     });
