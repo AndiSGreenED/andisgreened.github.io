@@ -42,8 +42,12 @@ export async function runSamplerWithRetries(operation, {
       return await operation();
     } catch (error) {
       if (!isRetryable(error) || attempt === attempts) throw error;
-      warn(`[Sampler] ${error.message}; retry ${attempt}/${attempts - 1} in 60 seconds.`);
-      await wait(SAMPLER_RETRY_INTERVAL_MS);
+      const delay = Math.max(
+        SAMPLER_RETRY_INTERVAL_MS,
+        Number.isFinite(error?.retryAfterMs) ? error.retryAfterMs : 0
+      );
+      warn(`[Sampler] ${error.message}; retry ${attempt}/${attempts - 1} in ${Math.ceil(delay / 1000)} seconds.`);
+      await wait(delay);
     }
   }
   throw new Error("Sampler retry loop exited unexpectedly");
