@@ -20,6 +20,11 @@ const PUDUMAPS_HISTORY_FILE = resolve(process.env.PUDUMAPS_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/pudumaps-observations.json"));
 const AEMET_HISTORY_FILE = resolve(process.env.AEMET_HISTORY_FILE ||
   resolve(ROOT, ".benchmark/aemet-observations.json"));
+const RUC_ARCHIVE_FILE = resolve(process.env.RUC_ARCHIVE_FILE ||
+  resolve(ROOT, ".benchmark/ruc-forecast-archive.json"));
+const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
+const MAX_RUC_LEAD_HOURS = 27;
+const MAX_RUC_VERIFICATION_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
@@ -31,8 +36,8 @@ const BASE_MODEL_IDS = [
   "icon_d2",
   "dmi_harmonie_arome_europe"
 ];
-export const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
-const MODEL_IDS = [...BASE_MODEL_IDS, RUC_MODEL_ID];
+export const RUC_FORECAST_MODEL_ID = RUC_MODEL_ID;
+const MODEL_IDS = BASE_MODEL_IDS;
 
 const FAVORITE_GROUPS = {
   favorites_baltic: {
@@ -61,9 +66,6 @@ export function modelsForRegion(region) {
   return FAVORITE_GROUPS[region]?.models ?? MODEL_IDS;
 }
 
-export function forecastDaysForModel(model) {
-  return model === RUC_MODEL_ID ? 2 : 8;
-}
 const MAX_STATION_DISTANCE_KM = 25;
 const STATION_TIERS = { near: 10, extended: MAX_STATION_DISTANCE_KM };
 const MAX_SPOTS = 60;
@@ -673,11 +675,116 @@ function readState(raw) {
   return state;
 }
 
+export function rucVerificationKey(issuedAt, targetTime, region, stationTier) {
+  return [issuedAt, targetTime, region, stationTier].join("|");
+}
+
+export function evaluateRucForecastRun(run, spots, stationData, metrics, verifiedKeys, verifiedAt) {
+  if (!run || typeof run.issuedAt !== "string" ||
+      !Array.isArray(run.times) || !Array.isArray(run.locations))
+    throw new Error("Invalid archived RUC forecast run");
+
+  const issuedAtMs = Date.parse(run.issuedAt);
+  const verifiedAtMs = Date.parse(verifiedAt);
+  if (!Number.isFinite(issuedAtMs) || !Number.isFinite(verifiedAtMs))
+    throw new Error("Invalid RUC model run timestamps");
+
+  const forecastsBySpot = new Map();
+  for (const location of run.locations) {
+    if (!location || typeof location.key !== "string" ||
+        !Array.isArray(location.windSpeedKnots) ||
+        location.windSpeedKnots.length !== run.times.length)
+      continue;
+    const values = new Map();
+    for (let index = 0; index < run.times.length; index++) {
+      const speed = finiteNumber(location.windSpeedKnots[index]);
+      if (speed === null || speed < 0) continue;
+      values.set(run.times[index], {
+        speed,
+        direction: finiteNumber(location.windDirectionDeg?.[index])
+      });
+    }
+    forecastsBySpot.set(location.key, values);
+  }
+
+  const cohorts = buildCohorts(spots, stationData);
+  const actualBySpot = new Map(
+    [...stationData.entries()].map(([key, data]) => [key, data.hourly])
+  );
+  const regions = ["north_sea", "baltic", "inland", "favorites_baltic"];
+  let verifiedCount = 0;
+
+  for (const targetTime of run.times) {
+    const targetMs = Date.parse(targetTime);
+    if (!Number.isFinite(targetMs) || targetMs >= verifiedAtMs) continue;
+    const leadHours = Math.ceil((targetMs - issuedAtMs) / 3600000);
+    if (leadHours <= 0 || leadHours > MAX_RUC_LEAD_HOURS) continue;
+
+    for (const region of regions) {
+      const minSpots = FAVORITE_GROUPS[region]?.minSpots ?? MIN_REGION_SPOTS;
+      for (const stationTier of Object.keys(STATION_TIERS)) {
+        const cohort = cohorts.get(`${region}|${stationTier}`);
+        if (!cohort?.length) continue;
+        const key = rucVerificationKey(run.issuedAt, targetTime, region, stationTier);
+        if (verifiedKeys.has(key)) continue;
+
+        const matchingSpots = cohort.filter(spot =>
+          forecastsBySpot.get(spot.key)?.has(targetTime) &&
+          actualBySpot.get(spot.key)?.has(targetTime)
+        );
+        const coverage = matchingSpots.length / cohort.length;
+        if (matchingSpots.length < minSpots || coverage < MIN_OBSERVATION_COVERAGE)
+          continue;
+
+        const forecast = aggregateCohort(matchingSpots, forecastsBySpot, targetTime, minSpots);
+        const actual = aggregateCohort(matchingSpots, actualBySpot, targetTime, minSpots);
+        if (!forecast || !actual) continue;
+
+        forecast.expectedCount = cohort.length;
+        forecast.coverage = coverage;
+        actual.expectedCount = cohort.length;
+        actual.coverage = coverage;
+        const pending = {
+          issuedAt: run.issuedAt,
+          targetTime,
+          model: RUC_MODEL_ID,
+          region,
+          stationTier,
+          leadHours,
+          leadDay: Math.ceil(leadHours / 24),
+          meanWindKnots: forecast.meanWindKnots,
+          meanDirectionDeg: forecast.meanDirectionDeg,
+          expectedCount: cohort.length
+        };
+        addMetric(metrics, pending, actual, verifiedAt);
+        verifiedKeys.add(key);
+        verifiedCount++;
+      }
+    }
+  }
+  return verifiedCount;
+}
+
+export function retainRucVerificationKeys(keys, nowMs = Date.now()) {
+  const cutoff = nowMs - MAX_RUC_VERIFICATION_AGE_MS;
+  const unique = new Set();
+  for (const key of keys ?? []) {
+    if (typeof key !== "string") continue;
+    const parts = key.split("|");
+    if (parts.length !== 4) continue;
+    const targetMs = Date.parse(parts[1]);
+    if (Number.isFinite(targetMs) && targetMs >= cutoff && targetMs <= nowMs)
+      unique.add(key);
+  }
+  return [...unique].sort();
+}
+
 function readMetrics(raw) {
   if (!raw) return { schemaVersion: 1, updatedAt: null, metrics: [] };
   const data = JSON.parse(raw);
   if (data.schemaVersion !== 1 || !Array.isArray(data.metrics) ||
-      (data.verifiedPairs !== undefined && !Array.isArray(data.verifiedPairs)))
+      (data.verifiedPairs !== undefined && !Array.isArray(data.verifiedPairs)) ||
+      (data.verifiedRucKeys !== undefined && !Array.isArray(data.verifiedRucKeys)))
     throw new Error("Unexpected forecast benchmark metrics schema");
   return data;
 }
@@ -694,7 +801,7 @@ async function fetchModelForecasts(region, cohort, model) {
   url.searchParams.set("models", model);
   url.searchParams.set("wind_speed_unit", "kn");
   url.searchParams.set("timezone", "UTC");
-  url.searchParams.set("forecast_days", String(forecastDaysForModel(model)));
+  url.searchParams.set("forecast_days", "8");
   url.searchParams.set("cell_selection", region === "inland" ? "land" : "sea");
 
   const data = await retryForecastRequest(() => fetchJson(url));
@@ -775,13 +882,8 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
           pending.push(row);
         }
       }
-      if (pending.length === previousCount) {
-        if (model === RUC_MODEL_ID) {
-          console.warn(`[Open-Meteo] ${model}/${region}: no complete aggregates in this model's domain; skipping this region.`);
-          continue;
-        }
+      if (pending.length === previousCount)
         throw new Error(`[Open-Meteo] ${model}/${region}: no usable forecast aggregates`);
-      }
       console.log(`[Open-Meteo] ${model}/${region}: completed`);
     }
   }
