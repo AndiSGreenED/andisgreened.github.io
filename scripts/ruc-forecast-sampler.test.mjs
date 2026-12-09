@@ -82,6 +82,12 @@ test("normalizes per spot forecast series and stores the snapped grid coordinate
   assert.equal(result.locations[0].gridLatitude, 54.01);
   assert.equal(result.locations[0].gridLongitude, 8.02);
   assert.ok(result.locations[0].gridDistanceKm < 2);
+  const inDomainMissingWind = [response[0], {
+    latitude: 49.02, longitude: 11.01,
+    hourly: { time: times, wind_speed_10m: [null, null, null, null, null] }
+  }];
+  assert.throws(() => normalizeRucForecastResponse(inDomainMissingWind, spots, metadata),
+    /no usable wind values for in-domain spot/);
 });
 
 test("rejects inconsistent time axes instead of silently shifting values", () => {
