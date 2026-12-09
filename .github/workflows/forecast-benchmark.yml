@@ -69,6 +69,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/sampler-state.sh restore aemet-observations.json
+      - name: Restore archived hourly RUC forecasts
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/sampler-state.sh restore ruc-forecast-archive.json
       - name: Coordinate wind samplers
         if: steps.due.outputs.due == 'true'
         env:
