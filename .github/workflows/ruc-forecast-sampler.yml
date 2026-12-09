@@ -53,12 +53,3 @@ jobs:
       - name: Persist RUC sampler control state
         if: always() && hashFiles('.benchmark/ruc-sampler-state.json') != ''
         run: bash scripts/sampler-state.sh publish ruc-sampler-state.json
-      - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('.benchmark/ruc-sampler-state.json') != ''
-        with:
-          name: ruc-forecast-history
-          path: |
-            .benchmark/ruc-sampler-state.json
-            .benchmark/ruc-forecast-*.json
-          retention-days: 90
-          if-no-files-found: error
