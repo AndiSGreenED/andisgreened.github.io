@@ -34,7 +34,7 @@ export function windSummary(archive) {
 export function rucSummary(archive) {
   if (archive !== null && (archive?.schemaVersion !== 1 ||
       (!Array.isArray(archive?.runs) && !Number.isInteger(archive?.archivedRuns))))
-    throw new Error("Invalid RUC sampler state");
+    throw new Error("Invalid RUC forecast archive or sampler state");
   const latest = archive?.runs?.at(-1) || null;
   return {
     lastCollectedAt: archive?.updatedAt || null,
