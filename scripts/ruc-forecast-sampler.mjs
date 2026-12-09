@@ -2,6 +2,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import {
   runSamplerWithRetries,
@@ -246,7 +247,22 @@ async function readControl() {
 }
 
 async function readArchive(filename) {
-  const archive = await readJsonFile(resolve(BENCHMARK_DIR, filename), blankArchive());
+  const path = resolve(BENCHMARK_DIR, filename);
+  let archive;
+  try {
+    archive = JSON.parse(await readFile(path, "utf8"));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    try {
+      const restored = execFileSync("git", ["show", "FETCH_HEAD:state/" + filename], { encoding: "utf8" });
+      archive = JSON.parse(restored);
+      await mkdir(BENCHMARK_DIR, { recursive: true });
+      await writeFile(path, restored);
+    } catch (restoreError) {
+      if (restoreError.status === 128 || restoreError.code === "ENOENT") archive = blankArchive();
+      else throw restoreError;
+    }
+  }
   if (archive.schemaVersion !== 1 || !Array.isArray(archive.runs))
     throw new Error("Invalid RUC forecast archive schema in " + filename);
   return archive;
