@@ -4,8 +4,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { distanceKm, mergeAemetHistory, normalizeAemetObservations } from "./aemet-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
-import { requireFreshObservations } from "./forecast-watchdog.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata } from "./sampler-retry.mjs";
+import { observationArchiveFreshness } from "./observation-health.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.AEMET_STATE_FILE || resolve(ROOT, ".benchmark/aemet-observations.json"));
@@ -27,7 +27,7 @@ export async function fetchAemetObservations(apiKey, request = getJson) {
   if (envelope?.estado !== 200 || typeof envelope.datos !== "string") {
     const status = Number.isInteger(envelope?.estado) ? envelope.estado : null;
     const message = `AEMET response does not contain a data URL (status ${envelope?.estado ?? "missing"})`;
-    if (status === 401 || status === 403 || status === 404 || status === 400)
+    if (status === 401 || status === 403 || status === 400)
       throw fatalSamplerError(message, status);
     const error = new Error(message);
     if (status !== null) error.status = status;
@@ -64,33 +64,66 @@ function reportCoverage(data, spots) {
   }
 }
 
-async function run() {
-  const html = await readFile(resolve(ROOT, "docs/index.html"), "utf8");
-  const updates = JSON.parse(await readFile(resolve(ROOT, "docs/spot-updates.json"), "utf8"));
-  const spots = selectBenchmarkSpots(parseSpots(html), updates.changes)
-    .filter(spot => spot.favoriteGroup === "favorites_cadiz");
-  const data = await fetchAemetObservations(process.env.AEMET_API_KEY);
-  reportCoverage(data, spots);
-  const rows = normalizeAemetObservations(data, spots);
-  if (!rows.length) throw new Error("AEMET returned no usable wind observations within 25 km of Cádiz favorites");
-  requireFreshObservations("aemet", rows);
-  let previous = null;
+async function readPreviousHistory() {
   try {
-    previous = JSON.parse(await readFile(STATE_FILE, "utf8"));
+    return JSON.parse(await readFile(STATE_FILE, "utf8"));
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
+    return null;
   }
-  const history = mergeAemetHistory(previous, rows);
+}
+
+async function writeHistory(history) {
   await mkdir(dirname(STATE_FILE), { recursive: true });
   await writeFile(STATE_FILE, `${JSON.stringify(history, null, 2)}\n`);
-  for (const spot of spots) {
-    const nearest = rows.map(row => ({ row, distance: distanceKm(spot, row) }))
-      .sort((a, b) => a.distance - b.distance)[0];
-    const coverage = nearest.distance <= 25 ? "within 25 km" : "no usable station within 25 km";
-    console.log(`[AEMET] ${spot.key}: ${nearest.row.stationName} (${nearest.distance.toFixed(1)} km; ${coverage})`);
+}
+
+async function run() {
+  const previous = await readPreviousHistory();
+  try {
+    const html = await readFile(resolve(ROOT, "docs/index.html"), "utf8");
+    const updates = JSON.parse(await readFile(resolve(ROOT, "docs/spot-updates.json"), "utf8"));
+    const spots = selectBenchmarkSpots(parseSpots(html), updates.changes)
+      .filter(spot => spot.favoriteGroup === "favorites_cadiz");
+    const data = await fetchAemetObservations(process.env.AEMET_API_KEY);
+    reportCoverage(data, spots);
+    const rows = normalizeAemetObservations(data, spots);
+    if (!rows.length) throw new Error("AEMET returned no usable wind observations within 25 km of Cádiz favorites");
+
+    const now = Date.now();
+    const history = mergeAemetHistory(previous, rows, now);
+    const freshness = observationArchiveFreshness({ observations: rows }, now, 8 * 60 * 60 * 1000);
+    history.lastAttempt = {
+      status: freshness.fresh ? "fresh" : "stale",
+      checkedAt: history.updatedAt,
+      responseRecords: data.length,
+      usableObservations: rows.length,
+      latestObservationAt: freshness.latestObservationAt,
+      ageMinutes: freshness.ageMinutes
+    };
+    await writeHistory(history);
+
+    for (const spot of spots) {
+      const nearest = rows.map(row => ({ row, distance: distanceKm(spot, row) }))
+        .sort((a, b) => a.distance - b.distance)[0];
+      const coverage = nearest.distance <= 25 ? "within 25 km" : "no usable station within 25 km";
+      console.log(`[AEMET] ${spot.key}: ${nearest.row.stationName} (${nearest.distance.toFixed(1)} km; ${coverage})`);
+    }
+    console.log(`[AEMET] ${rows.length} usable observations received; latest ${freshness.latestObservationAt}; ${history.observations.length} archived.`);
+    if (!freshness.fresh)
+      console.warn("[AEMET] Old but correctly timestamped observations were retained for verification against forecasts from the same UTC hour.");
+  } catch (error) {
+    const history = previous ?? { schemaVersion: 1, updatedAt: null, observations: [] };
+    if (history.schemaVersion === 1 && Array.isArray(history.observations)) {
+      history.lastAttempt = samplerFailureMetadata(error);
+      try {
+        await writeHistory(history);
+      } catch (persistError) {
+        console.error(`[AEMET] Could not persist failed attempt metadata: ${persistError.message}`);
+      }
+    }
+    throw error;
   }
-  const latest = rows.reduce((value, row) => row.timestamp > value ? row.timestamp : value, "");
-  console.log(`[AEMET] ${rows.length} usable observations received; latest ${latest}; ${history.observations.length} archived.`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
