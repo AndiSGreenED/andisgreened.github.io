@@ -1,5 +1,6 @@
-export const SAMPLER_MAX_ATTEMPTS = 4;
-export const SAMPLER_RETRY_INTERVAL_MS = 19 * 60 * 1000;
+export const SAMPLER_MAX_ATTEMPTS = 3;
+export const SAMPLER_RETRY_INTERVAL_MS = 60 * 1000;
+export const SAMPLER_BACKOFF_MS = 60 * 60 * 1000;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -10,11 +11,22 @@ export function fatalSamplerError(message, status = null) {
   return error;
 }
 
+export function samplerFailureMetadata(error, nowMs = Date.now()) {
+  const checkedAt = new Date(nowMs).toISOString();
+  const message = typeof error?.message === "string" ? error.message : String(error ?? "Unknown error");
+  return {
+    status: "error",
+    checkedAt,
+    nextAttemptAt: new Date(nowMs + SAMPLER_BACKOFF_MS).toISOString(),
+    error: message
+  };
+}
+
 function isRetryable(error) {
   if (error?.retryable === false) return false;
   if (!Number.isInteger(error?.status)) return true;
-  return error.status === 408 || error.status === 425 || error.status === 429 ||
-    (error.status >= 500 && error.status <= 599);
+  return error.status === 404 || error.status === 408 || error.status === 425 ||
+    error.status === 429 || (error.status >= 500 && error.status <= 599);
 }
 
 export async function runSamplerWithRetries(operation, {
@@ -30,7 +42,7 @@ export async function runSamplerWithRetries(operation, {
       return await operation();
     } catch (error) {
       if (!isRetryable(error) || attempt === attempts) throw error;
-      warn(`[Sampler] ${error.message}; retry ${attempt}/${attempts - 1} in 19 minutes.`);
+      warn(`[Sampler] ${error.message}; retry ${attempt}/${attempts - 1} in 60 seconds.`);
       await wait(SAMPLER_RETRY_INTERVAL_MS);
     }
   }

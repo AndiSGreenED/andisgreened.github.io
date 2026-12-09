@@ -1,12 +1,12 @@
 import { observationArchiveFreshness } from "./observation-health.mjs";
 
+export const PUDUMAPS_PICHILEMU_STATION_CODE = "340115";
+
 const OHIGGINS_REGION = "ohiggins";
 const MAX_ARCHIVE_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 const MAX_OBSERVATION_AGE_MS = 4 * 60 * 60 * 1000;
 
 const OHIGGINS_SPOTS = [
-  { name: "Punta Topocalma", lat: -34.1285, lon: -71.9917 },
-  { name: "Matanzas", lat: -33.96, lon: -71.87 },
   { name: "Pichilemu", lat: -34.39, lon: -72.01 }
 ];
 
@@ -38,16 +38,20 @@ function normalizeText(value) {
     .replace(/[^a-z]/g, "");
 }
 
-export function normalizePudumapsStations(response) {
+export function normalizePudumapsStations(response, stationCodes = null) {
   if (!Array.isArray(response?.data))
     throw new Error("Unexpected Pudumaps station catalog response");
 
   const stations = new Map();
+  const allowedCodes = stationCodes === null
+    ? null
+    : new Set([...stationCodes].map(value => stationCode(value)).filter(Boolean));
   for (const row of response.data) {
     const code = stationCode(row?.codigo_nacional);
     const lat = finiteNumber(row?.lat);
     const lon = finiteNumber(row?.lon);
-    if (!code || lat === null || lon === null ||
+    if (!code || (allowedCodes && !allowedCodes.has(code)) ||
+        lat === null || lon === null ||
         !normalizeText(row?.region).includes(OHIGGINS_REGION)) continue;
     stations.set(code, {
       code,

@@ -7,6 +7,7 @@ import { runInNewContext } from "node:vm";
 import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
 import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observations.mjs";
 import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
+import { samplerFailureMetadata } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -23,6 +24,16 @@ const BRIGHTSKY_URL = "https://api.brightsky.dev/weather";
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 const DMI_URL = "https://opendataapi.dmi.dk/v2/metObs/collections/observation/items";
 const DMI_STATION = "06021";
+const BASE_MODEL_IDS = [
+  "icon_seamless",
+  "gfs_seamless",
+  "ecmwf_ifs025",
+  "icon_d2",
+  "dmi_harmonie_arome_europe"
+];
+export const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
+const MODEL_IDS = [...BASE_MODEL_IDS, RUC_MODEL_ID];
+
 const FAVORITE_GROUPS = {
   favorites_baltic: {
     names: ["Altenteil", "Heiligenhafen", "Dazendorf", "Kägsdorf", "Kühlungsborn",
@@ -31,7 +42,8 @@ const FAVORITE_GROUPS = {
   },
   favorites_hanstholm: {
     names: ["Hanstholm Middles", "Hanstholm Fischfabrik"],
-    minSpots: 2
+    minSpots: 2,
+    models: BASE_MODEL_IDS
   },
   favorites_ohiggins: {
     names: ["Punta Topocalma", "Matanzas", "Pichilemu"],
@@ -44,13 +56,14 @@ const FAVORITE_GROUPS = {
     models: ["icon_seamless", "gfs_seamless", "ecmwf_ifs025"]
   }
 };
-const MODEL_IDS = [
-  "icon_seamless",
-  "gfs_seamless",
-  "ecmwf_ifs025",
-  "icon_d2",
-  "dmi_harmonie_arome_europe"
-];
+
+export function modelsForRegion(region) {
+  return FAVORITE_GROUPS[region]?.models ?? MODEL_IDS;
+}
+
+export function forecastDaysForModel(model) {
+  return model === RUC_MODEL_ID ? 2 : 8;
+}
 const MAX_STATION_DISTANCE_KM = 25;
 const STATION_TIERS = { near: 10, extended: MAX_STATION_DISTANCE_KM };
 const MAX_SPOTS = 60;
@@ -61,7 +74,7 @@ const MIN_REGION_SPOTS = 3;
 const MIN_OBSERVATION_COVERAGE = 0.8;
 const REQUEST_INTERVAL_MS = 1100;
 const FORECAST_REQUEST_TIMEOUT_MS = 45000;
-const FORECAST_RETRY_DELAYS_MS = [5000, 10000, 20000, 40000];
+const FORECAST_RETRY_DELAYS_MS = [60 * 1000, 60 * 1000];
 const TRANSIENT_NETWORK_ERROR_CODES = new Set([
   "UND_ERR_CONNECT_TIMEOUT",
   "UND_ERR_HEADERS_TIMEOUT",
@@ -343,6 +356,12 @@ async function fetchJson(url) {
     const retryAfter = response.headers.get("Retry-After");
     const error = new Error(`HTTP ${response.status} for ${new URL(url).hostname}${retryAfter ? ` (Retry-After: ${retryAfter})` : ""}`);
     error.status = response.status;
+    if (retryAfter) {
+      const seconds = Number(retryAfter);
+      const retryAt = Date.parse(retryAfter);
+      if (Number.isFinite(seconds)) error.retryAfterMs = Math.max(0, seconds * 1000);
+      else if (Number.isFinite(retryAt)) error.retryAfterMs = Math.max(0, retryAt - Date.now());
+    }
     throw error;
   }
   return response.json();
@@ -366,7 +385,8 @@ function isTransientForecastError(error) {
     return true;
   if (chain.some(item => TRANSIENT_NETWORK_ERROR_CODES.has(item.code)))
     return true;
-  return chain.some(item => Number.isInteger(item.status) && item.status >= 500 && item.status <= 599);
+  return chain.some(item => Number.isInteger(item.status) &&
+    ([408, 425, 429].includes(item.status) || (item.status >= 500 && item.status <= 599)));
 }
 
 export function serializeForecastError(error) {
@@ -391,9 +411,12 @@ export async function retryForecastRequest(request, wait = sleep) {
     } catch (error) {
       if (!isTransientForecastError(error) || attempt > FORECAST_RETRY_DELAYS_MS.length)
         throw error;
-      const delay = FORECAST_RETRY_DELAYS_MS[attempt - 1];
+      const delay = Math.max(
+        FORECAST_RETRY_DELAYS_MS[attempt - 1],
+        Number.isFinite(error?.retryAfterMs) ? error.retryAfterMs : 0
+      );
       console.warn(
-        `[Open-Meteo] ${error.message}; retry ${attempt}/${FORECAST_RETRY_DELAYS_MS.length} in ${delay / 1000}s`
+        `[Open-Meteo] ${error.message}; retry ${attempt}/${FORECAST_RETRY_DELAYS_MS.length} in ${Math.ceil(delay / 1000)}s`
       );
       await wait(delay);
     }
@@ -671,7 +694,7 @@ async function fetchModelForecasts(region, cohort, model) {
   url.searchParams.set("models", model);
   url.searchParams.set("wind_speed_unit", "kn");
   url.searchParams.set("timezone", "UTC");
-  url.searchParams.set("forecast_days", "8");
+  url.searchParams.set("forecast_days", String(forecastDaysForModel(model)));
   url.searchParams.set("cell_selection", region === "inland" ? "land" : "sea");
 
   const data = await retryForecastRequest(() => fetchJson(url));
@@ -713,7 +736,7 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
       }
       throw new Error(`[Open-Meteo] ${region}: fewer than ${minSpots} spots with nearby observations`);
     }
-    const models = FAVORITE_GROUPS[region]?.models ?? MODEL_IDS;
+    const models = modelsForRegion(region);
     for (const model of models) {
       let forecasts;
       try {
@@ -752,8 +775,13 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
           pending.push(row);
         }
       }
-      if (pending.length === previousCount)
+      if (pending.length === previousCount) {
+        if (model === RUC_MODEL_ID) {
+          console.warn(`[Open-Meteo] ${model}/${region}: no complete aggregates in this model's domain; skipping this region.`);
+          continue;
+        }
         throw new Error(`[Open-Meteo] ${model}/${region}: no usable forecast aggregates`);
+      }
       console.log(`[Open-Meteo] ${model}/${region}: completed`);
     }
   }
@@ -875,6 +903,7 @@ async function run() {
   const outputState = {
     schemaVersion: 1,
     updatedAt,
+    lastAttempt: { status: "success", checkedAt: updatedAt },
     pending: [...deduplicated.values()]
   };
   const outputMetrics = {
@@ -903,6 +932,19 @@ async function run() {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   run().catch(async error => {
     console.error(`[Benchmark] ${error.stack || error.message}`);
+    try {
+      const rawState = await readFile(STATE_FILE, "utf8").catch(readError => {
+        if (readError.code === "ENOENT") return null;
+        throw readError;
+      });
+      const state = readState(rawState);
+      state.lastAttempt = samplerFailureMetadata(error);
+      await mkdir(dirname(STATE_FILE), { recursive: true });
+      await writeFile(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
+      console.error(`[Benchmark] Failed attempt recorded; next retry not before ${state.lastAttempt.nextAttemptAt}.`);
+    } catch (stateError) {
+      console.error(`[Benchmark] Could not persist retry backoff: ${stateError.stack || stateError.message}`);
+    }
     const report = {
       schemaVersion: 1,
       generatedAt: new Date().toISOString(),

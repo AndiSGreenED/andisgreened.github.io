@@ -53,8 +53,8 @@ jobs:
           ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
         run: |
           due=true
-          if [ "$ONLY_IF_DUE" = "true" ] && [ -f .benchmark/forecast-benchmark-pending.json ]; then
-            due="$(node scripts/forecast-watchdog.mjs benchmark docs/data/forecast-benchmark.json)"
+          if [ "$ONLY_IF_DUE" = "true" ]; then
+            due="$(node scripts/forecast-watchdog.mjs benchmark .benchmark/forecast-benchmark-pending.json)"
           fi
           echo "due=$due" >> "$GITHUB_OUTPUT"
       - name: Restore archived DMC observations
@@ -85,6 +85,7 @@ jobs:
         if: steps.due.outputs.due == 'true'
         run: node scripts/forecast-benchmark.mjs
       - name: Persist benchmark pending state
+        if: always() && hashFiles('.benchmark/forecast-benchmark-pending.json') != ''
         run: bash scripts/sampler-state.sh publish forecast-benchmark-pending.json
       - name: Upload failure diagnostics
         if: always()
@@ -95,6 +96,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.benchmark/forecast-benchmark-pending.json') != ''
         with:
           name: forecast-benchmark-pending
           path: .benchmark/forecast-benchmark-pending.json

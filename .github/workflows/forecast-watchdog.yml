@@ -62,8 +62,8 @@ jobs:
                 ;;
               benchmark)
                 workflow=forecast-benchmark.yml
-                file=docs/data/forecast-benchmark.json
-                artifact=
+                file=.benchmark/forecast-benchmark-pending.json
+                artifact=forecast-benchmark-pending
                 ;;
               waves)
                 workflow=wave-observation-sampler.yml

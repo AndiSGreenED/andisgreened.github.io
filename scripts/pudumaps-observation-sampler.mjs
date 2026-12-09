@@ -7,9 +7,10 @@ import {
   normalizePudumapsObservations,
   normalizePudumapsStations,
   pudumapsOhigginsSpots,
+  PUDUMAPS_PICHILEMU_STATION_CODE,
   summarizePudumapsAttempt
 } from "./pudumaps-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries } from "./sampler-retry.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -39,7 +40,10 @@ async function fetchPudumapsJson(url, apiKey) {
     throw new Error(`Pudumaps request failed: ${error.cause?.code || error.message}`, { cause: error });
   }
   if (!response.ok) {
-    const error = new Error(`Pudumaps returned HTTP ${response.status}`);
+    const message = `Pudumaps returned HTTP ${response.status}`;
+    if ([400, 401, 403].includes(response.status))
+      throw fatalSamplerError(message, response.status);
+    const error = new Error(message);
     error.status = response.status;
     throw error;
   }
@@ -69,36 +73,58 @@ function logStationCoverage(stations) {
   }
 }
 
-async function run() {
-  const apiKey = process.env.PUDUMAPS_API_KEY;
-  if (!apiKey) throw fatalSamplerError("PUDUMAPS_API_KEY is required");
-
-  const stationsUrl = new URL(`${API_BASE}/estaciones`);
-  stationsUrl.searchParams.set("region", "O'Higgins");
-  stationsUrl.searchParams.set("limite", "1000");
-  const observationsUrl = new URL(`${API_BASE}/observaciones`);
-  observationsUrl.searchParams.set("region", String(OHIGGINS_REGION_NUMBER));
-  observationsUrl.searchParams.set("limite", "1000");
-
-  const stationResponse = await fetchPudumapsJson(stationsUrl, apiKey);
-  const stations = normalizePudumapsStations(stationResponse);
-  if (!stations.length) throw new Error("Pudumaps returned no O'Higgins stations");
-  const observationResponse = await fetchPudumapsJson(observationsUrl, apiKey);
-  const observations = normalizePudumapsObservations(observationResponse, stations);
-  const now = Date.now();
-  const history = mergePudumapsHistory(await readPreviousHistory(), stations, observations, now);
-  history.lastAttempt = summarizePudumapsAttempt(observations, now, observationResponse);
-
+async function writeHistory(history) {
   await mkdir(dirname(STATE_FILE), { recursive: true });
   await writeFile(STATE_FILE, `${JSON.stringify(history, null, 2)}\n`);
-  logStationCoverage(stations);
-  const attempt = history.lastAttempt;
-  const freshness = attempt.ageMinutes === null
-    ? "no usable measurement"
-    : `${attempt.ageMinutes} minutes old`;
-  if (attempt.status !== "fresh")
-    console.warn(`[Pudumaps] API responded, but measurement is ${freshness} (${attempt.status}); saved diagnostic and any unique snapshots without retrying.`);
-  console.log(`[Pudumaps] ${observations.length} usable wind snapshots (${freshness}); ${history.observations.length} retained over 90 days.`);
+}
+
+async function run() {
+  const previous = await readPreviousHistory();
+  try {
+    const apiKey = process.env.PUDUMAPS_API_KEY;
+    if (!apiKey) throw fatalSamplerError("PUDUMAPS_API_KEY is required");
+
+    const stationsUrl = new URL(`${API_BASE}/estaciones`);
+    stationsUrl.searchParams.set("region", "O'Higgins");
+    stationsUrl.searchParams.set("limite", "1000");
+    const observationsUrl = new URL(`${API_BASE}/observaciones`);
+    observationsUrl.searchParams.set("region", String(OHIGGINS_REGION_NUMBER));
+    observationsUrl.searchParams.set("limite", "1000");
+
+    const stationResponse = await fetchPudumapsJson(stationsUrl, apiKey);
+    const stations = normalizePudumapsStations(
+      stationResponse, new Set([PUDUMAPS_PICHILEMU_STATION_CODE])
+    );
+    if (!stations.length)
+      throw new Error(`Pudumaps station catalog does not contain target station ${PUDUMAPS_PICHILEMU_STATION_CODE}`);
+
+    const observationResponse = await fetchPudumapsJson(observationsUrl, apiKey);
+    const observations = normalizePudumapsObservations(observationResponse, stations);
+    const now = Date.now();
+    const history = mergePudumapsHistory(previous, stations, observations, now);
+    history.lastAttempt = summarizePudumapsAttempt(observations, now, observationResponse);
+
+    await writeHistory(history);
+    logStationCoverage(stations);
+    const attempt = history.lastAttempt;
+    const freshness = attempt.ageMinutes === null
+      ? "no usable measurement"
+      : `${attempt.ageMinutes} minutes old`;
+    if (attempt.status !== "fresh")
+      console.warn(`[Pudumaps] Pichilemu response archived, but the latest measurement is ${freshness} (${attempt.status}); historical UTC timestamps remain available for forecast verification.`);
+    console.log(`[Pudumaps] Target station ${PUDUMAPS_PICHILEMU_STATION_CODE}: ${observations.length} usable snapshots (${freshness}); ${history.observations.length} retained over 90 days.`);
+  } catch (error) {
+    const history = previous ?? { schemaVersion: 1, updatedAt: null, stations: [], observations: [] };
+    if (history.schemaVersion === 1 && Array.isArray(history.stations) && Array.isArray(history.observations)) {
+      history.lastAttempt = samplerFailureMetadata(error);
+      try {
+        await writeHistory(history);
+      } catch (persistError) {
+        console.error(`[Pudumaps] Could not persist failed attempt metadata: ${persistError.message}`);
+      }
+    }
+    throw error;
+  }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

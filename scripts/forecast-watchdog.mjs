@@ -14,14 +14,15 @@ const SOURCES = {
 export function isDue(source, data, now = Date.now()) {
   const config = SOURCES[source];
   if (!config) throw new Error(`Unknown watchdog source: ${source}`);
+
+  const nextAttemptAt = Date.parse(data?.lastAttempt?.nextAttemptAt);
+  if (Number.isFinite(nextAttemptAt)) return nextAttemptAt <= now;
+
+  const checkedAt = Date.parse(data?.lastAttempt?.checkedAt);
   const updatedAt = Date.parse(data?.updatedAt);
-  if (!Number.isFinite(updatedAt) || updatedAt > now || now - updatedAt >= config.interval)
-    return true;
-  if (!config.maxObservationAge) return false;
-  const observations = Array.isArray(data?.observations)
-    ? data.observations.filter(row => Number.isFinite(row?.windKnots) && row.windKnots >= 0)
-    : [];
-  return !observationArchiveFreshness({ observations }, now, config.maxObservationAge).fresh;
+  const lastAttemptAt = Number.isFinite(checkedAt) ? checkedAt : updatedAt;
+  if (!Number.isFinite(lastAttemptAt) || lastAttemptAt > now) return true;
+  return now - lastAttemptAt >= config.interval;
 }
 
 export function requireFreshObservations(source, observations, now = Date.now()) {
