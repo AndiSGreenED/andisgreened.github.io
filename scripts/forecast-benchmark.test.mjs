@@ -263,6 +263,7 @@ test("evaluates archived RUC runs against matching DWD observations once", () =>
     times: targetTimes,
     locations: spots.map(spot => ({
       key: spot.key,
+      gridDistanceKm: 1.5,
       windSpeedKnots: [8, 10],
       windDirectionDeg: [260, 270]
     }))
