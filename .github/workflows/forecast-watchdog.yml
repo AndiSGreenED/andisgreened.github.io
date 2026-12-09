@@ -110,7 +110,7 @@ jobs:
           mkdir -p .benchmark docs/data
           bash scripts/sampler-state.sh restore pudumaps-observations.json
           bash scripts/sampler-state.sh restore aemet-observations.json
-          bash scripts/sampler-state.sh restore ruc-forecast-archive.json
+          bash scripts/sampler-state.sh restore-ruc-history 14
           git fetch origin main
           git show origin/main:docs/data/waves/status.json > .benchmark/current-waves.json
           git show origin/main:docs/data/forecast-benchmark.json > .benchmark/current-benchmark.json
