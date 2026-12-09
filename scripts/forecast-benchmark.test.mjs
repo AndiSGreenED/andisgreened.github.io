@@ -18,6 +18,9 @@ import {
   retainVerifiedPairs,
   regionForSpot,
   retryForecastRequest,
+  RUC_MODEL_ID,
+  modelsForRegion,
+  forecastDaysForModel,
   selectBenchmarkSpots,
   selectCandidateSpots,
   serializeForecastError
@@ -159,37 +162,51 @@ test("keeps unique verified DMC pairs for 90 days", () => {
     [nearCutoff, retained]);
 });
 
-test("retries transient forecast failures with bounded exponential backoff", async () => {
+test("retries transient forecast failures at one-minute intervals with a three-attempt cap", async () => {
   let attempts = 0;
   const waits = [];
   const result = await retryForecastRequest(async () => {
     attempts++;
-    if (attempts < 4) {
+    if (attempts < 3) {
       const timeout = Object.assign(new Error("connect timeout"), { code: "UND_ERR_CONNECT_TIMEOUT" });
       throw new Error("connection failed", { cause: new TypeError("fetch failed", { cause: timeout }) });
     }
     return "ok";
   }, async delay => waits.push(delay));
   assert.equal(result, "ok");
-  assert.equal(attempts, 4);
-  assert.deepEqual(waits, [5000, 10000, 20000]);
+  assert.equal(attempts, 3);
+  assert.deepEqual(waits, [60000, 60000]);
 
   let serverAttempts = 0;
   const serverWaits = [];
   const serverResult = await retryForecastRequest(async () => {
     serverAttempts++;
-    if (serverAttempts < 3)
-      throw Object.assign(new Error("HTTP 503"), { status: 503 });
+    if (serverAttempts < 3) throw Object.assign(new Error("HTTP 503"), { status: 503 });
     return "server recovered";
   }, async delay => serverWaits.push(delay));
   assert.equal(serverResult, "server recovered");
   assert.equal(serverAttempts, 3);
-  assert.deepEqual(serverWaits, [5000, 10000]);
+  assert.deepEqual(serverWaits, [60000, 60000]);
 
-  const rateLimit = Object.assign(new Error("HTTP 429"), { status: 429 });
-  await assert.rejects(retryForecastRequest(async () => { throw rateLimit; }, async () => {
-    assert.fail("rate limit must not be retried");
-  }), /HTTP 429/);
+  let rateLimitAttempts = 0;
+  const rateLimitWaits = [];
+  await assert.rejects(retryForecastRequest(async () => {
+    rateLimitAttempts++;
+    throw Object.assign(new Error("HTTP 429"), { status: 429 });
+  }, async delay => rateLimitWaits.push(delay)), /HTTP 429/);
+  assert.equal(rateLimitAttempts, 3);
+  assert.deepEqual(rateLimitWaits, [60000, 60000]);
+
+  const retryAfterWaits = [];
+  let retryAfterAttempts = 0;
+  const retryAfterResult = await retryForecastRequest(async () => {
+    retryAfterAttempts++;
+    if (retryAfterAttempts === 1)
+      throw Object.assign(new Error("HTTP 429"), { status: 429, retryAfterMs: 90000 });
+    return "after server cooldown";
+  }, async delay => retryAfterWaits.push(delay));
+  assert.equal(retryAfterResult, "after server cooldown");
+  assert.deepEqual(retryAfterWaits, [90000]);
 
   let failures = 0;
   const failureWaits = [];
@@ -197,8 +214,8 @@ test("retries transient forecast failures with bounded exponential backoff", asy
     failures++;
     throw new Error("server unavailable", { cause: new TypeError("fetch failed") });
   }, async delay => failureWaits.push(delay)), /server unavailable/);
-  assert.equal(failures, 5);
-  assert.deepEqual(failureWaits, [5000, 10000, 20000, 40000]);
+  assert.equal(failures, 3);
+  assert.deepEqual(failureWaits, [60000, 60000]);
 });
 
 test("serializes nested network causes for failure diagnostics", () => {
@@ -213,6 +230,38 @@ test("serializes nested network causes for failure diagnostics", () => {
   assert.equal(report.causes[2].code, "UND_ERR_CONNECT_TIMEOUT");
 });
 
+test("uses native DWD RUC only for supported German regions and limits its horizon", () => {
+  assert.equal(RUC_MODEL_ID, "dwd_icon_d2_ruc_native");
+  assert.ok(modelsForRegion("north_sea").includes(RUC_MODEL_ID));
+  assert.ok(modelsForRegion("baltic").includes(RUC_MODEL_ID));
+  assert.ok(modelsForRegion("inland").includes(RUC_MODEL_ID));
+  assert.ok(modelsForRegion("favorites_baltic").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("favorites_hanstholm").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("favorites_ohiggins").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("favorites_cadiz").includes(RUC_MODEL_ID));
+  assert.equal(forecastDaysForModel(RUC_MODEL_ID), 2);
+  assert.equal(forecastDaysForModel("icon_d2"), 8);
+});
+
+test("skips RUC region cohorts with no complete data without failing other models", async () => {
+  const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
+    [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))
+  );
+  const stations = new Map(spots.map(spot => [spot.key, { distanceKm: 5 }]));
+  const target = "2026-11-18T04:00:00.000Z";
+  const result = await buildPendingForecasts(
+    spots, stations, Date.parse("2026-11-18T03:00:00Z"),
+    async (region, cohort, model) => {
+      if (region === "north_sea" && model === RUC_MODEL_ID) return new Map();
+      return new Map(cohort.map(spot => [
+        spot.key, new Map([[target, { speed: 10, direction: 270 }]])
+      ]));
+    }
+  );
+  assert.equal(result.some(row => row.model === RUC_MODEL_ID && row.region === "north_sea"), false);
+  assert.ok(result.some(row => row.model === RUC_MODEL_ID && row.region === "baltic"));
+  assert.ok(result.some(row => row.model === RUC_MODEL_ID && row.region === "inland"));
+});
 test("requires usable forecasts for every region and model", async () => {
   const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
     [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))
@@ -223,7 +272,7 @@ test("requires usable forecasts for every region and model", async () => {
   const valid = async (_region, cohort) => new Map(cohort.map(spot => [
     spot.key, new Map([[target, { speed: 10, direction: 270 }]])
   ]));
-  assert.equal((await buildPendingForecasts(spots, stations, now, valid)).length, 30);
+  assert.equal((await buildPendingForecasts(spots, stations, now, valid)).length, 36);
   await assert.rejects(buildPendingForecasts(spots, stations, now, async (region, cohort, model) => {
     if (region === "baltic" && model === "gfs_seamless") throw new Error("network down");
     return valid(region, cohort);
@@ -280,8 +329,8 @@ test("uses global models for overseas favorites and skips groups without enough 
       return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
     });
 
-  assert.equal(forecasts.length, 30);
-  assert.equal(requests.length, 15);
+  assert.equal(forecasts.length, 36);
+  assert.equal(requests.length, 18);
   assert.ok(requests.every(request => !request.startsWith("favorites_")));
 
   const allStations = new Map(spots.map(spot => [spot.key, { distanceKm: 5 }]));
@@ -303,7 +352,7 @@ test("uses global models for overseas favorites and skips groups without enough 
   assert.ok(overseasRequests.every(request =>
     !request.includes("icon_d2") && !request.includes("dmi_harmonie_arome_europe")
   ));
-  assert.equal(supportedForecasts.length, 42);
+  assert.equal(supportedForecasts.length, 48);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_ohiggins").length, 6);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_cadiz").length, 6);
 
@@ -356,8 +405,8 @@ test("collects regional and favorite forecasts independently", async () => {
       requests.push(`${region}|${model}`);
       return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
     });
-  assert.equal(requests.length, 25);
-  assert.equal(forecasts.filter(row => row.region === "favorites_baltic").length, 10);
+  assert.equal(requests.length, 29);
+  assert.equal(forecasts.filter(row => row.region === "favorites_baltic").length, 12);
   assert.equal(forecasts.filter(row => row.region === "favorites_hanstholm").length, 10);
   assert.ok(forecasts.filter(row => row.region.startsWith("favorites_")).every(row => row.cohortFingerprint));
   assert.ok(forecasts.every(row => !("key" in row) && !("lat" in row) && !("lon" in row)));
