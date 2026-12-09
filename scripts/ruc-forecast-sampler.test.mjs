@@ -18,7 +18,6 @@ test("normalizes official RUC metadata using model initialization and availabili
     last_run_initialisation_time: unix("2026-12-09T10:00:00Z"),
     last_run_availability_time: unix("2026-12-09T10:42:00Z"),
     last_run_modification_time: unix("2026-12-09T10:40:00Z"),
-    data_end_time: unix("2026-12-10T13:00:00Z"),
     temporal_resolution_seconds: 3600,
     update_interval_seconds: 3600
   });
