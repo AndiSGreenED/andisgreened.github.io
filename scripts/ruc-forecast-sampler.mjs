@@ -152,6 +152,14 @@ export function normalizeRucForecastResponse(response, spots, metadata) {
         ))
       throw new Error("RUC locations do not share the same forecast time axis");
 
+    const spot = spots[index];
+    const gridLatitude = finiteNumber(location.latitude);
+    const gridLongitude = finiteNumber(location.longitude);
+    if (gridLatitude === null || gridLongitude === null)
+      throw new Error("RUC response has no snapped grid coordinates for " + spot.key);
+    const gridDistanceKm = distanceKm(spot.lat, spot.lon, gridLatitude, gridLongitude);
+    if (gridDistanceKm > RUC_MAX_GRID_DISTANCE_KM) continue;
+
     const windSpeedKnots = timeIndexes.map(timeIndex => {
       const value = finiteNumber(hourly.wind_speed_10m[timeIndex]);
       return value !== null && value >= 0 ? value : null;
@@ -162,14 +170,8 @@ export function normalizeRucForecastResponse(response, spots, metadata) {
         ? (value === 360 ? 0 : value)
         : null;
     });
-    if (!windSpeedKnots.some(value => value !== null)) continue;
-
-    const spot = spots[index];
-    const gridLatitude = finiteNumber(location.latitude);
-    const gridLongitude = finiteNumber(location.longitude);
-    if (gridLatitude === null || gridLongitude === null) continue;
-    const gridDistanceKm = distanceKm(spot.lat, spot.lon, gridLatitude, gridLongitude);
-    if (gridDistanceKm > RUC_MAX_GRID_DISTANCE_KM) continue;
+    if (!windSpeedKnots.some(value => value !== null))
+      throw new Error("RUC response has no usable wind values for in-domain spot " + spot.key);
     normalizedLocations.push({
       key: spot.key,
       region: spot.region,
