@@ -947,7 +947,7 @@ async function run() {
   } catch (error) {
     console.warn(`[RUC benchmark] Daily archives could not be read; skipping RUC evaluation: ${error.message}`);
   }
-  const verifiedRucKeys = new Set(publicMetrics.verifiedRucKeys ?? []);
+  const verifiedRucKeys = new Set(retainRucVerificationKeys(publicMetrics.verifiedRucKeys ?? []));
   const now = Date.now();
   const observationFreshness = {
     pudumaps: observationArchiveFreshness(pudumapsHistory, now, 4 * 60 * 60 * 1000),
