@@ -73,7 +73,7 @@ jobs:
         if: steps.due.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/sampler-state.sh restore-ruc-history 30
+        run: bash scripts/sampler-state.sh restore-ruc-history 90
       - name: Coordinate wind samplers
         if: steps.due.outputs.due == 'true'
         env:
