@@ -60,5 +60,5 @@ jobs:
           path: |
             .benchmark/ruc-sampler-state.json
             .benchmark/ruc-forecast-*.json
-          retention-days: 7
+          retention-days: 90
           if-no-files-found: error
