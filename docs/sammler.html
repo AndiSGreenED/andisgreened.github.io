@@ -97,6 +97,7 @@
       line(rucBox, `Auf Open Meteo verfügbar: ${time(ruc.latestModelRunAvailableAt)}.`);
       line(rucBox, `Aktualisierungsintervall: ${ruc.updateIntervalSeconds ? ruc.updateIntervalSeconds / 3600 + " Stunden" : "nicht bekannt"}; zeitliche Auflösung: ${ruc.temporalResolutionSeconds ? ruc.temporalResolutionSeconds / 60 + " Minuten" : "nicht bekannt"}.`);
       line(rucBox, `Letzter Modelllauf: ${ruc.latestRunStatus || "noch keiner"}; ${ruc.storedLocations ?? 0}/${ruc.requestedLocations ?? 0} Standorte gespeichert; ${ruc.archivedRuns ?? 0} Modellläufe im Archiv.`, ruc.lastAttempt?.status === "error");
+      line(rucBox, "Rohdaten: dauerhaft in UTC Tagesarchiven gespeichert. Die automatische Nachprüfung lädt standardmäßig die letzten 90 Tage. Ältere Archive bleiben erhalten.");
       if (ruc.lastAttempt?.nextAttemptAt)
         line(rucBox, `Nächster Versuch frühestens: ${time(ruc.lastAttempt.nextAttemptAt)}.`, true);
 
