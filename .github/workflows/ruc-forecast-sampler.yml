@@ -1,0 +1,53 @@
+name: DWD ICON D2 RUC sampler
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ruc-forecast-sampler.yml"
+      - "scripts/ruc-forecast-sampler.mjs"
+      - "scripts/forecast-benchmark.mjs"
+      - "scripts/sampler-retry.mjs"
+      - "scripts/sampler-state.sh"
+      - "docs/index.html"
+      - "docs/spot-updates.json"
+  schedule:
+    - cron: "12,27,42,57 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: ruc-forecast-sampler
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore RUC forecast archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/sampler-state.sh restore ruc-forecast-archive.json
+      - name: Fetch newly available RUC model run
+        run: node scripts/ruc-forecast-sampler.mjs
+      - name: Persist RUC forecast archive
+        if: always() && hashFiles('.benchmark/ruc-forecast-archive.json') != ''
+        run: bash scripts/sampler-state.sh publish ruc-forecast-archive.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('.benchmark/ruc-forecast-archive.json') != ''
+        with:
+          name: ruc-forecast-history
+          path: .benchmark/ruc-forecast-archive.json
+          retention-days: 7
+          if-no-files-found: error
