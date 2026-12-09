@@ -90,6 +90,16 @@
       line(section, `Letzte Berechnung: ${time(benchmark.lastCalculatedAt)} (${age(benchmark.lastCalculatedAt)}).`);
       for (const [name, freshness] of Object.entries(benchmark.observationFreshness || {}))
         line(section, `${name}: Messung beim Benchmark ${time(freshness.latestObservationAt)} – ${freshness.fresh ? "aktuell" : "veraltet oder fehlend"}.`, !freshness.fresh);
+      const ruc = data.sources.ruc, rucBox = box("DWD ICON D2 RUC");
+      runLine(rucBox, ruc);
+      line(rucBox, `Letzte Sammlung: ${time(ruc.lastCollectedAt)} (${age(ruc.lastCollectedAt)}).`);
+      line(rucBox, `Modelllauf initialisiert: ${time(ruc.latestModelRunInitializedAt)}.`);
+      line(rucBox, `Auf Open Meteo verfügbar: ${time(ruc.latestModelRunAvailableAt)}.`);
+      line(rucBox, `Aktualisierungsintervall: ${ruc.updateIntervalSeconds ? ruc.updateIntervalSeconds / 3600 + " Stunden" : "nicht bekannt"}; zeitliche Auflösung: ${ruc.temporalResolutionSeconds ? ruc.temporalResolutionSeconds / 60 + " Minuten" : "nicht bekannt"}.`);
+      line(rucBox, `Letzter Modelllauf: ${ruc.latestRunStatus || "noch keiner"}; ${ruc.storedLocations}/${ruc.requestedLocations} Standorte gespeichert; ${ruc.archivedRuns} Modellläufe im Archiv.`, ruc.lastAttempt?.status === "error");
+      if (ruc.lastAttempt?.nextAttemptAt)
+        line(rucBox, `Nächster Versuch frühestens: ${time(ruc.lastAttempt.nextAttemptAt)}.`, true);
+
     }).catch(error => {
       root.textContent = `Status konnte nicht geladen werden: ${error.message}`;
       root.className = "warning";
