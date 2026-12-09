@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeStatus, windSummary } from "./sampler-status.mjs";
+import { makeStatus, rucSummary, windSummary } from "./sampler-status.mjs";
 
 test("status distinguishes measurements, actual collection and workflow runs", async () => {
   const now = Date.parse("2026-12-08T12:00:00Z");
@@ -11,8 +11,8 @@ test("status distinguishes measurements, actual collection and workflow runs", a
     observations: [{ timestamp: "2026-12-08T07:00:00Z" }]
   };
   const result = await makeStatus({
-    now, runs: { pudumaps: [run], aemet: [], waves: [run], benchmark: [run] },
-    archives: { pudumaps: archive, aemet: null },
+    now, runs: { pudumaps: [run], aemet: [], waves: [run], benchmark: [run], ruc: [run] },
+    archives: { pudumaps: archive, aemet: null, ruc: { schemaVersion: 1, updatedAt: "2026-12-08T11:58:00Z", lastAttempt: { status: "complete" }, runs: [{ issuedAt: "2026-12-08T10:00:00Z", availableAt: "2026-12-08T10:48:00Z", updateIntervalSeconds: 3600, temporalResolutionSeconds: 3600, status: "complete", requestedLocations: 60, storedLocations: 58 }] } },
     waves: { updatedAt: "2026-12-08T08:00:00Z", checks: [{ checkedAt: "2026-12-08T08:00:00Z", sources: [{ status: "empty" }] }] },
     benchmark: { updatedAt: "2026-12-07T23:00:00Z" }
   });
@@ -24,6 +24,13 @@ test("status distinguishes measurements, actual collection and workflow runs", a
   assert.equal(result.sources.waves.checksLast24h, 1);
   assert.equal(result.sources.waves.lastChecks[0].status, "empty");
   assert.equal(result.sources.benchmark.lastCalculatedAt, "2026-12-07T23:00:00Z");
+  assert.equal(result.sources.ruc.latestModelRunInitializedAt, "2026-12-08T10:00:00Z");
+  assert.equal(result.sources.ruc.latestModelRunAvailableAt, "2026-12-08T10:48:00Z");
+  assert.equal(result.sources.ruc.updateIntervalSeconds, 3600);
+  assert.equal(result.sources.ruc.storedLocations, 58);
+  assert.equal(result.sources.ruc.archivedRuns, 1);
+  assert.deepEqual(rucSummary(null), { lastCollectedAt: null, lastAttempt: null, latestModelRunInitializedAt: null, latestModelRunAvailableAt: null, updateIntervalSeconds: null, temporalResolutionSeconds: null, latestRunStatus: null, requestedLocations: 0, storedLocations: 0, archivedRuns: 0 });
+  assert.throws(() => rucSummary({ runs: {} }), /Invalid RUC forecast archive/);
   assert.deepEqual(windSummary(null), {
     lastCollectedAt: null, lastAttempt: null, latestObservationAt: null, archivedObservations: 0
   });
