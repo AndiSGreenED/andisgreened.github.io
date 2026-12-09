@@ -13,7 +13,7 @@ export const RUC_METADATA_URL =
   "https://api.open-meteo.com/data/dwd_icon_d2_ruc_native/static/meta.json";
 export const RUC_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 export const RUC_AVAILABILITY_BUFFER_MS = 10 * 60 * 1000;
-export const RUC_ARCHIVE_MAX_AGE_MS = 96 * 60 * 60 * 1000;
+export const RUC_ARCHIVE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 export const RUC_REQUEST_INTERVAL_MS = 60 * 1000;
 export const RUC_FORECAST_HOURS = 27;
 export const RUC_MAX_GRID_DISTANCE_KM = 25;
@@ -212,7 +212,7 @@ export function mergeRucArchive(previous, run, nowMs = Date.now()) {
       return Number.isFinite(issuedAt) && issuedAt >= cutoff && issuedAt <= nowMs;
     })
     .sort((a, b) => a.issuedAt.localeCompare(b.issuedAt))
-    .slice(-120);
+    .slice(-180);
   archive.updatedAt = new Date(nowMs).toISOString();
   return archive;
 }
