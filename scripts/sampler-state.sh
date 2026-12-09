@@ -4,7 +4,7 @@ set -euo pipefail
 operation="${1:?operation required}"
 file="${2:?state filename required}"
 case "$file" in
-  aemet-observations.json|pudumaps-observations.json|forecast-benchmark-pending.json) ;;
+  aemet-observations.json|pudumaps-observations.json|forecast-benchmark-pending.json|ruc-forecast-archive.json) ;;
   *) echo "Unsupported state file: $file" >&2; exit 1 ;;
 esac
 branch="sampler-state"
@@ -36,6 +36,7 @@ if [ "$operation" = "restore" ]; then
     aemet-observations.json) workflow=aemet-observation-sampler.yml; artifact=aemet-observation-history ;;
     pudumaps-observations.json) workflow=pudumaps-observation-sampler.yml; artifact=pudumaps-observation-history ;;
     forecast-benchmark-pending.json) workflow=forecast-benchmark.yml; artifact=forecast-benchmark-pending ;;
+    ruc-forecast-archive.json) workflow=ruc-forecast-sampler.yml; artifact=ruc-forecast-history ;;
   esac
   run_id="$(gh run list --workflow "$workflow" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
   if [ -n "$run_id" ]; then
