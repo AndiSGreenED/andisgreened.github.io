@@ -20,7 +20,9 @@ import {
   retryForecastRequest,
   RUC_MODEL_ID,
   modelsForRegion,
-  forecastDaysForModel,
+  evaluateRucForecastRun,
+  retainRucVerificationKeys,
+  rucVerificationKey,
   selectBenchmarkSpots,
   selectCandidateSpots,
   serializeForecastError
@@ -230,38 +232,56 @@ test("serializes nested network causes for failure diagnostics", () => {
   assert.equal(report.causes[2].code, "UND_ERR_CONNECT_TIMEOUT");
 });
 
-test("uses native DWD RUC only for supported German regions and limits its horizon", () => {
+test("keeps RUC out of the daily multi model request list", () => {
   assert.equal(RUC_MODEL_ID, "dwd_icon_d2_ruc_native");
-  assert.ok(modelsForRegion("north_sea").includes(RUC_MODEL_ID));
-  assert.ok(modelsForRegion("baltic").includes(RUC_MODEL_ID));
-  assert.ok(modelsForRegion("inland").includes(RUC_MODEL_ID));
-  assert.ok(modelsForRegion("favorites_baltic").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("north_sea").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("baltic").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("inland").includes(RUC_MODEL_ID));
+  assert.ok(!modelsForRegion("favorites_baltic").includes(RUC_MODEL_ID));
   assert.ok(!modelsForRegion("favorites_hanstholm").includes(RUC_MODEL_ID));
   assert.ok(!modelsForRegion("favorites_ohiggins").includes(RUC_MODEL_ID));
   assert.ok(!modelsForRegion("favorites_cadiz").includes(RUC_MODEL_ID));
-  assert.equal(forecastDaysForModel(RUC_MODEL_ID), 2);
-  assert.equal(forecastDaysForModel("icon_d2"), 8);
 });
 
-test("skips RUC region cohorts with no complete data without failing other models", async () => {
+test("evaluates archived RUC runs against matching DWD observations once", () => {
   const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
-    [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))
+    [1, 2, 3].map(id => ({ key: `${region}-${id}`, lat: 54, lon: 8, region }))
   );
-  const stations = new Map(spots.map(spot => [spot.key, { distanceKm: 5 }]));
-  const target = "2026-11-18T04:00:00.000Z";
-  const result = await buildPendingForecasts(
-    spots, stations, Date.parse("2026-11-18T03:00:00Z"),
-    async (region, cohort, model) => {
-      if (region === "north_sea" && model === RUC_MODEL_ID) return new Map();
-      return new Map(cohort.map(spot => [
-        spot.key, new Map([[target, { speed: 10, direction: 270 }]])
-      ]));
-    }
-  );
-  assert.equal(result.some(row => row.model === RUC_MODEL_ID && row.region === "north_sea"), false);
-  assert.ok(result.some(row => row.model === RUC_MODEL_ID && row.region === "baltic"));
-  assert.ok(result.some(row => row.model === RUC_MODEL_ID && row.region === "inland"));
+  spots.push(...[1, 2, 3].map(id => ({
+    key: `favorite-${id}`, lat: 54, lon: 11, region: "baltic", favoriteGroup: "favorites_baltic"
+  })));
+  const targetTimes = ["2026-12-07T01:00:00.000Z", "2026-12-07T02:00:00.000Z"];
+  const issuedAt = "2026-12-07T00:00:00.000Z";
+  const stationData = new Map(spots.map(spot => [spot.key, {
+    distanceKm: 5,
+    hourly: new Map(targetTimes.map((time, index) => [time, {
+      meanWindKnots: 10 + index, meanDirectionDeg: 270
+    }]))
+  }]));
+  const run = {
+    issuedAt,
+    times: targetTimes,
+    locations: spots.map(spot => ({
+      key: spot.key,
+      windSpeedKnots: [8, 10],
+      windDirectionDeg: [260, 270]
+    }))
+  };
+  const metrics = new Map();
+  const verified = new Set();
+  const count = evaluateRucForecastRun(run, spots, stationData, metrics, verified,
+    "2026-12-08T03:00:00.000Z");
+  assert.equal(count, 16);
+  assert.equal(verified.size, 16);
+  assert.ok([...metrics.values()].every(metric => metric.model === RUC_MODEL_ID));
+  assert.ok([...metrics.values()].every(metric => metric.samples >= 1));
+  assert.equal(evaluateRucForecastRun(run, spots, stationData, metrics, verified,
+    "2026-12-08T03:00:00.000Z"), 0);
+  assert.equal(verified.has(rucVerificationKey(issuedAt, targetTimes[0], "north_sea", "near")), true);
+  assert.equal(retainRucVerificationKeys([...verified], Date.parse("2026-12-08T03:00:00Z")).length, 16);
+  assert.equal(retainRucVerificationKeys([...verified], Date.parse("2026-12-20T03:00:00Z")).length, 0);
 });
+
 test("requires usable forecasts for every region and model", async () => {
   const spots = ["north_sea", "baltic", "inland"].flatMap(region =>
     [1, 2, 3].map(id => ({ key: `${region}-${id}`, region }))
@@ -272,7 +292,7 @@ test("requires usable forecasts for every region and model", async () => {
   const valid = async (_region, cohort) => new Map(cohort.map(spot => [
     spot.key, new Map([[target, { speed: 10, direction: 270 }]])
   ]));
-  assert.equal((await buildPendingForecasts(spots, stations, now, valid)).length, 36);
+  assert.equal((await buildPendingForecasts(spots, stations, now, valid)).length, 30);
   await assert.rejects(buildPendingForecasts(spots, stations, now, async (region, cohort, model) => {
     if (region === "baltic" && model === "gfs_seamless") throw new Error("network down");
     return valid(region, cohort);
@@ -329,8 +349,8 @@ test("uses global models for overseas favorites and skips groups without enough 
       return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
     });
 
-  assert.equal(forecasts.length, 36);
-  assert.equal(requests.length, 18);
+  assert.equal(forecasts.length, 30);
+  assert.equal(requests.length, 15);
   assert.ok(requests.every(request => !request.startsWith("favorites_")));
 
   const allStations = new Map(spots.map(spot => [spot.key, { distanceKm: 5 }]));
@@ -352,7 +372,7 @@ test("uses global models for overseas favorites and skips groups without enough 
   assert.ok(overseasRequests.every(request =>
     !request.includes("icon_d2") && !request.includes("dmi_harmonie_arome_europe")
   ));
-  assert.equal(supportedForecasts.length, 48);
+  assert.equal(supportedForecasts.length, 42);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_ohiggins").length, 6);
   assert.equal(supportedForecasts.filter(row => row.region === "favorites_cadiz").length, 6);
 
@@ -405,8 +425,8 @@ test("collects regional and favorite forecasts independently", async () => {
       requests.push(`${region}|${model}`);
       return new Map(cohort.map(spot => [spot.key, new Map([[target, { speed: 10, direction: 270 }]])]));
     });
-  assert.equal(requests.length, 29);
-  assert.equal(forecasts.filter(row => row.region === "favorites_baltic").length, 12);
+  assert.equal(requests.length, 25);
+  assert.equal(forecasts.filter(row => row.region === "favorites_baltic").length, 10);
   assert.equal(forecasts.filter(row => row.region === "favorites_hanstholm").length, 10);
   assert.ok(forecasts.filter(row => row.region.startsWith("favorites_")).every(row => row.cohortFingerprint));
   assert.ok(forecasts.every(row => !("key" in row) && !("lat" in row) && !("lon" in row)));
