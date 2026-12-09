@@ -114,7 +114,7 @@ test("keeps all historical model runs and deduplicates by initialization time", 
   assert.equal(replaced.runs.length, 2);
   assert.equal(replaced.runs[0].issuedAt, oldRun.issuedAt);
   assert.equal(rucArchiveFilename(oldRun.issuedAt), "ruc-forecast-2026-12-01.json");
-  assert.equal(replaced.runs[0].status, "partial");
+  assert.equal(replaced.runs[1].status, "partial");
   assert.equal(hasRucRun(replaced, recentRun.issuedAt), true);
   assert.equal(hasRucRun(replaced, "2026-12-09T10:00:00Z"), false);
 });
