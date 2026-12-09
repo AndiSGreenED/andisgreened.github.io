@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
@@ -13,7 +13,6 @@ export const RUC_METADATA_URL =
   "https://api.open-meteo.com/data/dwd_icon_d2_ruc_native/static/meta.json";
 export const RUC_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 export const RUC_AVAILABILITY_BUFFER_MS = 10 * 60 * 1000;
-export const RUC_ARCHIVE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 export const RUC_REQUEST_INTERVAL_MS = 60 * 1000;
 export const RUC_FORECAST_HOURS = 27;
 export const RUC_MAX_GRID_DISTANCE_KM = 25;
@@ -21,8 +20,10 @@ export const RUC_MAX_GRID_DISTANCE_KM = 25;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
 const SPOT_UPDATES_FILE = resolve(ROOT, "docs/spot-updates.json");
-const STATE_FILE = resolve(process.env.RUC_STATE_FILE ||
-  resolve(ROOT, ".benchmark/ruc-forecast-archive.json"));
+const BENCHMARK_DIR = resolve(ROOT, ".benchmark");
+const LEGACY_STATE_FILE = resolve(BENCHMARK_DIR, "ruc-forecast-archive.json");
+const CONTROL_FILE = resolve(BENCHMARK_DIR, "ruc-sampler-state.json");
+const UPDATED_FILES_LIST = resolve(BENCHMARK_DIR, "ruc-updated-files.txt");
 const EXCLUDED_FAVORITES = new Set([
   "favorites_hanstholm",
   "favorites_ohiggins",
@@ -199,22 +200,20 @@ export function normalizeRucForecastResponse(response, spots, metadata) {
   };
 }
 
+export function rucArchiveFilename(issuedAt) {
+  const timestamp = Date.parse(issuedAt);
+  if (!Number.isFinite(timestamp)) throw new Error("Invalid RUC model initialization time");
+  return "ruc-forecast-" + new Date(timestamp).toISOString().slice(0, 10) + ".json";
+}
+
 export function mergeRucArchive(previous, run, nowMs = Date.now()) {
   const archive = previous && previous.schemaVersion === 1 && Array.isArray(previous.runs)
     ? { ...previous, runs: [...previous.runs] }
-    : { schemaVersion: 1, updatedAt: null, lastAttempt: null, runs: [] };
+    : { schemaVersion: 1, updatedAt: null, runs: [] };
   const existingIndex = archive.runs.findIndex(item => item.issuedAt === run.issuedAt);
   if (existingIndex < 0) archive.runs.push(run);
   else archive.runs[existingIndex] = { ...archive.runs[existingIndex], ...run };
-
-  const cutoff = nowMs - RUC_ARCHIVE_MAX_AGE_MS;
-  archive.runs = archive.runs
-    .filter(item => {
-      const issuedAt = Date.parse(item.issuedAt);
-      return Number.isFinite(issuedAt) && issuedAt >= cutoff && issuedAt <= nowMs;
-    })
-    .sort((a, b) => a.issuedAt.localeCompare(b.issuedAt))
-    .slice(-180);
+  archive.runs.sort((a, b) => a.issuedAt.localeCompare(b.issuedAt));
   archive.updatedAt = new Date(nowMs).toISOString();
   return archive;
 }
@@ -225,24 +224,69 @@ export function hasRucRun(archive, issuedAt) {
 }
 
 function blankArchive() {
-  return { schemaVersion: 1, updatedAt: null, lastAttempt: null, runs: [] };
+  return { schemaVersion: 1, updatedAt: null, runs: [] };
 }
 
-async function readArchive() {
-  try {
-    const archive = JSON.parse(await readFile(STATE_FILE, "utf8"));
-    if (archive.schemaVersion !== 1 || !Array.isArray(archive.runs))
-      throw new Error("Invalid RUC forecast archive schema");
-    return archive;
-  } catch (error) {
-    if (error.code === "ENOENT") return blankArchive();
+function blankControl() {
+  return { schemaVersion: 1, updatedAt: null, lastAttempt: null, archivedRuns: 0 };
+}
+
+async function readJsonFile(path, fallback) {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return fallback;
     throw error;
   }
 }
 
-async function writeArchive(archive) {
-  await mkdir(dirname(STATE_FILE), { recursive: true });
-  await writeFile(STATE_FILE, JSON.stringify(archive, null, 2) + "\n");
+async function readControl() {
+  const control = await readJsonFile(CONTROL_FILE, blankControl());
+  if (control.schemaVersion !== 1) throw new Error("Invalid RUC sampler control schema");
+  return { ...blankControl(), ...control };
+}
+
+async function readArchive(filename) {
+  const archive = await readJsonFile(resolve(BENCHMARK_DIR, filename), blankArchive());
+  if (archive.schemaVersion !== 1 || !Array.isArray(archive.runs))
+    throw new Error("Invalid RUC forecast archive schema in " + filename);
+  return archive;
+}
+
+async function writeArchive(filename, archive) {
+  await mkdir(BENCHMARK_DIR, { recursive: true });
+  await writeFile(resolve(BENCHMARK_DIR, filename), JSON.stringify(archive, null, 2) + "\n");
+}
+
+async function writeControl(control) {
+  await mkdir(BENCHMARK_DIR, { recursive: true });
+  await writeFile(CONTROL_FILE, JSON.stringify(control, null, 2) + "\n");
+}
+
+async function migrateLegacyArchive(changedFiles, control) {
+  const legacy = await readJsonFile(LEGACY_STATE_FILE, null);
+  if (!legacy) return;
+  if (legacy.schemaVersion !== 1 || !Array.isArray(legacy.runs))
+    throw new Error("Invalid legacy RUC archive schema");
+  const grouped = new Map();
+  for (const run of legacy.runs) {
+    const filename = rucArchiveFilename(run.issuedAt);
+    if (!grouped.has(filename)) grouped.set(filename, []);
+    grouped.get(filename).push(run);
+  }
+  for (const [filename, runs] of grouped) {
+    let archive = await readArchive(filename);
+    for (const run of runs) archive = mergeRucArchive(archive, run);
+    await writeArchive(filename, archive);
+    changedFiles.add(filename);
+  }
+  control.archivedRuns = Math.max(control.archivedRuns || 0, legacy.runs.length);
+  if (!control.lastAttempt && legacy.lastAttempt) control.lastAttempt = legacy.lastAttempt;
+  console.log("[RUC] Migrated " + legacy.runs.length + " legacy runs into permanent daily archives.");
+}
+
+async function writeUpdatedFileList(changedFiles) {
+  await mkdir(BENCHMARK_DIR, { recursive: true });
+  await writeFile(UPDATED_FILES_LIST, [...changedFiles].sort().join("\n") + (changedFiles.size ? "\n" : ""));
 }
 
 async function waitForRequestSlot() {
@@ -295,14 +339,16 @@ function forecastUrl(spots) {
 }
 
 async function run() {
-  const archive = await readArchive();
-  const nextAttemptAt = Date.parse(archive.lastAttempt?.nextAttemptAt);
+  const control = await readControl();
+  const nextAttemptAt = Date.parse(control.lastAttempt?.nextAttemptAt);
   if (Number.isFinite(nextAttemptAt) && nextAttemptAt > Date.now()) {
     console.log("[RUC] Cooldown active until " + new Date(nextAttemptAt).toISOString());
     return;
   }
 
+  const changedFiles = new Set();
   try {
+    await migrateLegacyArchive(changedFiles, control);
     const html = await readFile(SPOTS_FILE, "utf8");
     const updates = JSON.parse(await readFile(SPOT_UPDATES_FILE, "utf8"));
     const allSpots = selectBenchmarkSpots(parseSpots(html), updates.changes);
@@ -316,10 +362,15 @@ async function run() {
         "[RUC] Latest run " + metadata.issuedAt + " is not available on all API servers yet; " +
         "availability " + metadata.availableAt + ", ten minute buffer required."
       );
+      await writeUpdatedFileList(changedFiles);
       return;
     }
+
+    const filename = rucArchiveFilename(metadata.issuedAt);
+    const archive = await readArchive(filename);
     if (hasRucRun(archive, metadata.issuedAt)) {
       console.log("[RUC] Model run " + metadata.issuedAt + " is already archived.");
+      await writeUpdatedFileList(changedFiles);
       return;
     }
 
@@ -346,7 +397,10 @@ async function run() {
       locations: result.locations
     };
     const updated = mergeRucArchive(archive, run, Date.now());
-    updated.lastAttempt = {
+    await writeArchive(filename, updated);
+    changedFiles.add(filename);
+    control.updatedAt = checkedAt;
+    control.lastAttempt = {
       status: result.status,
       checkedAt,
       issuedAt: metadata.issuedAt,
@@ -357,19 +411,31 @@ async function run() {
       storedLocations: result.storedLocations,
       archivedRuns: updated.runs.length
     };
-    await writeArchive(updated);
+    control.latestModelRunInitializedAt = metadata.issuedAt;
+    control.latestModelRunAvailableAt = metadata.availableAt;
+    control.updateIntervalSeconds = metadata.updateIntervalSeconds;
+    control.temporalResolutionSeconds = metadata.temporalResolutionSeconds;
+    control.latestRunStatus = result.status;
+    control.requestedLocations = result.requestedLocations;
+    control.storedLocations = result.storedLocations;
+    control.archivedRuns = Math.max(0, control.archivedRuns || 0) + 1;
+    await writeUpdatedFileList(changedFiles);
+    await writeControl(control);
     console.log(
-      "[RUC] Archived " + result.status + " model run " + metadata.issuedAt +
+      "[RUC] Permanently archived " + result.status + " model run " + metadata.issuedAt +
       ": " + result.storedLocations + "/" + result.requestedLocations +
-      " locations, " + result.times.length + " forecast hours."
+      " locations, " + result.times.length + " forecast hours. Lifetime archive: " +
+      control.archivedRuns + " runs."
     );
   } catch (error) {
-    archive.lastAttempt = samplerFailureMetadata(error);
+    control.lastAttempt = samplerFailureMetadata(error);
+    control.updatedAt = new Date().toISOString();
     try {
-      await writeArchive(archive);
+      await writeUpdatedFileList(changedFiles);
+      await writeControl(control);
       console.error(
         "[RUC] Failure persisted. Next attempt is not before " +
-        archive.lastAttempt.nextAttemptAt
+        control.lastAttempt.nextAttemptAt
       );
     } catch (persistError) {
       console.error("[RUC] Could not persist failed attempt: " + persistError.message);
