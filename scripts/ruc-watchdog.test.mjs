@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isRucDue, RUC_DEFAULT_UPDATE_INTERVAL_MS, RUC_WATCHDOG_MIN_INTERVAL_MS } from "./ruc-watchdog.mjs";
+import { isRucDue, RUC_AVAILABILITY_BUFFER_MS, RUC_DEFAULT_UPDATE_INTERVAL_MS, RUC_WATCHDOG_MIN_INTERVAL_MS } from "./ruc-watchdog.mjs";
 
 const now = Date.parse("2026-12-10T12:00:00Z");
 
@@ -19,6 +19,19 @@ test("waits for the model update interval after a successful collection", () => 
   assert.equal(isRucDue(control, now), false);
   assert.equal(isRucDue(control, Date.parse("2026-12-10T12:09:59Z")), false);
   assert.equal(isRucDue(control, Date.parse("2026-12-10T12:10:00Z")), true);
+});
+
+test("schedules against the model availability interval and its propagation buffer", () => {
+  const control = {
+    schemaVersion: 1,
+    updatedAt: "2026-12-10T14:24:37Z",
+    latestModelRunAvailableAt: "2026-12-10T13:53:18Z",
+    updateIntervalSeconds: 3600,
+    lastAttempt: { status: "complete", checkedAt: "2026-12-10T14:24:37Z" }
+  };
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T15:03:17Z")), false);
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T15:03:18Z")), true);
+  assert.equal(RUC_AVAILABILITY_BUFFER_MS, 600000);
 });
 
 test("uses a safe one hour default when model interval is not yet known", () => {
