@@ -4,7 +4,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const BASE = "https://ws229.juntadeandalucia.es/agenciaagrariaypesquera/pleamar/conectormarabierto/apiboyachica/proyecto/AgapaMancadiz/boyachica/";
-const DK_URL = "https://kystatlas.kyst.dk/data/boelge/response.aspx?ident=2031&startdate=20181001&enddate=20181002&format=csv";
+const REQUEST_TIMEOUT_MS = 20000;
+const REQUEST_RETRY_DELAY_MS = 15000;
+const MAX_RESPONSE_LENGTH = 20 * 1024 * 1024;
 const STATIONS = [
   { id: 4743, name: "Puerto de Conil" },
   { id: 4742, name: "Puerto de Barbate" },
@@ -86,19 +88,97 @@ export function mergeObservations(previous, additions) {
   return [...rows.values()].sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.stationId - b.stationId);
 }
 
-async function request(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+function retryAfterMilliseconds(value) {
+  if (!value) return null;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? Math.max(0, timestamp - Date.now()) : null;
 }
 
-export function danishProbe(text) {
-  const lines = text.trim().split(/\r?\n/);
-  const columns = lines[0].split(",").map(value => value.trim());
-  if (columns[0] !== "Datotid" || !columns.includes("H_M0") || lines.length < 2 ||
-      !/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,/.test(lines[1]))
-    throw new Error("Unexpected historical CSV response");
-  return { status: "reachable", rows: lines.length - 1 };
+function requestErrorDetails(error) {
+  const parts = [];
+  let current = error;
+  for (let depth = 0; current && depth < 4; depth++, current = current.cause) {
+    const message = typeof current.message === "string" ? current.message : "";
+    const metadata = [current.code, current.syscall, current.hostname]
+      .filter(value => typeof value === "string" && value.length)
+      .join(" ");
+    const part = [message, metadata].filter(Boolean).join(" [");
+    if (part) parts.push(metadata ? part + "]" : part);
+  }
+  return [...new Set(parts)].join(" <- ") || "Unknown network error";
+}
+
+function isRetryableWaveError(error) {
+  if (error?.retryable === false) return false;
+  if (!Number.isInteger(error?.status)) return true;
+  return [408, 425, 429].includes(error.status) || error.status >= 500;
+}
+
+export async function requestText(url, {
+  fetchImpl = fetch,
+  wait = sleep,
+  timeoutMs = REQUEST_TIMEOUT_MS,
+  retryDelayMs = REQUEST_RETRY_DELAY_MS
+} = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetchImpl(url, {
+        headers: {
+          accept: "text/csv, application/json;q=0.9, */*;q=0.8",
+          "user-agent": "SurfsApp-WaveSampler/1.0"
+        },
+        signal: AbortSignal.timeout(timeoutMs),
+        cache: "no-store",
+        redirect: "follow"
+      });
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+        error.retryAfterMs = retryAfterMilliseconds(response.headers?.get?.("Retry-After"));
+        throw error;
+      }
+      const body = await response.text();
+      if (body.length > MAX_RESPONSE_LENGTH) {
+        const error = new Error("Wave provider response exceeds the 20 MiB safety limit");
+        error.retryable = false;
+        throw error;
+      }
+      return body;
+    } catch (error) {
+      lastError = error;
+      if (attempt === 2 || !isRetryableWaveError(error)) {
+        throw new Error(requestErrorDetails(error), { cause: error });
+      }
+      const delay = Math.max(retryDelayMs, Number.isFinite(error?.retryAfterMs) ? error.retryAfterMs : 0);
+      console.warn(`[Waves] Request failed (${requestErrorDetails(error)}); retrying once in ${Math.ceil(delay / 1000)} seconds.`);
+      await wait(delay);
+    }
+  }
+  throw new Error(requestErrorDetails(lastError));
+}
+
+export function summarizeWaveHealth(checks, observationsCollected = 0) {
+  if (!Array.isArray(checks) || checks.length === 0)
+    throw new Error("Wave health requires at least one station check");
+  const withData = checks.filter(check =>
+    Number(check.usable) > 0 && ["available", "stale", "data"].includes(check.status)
+  );
+  const status = withData.length === checks.length
+    ? "healthy"
+    : withData.length > 0 ? "partial" : "unavailable";
+  return {
+    status,
+    stationsChecked: checks.length,
+    stationsWithData: withData.length,
+    observationsCollected,
+    emptyStations: checks.filter(check => check.status === "empty").length,
+    staleStations: checks.filter(check => check.status === "stale").length,
+    invalidStations: checks.filter(check => check.status === "invalid").length,
+    errorStations: checks.filter(check => check.status === "error").length
+  };
 }
 
 export function danishUrl(id, now = Date.now()) {
@@ -170,21 +250,16 @@ async function run() {
   const danishObservations = [];
   for (const station of STATIONS) {
     try {
-      const result = normalizeReola(JSON.parse(await request(`${BASE}${station.id}`)), station, now);
+      const result = normalizeReola(JSON.parse(await requestText(`${BASE}${station.id}`)), station, now);
       observations.push(...result.observations);
       checks.push({ source: "reola", stationId: station.id, name: station.name, ...reolaStatus(result, now) });
     } catch (error) {
       checks.push({ source: "reola", stationId: station.id, name: station.name, status: "error", error: error.message });
     }
   }
-  try {
-    checks.push({ source: "kystatlas-historical-probe", stationId: 2031, ...danishProbe(await request(DK_URL)) });
-  } catch (error) {
-    checks.push({ source: "kystatlas-historical-probe", stationId: 2031, status: "error", error: error.message });
-  }
   for (const station of DK_STATIONS) {
     try {
-      const result = normalizeDanishCsv(await request(danishUrl(station.id, now)), station, now);
+      const result = normalizeDanishCsv(await requestText(danishUrl(station.id, now)), station, now);
       danishObservations.push(...result.observations);
       const latest = result.observations.reduce((max, row) => row.sourceTime > max ? row.sourceTime : max, "");
       checks.push({
@@ -229,13 +304,23 @@ async function run() {
   const previous = await readJson(statusPath, { checks: [] });
   if (!Array.isArray(previous.checks)) throw new Error("Invalid wave status archive");
   const retained = previous.checks.filter(row => Date.parse(row.checkedAt) >= now - 90 * 24 * HOUR);
-  retained.push({ checkedAt, sources: checks });
-  await writeFile(statusPath, `${JSON.stringify({ updatedAt: checkedAt, checks: retained }, null, 2)}\n`);
+  const health = summarizeWaveHealth(checks, observations.length + danishObservations.length);
+  retained.push({ checkedAt, health, sources: checks });
+  await writeFile(statusPath, `${JSON.stringify({ updatedAt: checkedAt, health, checks: retained }, null, 2)}\n`);
   for (const check of checks) console.log(`[Waves] ${check.source} ${check.stationId}: ${check.status}${check.error ? ` (${check.error})` : ""}`);
+  console.log(`[Waves] Overall health: ${health.status}; ${health.stationsWithData}/${health.stationsChecked} stations with usable data; ${health.observationsCollected} new observations.`);
+  return { health };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  run().catch(error => {
+  run().then(result => {
+    if (result.health.status === "unavailable") {
+      console.error("::error::No configured wave station returned usable observations. Diagnostics have been saved.");
+      process.exitCode = 2;
+    } else if (result.health.status === "partial") {
+      console.warn("::warning::Wave source availability is partial. Diagnostics and usable observations have been saved.");
+    }
+  }).catch(error => {
     console.error(`[Waves] ${error.stack || error.message}`);
     process.exitCode = 1;
   });
