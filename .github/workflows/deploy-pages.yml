@@ -1,0 +1,57 @@
+name: Website deployment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/index.html"
+      - "docs/styles.css"
+      - "docs/datenschutz.html"
+      - "docs/sammler.html"
+      - "docs/manifest.webmanifest"
+      - "docs/robots.txt"
+      - "docs/.nojekyll"
+      - "docs/sw.js"
+      - "docs/spot-updates.json"
+      - "docs/icons/**"
+      - "docs/data/sampler-status.json"
+      - "docs/data/forecast-benchmark.json"
+      - "docs/data/waves/**"
+  workflow_run:
+    workflows:
+      - "APK bauen"
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout website source
+        uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+          include-hidden-files: true
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v5
