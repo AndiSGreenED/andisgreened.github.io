@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  danishProbe, danishUrl, mergeDanishObservations, mergeObservations,
-  normalizeDanishCsv, normalizeReola, reolaStatus
+  danishUrl, mergeDanishObservations, mergeObservations,
+  normalizeDanishCsv, normalizeReola, reolaStatus, requestText, summarizeWaveHealth
 } from "./wave-observation-sampler.mjs";
 import { isDue } from "./forecast-watchdog.mjs";
 
@@ -42,10 +42,70 @@ test("archive deduplicates by station and measurement time", () => {
   ]);
 });
 
-test("historical Danish probe distinguishes CSV from errors without treating it as live data", () => {
-  assert.equal(danishProbe("Datotid, H_M0\n2018-10-01 00:00:00,1.82\n").status, "reachable");
-  assert.throws(() => danishProbe("<html>error</html>"), /CSV/);
-  assert.throws(() => danishProbe("Datotid, H_M0\n"), /CSV/);
+test("wave requests retry one transient network failure and retain its cause details", async () => {
+  let calls = 0;
+  const waits = [];
+  const networkError = new TypeError("fetch failed", {
+    cause: Object.assign(new Error("DNS lookup failed"), {
+      code: "EAI_AGAIN", syscall: "getaddrinfo", hostname: "kystatlas.kyst.dk"
+    })
+  });
+  const result = await requestText("https://kystatlas.kyst.dk/data/boelge/response.aspx", {
+    fetchImpl: async (_url, options) => {
+      calls++;
+      assert.equal(options.headers["user-agent"], "SurfsApp-WaveSampler/1.0");
+      if (calls === 1) throw networkError;
+      return { ok: true, text: async () => "Datotid,H_s\n" };
+    },
+    wait: async delay => waits.push(delay),
+    timeoutMs: 1000
+  });
+  assert.equal(result, "Datotid,H_s\n");
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [15000]);
+});
+
+test("wave requests do not retry permanent HTTP errors and retry temporary server errors once", async () => {
+  let calls = 0;
+  const waits = [];
+  await assert.rejects(requestText("https://example.invalid", {
+    fetchImpl: async () => {
+      calls++;
+      return { ok: false, status: 404, headers: { get: () => null } };
+    },
+    wait: async delay => waits.push(delay),
+    timeoutMs: 1000
+  }), /HTTP 404/);
+  assert.equal(calls, 1);
+  assert.equal(waits.length, 0);
+
+  calls = 0;
+  waits.length = 0;
+  await assert.rejects(requestText("https://example.invalid", {
+    fetchImpl: async () => {
+      calls++;
+      return { ok: false, status: 503, headers: { get: () => null } };
+    },
+    wait: async delay => waits.push(delay),
+    timeoutMs: 1000
+  }), /HTTP 503/);
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [15000]);
+});
+
+test("overall wave health distinguishes healthy, partial and unavailable stations", () => {
+  const checks = [
+    { source: "reola", stationId: 1, status: "available", usable: 4 },
+    { source: "reola", stationId: 2, status: "empty", usable: 0 },
+    { source: "kystatlas", stationId: 3, status: "error", usable: 0 }
+  ];
+  assert.deepEqual(summarizeWaveHealth(checks, 4), {
+    status: "partial", stationsChecked: 3, stationsWithData: 1,
+    observationsCollected: 4, emptyStations: 1, staleStations: 0,
+    invalidStations: 0, errorStations: 1
+  });
+  assert.equal(summarizeWaveHealth(checks.map(row => ({ ...row, status: "empty" }))).status, "unavailable");
+  assert.equal(summarizeWaveHealth(checks.map(row => ({ ...row, status: "data", usable: 1 }))).status, "healthy");
 });
 
 test("Danish CSV stores plausible recent measurements without inventing a timezone", () => {
