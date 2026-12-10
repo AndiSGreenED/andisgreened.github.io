@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:56:24.366Z",
+  "updatedAt": "2026-12-10T07:06:01.222Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 8,
+      "runsLast24h": 5,
       "lastCollectedAt": "2026-12-09T20:54:13.811Z",
       "lastAttempt": {
         "status": "stale",
@@ -30,7 +30,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 8,
+      "runsLast24h": 7,
       "lastCollectedAt": "2026-12-10T03:25:59.670Z",
       "lastAttempt": {
         "status": "fresh",
@@ -45,14 +45,14 @@
     },
     "waves": {
       "lastRun": {
-        "id": 48371800981,
-        "createdAt": "2026-12-09T18:16:28Z",
+        "id": 48492575013,
+        "createdAt": "2026-12-10T07:04:44Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
       "runsLast24h": 4,
-      "lastCheckedAt": "2026-12-09T18:16:36.507Z",
+      "lastCheckedAt": "2026-12-10T07:04:51.964Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -112,30 +112,22 @@
         {
           "source": "kystatlas-historical-probe",
           "stationId": 2031,
-          "status": "reachable",
-          "rows": 49
+          "status": "error",
+          "error": "fetch failed"
         },
         {
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "data",
-          "records": 1455,
-          "usable": 1455,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-09 18:00:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "data",
-          "records": 1462,
-          "usable": 1462,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-09 18:00:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed"
         }
       ],
       "checksLast24h": 3
