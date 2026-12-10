@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const workflows = {
   pudumaps: "pudumaps-observation-sampler.yml",
@@ -50,7 +51,7 @@ export function rucSummary(archive) {
   };
 }
 
-export async function makeStatus({ runs, archives, waves, benchmark, now = Date.now() }) {
+export async function makeStatus({ runs, archives, waves, benchmark, previousStatus = null, now = Date.now() }) {
   const cutoff = now - 24 * 3600000;
   const sources = {};
   for (const name of Object.keys(workflows)) {
@@ -74,7 +75,13 @@ export async function makeStatus({ runs, archives, waves, benchmark, now = Date.
   sources.waves.checksLast24h = (waves?.checks || []).filter(check => Date.parse(check.checkedAt) >= cutoff).length;
   sources.benchmark.lastCalculatedAt = benchmark?.updatedAt || null;
   sources.benchmark.observationFreshness = benchmark?.observationFreshness || null;
-  return { updatedAt: new Date(now).toISOString(), sources };
+  const previousTimestamp = previousStatus?.updatedAt;
+  const unchanged = previousStatus && isDeepStrictEqual(previousStatus.sources, sources);
+  const updatedAt = unchanged && typeof previousTimestamp === "string" &&
+    Number.isFinite(Date.parse(previousTimestamp))
+    ? previousTimestamp
+    : new Date(now).toISOString();
+  return { updatedAt, sources };
 }
 
 async function main() {
@@ -91,10 +98,15 @@ async function main() {
     ruc: await optionalJson(".benchmark/ruc-sampler-state.json") ||
       await optionalJson(".benchmark/ruc-forecast-archive.json")
   };
+  const previousStatus = await optionalJson("docs/data/sampler-status.json");
   const status = await makeStatus({
     runs, archives, waves: await optionalJson(".benchmark/current-waves.json"),
-    benchmark: await optionalJson(".benchmark/current-benchmark.json")
+    benchmark: await optionalJson(".benchmark/current-benchmark.json"), previousStatus
   });
+  if (previousStatus && isDeepStrictEqual(previousStatus, status)) {
+    console.log("[Status] No material status change; keeping the published snapshot.");
+    return;
+  }
   await writeFile("docs/data/sampler-status.json", `${JSON.stringify(status, null, 2)}\n`);
 }
 

@@ -43,3 +43,41 @@ test("status distinguishes measurements, actual collection and workflow runs", a
   });
   assert.throws(() => windSummary({ observations: {} }), /Invalid wind observation archive/);
 });
+
+
+function emptyStatusInput(now) {
+  return {
+    now,
+    runs: { pudumaps: [], aemet: [], waves: [], benchmark: [], ruc: [] },
+    archives: { pudumaps: null, aemet: null, ruc: null },
+    waves: null,
+    benchmark: null
+  };
+}
+
+test("unchanged sampler data keeps the last published timestamp", async () => {
+  const first = await makeStatus(emptyStatusInput(Date.parse("2026-12-10T12:00:00Z")));
+  const later = await makeStatus({
+    ...emptyStatusInput(Date.parse("2026-12-10T13:00:00Z")),
+    previousStatus: first
+  });
+  assert.deepEqual(later, first);
+});
+
+test("a new workflow result advances the sampler status timestamp", async () => {
+  const first = await makeStatus(emptyStatusInput(Date.parse("2026-12-10T12:00:00Z")));
+  const run = {
+    databaseId: 99,
+    createdAt: "2026-12-10T12:59:00Z",
+    status: "completed",
+    conclusion: "success",
+    event: "schedule"
+  };
+  const later = await makeStatus({
+    ...emptyStatusInput(Date.parse("2026-12-10T13:00:00Z")),
+    runs: { pudumaps: [run], aemet: [], waves: [], benchmark: [], ruc: [] },
+    previousStatus: first
+  });
+  assert.equal(later.updatedAt, "2026-12-10T13:00:00.000Z");
+  assert.equal(later.sources.pudumaps.lastRun.id, 99);
+});
