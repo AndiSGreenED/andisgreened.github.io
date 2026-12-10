@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-10T14:40:42.048Z",
+  "updatedAt": "2026-12-10T14:41:10.420Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 48570661338,
         "createdAt": "2026-12-10T14:40:27Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 10,
@@ -47,12 +47,12 @@
       "lastRun": {
         "id": 48570661340,
         "createdAt": "2026-12-10T14:40:27Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 8,
-      "lastCheckedAt": "2026-12-10T14:20:46.978Z",
+      "lastCheckedAt": "2026-12-10T14:40:35.180Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -112,25 +112,33 @@
         {
           "source": "kystatlas-historical-probe",
           "stationId": 2031,
-          "status": "error",
-          "error": "fetch failed"
+          "status": "reachable",
+          "rows": 49
         },
         {
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "error",
-          "error": "fetch failed"
+          "status": "data",
+          "records": 1448,
+          "usable": 1448,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-10 14:30:00",
+          "timeZone": "unverified"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "error",
-          "error": "fetch failed"
+          "status": "data",
+          "records": 1455,
+          "usable": 1455,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-10 14:30:00",
+          "timeZone": "unverified"
         }
       ],
-      "checksLast24h": 5
+      "checksLast24h": 6
     },
     "benchmark": {
       "lastRun": {
