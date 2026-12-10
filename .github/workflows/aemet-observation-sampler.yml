@@ -35,10 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Restore archive from the latest successful run
@@ -66,7 +66,7 @@ jobs:
       - name: Persist observation archive
         if: always() && steps.restore.outcome == 'success' && hashFiles('.benchmark/aemet-observations.json') != ''
         run: bash scripts/sampler-state.sh publish aemet-observations.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && hashFiles('.benchmark/aemet-observations.json') != ''
         with:
           name: aemet-observation-history
