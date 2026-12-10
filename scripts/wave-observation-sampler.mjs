@@ -20,6 +20,7 @@ const DK_STATIONS = [
 ];
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(process.env.WAVE_DATA_DIR || resolve(ROOT, "docs/data/waves"));
+const sleep = ms => new Promise(resolveSleep => setTimeout(resolveSleep, ms));
 const HOUR = 3600000;
 
 async function readJson(path, fallback) {
