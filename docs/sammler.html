@@ -78,6 +78,10 @@
       const waves = data.sources.waves, waveBox = box("Wellenmessungen");
       runLine(waveBox, waves);
       line(waveBox, `Letzte Quellenprüfung: ${time(waves.lastCheckedAt)} (${age(waves.lastCheckedAt)}); ${waves.checksLast24h} tatsächliche Prüfungen in 24 Stunden.`);
+      const waveHealth = waves.lastHealth || {};
+      line(waveBox,
+        `Gesamtzustand: ${waveHealth.status || "noch nicht bewertet"}; ${waveHealth.stationsWithData ?? 0}/${waveHealth.stationsChecked ?? 0} Stationen mit Messwerten; ${waveHealth.observationsCollected ?? 0} neue Messwerte; ${waveHealth.errorStations ?? 0} Quellenfehler.`,
+        ["partial", "unavailable"].includes(waveHealth.status));
       const list = document.createElement("ul");
       for (const item of waves.lastChecks) {
         const row = document.createElement("li");
