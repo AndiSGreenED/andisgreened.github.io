@@ -13,7 +13,11 @@ test("status distinguishes measurements, actual collection and workflow runs", a
   const result = await makeStatus({
     now, runs: { pudumaps: [run], aemet: [], waves: [run], benchmark: [run], ruc: [run] },
     archives: { pudumaps: archive, aemet: null, ruc: { schemaVersion: 1, updatedAt: "2026-12-08T11:58:00Z", lastAttempt: { status: "complete" }, runs: [{ issuedAt: "2026-12-08T10:00:00Z", availableAt: "2026-12-08T10:48:00Z", updateIntervalSeconds: 3600, temporalResolutionSeconds: 3600, status: "complete", requestedLocations: 60, storedLocations: 58 }] } },
-    waves: { updatedAt: "2026-12-08T08:00:00Z", checks: [{ checkedAt: "2026-12-08T08:00:00Z", sources: [{ status: "empty" }] }] },
+    waves: { updatedAt: "2026-12-08T08:00:00Z", checks: [{
+      checkedAt: "2026-12-08T08:00:00Z",
+      health: { status: "unavailable", stationsChecked: 7, stationsWithData: 0, observationsCollected: 0, errorStations: 2 },
+      sources: [{ status: "empty" }]
+    }] },
     benchmark: { updatedAt: "2026-12-07T23:00:00Z" }
   });
   assert.equal(result.sources.pudumaps.lastRun.conclusion, "success");
@@ -23,6 +27,8 @@ test("status distinguishes measurements, actual collection and workflow runs", a
   assert.equal(result.sources.aemet.latestObservationAt, null);
   assert.equal(result.sources.waves.checksLast24h, 1);
   assert.equal(result.sources.waves.lastChecks[0].status, "empty");
+  assert.equal(result.sources.waves.lastHealth.status, "unavailable");
+  assert.equal(result.sources.waves.lastHealth.errorStations, 2);
   assert.equal(result.sources.benchmark.lastCalculatedAt, "2026-12-07T23:00:00Z");
   assert.equal(result.sources.ruc.latestModelRunInitializedAt, "2026-12-08T10:00:00Z");
   assert.equal(result.sources.ruc.latestModelRunAvailableAt, "2026-12-08T10:48:00Z");
