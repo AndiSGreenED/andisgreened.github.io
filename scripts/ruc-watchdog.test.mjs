@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isRucDue, RUC_DEFAULT_UPDATE_INTERVAL_MS, RUC_WATCHDOG_MIN_INTERVAL_MS } from "./ruc-watchdog.mjs";
+
+const now = Date.parse("2026-12-10T12:00:00Z");
+
+test("starts a first collection when no durable control state exists", () => {
+  assert.equal(isRucDue(null, now), true);
+  assert.equal(isRucDue(undefined, now), true);
+});
+
+test("waits for the model update interval after a successful collection", () => {
+  const control = {
+    schemaVersion: 1,
+    updatedAt: "2026-12-10T11:10:00Z",
+    updateIntervalSeconds: 3600,
+    lastAttempt: { status: "complete", checkedAt: "2026-12-10T11:10:00Z" }
+  };
+  assert.equal(isRucDue(control, now), false);
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T12:09:59Z")), false);
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T12:10:00Z")), true);
+});
+
+test("uses a safe one hour default when model interval is not yet known", () => {
+  const control = { schemaVersion: 1, updatedAt: "2026-12-10T11:00:00Z" };
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T11:59:59Z")), false);
+  assert.equal(isRucDue(control, now), true);
+  assert.equal(RUC_DEFAULT_UPDATE_INTERVAL_MS, 3600000);
+});
+
+test("honors the persisted one hour failure cooldown", () => {
+  const control = {
+    schemaVersion: 1,
+    updatedAt: "2026-12-10T11:00:00Z",
+    updateIntervalSeconds: 3600,
+    lastAttempt: {
+      status: "error",
+      checkedAt: "2026-12-10T11:00:00Z",
+      nextAttemptAt: "2026-12-10T12:00:00Z"
+    }
+  };
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T11:59:59Z")), false);
+  assert.equal(isRucDue(control, now), true);
+});
+
+test("never starts more often than the configured minimum interval", () => {
+  const control = {
+    schemaVersion: 1,
+    updatedAt: "2026-12-10T11:50:00Z",
+    updateIntervalSeconds: 60,
+    lastAttempt: { checkedAt: "2026-12-10T11:50:00Z" }
+  };
+  assert.equal(isRucDue(control, now), false);
+  assert.equal(isRucDue(control, Date.parse("2026-12-10T12:05:00Z")), true);
+  assert.equal(RUC_WATCHDOG_MIN_INTERVAL_MS, 900000);
+});
+
+test("does not trigger immediately for a future state timestamp", () => {
+  const control = { schemaVersion: 1, updatedAt: "2026-12-10T12:01:00Z" };
+  assert.equal(isRucDue(control, now), false);
+});
+
+test("fails closed for malformed control state and retry deadlines", () => {
+  assert.throws(() => isRucDue({ schemaVersion: 2 }, now), /Invalid RUC sampler control state/);
+  assert.throws(() => isRucDue({ schemaVersion: 1, lastAttempt: { nextAttemptAt: "bad" } }, now), /Invalid RUC retry deadline/);
+});
