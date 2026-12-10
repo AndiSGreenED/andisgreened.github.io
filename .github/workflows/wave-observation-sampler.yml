@@ -7,8 +7,7 @@ on:
       - ".github/workflows/wave-observation-sampler.yml"
       - "scripts/wave-observation-sampler.mjs"
   schedule:
-    - cron: "31 * * * *"
-    - cron: "1 * * * *"
+    - cron: "1,31 * * * *"
   workflow_dispatch:
     inputs:
       only_if_due:
@@ -46,10 +45,13 @@ jobs:
           fi
           echo "due=$due" >> "$GITHUB_OUTPUT"
       - name: Collect source diagnostics and observations
+        id: collect
         if: steps.due.outputs.due == 'true'
+        continue-on-error: true
         run: node scripts/wave-observation-sampler.mjs
-      - name: Publish archive
-        if: steps.due.outputs.due == 'true'
+      - name: Publish archive even when providers are unavailable
+        id: publish
+        if: always() && steps.due.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,4 +65,10 @@ jobs:
             sleep 2
           done
           echo "Could not publish wave archive after 3 attempts." >&2
+          exit 1
+
+      - name: Fail after publishing diagnostics when every source is unavailable
+        if: always() && steps.collect.outcome == 'failure' && steps.publish.outcome == 'success'
+        run: |
+          echo "::error::Wave collection failed after diagnostics were published. Check docs/data/waves/status.json."
           exit 1
