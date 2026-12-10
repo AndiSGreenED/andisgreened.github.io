@@ -3,20 +3,9 @@ name: Website deployment
 on:
   push:
     branches: [main]
+    # The entire docs tree is the published website, including live data and downloadable archives.
     paths:
-      - "docs/index.html"
-      - "docs/styles.css"
-      - "docs/datenschutz.html"
-      - "docs/sammler.html"
-      - "docs/manifest.webmanifest"
-      - "docs/robots.txt"
-      - "docs/.nojekyll"
-      - "docs/sw.js"
-      - "docs/spot-updates.json"
-      - "docs/icons/**"
-      - "docs/data/sampler-status.json"
-      - "docs/data/forecast-benchmark.json"
-      - "docs/data/waves/**"
+      - "docs/**"
   workflow_run:
     workflows:
       - "APK bauen"
