@@ -1,5 +1,15 @@
 {
-  "updatedAt": "2026-12-10T14:40:35.180Z",
+  "updatedAt": "2026-12-10T14:43:26.321Z",
+  "health": {
+    "status": "unavailable",
+    "stationsChecked": 7,
+    "stationsWithData": 0,
+    "observationsCollected": 0,
+    "emptyStations": 0,
+    "staleStations": 0,
+    "invalidStations": 0,
+    "errorStations": 7
+  },
   "checks": [
     {
       "checkedAt": "2026-12-06T22:31:34.615Z",
@@ -1864,6 +1874,70 @@
           "invalid": 0,
           "latestSourceTime": "2026-12-10 14:30:00",
           "timeZone": "unverified"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-10T14:43:26.321Z",
+      "health": {
+        "status": "unavailable",
+        "stationsChecked": 7,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
+        "emptyStations": 0,
+        "staleStations": 0,
+        "invalidStations": 0,
+        "errorStations": 7
+      },
+      "sources": [
+        {
+          "source": "reola",
+          "stationId": 4743,
+          "name": "Puerto de Conil",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "reola",
+          "stationId": 4742,
+          "name": "Puerto de Barbate",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "reola",
+          "stationId": 4741,
+          "name": "Puerto de Tarifa",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "reola",
+          "stationId": 4481,
+          "name": "La Barrosa",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "reola",
+          "stationId": 4480,
+          "name": "Camposoto",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 2041,
+          "name": "Nymindegab",
+          "status": "error",
+          "error": "sleep is not defined"
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 3071,
+          "name": "Fanø Bugt",
+          "status": "error",
+          "error": "sleep is not defined"
         }
       ]
     }
