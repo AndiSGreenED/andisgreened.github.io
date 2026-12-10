@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 
 export const RUC_WATCHDOG_MIN_INTERVAL_MS = 15 * 60 * 1000;
 export const RUC_DEFAULT_UPDATE_INTERVAL_MS = 60 * 60 * 1000;
+export const RUC_AVAILABILITY_BUFFER_MS = 10 * 60 * 1000;
 
 export function isRucDue(control, now = Date.now()) {
   if (control === null || control === undefined) return true;
@@ -27,8 +28,12 @@ export function isRucDue(control, now = Date.now()) {
   const intervalMs = Number.isFinite(updateIntervalSeconds) && updateIntervalSeconds > 0
     ? updateIntervalSeconds * 1000
     : RUC_DEFAULT_UPDATE_INTERVAL_MS;
-  const minimumIntervalMs = Math.max(intervalMs, RUC_WATCHDOG_MIN_INTERVAL_MS);
-  return now - lastAttemptAt >= minimumIntervalMs;
+  const latestAvailableAt = Date.parse(control.latestModelRunAvailableAt);
+  const nextModelDueAt = Number.isFinite(latestAvailableAt)
+    ? latestAvailableAt + intervalMs + RUC_AVAILABILITY_BUFFER_MS
+    : lastAttemptAt + intervalMs;
+  const minimumNextAttemptAt = lastAttemptAt + RUC_WATCHDOG_MIN_INTERVAL_MS;
+  return now >= Math.max(nextModelDueAt, minimumNextAttemptAt);
 }
 
 async function main() {
