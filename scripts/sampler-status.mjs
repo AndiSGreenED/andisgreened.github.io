@@ -70,6 +70,7 @@ export async function makeStatus({ runs, archives, waves, benchmark, now = Date.
   Object.assign(sources.ruc, rucSummary(archives.ruc));
   sources.waves.lastCheckedAt = waves?.updatedAt || null;
   sources.waves.lastChecks = waves?.checks?.at(-1)?.sources || [];
+  sources.waves.lastHealth = waves?.checks?.at(-1)?.health || waves?.health || null;
   sources.waves.checksLast24h = (waves?.checks || []).filter(check => Date.parse(check.checkedAt) >= cutoff).length;
   sources.benchmark.lastCalculatedAt = benchmark?.updatedAt || null;
   sources.benchmark.observationFreshness = benchmark?.observationFreshness || null;
