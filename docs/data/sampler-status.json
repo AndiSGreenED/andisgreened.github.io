@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2026-12-10T19:49:31.996Z",
+  "updatedAt": "2026-12-10T23:17:04.491Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 48632651359,
         "createdAt": "2026-12-10T19:49:17Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 8,
-      "lastCollectedAt": "2026-12-10T14:20:49.524Z",
+      "runsLast24h": 6,
+      "lastCollectedAt": "2026-12-10T19:49:39.075Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-10T14:20:49.524Z",
+        "checkedAt": "2026-12-10T19:49:39.075Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-10T07:00:00.000Z",
-        "ageMinutes": 440
+        "ageMinutes": 769
       },
       "latestObservationAt": "2026-12-10T07:00:00.000Z",
       "archivedObservations": 42
     },
     "aemet": {
       "lastRun": {
-        "id": 48570583780,
-        "createdAt": "2026-12-10T14:40:06Z",
+        "id": 48670705931,
+        "createdAt": "2026-12-10T23:16:11Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "push"
+        "event": "schedule"
       },
-      "runsLast24h": 5,
-      "lastCollectedAt": "2026-12-10T14:22:00.754Z",
+      "runsLast24h": 6,
+      "lastCollectedAt": "2026-12-10T23:16:31.548Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-10T14:22:00.754Z",
-        "responseRecords": 9725,
+        "checkedAt": "2026-12-10T23:16:31.548Z",
+        "responseRecords": 9716,
         "usableObservations": 58,
-        "latestObservationAt": "2026-12-10T13:00:00.000Z",
-        "ageMinutes": 82
+        "latestObservationAt": "2026-12-10T22:00:00.000Z",
+        "ageMinutes": 76
       },
-      "latestObservationAt": "2026-12-10T13:00:00.000Z",
-      "archivedObservations": 1018
+      "latestObservationAt": "2026-12-10T22:00:00.000Z",
+      "archivedObservations": 1063
     },
     "waves": {
       "lastRun": {
         "id": 48632673756,
         "createdAt": "2026-12-10T19:49:24Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
-      "lastCheckedAt": "2026-12-10T14:45:29.398Z",
+      "lastCheckedAt": "2026-12-10T19:49:33.092Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,36 +113,28 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "data",
-          "records": 1448,
-          "usable": 1448,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-10 14:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "data",
-          "records": 1455,
-          "usable": 1455,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-10 14:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         }
       ],
       "lastHealth": {
-        "status": "partial",
+        "status": "unavailable",
         "stationsChecked": 7,
-        "stationsWithData": 2,
-        "observationsCollected": 2903,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 0
+        "errorStations": 2
       },
-      "checksLast24h": 6
+      "checksLast24h": 7
     },
     "benchmark": {
       "lastRun": {
