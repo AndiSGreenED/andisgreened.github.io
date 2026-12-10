@@ -11,8 +11,6 @@ on:
       - "scripts/sampler-state.sh"
       - "docs/index.html"
       - "docs/spot-updates.json"
-  schedule:
-    - cron: "12,27,42,57 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ruc-forecast-sampler
+  group: ruc-forecast-collection
   cancel-in-progress: false
 
 jobs:
