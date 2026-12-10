@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:44:06.126Z",
+  "updatedAt": "2026-12-10T14:46:01.944Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -45,86 +45,114 @@
     },
     "waves": {
       "lastRun": {
-        "id": 48571244195,
-        "createdAt": "2026-12-10T14:43:17Z",
+        "id": 48571670976,
+        "createdAt": "2026-12-10T14:45:21Z",
         "status": "completed",
-        "conclusion": "failure",
+        "conclusion": "success",
         "event": "push"
       },
-      "runsLast24h": 10,
-      "lastCheckedAt": "2026-12-10T14:43:26.321Z",
+      "runsLast24h": 11,
+      "lastCheckedAt": "2026-12-10T14:45:29.398Z",
       "lastChecks": [
         {
           "source": "reola",
           "stationId": 4743,
           "name": "Puerto de Conil",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
         },
         {
           "source": "reola",
           "stationId": 4742,
           "name": "Puerto de Barbate",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
         },
         {
           "source": "reola",
           "stationId": 4741,
           "name": "Puerto de Tarifa",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
         },
         {
           "source": "reola",
           "stationId": 4481,
           "name": "La Barrosa",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
         },
         {
           "source": "reola",
           "stationId": 4480,
           "name": "Camposoto",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
         },
         {
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "data",
+          "records": 1448,
+          "usable": 1448,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-10 14:30:00",
+          "timeZone": "unverified"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "error",
-          "error": "sleep is not defined"
+          "status": "data",
+          "records": 1455,
+          "usable": 1455,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-10 14:30:00",
+          "timeZone": "unverified"
         }
       ],
       "lastHealth": {
-        "status": "unavailable",
+        "status": "partial",
         "stationsChecked": 7,
-        "stationsWithData": 0,
-        "observationsCollected": 0,
-        "emptyStations": 0,
+        "stationsWithData": 2,
+        "observationsCollected": 2903,
+        "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 7
+        "errorStations": 0
       },
-      "checksLast24h": 7
+      "checksLast24h": 8
     },
     "benchmark": {
       "lastRun": {
-        "id": 48570583595,
-        "createdAt": "2026-12-10T14:40:06Z",
-        "status": "in_progress",
+        "id": 48571567683,
+        "createdAt": "2026-12-10T14:44:52Z",
+        "status": "pending",
         "conclusion": "",
         "event": "push"
       },
-      "runsLast24h": 5,
+      "runsLast24h": 6,
       "lastCalculatedAt": "2026-12-09T18:41:21.591Z",
       "observationFreshness": {
         "pudumaps": {
