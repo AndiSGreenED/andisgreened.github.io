@@ -8,7 +8,7 @@ on:
       - "scripts/ruc-watchdog.mjs"
       - "scripts/ruc-watchdog.test.mjs"
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
