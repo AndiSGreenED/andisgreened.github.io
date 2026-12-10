@@ -16,6 +16,7 @@ on:
       - ".github/workflows/pudumaps-observation-sampler.yml"
       - ".github/workflows/wave-observation-sampler.yml"
       - ".github/workflows/ruc-forecast-sampler.yml"
+      - ".github/workflows/ruc-forecast-watchdog.yml"
   pull_request:
     paths:
       - "docs/index.html"
