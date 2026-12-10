@@ -1,0 +1,58 @@
+name: DWD ICON D2 RUC watchdog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ruc-forecast-watchdog.yml"
+      - "scripts/ruc-watchdog.mjs"
+      - "scripts/ruc-watchdog.test.mjs"
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+# Shared with the sampler so the watchdog cannot overlap a collection run.
+concurrency:
+  group: ruc-forecast-collection
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore durable RUC control state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/sampler-state.sh restore-ruc-history 0
+      - name: Check whether the RUC sampler is already active
+        id: active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh run list --workflow ruc-forecast-sampler.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')"
+          echo "active=$active" >> "$GITHUB_OUTPUT"
+          echo "Active RUC sampler runs: $active"
+      - name: Dispatch RUC sampler only when due
+        if: steps.active.outputs.active == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          due="$(node scripts/ruc-watchdog.mjs .benchmark/ruc-sampler-state.json)"
+          if [ "$due" = "true" ]; then
+            echo "RUC collection is due. Dispatching the isolated sampler."
+            gh workflow run ruc-forecast-sampler.yml --ref main
+          else
+            echo "RUC collection is not due. No sampler started."
+          fi
