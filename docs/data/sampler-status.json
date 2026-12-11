@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-11T17:07:26.937Z",
+  "updatedAt": "2026-12-11T17:12:28.075Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 48832650426,
         "createdAt": "2026-12-11T17:07:13Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 6,
-      "lastCollectedAt": "2026-12-11T14:16:11.738Z",
+      "lastCollectedAt": "2026-12-11T17:07:27.809Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-11T14:16:11.738Z",
+        "checkedAt": "2026-12-11T17:07:27.809Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-11T07:00:00.000Z",
-        "ageMinutes": 436
+        "ageMinutes": 607
       },
       "latestObservationAt": "2026-12-11T07:00:00.000Z",
       "archivedObservations": 43
@@ -47,12 +47,12 @@
       "lastRun": {
         "id": 48832668668,
         "createdAt": "2026-12-11T17:07:19Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 5,
-      "lastCheckedAt": "2026-12-11T14:15:23.636Z",
+      "lastCheckedAt": "2026-12-11T17:07:29.824Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,36 +113,28 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "data",
-          "records": 1447,
-          "usable": 1447,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-11 14:00:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "data",
-          "records": 1454,
-          "usable": 1454,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-11 14:00:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         }
       ],
       "lastHealth": {
-        "status": "partial",
+        "status": "unavailable",
         "stationsChecked": 7,
-        "stationsWithData": 2,
-        "observationsCollected": 2901,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 0
+        "errorStations": 2
       },
-      "checksLast24h": 4
+      "checksLast24h": 5
     },
     "benchmark": {
       "lastRun": {
