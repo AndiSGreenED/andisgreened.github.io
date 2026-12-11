@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-11T20:59:59.318Z",
+  "updatedAt": "2026-12-11T21:24:13.060Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 48872929406,
-        "createdAt": "2026-12-11T20:50:05Z",
+        "id": 48878724440,
+        "createdAt": "2026-12-11T21:23:37Z",
         "status": "completed",
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 6,
+      "runsLast24h": 7,
       "lastCollectedAt": "2026-12-11T20:50:18.700Z",
       "lastAttempt": {
         "status": "stale",
@@ -26,33 +26,33 @@
       "lastRun": {
         "id": 48874564139,
         "createdAt": "2026-12-11T20:59:48Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 6,
-      "lastCollectedAt": "2026-12-11T14:15:32.966Z",
+      "lastCollectedAt": "2026-12-11T21:00:02.944Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-11T14:15:32.966Z",
-        "responseRecords": 9769,
-        "usableObservations": 57,
-        "latestObservationAt": "2026-12-11T13:00:00.000Z",
-        "ageMinutes": 75
+        "checkedAt": "2026-12-11T21:00:02.944Z",
+        "responseRecords": 10623,
+        "usableObservations": 62,
+        "latestObservationAt": "2026-12-11T20:00:00.000Z",
+        "ageMinutes": 60
       },
-      "latestObservationAt": "2026-12-11T13:00:00.000Z",
-      "archivedObservations": 1120
+      "latestObservationAt": "2026-12-11T20:00:00.000Z",
+      "archivedObservations": 1155
     },
     "waves": {
       "lastRun": {
         "id": 48874576554,
         "createdAt": "2026-12-11T20:59:52Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 6,
-      "lastCheckedAt": "2026-12-11T17:07:29.824Z",
+      "lastCheckedAt": "2026-12-11T21:00:01.907Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,28 +113,36 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1460,
+          "usable": 1460,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 20:30:00",
+          "timeZone": "unverified"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1467,
+          "usable": 1467,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 20:30:00",
+          "timeZone": "unverified"
         }
       ],
       "lastHealth": {
-        "status": "unavailable",
+        "status": "partial",
         "stationsChecked": 7,
-        "stationsWithData": 0,
-        "observationsCollected": 0,
+        "stationsWithData": 2,
+        "observationsCollected": 2927,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 2
+        "errorStations": 0
       },
-      "checksLast24h": 4
+      "checksLast24h": 5
     },
     "benchmark": {
       "lastRun": {
