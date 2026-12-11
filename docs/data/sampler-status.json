@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T03:50:51.475Z",
+  "updatedAt": "2026-12-11T07:32:31.960Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -30,7 +30,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 6,
+      "runsLast24h": 5,
       "lastCollectedAt": "2026-12-10T23:16:31.548Z",
       "lastAttempt": {
         "status": "fresh",
@@ -45,14 +45,14 @@
     },
     "waves": {
       "lastRun": {
-        "id": 48691937874,
-        "createdAt": "2026-12-11T01:39:38Z",
+        "id": 48737072968,
+        "createdAt": "2026-12-11T07:31:49Z",
         "status": "completed",
-        "conclusion": "failure",
-        "event": "workflow_dispatch"
+        "conclusion": "success",
+        "event": "schedule"
       },
-      "runsLast24h": 10,
-      "lastCheckedAt": "2026-12-11T01:39:45.371Z",
+      "runsLast24h": 9,
+      "lastCheckedAt": "2026-12-11T07:31:56.474Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,26 +113,34 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1433,
+          "usable": 1433,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 07:00:00",
+          "timeZone": "unverified"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1441,
+          "usable": 1441,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 07:30:00",
+          "timeZone": "unverified"
         }
       ],
       "lastHealth": {
-        "status": "unavailable",
+        "status": "partial",
         "stationsChecked": 7,
-        "stationsWithData": 0,
-        "observationsCollected": 0,
+        "stationsWithData": 2,
+        "observationsCollected": 2874,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 2
+        "errorStations": 0
       },
       "checksLast24h": 8
     },
@@ -161,33 +169,33 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 48569041067,
-        "createdAt": "2026-12-10T14:32:33Z",
+        "id": 48735575560,
+        "createdAt": "2026-12-11T07:20:54Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "push"
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 4,
-      "lastCollectedAt": "2026-12-10T14:24:37.963Z",
+      "runsLast24h": 5,
+      "lastCollectedAt": "2026-12-11T07:22:11.315Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-10T14:24:37.963Z",
-        "issuedAt": "2026-12-10T13:00:00.000Z",
-        "availableAt": "2026-12-10T13:53:18.000Z",
+        "checkedAt": "2026-12-11T07:22:11.315Z",
+        "issuedAt": "2026-12-11T06:00:00.000Z",
+        "availableAt": "2026-12-11T06:46:58.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
         "requestedLocations": 66,
         "storedLocations": 66,
-        "archivedRuns": 2
+        "archivedRuns": 1
       },
-      "latestModelRunInitializedAt": "2026-12-10T13:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-10T13:53:18.000Z",
+      "latestModelRunInitializedAt": "2026-12-11T06:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-11T06:46:58.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
       "requestedLocations": 66,
       "storedLocations": 66,
-      "archivedRuns": 4
+      "archivedRuns": 5
     }
   }
 }
