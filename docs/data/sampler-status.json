@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:32:31.960Z",
+  "updatedAt": "2026-12-11T14:15:55.200Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 9,
+      "runsLast24h": 6,
       "lastCollectedAt": "2026-12-11T03:24:58.347Z",
       "lastAttempt": {
         "status": "stale",
@@ -24,35 +24,35 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 48675249872,
-        "createdAt": "2026-12-10T23:44:28Z",
+        "id": 48800375081,
+        "createdAt": "2026-12-11T14:15:21Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule"
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 5,
-      "lastCollectedAt": "2026-12-10T23:16:31.548Z",
+      "runsLast24h": 6,
+      "lastCollectedAt": "2026-12-11T14:15:32.966Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-10T23:16:31.548Z",
-        "responseRecords": 9716,
-        "usableObservations": 58,
-        "latestObservationAt": "2026-12-10T22:00:00.000Z",
-        "ageMinutes": 76
+        "checkedAt": "2026-12-11T14:15:32.966Z",
+        "responseRecords": 9769,
+        "usableObservations": 57,
+        "latestObservationAt": "2026-12-11T13:00:00.000Z",
+        "ageMinutes": 75
       },
-      "latestObservationAt": "2026-12-10T22:00:00.000Z",
-      "archivedObservations": 1063
+      "latestObservationAt": "2026-12-11T13:00:00.000Z",
+      "archivedObservations": 1120
     },
     "waves": {
       "lastRun": {
-        "id": 48737072968,
-        "createdAt": "2026-12-11T07:31:49Z",
+        "id": 48800349091,
+        "createdAt": "2026-12-11T14:15:14Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule"
+        "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
-      "lastCheckedAt": "2026-12-11T07:31:56.474Z",
+      "lastCheckedAt": "2026-12-11T14:15:23.636Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -114,10 +114,10 @@
           "stationId": 2041,
           "name": "Nymindegab",
           "status": "data",
-          "records": 1433,
-          "usable": 1433,
+          "records": 1447,
+          "usable": 1447,
           "invalid": 0,
-          "latestSourceTime": "2026-12-11 07:00:00",
+          "latestSourceTime": "2026-12-11 14:00:00",
           "timeZone": "unverified"
         },
         {
@@ -125,10 +125,10 @@
           "stationId": 3071,
           "name": "Fanø Bugt",
           "status": "data",
-          "records": 1441,
-          "usable": 1441,
+          "records": 1454,
+          "usable": 1454,
           "invalid": 0,
-          "latestSourceTime": "2026-12-11 07:30:00",
+          "latestSourceTime": "2026-12-11 14:00:00",
           "timeZone": "unverified"
         }
       ],
@@ -136,7 +136,7 @@
         "status": "partial",
         "stationsChecked": 7,
         "stationsWithData": 2,
-        "observationsCollected": 2874,
+        "observationsCollected": 2901,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
@@ -146,13 +146,13 @@
     },
     "benchmark": {
       "lastRun": {
-        "id": 48615857906,
-        "createdAt": "2026-12-10T18:24:39Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 48800446918,
+        "createdAt": "2026-12-11T14:15:44Z",
+        "status": "queued",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 3,
+      "runsLast24h": 4,
       "lastCalculatedAt": "2026-12-10T14:47:55.609Z",
       "observationFreshness": {
         "pudumaps": {
@@ -169,10 +169,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 48735575560,
-        "createdAt": "2026-12-11T07:20:54Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 48800454625,
+        "createdAt": "2026-12-11T14:15:47Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 5,
