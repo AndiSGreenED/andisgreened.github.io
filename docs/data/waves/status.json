@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-11T17:07:29.824Z",
+  "updatedAt": "2026-12-11T21:00:01.907Z",
   "health": {
-    "status": "unavailable",
+    "status": "partial",
     "stationsChecked": 7,
-    "stationsWithData": 0,
-    "observationsCollected": 0,
+    "stationsWithData": 2,
+    "observationsCollected": 2927,
     "emptyStations": 5,
     "staleStations": 0,
     "invalidStations": 0,
-    "errorStations": 2
+    "errorStations": 0
   },
   "checks": [
     {
@@ -2466,6 +2466,98 @@
           "name": "Fanø Bugt",
           "status": "error",
           "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-11T21:00:01.907Z",
+      "health": {
+        "status": "partial",
+        "stationsChecked": 7,
+        "stationsWithData": 2,
+        "observationsCollected": 2927,
+        "emptyStations": 5,
+        "staleStations": 0,
+        "invalidStations": 0,
+        "errorStations": 0
+      },
+      "sources": [
+        {
+          "source": "reola",
+          "stationId": 4743,
+          "name": "Puerto de Conil",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4742,
+          "name": "Puerto de Barbate",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4741,
+          "name": "Puerto de Tarifa",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4481,
+          "name": "La Barrosa",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4480,
+          "name": "Camposoto",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 2041,
+          "name": "Nymindegab",
+          "status": "data",
+          "records": 1460,
+          "usable": 1460,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 20:30:00",
+          "timeZone": "unverified"
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 3071,
+          "name": "Fanø Bugt",
+          "status": "data",
+          "records": 1467,
+          "usable": 1467,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-11 20:30:00",
+          "timeZone": "unverified"
         }
       ]
     }
