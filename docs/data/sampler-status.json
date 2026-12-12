@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:01:17.384Z",
+  "updatedAt": "2026-12-12T15:59:29.204Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 8,
+      "runsLast24h": 7,
       "lastCollectedAt": "2026-12-12T13:00:36.049Z",
       "lastAttempt": {
         "status": "stale",
@@ -30,7 +30,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 9,
+      "runsLast24h": 7,
       "lastCollectedAt": "2026-12-12T08:49:51.621Z",
       "lastAttempt": {
         "status": "fresh",
@@ -45,14 +45,14 @@
     },
     "waves": {
       "lastRun": {
-        "id": 48975861123,
-        "createdAt": "2026-12-12T12:45:46Z",
+        "id": 48994670339,
+        "createdAt": "2026-12-12T15:58:54Z",
         "status": "completed",
-        "conclusion": "failure",
-        "event": "workflow_dispatch"
+        "conclusion": "success",
+        "event": "schedule"
       },
       "runsLast24h": 8,
-      "lastCheckedAt": "2026-12-12T12:46:04.039Z",
+      "lastCheckedAt": "2026-12-12T15:59:01.129Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,26 +113,34 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1450,
+          "usable": 1450,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-12 15:30:00",
+          "timeZone": "unverified"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "status": "data",
+          "records": 1457,
+          "usable": 1457,
+          "invalid": 0,
+          "latestSourceTime": "2026-12-12 15:30:00",
+          "timeZone": "unverified"
         }
       ],
       "lastHealth": {
-        "status": "unavailable",
+        "status": "partial",
         "stationsChecked": 7,
-        "stationsWithData": 0,
-        "observationsCollected": 0,
+        "stationsWithData": 2,
+        "observationsCollected": 2907,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 2
+        "errorStations": 0
       },
       "checksLast24h": 6
     },
@@ -144,7 +152,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 3,
+      "runsLast24h": 2,
       "lastCalculatedAt": "2026-12-11T14:16:22.127Z",
       "observationFreshness": {
         "pudumaps": {
@@ -161,33 +169,33 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 48975839926,
-        "createdAt": "2026-12-12T12:45:32Z",
+        "id": 48989567516,
+        "createdAt": "2026-12-12T15:08:26Z",
         "status": "completed",
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 5,
-      "lastCollectedAt": "2026-12-12T12:46:53.336Z",
+      "lastCollectedAt": "2026-12-12T15:09:39.784Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-12T12:46:53.336Z",
-        "issuedAt": "2026-12-12T11:00:00.000Z",
-        "availableAt": "2026-12-12T11:45:15.000Z",
+        "checkedAt": "2026-12-12T15:09:39.784Z",
+        "issuedAt": "2026-12-12T14:00:00.000Z",
+        "availableAt": "2026-12-12T14:44:39.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
         "requestedLocations": 66,
         "storedLocations": 66,
-        "archivedRuns": 2
+        "archivedRuns": 3
       },
-      "latestModelRunInitializedAt": "2026-12-12T11:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-12T11:45:15.000Z",
+      "latestModelRunInitializedAt": "2026-12-12T14:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-12T14:44:39.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
       "requestedLocations": 66,
       "storedLocations": 66,
-      "archivedRuns": 10
+      "archivedRuns": 11
     }
   }
 }
