@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T21:24:13.060Z",
+  "updatedAt": "2026-12-12T01:22:27.080Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -30,7 +30,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 6,
+      "runsLast24h": 4,
       "lastCollectedAt": "2026-12-11T21:00:02.944Z",
       "lastAttempt": {
         "status": "fresh",
@@ -45,14 +45,14 @@
     },
     "waves": {
       "lastRun": {
-        "id": 48874576554,
-        "createdAt": "2026-12-11T20:59:52Z",
+        "id": 48912136730,
+        "createdAt": "2026-12-12T01:20:27Z",
         "status": "completed",
-        "conclusion": "success",
-        "event": "workflow_dispatch"
+        "conclusion": "failure",
+        "event": "schedule"
       },
-      "runsLast24h": 6,
-      "lastCheckedAt": "2026-12-11T21:00:01.907Z",
+      "runsLast24h": 7,
+      "lastCheckedAt": "2026-12-12T01:20:36.024Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,36 +113,28 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "data",
-          "records": 1460,
-          "usable": 1460,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-11 20:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "data",
-          "records": 1467,
-          "usable": 1467,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-11 20:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         }
       ],
       "lastHealth": {
-        "status": "partial",
+        "status": "unavailable",
         "stationsChecked": 7,
-        "stationsWithData": 2,
-        "observationsCollected": 2927,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 0
+        "errorStations": 2
       },
-      "checksLast24h": 5
+      "checksLast24h": 6
     },
     "benchmark": {
       "lastRun": {
@@ -169,33 +161,33 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 48835094541,
-        "createdAt": "2026-12-11T17:20:14Z",
+        "id": 48908047551,
+        "createdAt": "2026-12-12T00:45:10Z",
         "status": "completed",
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 3,
-      "lastCollectedAt": "2026-12-11T17:23:01.015Z",
+      "runsLast24h": 4,
+      "lastCollectedAt": "2026-12-12T00:47:33.979Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-11T17:23:01.015Z",
-        "issuedAt": "2026-12-11T16:00:00.000Z",
-        "availableAt": "2026-12-11T16:49:58.000Z",
+        "checkedAt": "2026-12-12T00:47:33.979Z",
+        "issuedAt": "2026-12-11T23:00:00.000Z",
+        "availableAt": "2026-12-11T23:45:12.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
         "requestedLocations": 66,
         "storedLocations": 66,
-        "archivedRuns": 3
+        "archivedRuns": 4
       },
-      "latestModelRunInitializedAt": "2026-12-11T16:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-11T16:49:58.000Z",
+      "latestModelRunInitializedAt": "2026-12-11T23:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-11T23:45:12.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
       "requestedLocations": 66,
       "storedLocations": 66,
-      "archivedRuns": 7
+      "archivedRuns": 8
     }
   }
 }
