@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:49:52.977Z",
+  "updatedAt": "2026-12-12T12:46:04.039Z",
   "health": {
     "status": "unavailable",
     "stationsChecked": 7,
@@ -2647,6 +2647,90 @@
     },
     {
       "checkedAt": "2026-12-12T08:49:52.977Z",
+      "health": {
+        "status": "unavailable",
+        "stationsChecked": 7,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
+        "emptyStations": 5,
+        "staleStations": 0,
+        "invalidStations": 0,
+        "errorStations": 2
+      },
+      "sources": [
+        {
+          "source": "reola",
+          "stationId": 4743,
+          "name": "Puerto de Conil",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4742,
+          "name": "Puerto de Barbate",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4741,
+          "name": "Puerto de Tarifa",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4481,
+          "name": "La Barrosa",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "reola",
+          "stationId": 4480,
+          "name": "Camposoto",
+          "status": "empty",
+          "records": 0,
+          "usable": 0,
+          "invalid": 0,
+          "latestObservationAt": null,
+          "ageMinutes": null
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 2041,
+          "name": "Nymindegab",
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+        },
+        {
+          "source": "kystatlas",
+          "stationId": 3071,
+          "name": "Fanø Bugt",
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-12T12:46:04.039Z",
       "health": {
         "status": "unavailable",
         "stationsChecked": 7,
