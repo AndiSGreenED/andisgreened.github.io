@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-13T00:39:38.069Z",
+  "updatedAt": "2026-12-13T02:52:12.826Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 49046814059,
-        "createdAt": "2026-12-13T00:39:21Z",
-        "status": "in_progress",
-        "conclusion": "",
-        "event": "workflow_dispatch"
+        "id": 49058526382,
+        "createdAt": "2026-12-13T02:51:38Z",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "schedule"
       },
-      "runsLast24h": 7,
-      "lastCollectedAt": "2026-12-12T19:46:16.807Z",
+      "runsLast24h": 8,
+      "lastCollectedAt": "2026-12-13T02:51:50.014Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-12T19:46:16.807Z",
+        "checkedAt": "2026-12-13T02:51:50.014Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-12T07:00:00.000Z",
-        "ageMinutes": 766
+        "ageMinutes": 1191
       },
       "latestObservationAt": "2026-12-12T07:00:00.000Z",
       "archivedObservations": 44
@@ -26,33 +26,33 @@
       "lastRun": {
         "id": 49046819303,
         "createdAt": "2026-12-13T00:39:25Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 7,
-      "lastCollectedAt": "2026-12-12T18:25:02.831Z",
+      "lastCollectedAt": "2026-12-13T00:39:36.482Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-12T18:25:02.831Z",
-        "responseRecords": 9756,
-        "usableObservations": 58,
-        "latestObservationAt": "2026-12-12T17:00:00.000Z",
-        "ageMinutes": 85
+        "checkedAt": "2026-12-13T00:39:36.482Z",
+        "responseRecords": 10386,
+        "usableObservations": 63,
+        "latestObservationAt": "2026-12-13T00:00:00.000Z",
+        "ageMinutes": 39
       },
-      "latestObservationAt": "2026-12-12T17:00:00.000Z",
-      "archivedObservations": 1260
+      "latestObservationAt": "2026-12-13T00:00:00.000Z",
+      "archivedObservations": 1295
     },
     "waves": {
       "lastRun": {
         "id": 49046826712,
         "createdAt": "2026-12-13T00:39:30Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 7,
-      "lastCheckedAt": "2026-12-12T19:46:18.473Z",
+      "runsLast24h": 6,
+      "lastCheckedAt": "2026-12-13T00:39:39.744Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -113,34 +113,26 @@
           "source": "kystatlas",
           "stationId": 2041,
           "name": "Nymindegab",
-          "status": "data",
-          "records": 1458,
-          "usable": 1458,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-12 19:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         },
         {
           "source": "kystatlas",
           "stationId": 3071,
           "name": "Fanø Bugt",
-          "status": "data",
-          "records": 1465,
-          "usable": 1465,
-          "invalid": 0,
-          "latestSourceTime": "2026-12-12 19:30:00",
-          "timeZone": "unverified"
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         }
       ],
       "lastHealth": {
-        "status": "partial",
+        "status": "unavailable",
         "stationsChecked": 7,
-        "stationsWithData": 2,
-        "observationsCollected": 2923,
+        "stationsWithData": 0,
+        "observationsCollected": 0,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 0
+        "errorStations": 2
       },
       "checksLast24h": 5
     },
@@ -175,7 +167,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 4,
+      "runsLast24h": 3,
       "lastCollectedAt": "2026-12-12T15:09:39.784Z",
       "lastAttempt": {
         "status": "complete",
