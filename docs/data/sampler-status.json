@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-12T19:46:18.483Z",
+  "updatedAt": "2026-12-13T00:39:38.069Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 49018127713,
-        "createdAt": "2026-12-12T19:46:03Z",
+        "id": 49046814059,
+        "createdAt": "2026-12-13T00:39:21Z",
         "status": "in_progress",
         "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 8,
-      "lastCollectedAt": "2026-12-12T18:25:09.736Z",
+      "runsLast24h": 7,
+      "lastCollectedAt": "2026-12-12T19:46:16.807Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-12T18:25:09.736Z",
+        "checkedAt": "2026-12-12T19:46:16.807Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-12T07:00:00.000Z",
-        "ageMinutes": 685
+        "ageMinutes": 766
       },
       "latestObservationAt": "2026-12-12T07:00:00.000Z",
       "archivedObservations": 44
     },
     "aemet": {
       "lastRun": {
-        "id": 49009766118,
-        "createdAt": "2026-12-12T18:24:52Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 49046819303,
+        "createdAt": "2026-12-13T00:39:25Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 7,
@@ -45,14 +45,14 @@
     },
     "waves": {
       "lastRun": {
-        "id": 49018138570,
-        "createdAt": "2026-12-12T19:46:10Z",
+        "id": 49046826712,
+        "createdAt": "2026-12-13T00:39:30Z",
         "status": "in_progress",
         "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 7,
-      "lastCheckedAt": "2026-12-12T15:59:01.129Z",
+      "lastCheckedAt": "2026-12-12T19:46:18.473Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -114,10 +114,10 @@
           "stationId": 2041,
           "name": "Nymindegab",
           "status": "data",
-          "records": 1450,
-          "usable": 1450,
+          "records": 1458,
+          "usable": 1458,
           "invalid": 0,
-          "latestSourceTime": "2026-12-12 15:30:00",
+          "latestSourceTime": "2026-12-12 19:30:00",
           "timeZone": "unverified"
         },
         {
@@ -125,10 +125,10 @@
           "stationId": 3071,
           "name": "Fanø Bugt",
           "status": "data",
-          "records": 1457,
-          "usable": 1457,
+          "records": 1465,
+          "usable": 1465,
           "invalid": 0,
-          "latestSourceTime": "2026-12-12 15:30:00",
+          "latestSourceTime": "2026-12-12 19:30:00",
           "timeZone": "unverified"
         }
       ],
@@ -136,7 +136,7 @@
         "status": "partial",
         "stationsChecked": 7,
         "stationsWithData": 2,
-        "observationsCollected": 2907,
+        "observationsCollected": 2923,
         "emptyStations": 5,
         "staleStations": 0,
         "invalidStations": 0,
