@@ -116,6 +116,14 @@ export function splitFavoritesFirst(spots) {
   return [favorites, rest].filter(group => group.length);
 }
 
+// Anforderung A10: übrige Spots höchstens alle 3 h (gemessen am letzten Lauf, der sie enthielt).
+export const RUC_REST_INTERVAL_MS = 3 * 60 * 60 * 1000;
+export function includeRemainingSpots(control, issuedAt) {
+  const last = Date.parse(control?.lastFullRunIssuedAt);
+  const now = Date.parse(issuedAt);
+  return !Number.isFinite(last) || !Number.isFinite(now) || now - last >= RUC_REST_INTERVAL_MS;
+}
+
 export function combineRucResults(results, requestedLocations) {
   const usable = results.filter(Boolean);
   if (!usable.length) throw new Error("RUC: no usable result in any spot group");
@@ -436,7 +444,12 @@ async function run() {
       " German benchmark locations."
     );
     const groupResults = [];
-    for (const [index, group] of splitFavoritesFirst(spots).entries()) {
+    const groups = splitFavoritesFirst(spots);
+    const withRest = groups.length > 1 && includeRemainingSpots(control, metadata.issuedAt);
+    const selectedGroups = withRest || groups.length === 1 ? groups : groups.slice(0, 1);
+    const selectedCount = selectedGroups.reduce((sum, group) => sum + group.length, 0);
+    console.log("[RUC] " + (withRest ? "Favorites and remaining spots" : "Favorites only") + ": " + selectedCount + " of " + spots.length + " locations.");
+    for (const [index, group] of selectedGroups.entries()) {
       try {
         const response = await fetchWithRetries(forecastUrl(group));
         groupResults.push(normalizeRucForecastResponse(response, group, metadata));
@@ -446,7 +459,10 @@ async function run() {
         console.warn("[RUC] Remaining spots failed after favorites were fetched: " + error.message);
       }
     }
-    const result = combineRucResults(groupResults, spots.length);
+    const result = combineRucResults(groupResults, selectedCount);
+    result.scope = withRest || groups.length === 1 ? "all" : "favorites";
+    if (result.scope === "all" && groupResults.length === selectedGroups.length)
+      control.lastFullRunIssuedAt = metadata.issuedAt;
     const checkedAt = new Date().toISOString();
     const run = {
       issuedAt: metadata.issuedAt,
@@ -457,6 +473,7 @@ async function run() {
       updateIntervalSeconds: metadata.updateIntervalSeconds,
       fetchedAt: checkedAt,
       status: result.status,
+      scope: result.scope,
       cellSelection: result.cellSelection,
       requestedLocations: result.requestedLocations,
       storedLocations: result.storedLocations,

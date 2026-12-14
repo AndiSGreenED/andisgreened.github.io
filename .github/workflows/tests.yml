@@ -52,6 +52,8 @@ jobs:
           node-version: 22
       - name: Run automated tests
         run: node --test scripts/*.test.mjs
+      - name: Run Python tests (wave benchmark)
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Run read only deep code audit
         run: node scripts/deep-code-audit.mjs
       - name: Install pinned AST analysis dependencies

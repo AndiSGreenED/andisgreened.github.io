@@ -4,6 +4,10 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Sammler-Infrastruktur 14.12.2026, Teil 2 (App unverändert, Version 6.0.30)
+- Neuer Wellenvergleich (`scripts/wave_benchmark.py`): Messungen von Copernicus Marine In Situ (Darßer Schwelle, Fjaltring, Sylt, Tarifa), Vorhersagen von EWAM, Best Match und den drei Einzelmodellen dahinter. Auswertung je Modell, Messpunkt und Vorlaufzeit. Ersetzt die leeren REOLA- und Kystatlas-Abfragen.
+- RUC fragt die Favoriten bei jedem Lauf und zuerst ab, die übrigen Spots höchstens alle 3 h.
+
 ## Sammler-Infrastruktur 14.12.2026 (App unverändert, Version 6.0.30)
 - Neue Datei `ANFORDERUNGEN.md` mit prüfbaren Anforderungen für die Nahvorhersage (A1–A9) und belegtem Ist-Stand.
 - Gitterpunkt-Audit (`scripts/grid-audit.mjs`, Workflow „Grid audit“, Bericht `docs/data/grid-audit.json`): Die App nutzt an Küstenspots die Meereszelle. Der RUC-Sammler nutzt bei 27 Küstenspots die Landzelle, der Tagesbenchmark wertet 10 Küstenspots als Binnenspots. Angleichung folgt.
