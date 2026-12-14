@@ -118,3 +118,19 @@ test("keeps all historical model runs and deduplicates by initialization time", 
   assert.equal(hasRucRun(replaced, recentRun.issuedAt), true);
   assert.equal(hasRucRun(replaced, "2026-12-09T10:00:00Z"), false);
 });
+
+test("A10: favorites are fetched first and kept when the remaining spots fail", async () => {
+  const { splitFavoritesFirst, combineRucResults } = await import("./ruc-forecast-sampler.mjs");
+  const spots = [{ key: "a" }, { key: "f1", favoriteGroup: "favorites_baltic" }, { key: "b" }, { key: "f2", favoriteGroup: "favorites_baltic" }];
+  const [first, second] = splitFavoritesFirst(spots);
+  assert.deepEqual(first.map(s => s.key), ["f1", "f2"]);
+  assert.deepEqual(second.map(s => s.key), ["a", "b"]);
+  assert.equal(splitFavoritesFirst([{ key: "a" }]).length, 1);
+  const fav = { cellSelection: "nearest", times: ["t1"], locations: [{ key: "f1" }, { key: "f2" }] };
+  const partial = combineRucResults([fav], 4);
+  assert.equal(partial.status, "partial");
+  assert.equal(partial.storedLocations, 2);
+  const full = combineRucResults([fav, { ...fav, locations: [{ key: "a" }, { key: "b" }] }], 4);
+  assert.equal(full.status, "complete");
+  assert.throws(() => combineRucResults([], 4), /no usable result/);
+});

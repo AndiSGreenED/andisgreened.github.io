@@ -108,6 +108,30 @@ export function selectRucSpots(spots) {
     );
 }
 
+// Anforderung A10: Favoriten zuerst und in einer eigenen Abfrage, damit sie auch dann archiviert werden,
+// wenn die übrigen Spots wegen eines Limits oder Fehlers ausfallen.
+export function splitFavoritesFirst(spots) {
+  const favorites = spots.filter(spot => spot.favoriteGroup);
+  const rest = spots.filter(spot => !spot.favoriteGroup);
+  return [favorites, rest].filter(group => group.length);
+}
+
+export function combineRucResults(results, requestedLocations) {
+  const usable = results.filter(Boolean);
+  if (!usable.length) throw new Error("RUC: no usable result in any spot group");
+  const base = usable[0];
+  const same = usable.filter(r => JSON.stringify(r.times) === JSON.stringify(base.times));
+  const locations = same.flatMap(r => r.locations);
+  return {
+    status: locations.length === requestedLocations ? "complete" : "partial",
+    cellSelection: base.cellSelection,
+    requestedLocations,
+    storedLocations: locations.length,
+    times: base.times,
+    locations
+  };
+}
+
 export function normalizeRucForecastResponse(response, spots, metadata) {
   const locations = Array.isArray(response) ? response : [response];
   if (locations.length !== spots.length)
@@ -411,8 +435,18 @@ async function run() {
       "[RUC] Fetching model run " + metadata.issuedAt + " for " + spots.length +
       " German benchmark locations."
     );
-    const response = await fetchWithRetries(forecastUrl(spots));
-    const result = normalizeRucForecastResponse(response, spots, metadata);
+    const groupResults = [];
+    for (const [index, group] of splitFavoritesFirst(spots).entries()) {
+      try {
+        const response = await fetchWithRetries(forecastUrl(group));
+        groupResults.push(normalizeRucForecastResponse(response, group, metadata));
+      } catch (error) {
+        // Scheitern die Favoriten, gilt der Lauf als fehlgeschlagen; scheitert nur der Rest, bleiben die Favoriten.
+        if (index === 0) throw error;
+        console.warn("[RUC] Remaining spots failed after favorites were fetched: " + error.message);
+      }
+    }
+    const result = combineRucResults(groupResults, spots.length);
     const checkedAt = new Date().toISOString();
     const run = {
       issuedAt: metadata.issuedAt,
