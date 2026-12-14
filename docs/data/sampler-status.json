@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:15:18.756Z",
+  "updatedAt": "2026-12-14T12:26:18.546Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -45,38 +45,77 @@
     },
     "waves": {
       "lastRun": {
-        "id": 49282538427,
-        "createdAt": "2026-12-14T12:07:41Z",
+        "id": 49285593861,
+        "createdAt": "2026-12-14T12:24:41Z",
         "status": "completed",
         "conclusion": "success",
         "event": "push"
       },
-      "runsLast24h": 9,
-      "lastCheckedAt": "2026-12-14T12:07:51Z",
+      "runsLast24h": 10,
+      "lastCheckedAt": "2026-12-14T12:24:59Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
-          "status": "available",
-          "usable": 66,
-          "latestObservationAt": "2026-12-14T08:30:00Z"
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": false
         },
         {
           "source": "copernicus",
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
-          "status": "available",
-          "usable": 69,
-          "latestObservationAt": "2026-12-14T10:00:00Z"
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": false
         },
         {
           "source": "copernicus",
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
-          "status": "available",
-          "usable": 70,
-          "latestObservationAt": "2026-12-14T10:32:00Z"
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": false
+        },
+        {
+          "source": "copernicus",
+          "stationId": "heiligenhafen",
+          "name": "Boje Heiligenhafen (LKN.SH)",
+          "status": "empty",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": true
+        },
+        {
+          "source": "copernicus",
+          "stationId": "stohl",
+          "name": "Boje Stohl (LKN.SH)",
+          "status": "empty",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": true
+        },
+        {
+          "source": "copernicus",
+          "stationId": "kiel",
+          "name": "Kiel Leuchtturm (BSH)",
+          "status": "empty",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": true
+        },
+        {
+          "source": "copernicus",
+          "stationId": "hanstholm",
+          "name": "Waverider Hanstholm (Kystdirektoratet)",
+          "status": "empty",
+          "usable": 0,
+          "latestObservationAt": null,
+          "candidate": true
         },
         {
           "source": "copernicus",
@@ -84,17 +123,19 @@
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "unchanged",
           "usable": 0,
-          "latestObservationAt": null
+          "latestObservationAt": null,
+          "candidate": false
         }
       ],
       "lastHealth": {
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 36,
+        "observationsCollected": 0,
+        "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 2
+      "checksLast24h": 3
     },
     "benchmark": {
       "lastRun": {
