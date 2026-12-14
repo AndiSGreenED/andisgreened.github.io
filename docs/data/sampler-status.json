@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-14T13:03:42.186Z",
+  "updatedAt": "2026-12-14T13:05:32.491Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 49292568287,
         "createdAt": "2026-12-14T13:03:26Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCollectedAt": "2026-12-14T11:48:12.257Z",
+      "lastCollectedAt": "2026-12-14T13:03:39.052Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-14T11:48:12.257Z",
+        "checkedAt": "2026-12-14T13:03:39.052Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-14T07:00:00.000Z",
-        "ageMinutes": 288
+        "ageMinutes": 363
       },
       "latestObservationAt": "2026-12-14T07:00:00.000Z",
       "archivedObservations": 46
@@ -139,13 +139,13 @@
     },
     "benchmark": {
       "lastRun": {
-        "id": 49288910664,
-        "createdAt": "2026-12-14T12:43:19Z",
-        "status": "completed",
-        "conclusion": "cancelled",
+        "id": 49292803582,
+        "createdAt": "2026-12-14T13:04:42Z",
+        "status": "pending",
+        "conclusion": "",
         "event": "push"
       },
-      "runsLast24h": 4,
+      "runsLast24h": 5,
       "lastCalculatedAt": "2026-12-14T10:36:25.069Z",
       "observationFreshness": {
         "pudumaps": {
@@ -162,33 +162,33 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 49292557302,
-        "createdAt": "2026-12-14T13:03:22Z",
-        "status": "in_progress",
-        "conclusion": "",
-        "event": "workflow_dispatch"
+        "id": 49292803596,
+        "createdAt": "2026-12-14T13:04:42Z",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push"
       },
-      "runsLast24h": 7,
-      "lastCollectedAt": "2026-12-14T12:02:40.877Z",
+      "runsLast24h": 8,
+      "lastCollectedAt": "2026-12-14T13:04:38.045Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-14T12:02:40.877Z",
-        "issuedAt": "2026-12-14T11:00:00.000Z",
-        "availableAt": "2026-12-14T11:48:41.000Z",
+        "checkedAt": "2026-12-14T13:04:38.045Z",
+        "issuedAt": "2026-12-14T12:00:00.000Z",
+        "availableAt": "2026-12-14T12:48:46.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 66,
-        "storedLocations": 66,
-        "archivedRuns": 4
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 5
       },
-      "latestModelRunInitializedAt": "2026-12-14T11:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-14T11:48:41.000Z",
+      "latestModelRunInitializedAt": "2026-12-14T12:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-14T12:48:46.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 66,
-      "storedLocations": 66,
-      "archivedRuns": 17
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 18
     }
   }
 }
