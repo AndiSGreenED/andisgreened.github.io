@@ -191,25 +191,32 @@ async function main() {
   const spots = auditSpotList(parseSpots(html), updates);
   const cells = spots.map(() => ({}));
   const errors = [];
+  const writeReport = async (complete) => {
+    const audited = spots.map((spot, i) => auditSpot(spot, cells[i]));
+    const report = { schemaVersion: 1, createdAt: new Date().toISOString(), complete, source: "Open-Meteo",
+      rules: { appCoastalMaxKm: APP_COASTAL_MAX_KM, appExtraMaxKm: APP_EXTRA_MAX_KM,
+        benchmark: "inland → land, sonst sea (ohne Abstandsprüfung)", ruc: RUC_SELECTION },
+      errors, summary: summarize(audited), spots: audited };
+    await mkdir(dirname(OUT_FILE), { recursive: true });
+    await writeFile(OUT_FILE, JSON.stringify(report, null, 1) + "\n");
+    return report;
+  };
+  // ICON zuerst: davon hängt ab, ob ein Spot als Küste gilt. "nearest" nutzt nur der RUC-Sammler.
   for (const model of AUDIT_MODELS) {
-    for (const selection of SELECTIONS) {
+    const selections = model === "dwd_icon_d2_ruc_native" ? SELECTIONS : ["sea", "land"];
+    for (const selection of selections) {
       for (let c = 0; c < spots.length; c += CHUNK) {
         const chunk = spots.slice(c, c + CHUNK);
         try {
           const got = await fetchCells(chunk, model, selection);
           got.forEach((cell, i) => { (cells[c + i][model] ??= {})[selection] = cell; });
         } catch (error) { errors.push(error.message); }
+        await writeReport(false); // Zwischenstand, falls der Lauf abbricht
         await new Promise(r => setTimeout(r, REQUEST_PAUSE_MS));
       }
     }
   }
-  const audited = spots.map((spot, i) => auditSpot(spot, cells[i]));
-  const report = { schemaVersion: 1, createdAt: new Date().toISOString(), source: "Open-Meteo",
-    rules: { appCoastalMaxKm: APP_COASTAL_MAX_KM, appExtraMaxKm: APP_EXTRA_MAX_KM,
-      benchmark: "inland → land, sonst sea (ohne Abstandsprüfung)", ruc: RUC_SELECTION },
-    errors, summary: summarize(audited), spots: audited };
-  await mkdir(dirname(OUT_FILE), { recursive: true });
-  await writeFile(OUT_FILE, JSON.stringify(report, null, 1) + "\n");
+  const report = await writeReport(errors.length === 0);
   const { findingsList, ...short } = report.summary;
   console.log(JSON.stringify({ errors, ...short }, null, 1));
   if (errors.length) process.exitCode = 1;
