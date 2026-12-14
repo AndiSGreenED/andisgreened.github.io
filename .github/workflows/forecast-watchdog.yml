@@ -78,8 +78,9 @@ jobs:
                 artifact=
                 ;;
               downloads)
+                # Die Statistik ändert ihre Datei nur bei neuen Downloads; fällig ist sie 24 h nach dem letzten Lauf.
                 workflow=download-stats.yml
-                file=docs/data/download-stats.json
+                file=.benchmark/download-stats-last-run.json
                 artifact=
                 ;;
               ruc)
@@ -88,7 +89,7 @@ jobs:
                 artifact=ruc
                 ;;
             esac
-            if ! runs="$(gh run list --workflow "$workflow" --limit 100 --json databaseId,status,conclusion)"; then
+            if ! runs="$(gh run list --workflow "$workflow" --limit 100 --json databaseId,status,conclusion,createdAt)"; then
               echo "::error::Could not list $workflow runs."
               failed=1
               continue
@@ -96,6 +97,9 @@ jobs:
             if [ "$(printf '%s' "$runs" | jq '[.[] | select(.status != "completed")] | length')" -gt 0 ]; then
               echo "$workflow is already active."
               continue
+            fi
+            if [ "$source" = "downloads" ]; then
+              printf '%s' "$runs" | jq '{updatedAt: ([.[] | .createdAt] | max)}' > "$file"
             fi
             if [ "$source" = "ruc" ]; then
               if ! bash scripts/sampler-state.sh restore-ruc-history 0; then

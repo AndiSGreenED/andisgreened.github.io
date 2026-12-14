@@ -86,6 +86,9 @@ test("A6: the central watchdog also checks RUC on every run, each source isolate
   assert.doesNotMatch(wf, /github\.event\.workflow_run\.name == 'APK Download Statistik'/);
   // Ein Fehler bei einer Quelle bricht die Schleife nicht ab, sondern markiert nur den Lauf.
   assert.ok((wf.match(/failed=1\n\s+continue/g) || []).length >= 3);
+  // Download-Statistik: Fälligkeit nach dem letzten Lauf, nicht nach der Datei (die sich ohne neue Downloads nicht ändert).
+  assert.match(wf, /file=\.benchmark\/download-stats-last-run\.json/);
+  assert.match(wf, /jq '\{updatedAt: \(\[\.\[\] \| \.createdAt\] \| max\)\}'/);
   // Nur der zentrale Wächter hat einen Zeitplan; alle anderen werden von ihm gestartet.
   const { readdirSync } = await import("node:fs");
   const dir = new URL("../.github/workflows/", import.meta.url);
