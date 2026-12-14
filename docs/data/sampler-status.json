@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:36:32.134Z",
+  "updatedAt": "2026-12-14T10:38:55.926Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,23 +47,19 @@
       "lastRun": {
         "id": 49266627577,
         "createdAt": "2026-12-14T10:36:02Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "push"
       },
       "runsLast24h": 6,
-      "lastCheckedAt": "2026-12-14T10:09:04.606Z",
+      "lastCheckedAt": "2026-12-14T10:36:17.280Z",
       "lastChecks": [
         {
           "source": "reola",
           "stationId": 4743,
           "name": "Puerto de Conil",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
+          "status": "error",
+          "error": "fetch failed <- Connect Timeout Error (attempted address: ws229.juntadeandalucia.es:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
         },
         {
           "source": "reola",
@@ -129,12 +125,12 @@
         "stationsChecked": 7,
         "stationsWithData": 0,
         "observationsCollected": 0,
-        "emptyStations": 5,
+        "emptyStations": 4,
         "staleStations": 0,
         "invalidStations": 0,
-        "errorStations": 2
+        "errorStations": 3
       },
-      "checksLast24h": 5
+      "checksLast24h": 6
     },
     "benchmark": {
       "lastRun": {
@@ -163,31 +159,31 @@
       "lastRun": {
         "id": 49266627554,
         "createdAt": "2026-12-14T10:36:02Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 3,
-      "lastCollectedAt": "2026-12-14T09:41:00.176Z",
+      "lastCollectedAt": "2026-12-14T10:38:40.812Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-14T09:41:00.176Z",
-        "issuedAt": "2026-12-14T08:00:00.000Z",
-        "availableAt": "2026-12-14T08:48:13.000Z",
+        "checkedAt": "2026-12-14T10:38:40.812Z",
+        "issuedAt": "2026-12-14T09:00:00.000Z",
+        "availableAt": "2026-12-14T10:05:43.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
         "requestedLocations": 66,
         "storedLocations": 66,
-        "archivedRuns": 1
+        "archivedRuns": 2
       },
-      "latestModelRunInitializedAt": "2026-12-14T08:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-14T08:48:13.000Z",
+      "latestModelRunInitializedAt": "2026-12-14T09:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-14T10:05:43.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
       "requestedLocations": 66,
       "storedLocations": 66,
-      "archivedRuns": 14
+      "archivedRuns": 15
     }
   }
 }
