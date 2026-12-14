@@ -1,45 +1,25 @@
 {
  "schemaVersion": 1,
- "createdAt": "2026-12-14T10:07:08.143Z",
+ "createdAt": "2026-12-14T13:11:31.423Z",
  "complete": true,
  "source": "Open-Meteo",
  "rules": {
   "appCoastalMaxKm": 8,
   "appExtraMaxKm": 8,
-  "benchmark": "inland → land, sonst sea (ohne Abstandsprüfung)",
-  "ruc": "nearest"
+  "benchmark": "A2: Küstenspot → sea, sonst land",
+  "ruc": "A2: Küstenspot → sea, sonst land"
  },
  "errors": [],
  "summary": {
   "spots": 138,
   "benchmarkSpots": 64,
   "coastalSpots": 110,
-  "findings": 115,
-  "rucWithoutSeaCell": 27,
-  "benchmarkWithoutSeaCell": 36,
+  "findings": 57,
+  "rucWithoutSeaCell": 0,
+  "benchmarkWithoutSeaCell": 0,
   "appWithoutSeaCell": 0,
   "regionMismatch": 10,
   "findingsList": [
-   {
-    "spot": "Altenteil",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.88,
-    "seaKm": 0.93
-   },
-   {
-    "spot": "Bojendorf",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.36,
-    "seaKm": 1.58
-   },
    {
     "spot": "Gold",
     "region": "baltic",
@@ -49,32 +29,12 @@
     "seaKm": 10.52
    },
    {
-    "spot": "Gold",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.42,
-    "seaKm": 1.89
-   },
-   {
     "spot": "Heiligenhafen",
     "region": "baltic",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 13.39
-   },
-   {
-    "spot": "Heiligenhafen",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.89,
-    "seaKm": 1.22
    },
    {
     "spot": "Dahmeshöved",
@@ -109,16 +69,6 @@
     "seaKm": 15.68
    },
    {
-    "spot": "Scharbeutz",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.79,
-    "seaKm": 0.97
-   },
-   {
     "spot": "Weidefeld",
     "region": "baltic",
     "model": "ecmwf_ifs025",
@@ -135,16 +85,6 @@
     "seaKm": 25.02
    },
    {
-    "spot": "Kleinwaabs",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.56,
-    "seaKm": 1.29
-   },
-   {
     "spot": "Surendorf",
     "region": "baltic",
     "model": "ecmwf_ifs025",
@@ -153,32 +93,12 @@
     "seaKm": 11.47
    },
    {
-    "spot": "Surendorf",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.77,
-    "seaKm": 1.26
-   },
-   {
     "spot": "Hohwacht",
     "region": "baltic",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 20.15
-   },
-   {
-    "spot": "Hohwacht",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.44,
-    "seaKm": 1.39
    },
    {
     "spot": "St. Peter Ording",
@@ -191,52 +111,10 @@
    {
     "spot": "Norddorf",
     "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.28,
-    "seaKm": 1.84
-   },
-   {
-    "spot": "Norddorf",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.28,
-    "seaKm": 1.84
-   },
-   {
-    "spot": "Norddorf",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.51,
-    "seaKm": 1.31
-   },
-   {
-    "spot": "Norddorf",
-    "region": "inland",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 13.34,
+    "issue": "Meereszelle weiter als 8 km",
     "seaKm": 8.3
-   },
-   {
-    "spot": "Norddorf",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.28,
-    "seaKm": 1.84
    },
    {
     "spot": "Norddorf",
@@ -253,56 +131,6 @@
     "seaKm": 25.91
    },
    {
-    "spot": "Langholz",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.46,
-    "seaKm": 1.86
-   },
-   {
-    "spot": "Hüde",
-    "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.96,
-    "seaKm": 2.09
-   },
-   {
-    "spot": "Hüde",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.96,
-    "seaKm": 2.09
-   },
-   {
-    "spot": "Hüde",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.59,
-    "seaKm": 2.54
-   },
-   {
-    "spot": "Hüde",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.96,
-    "seaKm": 2.09
-   },
-   {
     "spot": "Hüde",
     "region": "inland",
     "path": "benchmark",
@@ -311,41 +139,9 @@
    {
     "spot": "Hørup Hav",
     "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.26,
-    "seaKm": 1.51
-   },
-   {
-    "spot": "Hørup Hav",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.26,
-    "seaKm": 1.51
-   },
-   {
-    "spot": "Hørup Hav",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.75,
-    "seaKm": 1.25
-   },
-   {
-    "spot": "Hørup Hav",
-    "region": "inland",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 13,
+    "issue": "Meereszelle weiter als 8 km",
     "seaKm": 12.6
    },
    {
@@ -353,20 +149,8 @@
     "region": "inland",
     "model": "gfs_seamless",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 3.66,
+    "issue": "Meereszelle weiter als 8 km",
     "seaKm": 11.42
-   },
-   {
-    "spot": "Hørup Hav",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.26,
-    "seaKm": 1.51
    },
    {
     "spot": "Hørup Hav",
@@ -407,16 +191,6 @@
     "seaKm": 21.59
    },
    {
-    "spot": "Sehlendorf",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.5,
-    "seaKm": 2.1
-   },
-   {
     "spot": "Dazendorf",
     "region": "baltic",
     "model": "ecmwf_ifs025",
@@ -431,16 +205,6 @@
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 12.97
-   },
-   {
-    "spot": "Nordhagen Schönhagen",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.93,
-    "seaKm": 2.18
    },
    {
     "spot": "Strande",
@@ -459,54 +223,12 @@
     "seaKm": 18.95
    },
    {
-    "spot": "Damp Südstrand",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.65,
-    "seaKm": 1.5
-   },
-   {
     "spot": "Ristinge Strand",
     "region": "inland",
-    "model": "icon_seamless",
+    "model": "ecmwf_ifs025",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.52,
-    "seaKm": 1.56
-   },
-   {
-    "spot": "Ristinge Strand",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.52,
-    "seaKm": 1.56
-   },
-   {
-    "spot": "Ristinge Strand",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.9,
-    "seaKm": 2.72
-   },
-   {
-    "spot": "Ristinge Strand",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.52,
-    "seaKm": 1.56
+    "issue": "Meereszelle weiter als 8 km",
+    "seaKm": 8.18
    },
    {
     "spot": "Ristinge Strand",
@@ -517,42 +239,10 @@
    {
     "spot": "Hüde Surfeinsatzstelle",
     "region": "inland",
-    "model": "icon_seamless",
+    "model": "ecmwf_ifs025",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.61,
-    "seaKm": 1.66
-   },
-   {
-    "spot": "Hüde Surfeinsatzstelle",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.61,
-    "seaKm": 1.66
-   },
-   {
-    "spot": "Hüde Surfeinsatzstelle",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.34,
-    "seaKm": 3.1
-   },
-   {
-    "spot": "Hüde Surfeinsatzstelle",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.61,
-    "seaKm": 1.66
+    "issue": "Meereszelle weiter als 8 km",
+    "seaKm": 8.12
    },
    {
     "spot": "Hüde Surfeinsatzstelle",
@@ -567,16 +257,6 @@
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 10.82
-   },
-   {
-    "spot": "Kühlungsborn",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.5,
-    "seaKm": 1.57
    },
    {
     "spot": "Grönwohld",
@@ -603,76 +283,6 @@
     "seaKm": 34.19
    },
    {
-    "spot": "Füsing",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.95,
-    "seaKm": 0.95
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.74,
-    "seaKm": 1.17
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.74,
-    "seaKm": 1.17
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.81,
-    "seaKm": 1.26
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "ecmwf_ifs025",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 24.62,
-    "seaKm": 7.66
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "gfs_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 13.08,
-    "seaKm": 0.2
-   },
-   {
-    "spot": "Januskopf",
-    "region": "inland",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.74,
-    "seaKm": 1.17
-   },
-   {
     "spot": "Januskopf",
     "region": "inland",
     "path": "benchmark",
@@ -693,16 +303,6 @@
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 13.05
-   },
-   {
-    "spot": "Kägsdorf",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.12,
-    "seaKm": 1.64
    },
    {
     "spot": "Kegnaes",
@@ -729,46 +329,6 @@
     "seaKm": 17.87
    },
    {
-    "spot": "Neuteschendorf Blank-Eck",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.79,
-    "seaKm": 1.42
-   },
-   {
-    "spot": "Møns Klint",
-    "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.96,
-    "seaKm": 0.95
-   },
-   {
-    "spot": "Møns Klint",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.96,
-    "seaKm": 0.95
-   },
-   {
-    "spot": "Møns Klint",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.2,
-    "seaKm": 1.32
-   },
-   {
     "spot": "Møns Klint",
     "region": "inland",
     "path": "benchmark",
@@ -777,52 +337,10 @@
    {
     "spot": "Gammelmark",
     "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.86,
-    "seaKm": 0.95
-   },
-   {
-    "spot": "Gammelmark",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.86,
-    "seaKm": 0.95
-   },
-   {
-    "spot": "Gammelmark",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.84,
-    "seaKm": 0.68
-   },
-   {
-    "spot": "Gammelmark",
-    "region": "inland",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 12.71,
+    "issue": "Meereszelle weiter als 8 km",
     "seaKm": 21.38
-   },
-   {
-    "spot": "Gammelmark",
-    "region": "inland",
-    "model": "gfs_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 7.28,
-    "seaKm": 0.3
    },
    {
     "spot": "Gammelmark",
@@ -863,16 +381,6 @@
     "seaKm": 8.11
    },
    {
-    "spot": "Aschau",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.27,
-    "seaKm": 1.96
-   },
-   {
     "spot": "Kellenhusen Nordstrand",
     "region": "baltic",
     "model": "ecmwf_ifs025",
@@ -887,16 +395,6 @@
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 14.04
-   },
-   {
-    "spot": "List Königshafen",
-    "region": "north_sea",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.1,
-    "seaKm": 1.34
    },
    {
     "spot": "Insel Poel Timmendorf",
@@ -923,40 +421,12 @@
     "seaKm": 12.69
    },
    {
-    "spot": "Ahrenshoop",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.88,
-    "seaKm": 0.96
-   },
-   {
     "spot": "Staberhuk",
     "region": "baltic",
     "model": "ecmwf_ifs025",
     "path": "benchmark",
     "issue": "Meereszelle weiter als 8 km",
     "seaKm": 10.13
-   },
-   {
-    "spot": "Burger Binnensee",
-    "region": "baltic",
-    "model": "ecmwf_ifs025",
-    "path": "benchmark",
-    "issue": "Meereszelle weiter als 8 km",
-    "seaKm": 10.06
-   },
-   {
-    "spot": "Katharinenhof",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 0.8,
-    "seaKm": 1.02
    },
    {
     "spot": "Meldorf Speicherkoog",
@@ -967,78 +437,18 @@
     "seaKm": 16.94
    },
    {
-    "spot": "Wulfener Hals Burger Binnensee",
-    "region": "baltic",
-    "model": "ecmwf_ifs025",
-    "path": "benchmark",
-    "issue": "Meereszelle weiter als 8 km",
-    "seaKm": 10.98
-   },
-   {
-    "spot": "Prerow",
-    "region": "baltic",
-    "model": "dwd_icon_d2_ruc_native",
-    "path": "ruc",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "nearest",
-    "usedKm": 1.6,
-    "seaKm": 1.8
-   },
-   {
-    "spot": "Ückeritz Achterwasser",
-    "region": "inland",
-    "model": "icon_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.46,
-    "seaKm": 0.89
-   },
-   {
-    "spot": "Ückeritz Achterwasser",
-    "region": "inland",
-    "model": "icon_d2",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 1.46,
-    "seaKm": 0.89
-   },
-   {
-    "spot": "Ückeritz Achterwasser",
-    "region": "inland",
-    "model": "dmi_harmonie_arome_europe",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 0.9,
-    "seaKm": 1.23
-   },
-   {
-    "spot": "Ückeritz Achterwasser",
-    "region": "inland",
-    "model": "ecmwf_ifs025",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 29.1,
-    "seaKm": 3.45
-   },
-   {
-    "spot": "Ückeritz Achterwasser",
-    "region": "inland",
-    "model": "gfs_seamless",
-    "path": "benchmark",
-    "issue": "Küstenspot ohne Meereszelle",
-    "selection": "land",
-    "usedKm": 7.02,
-    "seaKm": 6.11
-   },
-   {
     "spot": "Ückeritz Achterwasser",
     "region": "inland",
     "path": "benchmark",
     "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Köln Westhoven",
+    "region": "inland",
+    "model": "ecmwf_ifs025",
+    "path": "benchmark",
+    "issue": "Meereszelle weiter als 8 km",
+    "seaKm": 11.58
    },
    {
     "spot": "Köln Westhoven",
@@ -1175,17 +585,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.5227,11.0836"
+      "ruc": "54.5388,11.0874"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -1318,17 +728,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4941,11.0225"
+      "ruc": "54.5042,11.0017"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -1461,17 +871,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4215,11.1022"
+      "ruc": "54.4153,11.0736"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -1604,7 +1014,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -2033,17 +1443,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.3743,10.9596"
+      "ruc": "54.3845,10.9389"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -2319,7 +1729,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -2462,7 +1872,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -2748,17 +2158,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.0247,10.7528"
+      "ruc": "54.0146,10.7734"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -3177,7 +2587,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -3320,17 +2730,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.5295,9.9963"
+      "ruc": "54.5195,10.0175"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -3463,17 +2873,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4736,10.0814"
+      "ruc": "54.4898,10.0848"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -3892,17 +3302,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.3222,10.6661"
+      "ruc": "54.3323,10.6452"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -4035,7 +3445,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -4496,20 +3906,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7045,8.3206",
-      "benchmark": "54.6883,8.3178",
+      "benchmark": "54.7045,8.3206",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 1.84,
@@ -4518,20 +3928,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7045,8.3206",
-      "benchmark": "54.6883,8.3178",
+      "benchmark": "54.7045,8.3206",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.31,
@@ -4540,20 +3950,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.6776,8.3316",
-      "benchmark": "54.6818,8.3013",
+      "benchmark": "54.6776,8.3316",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 8.3,
@@ -4562,20 +3972,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7500,8.2500",
-      "benchmark": "54.7500,8.5000",
+      "benchmark": "54.7500,8.2500",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 4.21,
@@ -4584,7 +3994,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -4607,17 +4017,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.6883,8.3178"
+      "ruc": "54.7045,8.3206"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -4893,17 +4303,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.5295,9.9963"
+      "ruc": "54.5195,10.0175"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -4925,20 +4335,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.2984,10.4336",
-      "benchmark": "54.2920,10.4053",
+      "benchmark": "54.2984,10.4336",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 0.97,
@@ -4947,20 +4357,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.2984,10.4336",
-      "benchmark": "54.2920,10.4053",
+      "benchmark": "54.2984,10.4336",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.05,
@@ -4969,20 +4379,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.2920,10.4305",
-      "benchmark": "54.3140,10.4089",
+      "benchmark": "54.2920,10.4305",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 23.03,
@@ -5036,7 +4446,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -5068,7 +4478,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5090,7 +4500,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5112,7 +4522,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5179,7 +4589,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -5354,7 +4764,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5376,7 +4786,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5398,7 +4808,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5465,7 +4875,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -5783,20 +5193,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.5075,8.3487",
-      "benchmark": "52.4909,8.3460",
+      "benchmark": "52.5075,8.3487",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 2.09,
@@ -5805,20 +5215,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.5075,8.3487",
-      "benchmark": "52.4909,8.3460",
+      "benchmark": "52.5075,8.3487",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 2.54,
@@ -5827,20 +5237,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.4977,8.3246",
-      "benchmark": "52.4935,8.3533",
+      "benchmark": "52.4977,8.3246",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 7.53,
@@ -5849,7 +5259,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5871,7 +5281,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -5894,17 +5304,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "52.4909,8.3460"
+      "ruc": "52.5075,8.3487"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -6069,20 +5479,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.9012,9.8981",
-      "benchmark": "54.9113,9.8766",
+      "benchmark": "54.9012,9.8981",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 1.51,
@@ -6091,20 +5501,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.9012,9.8981",
-      "benchmark": "54.9113,9.8766",
+      "benchmark": "54.9012,9.8981",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.25,
@@ -6113,20 +5523,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.8991,9.8752",
-      "benchmark": "54.9165,9.8832",
+      "benchmark": "54.8991,9.8752",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 12.6,
@@ -6135,20 +5545,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "55.0000,10.0000",
-      "benchmark": "55.0000,9.7500",
+      "benchmark": "55.0000,10.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 11.42,
@@ -6157,20 +5567,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "55.0016,9.9609",
-      "benchmark": "54.8845,9.8438",
+      "benchmark": "55.0016,9.9609",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 1.51,
@@ -6180,17 +5590,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.9113,9.8766"
+      "ruc": "54.9012,9.8981"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -6323,7 +5733,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -6355,20 +5765,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.3558,5.5907",
-      "benchmark": "52.3467,5.6122",
+      "benchmark": "52.3558,5.5907",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 2.1,
@@ -6377,20 +5787,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.3558,5.5907",
-      "benchmark": "52.3467,5.6122",
+      "benchmark": "52.3558,5.5907",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.31,
@@ -6399,20 +5809,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.3617,5.6222",
-      "benchmark": "52.3441,5.6165",
+      "benchmark": "52.3617,5.6222",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 30.13,
@@ -6466,17 +5876,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "52.3467,5.6122"
+      "ruc": "52.3558,5.5907"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -6609,7 +6019,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -7181,17 +6591,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.2960,10.6833"
+      "ruc": "54.3184,10.7153"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -7324,7 +6734,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -7467,17 +6877,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.6271,10.0243"
+      "ruc": "54.6171,10.0456"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -7610,7 +7020,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -7753,17 +7163,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.5783,10.0103"
+      "ruc": "54.5683,10.0316"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -8071,20 +7481,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7980,10.6337",
-      "benchmark": "54.8044,10.6624",
+      "benchmark": "54.7980,10.6337",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 1.56,
@@ -8093,20 +7503,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7980,10.6337",
-      "benchmark": "54.8044,10.6624",
+      "benchmark": "54.7980,10.6337",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 2.72,
@@ -8115,20 +7525,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.7824,10.6292",
-      "benchmark": "54.7950,10.6676",
+      "benchmark": "54.7824,10.6292",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 8.18,
@@ -8137,7 +7547,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8159,7 +7569,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8182,17 +7592,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.8044,10.6624"
+      "ruc": "54.7980,10.6337"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -8357,7 +7767,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8379,7 +7789,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8401,7 +7811,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8468,7 +7878,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -8643,20 +8053,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.5075,8.3487",
-      "benchmark": "52.5142,8.3751",
+      "benchmark": "52.5075,8.3487",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 1.66,
@@ -8665,20 +8075,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.5075,8.3487",
-      "benchmark": "52.5142,8.3751",
+      "benchmark": "52.5075,8.3487",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 3.1,
@@ -8687,20 +8097,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.5151,8.3315",
-      "benchmark": "52.4935,8.3533",
+      "benchmark": "52.5151,8.3315",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 8.12,
@@ -8709,7 +8119,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8731,7 +8141,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -8754,17 +8164,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "52.5142,8.3751"
+      "ruc": "52.5075,8.3487"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -8897,17 +8307,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.1444,11.7438"
+      "ruc": "54.1606,11.7478"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -9183,7 +8593,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -9326,7 +8736,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -9755,17 +9165,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.5310,9.6175"
+      "ruc": "54.5211,9.6388"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -9930,20 +9340,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "53.7235,7.1569",
-      "benchmark": "53.7071,7.1545",
+      "benchmark": "53.7235,7.1569",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 1.17,
@@ -9952,20 +9362,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "53.7235,7.1569",
-      "benchmark": "53.7071,7.1545",
+      "benchmark": "53.7235,7.1569",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.26,
@@ -9974,20 +9384,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "53.7136,7.1321",
-      "benchmark": "53.7097,7.1618",
+      "benchmark": "53.7136,7.1321",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 7.66,
@@ -9996,20 +9406,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "53.7500,7.2500",
-      "benchmark": "53.5000,7.2500",
+      "benchmark": "53.7500,7.2500",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 0.2,
@@ -10018,20 +9428,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "53.7130,7.1484",
-      "benchmark": "53.5958,7.1484",
+      "benchmark": "53.7130,7.1484",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 1.17,
@@ -10041,17 +9451,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "53.7071,7.1545"
+      "ruc": "53.7235,7.1569"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -10327,7 +9737,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -10470,17 +9880,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.1425,11.6663"
+      "ruc": "54.1527,11.6459"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -10756,7 +10166,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -11614,17 +11024,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.3558,10.8781"
+      "ruc": "54.3659,10.8573"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -11932,20 +11342,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.9413,12.5287",
-      "benchmark": "54.9517,12.5081",
+      "benchmark": "54.9413,12.5287",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 0.95,
@@ -11954,20 +11364,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.9413,12.5287",
-      "benchmark": "54.9517,12.5081",
+      "benchmark": "54.9413,12.5287",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.32,
@@ -11976,20 +11386,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.9345,12.5272",
-      "benchmark": "54.9397,12.4972",
+      "benchmark": "54.9345,12.5272",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 6.31,
@@ -11998,7 +11408,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -12020,7 +11430,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -12043,7 +11453,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -12075,20 +11485,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.8890,9.7158",
-      "benchmark": "54.8729,9.7125",
+      "benchmark": "54.8890,9.7158",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 0.95,
@@ -12097,20 +11507,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.8890,9.7158",
-      "benchmark": "54.8729,9.7125",
+      "benchmark": "54.8890,9.7158",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 0.68,
@@ -12119,20 +11529,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.8826,9.7384",
-      "benchmark": "54.9000,9.7462",
+      "benchmark": "54.8826,9.7384",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 21.38,
@@ -12141,20 +11551,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "55.0000,10.0000",
-      "benchmark": "55.0000,9.7500",
+      "benchmark": "55.0000,10.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 0.3,
@@ -12163,20 +11573,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.8845,9.7266",
-      "benchmark": "54.8845,9.8438",
+      "benchmark": "54.8845,9.7266",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 0.95,
@@ -12186,7 +11596,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -12329,7 +11739,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -12472,17 +11882,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4581,9.9507"
+      "ruc": "54.4742,9.9541"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -12901,7 +12311,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -13616,7 +13026,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -13759,17 +13169,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "55.0214,8.4228"
+      "ruc": "55.0283,8.4510"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -14331,7 +13741,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -14474,7 +13884,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -14903,7 +14313,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -15046,17 +14456,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.3844,12.4328"
+      "ruc": "54.4005,12.4370"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -15189,7 +14599,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -15573,20 +14983,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
       "app": "54.2500,11.0000",
-      "benchmark": "54.5000,11.2500",
+      "benchmark": "54.2500,11.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": false,
-      "benchmark": true,
+      "benchmark": false,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 2.82,
@@ -15595,7 +15005,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
@@ -15618,7 +15028,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -15761,17 +15171,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4320,11.2827"
+      "ruc": "54.4481,11.2866"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -16190,7 +15600,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -16717,20 +16127,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
       "app": "54.2500,11.0000",
-      "benchmark": "54.5000,11.0000",
+      "benchmark": "54.2500,11.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": false,
-      "benchmark": true,
+      "benchmark": false,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 5.46,
@@ -16739,20 +16149,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
       "app": "54.2987,11.0156",
-      "benchmark": "54.4159,11.0156",
+      "benchmark": "54.2987,11.0156",
       "ruc": null
      },
      "usesSeaCell": {
       "app": false,
-      "benchmark": true,
+      "benchmark": false,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 1.41,
@@ -16762,7 +16172,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -16860,20 +16270,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
       "app": "54.2500,11.0000",
-      "benchmark": "54.5000,11.2500",
+      "benchmark": "54.2500,11.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": false,
-      "benchmark": true,
+      "benchmark": false,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 3.12,
@@ -16882,20 +16292,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "land",
-      "benchmark": "sea",
+      "benchmark": "land",
       "ruc": null
      },
      "cell": {
       "app": "54.2987,11.0156",
-      "benchmark": "54.4159,11.1328",
+      "benchmark": "54.2987,11.0156",
       "ruc": null
      },
      "usesSeaCell": {
       "app": false,
-      "benchmark": true,
+      "benchmark": false,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 0.58,
@@ -16905,7 +16315,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -17620,17 +17030,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "54.4504,12.5325"
+      "ruc": "54.4665,12.5368"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -17795,20 +17205,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.0064,14.0379",
-      "benchmark": "54.0224,14.0426",
+      "benchmark": "54.0064,14.0379",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 0.89,
@@ -17817,20 +17227,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.0064,14.0379",
-      "benchmark": "54.0224,14.0426",
+      "benchmark": "54.0064,14.0379",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.23,
@@ -17839,20 +17249,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.0098,14.0688",
-      "benchmark": "54.0154,14.0397",
+      "benchmark": "54.0098,14.0688",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "ecmwf_ifs025": {
      "seaKm": 3.45,
@@ -17861,20 +17271,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.0000,14.0000",
-      "benchmark": "53.7500,14.0000",
+      "benchmark": "54.0000,14.0000",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "gfs_seamless": {
      "seaKm": 6.11,
@@ -17883,20 +17293,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "54.0644,14.0625",
-      "benchmark": "53.9473,14.0625",
+      "benchmark": "54.0644,14.0625",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dwd_icon_d2_ruc_native": {
      "seaKm": 0.89,
@@ -17906,7 +17316,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -18081,20 +17491,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.4604,13.1829",
-      "benchmark": "52.4502,13.2018",
+      "benchmark": "52.4604,13.1829",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 0.71,
@@ -18103,20 +17513,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "52.4604,13.1829",
-      "benchmark": "52.4502,13.2018",
+      "benchmark": "52.4604,13.1829",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1.09,
@@ -18125,7 +17535,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -18192,7 +17602,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -18510,7 +17920,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -18532,7 +17942,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -18554,7 +17964,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -18621,7 +18031,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -19082,7 +18492,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19104,7 +18514,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19126,7 +18536,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19148,7 +18558,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19170,7 +18580,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19193,7 +18603,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
@@ -19511,20 +18921,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "48.4676,7.7584",
-      "benchmark": "48.4701,7.7157",
+      "benchmark": "48.4676,7.7584",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "icon_d2": {
      "seaKm": 2.84,
@@ -19533,20 +18943,20 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
       "app": "48.4676,7.7584",
-      "benchmark": "48.4701,7.7157",
+      "benchmark": "48.4676,7.7584",
       "ruc": null
      },
      "usesSeaCell": {
       "app": true,
-      "benchmark": false,
+      "benchmark": true,
       "ruc": null
      },
-     "consistent": false
+     "consistent": true
     },
     "dmi_harmonie_arome_europe": {
      "seaKm": 1,
@@ -19555,7 +18965,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -19622,17 +19032,17 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
       "benchmark": null,
-      "ruc": "48.4701,7.7157"
+      "ruc": "48.4676,7.7584"
      },
      "usesSeaCell": {
       "app": null,
       "benchmark": null,
-      "ruc": false
+      "ruc": true
      },
      "consistent": true
     }
@@ -20083,7 +19493,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -20105,7 +19515,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -20127,7 +19537,7 @@
      "nearestKind": "unknown",
      "selection": {
       "app": "sea",
-      "benchmark": "land",
+      "benchmark": "sea",
       "ruc": null
      },
      "cell": {
@@ -20194,7 +19604,7 @@
      "selection": {
       "app": null,
       "benchmark": null,
-      "ruc": "nearest"
+      "ruc": "sea"
      },
      "cell": {
       "app": null,
