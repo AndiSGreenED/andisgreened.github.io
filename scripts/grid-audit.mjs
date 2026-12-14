@@ -11,8 +11,9 @@ import { parseSpots, regionForSpot, selectBenchmarkSpots } from "./forecast-benc
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_FILE = resolve(process.env.GRID_AUDIT_OUT || resolve(ROOT, "docs/data/grid-audit.json"));
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
-// bis 100 Orte je Abfrage, Open-Meteo erlaubt rund 600 Ortsabrufe je Minute
-const REQUEST_PAUSE_MS = 15000;
+// bis 50 Orte je Abfrage, Open-Meteo erlaubt rund 600 Ortsabrufe je Minute
+const REQUEST_PAUSE_MS = 12000;
+const CHUNK = 50;
 
 // App: Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt (docs/index.html, 5.17.0)
 export const APP_COASTAL_MAX_KM = 8;
@@ -165,7 +166,13 @@ async function fetchCells(spots, model, selection) {
   url.searchParams.set("cell_selection", selection);
   let res;
   for (let attempt = 0; ; attempt++) {
-    res = await fetch(url, { signal: AbortSignal.timeout(45000) });
+    try {
+      res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+    } catch (error) {
+      if (attempt >= 3) throw new Error(`${model}/${selection}: ${error.cause?.code || error.message}`);
+      await new Promise(r => setTimeout(r, 30000 * (attempt + 1)));
+      continue;
+    }
     // Open-Meteo zählt jeden Ort als Abruf (Limit je Minute): bei 429 eine Minute warten.
     if (res.status !== 429 || attempt >= 3) break;
     const retryAfter = Number(res.headers.get("Retry-After"));
@@ -186,8 +193,8 @@ async function main() {
   const errors = [];
   for (const model of AUDIT_MODELS) {
     for (const selection of SELECTIONS) {
-      for (let c = 0; c < spots.length; c += 100) {
-        const chunk = spots.slice(c, c + 100);
+      for (let c = 0; c < spots.length; c += CHUNK) {
+        const chunk = spots.slice(c, c + CHUNK);
         try {
           const got = await fetchCells(chunk, model, selection);
           got.forEach((cell, i) => { (cells[c + i][model] ??= {})[selection] = cell; });
