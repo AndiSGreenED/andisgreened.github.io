@@ -1,58 +1,58 @@
 {
-  "updatedAt": "2026-12-14T04:58:56.836Z",
+  "updatedAt": "2026-12-14T07:52:13.866Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 49216020768,
-        "createdAt": "2026-12-14T04:58:42Z",
-        "status": "in_progress",
-        "conclusion": "",
-        "event": "workflow_dispatch"
+        "id": 49238783605,
+        "createdAt": "2026-12-14T07:51:19Z",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "schedule"
       },
-      "runsLast24h": 5,
-      "lastCollectedAt": "2026-12-13T19:12:43.486Z",
+      "runsLast24h": 6,
+      "lastCollectedAt": "2026-12-14T07:51:31.543Z",
       "lastAttempt": {
-        "status": "stale",
-        "checkedAt": "2026-12-13T19:12:43.486Z",
+        "status": "fresh",
+        "checkedAt": "2026-12-14T07:51:31.543Z",
         "responseRecords": 5,
         "usableObservations": 1,
-        "latestObservationAt": "2026-12-13T07:00:00.000Z",
-        "ageMinutes": 732
+        "latestObservationAt": "2026-12-14T07:00:00.000Z",
+        "ageMinutes": 51
       },
-      "latestObservationAt": "2026-12-13T07:00:00.000Z",
-      "archivedObservations": 45
+      "latestObservationAt": "2026-12-14T07:00:00.000Z",
+      "archivedObservations": 46
     },
     "aemet": {
       "lastRun": {
         "id": 49216025941,
         "createdAt": "2026-12-14T04:58:45Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 5,
-      "lastCollectedAt": "2026-12-13T22:00:36.603Z",
+      "runsLast24h": 4,
+      "lastCollectedAt": "2026-12-14T04:59:02.151Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-13T22:00:36.603Z",
-        "responseRecords": 10601,
+        "checkedAt": "2026-12-14T04:59:02.151Z",
+        "responseRecords": 10561,
         "usableObservations": 63,
-        "latestObservationAt": "2026-12-13T21:00:00.000Z",
-        "ageMinutes": 60
+        "latestObservationAt": "2026-12-14T04:00:00.000Z",
+        "ageMinutes": 59
       },
-      "latestObservationAt": "2026-12-13T21:00:00.000Z",
-      "archivedObservations": 1398
+      "latestObservationAt": "2026-12-14T04:00:00.000Z",
+      "archivedObservations": 1433
     },
     "waves": {
       "lastRun": {
         "id": 49216034693,
         "createdAt": "2026-12-14T04:58:50Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 5,
-      "lastCheckedAt": "2026-12-13T22:07:11.872Z",
+      "runsLast24h": 4,
+      "lastCheckedAt": "2026-12-14T04:59:04.844Z",
       "lastChecks": [
         {
           "source": "reola",
@@ -167,7 +167,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 2,
+      "runsLast24h": 1,
       "lastCollectedAt": "2026-12-13T21:22:58.183Z",
       "lastAttempt": {
         "status": "complete",
