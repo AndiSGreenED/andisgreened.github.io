@@ -21,7 +21,11 @@ Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km E
 - **Ist:**
   - Die **App** setzt die Regel um (`docs/index.html`, Kommentar 5.17.0, „Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt“). ICON-D2 und DMI nutzen die Meereszelle nur innerhalb von 8 km.
   - Der **Tagesbenchmark** fragt `cell_selection=sea` für alle Nicht-Binnen-Regionen ab, ohne Abstandsprüfung. Ob ein Spot Küste ist, entscheidet ein Namensmuster (`regionForSpot`), nicht die 8-km-Regel.
-  - Der **RUC-Sammler** fragt `cell_selection=nearest` ab (`scripts/ruc-forecast-sampler.mjs`). An Küstenspots kann das eine Landzelle sein. RUC wird damit nicht unter denselben Bedingungen bewertet wie die anderen Modelle. Belegt aus Open-Meteo-Antworten des Audit-Laufs vom 14.12.2026: Für Katharinenhof, Lemkenhafen Orther Reede, Prerow und Teichhof liefert RUC mit `nearest` die Landzelle statt der Meereszelle. Der vollständige Bericht steht noch aus, weil die Abfragen aus GitHub Actions wiederholt am Rate-Limit (HTTP 429) und an Verbindungsfehlern gescheitert sind.
+  - Der **RUC-Sammler** fragt `cell_selection=nearest` ab (`scripts/ruc-forecast-sampler.mjs`). An Küstenspots kann das eine Landzelle sein. RUC wird damit nicht unter denselben Bedingungen bewertet wie die anderen Modelle. Vollständiger Audit-Lauf vom 14.12.2026 (`docs/data/grid-audit.json`, 138 Spots, alle Abfragen erfolgreich):
+  - **App:** 0 Küstenspots ohne Meereszelle.
+  - **RUC:** 27 Küstenspots bekommen mit `nearest` die Landzelle statt der Meereszelle, darunter Altenteil, Heiligenhafen, Kägsdorf, Kühlungsborn, Hohwacht, Ahrenshoop, Prerow und List Königshafen. Die Landzelle liegt meist nur wenige hundert Meter näher am Spot.
+  - **Benchmark:** 10 Spots, die die App als Küste wertet, landen wegen des Namensmusters in „inland“ und werden mit Landzelle bewertet, darunter Norddorf (Amrum), Januskopf (Norderney), Møns Klint und Ückeritz Achterwasser. Außerdem liegt die ECMWF-Meereszelle bei 36 Benchmark-Spots weiter als 8 km entfernt (GFS: 6).
+  - **Offen:** Auch die App nimmt für ECMWF und GFS die Meereszelle „egal wie grob“. Das sind 56 Fälle mit mehr als 12 km Abstand, bis 35 km (Eckernförde Südstrand). Soll dafür eine Obergrenze gelten?
 
 ## A3 Bewertet wird, was die App zeigt ⚠️
 Der Benchmark verwendet dieselben Modell-IDs, dieselbe Zellwahl (A2) und dieselben Spotpositionen wie die App, einschließlich `spot-updates.json`.
