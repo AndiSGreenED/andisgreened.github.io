@@ -1,0 +1,7874 @@
+{
+ "schemaVersion": 1,
+ "createdAt": "2026-12-14T08:42:11.541Z",
+ "source": "Open-Meteo",
+ "rules": {
+  "appCoastalMaxKm": 8,
+  "appExtraMaxKm": 8,
+  "benchmark": "inland → land, sonst sea (ohne Abstandsprüfung)",
+  "ruc": "nearest"
+ },
+ "errors": [
+  "icon_d2/land: HTTP 429",
+  "icon_d2/nearest: HTTP 429",
+  "icon_d2/nearest: HTTP 429",
+  "dmi_harmonie_arome_europe/sea: HTTP 429",
+  "dmi_harmonie_arome_europe/sea: HTTP 429",
+  "dmi_harmonie_arome_europe/land: HTTP 429",
+  "dmi_harmonie_arome_europe/land: HTTP 429",
+  "dmi_harmonie_arome_europe/nearest: HTTP 429",
+  "dmi_harmonie_arome_europe/nearest: HTTP 429",
+  "ecmwf_ifs025/sea: HTTP 429",
+  "ecmwf_ifs025/sea: HTTP 429",
+  "ecmwf_ifs025/land: HTTP 429",
+  "ecmwf_ifs025/land: HTTP 429",
+  "ecmwf_ifs025/nearest: HTTP 429",
+  "ecmwf_ifs025/nearest: HTTP 429",
+  "gfs_seamless/sea: HTTP 429",
+  "gfs_seamless/sea: HTTP 429",
+  "gfs_seamless/land: HTTP 429",
+  "gfs_seamless/land: HTTP 429",
+  "gfs_seamless/nearest: HTTP 429",
+  "gfs_seamless/nearest: HTTP 429",
+  "dwd_icon_d2_ruc_native/sea: HTTP 429",
+  "dwd_icon_d2_ruc_native/sea: HTTP 429",
+  "dwd_icon_d2_ruc_native/land: HTTP 429",
+  "dwd_icon_d2_ruc_native/land: HTTP 429",
+  "dwd_icon_d2_ruc_native/nearest: HTTP 429",
+  "dwd_icon_d2_ruc_native/nearest: HTTP 429"
+ ],
+ "summary": {
+  "spots": 138,
+  "benchmarkSpots": 64,
+  "coastalSpots": 110,
+  "findings": 27,
+  "rucWithoutSeaCell": 0,
+  "benchmarkWithoutSeaCell": 17,
+  "appWithoutSeaCell": 0,
+  "regionMismatch": 10,
+  "findingsList": [
+   {
+    "spot": "Norddorf",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.28,
+    "seaKm": 1.84
+   },
+   {
+    "spot": "Norddorf",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.28,
+    "seaKm": 1.84
+   },
+   {
+    "spot": "Norddorf",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Hüde",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.96,
+    "seaKm": 2.09
+   },
+   {
+    "spot": "Hüde",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.96,
+    "seaKm": 2.09
+   },
+   {
+    "spot": "Hüde",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Hørup Hav",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.26,
+    "seaKm": 1.51
+   },
+   {
+    "spot": "Hørup Hav",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.26,
+    "seaKm": 1.51
+   },
+   {
+    "spot": "Hørup Hav",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Ristinge Strand",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.52,
+    "seaKm": 1.56
+   },
+   {
+    "spot": "Ristinge Strand",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.52,
+    "seaKm": 1.56
+   },
+   {
+    "spot": "Ristinge Strand",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Hüde Surfeinsatzstelle",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 1.61,
+    "seaKm": 1.66
+   },
+   {
+    "spot": "Hüde Surfeinsatzstelle",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 1.61,
+    "seaKm": 1.66
+   },
+   {
+    "spot": "Hüde Surfeinsatzstelle",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Januskopf",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.74,
+    "seaKm": 1.17
+   },
+   {
+    "spot": "Januskopf",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.74,
+    "seaKm": 1.17
+   },
+   {
+    "spot": "Januskopf",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Møns Klint",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.96,
+    "seaKm": 0.95
+   },
+   {
+    "spot": "Møns Klint",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 0.96,
+    "seaKm": 0.95
+   },
+   {
+    "spot": "Møns Klint",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Gammelmark",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 1.86,
+    "seaKm": 0.95
+   },
+   {
+    "spot": "Gammelmark",
+    "region": "inland",
+    "model": "icon_d2",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 1.86,
+    "seaKm": 0.95
+   },
+   {
+    "spot": "Gammelmark",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Ückeritz Achterwasser",
+    "region": "inland",
+    "model": "icon_seamless",
+    "path": "benchmark",
+    "issue": "Küstenspot ohne Meereszelle",
+    "selection": "land",
+    "usedKm": 1.46,
+    "seaKm": 0.89
+   },
+   {
+    "spot": "Ückeritz Achterwasser",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   },
+   {
+    "spot": "Köln Westhoven",
+    "region": "inland",
+    "path": "benchmark",
+    "issue": "App wertet als Küste, Benchmark als Binnen (Landzelle)"
+   }
+  ]
+ },
+ "spots": [
+  {
+   "name": "Altenteil",
+   "region": "baltic",
+   "lat": 54.5306,
+   "lon": 11.0848,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.93,
+     "landKm": 0.88,
+     "nearestKm": 0.88,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5388,11.0874",
+      "benchmark": "54.5388,11.0874",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.93,
+     "landKm": 0.88,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5388,11.0874",
+      "benchmark": "54.5388,11.0874",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Bojendorf",
+   "region": "baltic",
+   "lat": 54.4932,
+   "lon": 11.0171,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.58,
+     "landKm": 0.36,
+     "nearestKm": 0.36,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5042,11.0017",
+      "benchmark": "54.5042,11.0017",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.58,
+     "landKm": 0.36,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5042,11.0017",
+      "benchmark": "54.5042,11.0017",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Gold",
+   "region": "baltic",
+   "lat": 54.4245,
+   "lon": 11.0981,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.89,
+     "landKm": 0.42,
+     "nearestKm": 0.42,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4153,11.0736",
+      "benchmark": "54.4153,11.0736",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.89,
+     "landKm": 0.42,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4153,11.0736",
+      "benchmark": "54.4153,11.0736",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Orth",
+   "region": "baltic",
+   "lat": 54.4471,
+   "lon": 11.0515,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.7,
+     "landKm": 1.14,
+     "nearestKm": 0.7,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4415,11.0566",
+      "benchmark": "54.4415,11.0566",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.7,
+     "landKm": 1.14,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4415,11.0566",
+      "benchmark": "54.4415,11.0566",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Grüner Brink",
+   "region": "baltic",
+   "lat": 54.5091,
+   "lon": 11.1964,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.31,
+     "landKm": 0.66,
+     "nearestKm": 0.66,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5109,11.2320",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.31,
+     "landKm": 0.66,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5109,11.2320",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Westermarkelsdorf",
+   "region": "baltic",
+   "lat": 54.5238,
+   "lon": 11.0461,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.84,
+     "landKm": 1,
+     "nearestKm": 0.84,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5266,11.0341",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.84,
+     "landKm": 1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5266,11.0341",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Heiligenhafen",
+   "region": "baltic",
+   "lat": 54.3822,
+   "lon": 10.9573,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.22,
+     "landKm": 0.89,
+     "nearestKm": 0.89,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3845,10.9389",
+      "benchmark": "54.3845,10.9389",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.22,
+     "landKm": 0.89,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3845,10.9389",
+      "benchmark": "54.3845,10.9389",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Großenbrode Am Kai",
+   "region": "baltic",
+   "lat": 54.3556,
+   "lon": 11.0821,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.72,
+     "landKm": 1.94,
+     "nearestKm": 1.72,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3466,11.1037",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.72,
+     "landKm": 1.94,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3466,11.1037",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Dahmeshöved",
+   "region": "baltic",
+   "lat": 54.1972,
+   "lon": 11.0912,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.02,
+     "landKm": 2.21,
+     "nearestKm": 1.02,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1966,11.1068",
+      "benchmark": "54.1966,11.1068",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.02,
+     "landKm": 2.21,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1966,11.1068",
+      "benchmark": "54.1966,11.1068",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Grömitz",
+   "region": "baltic",
+   "lat": 54.138,
+   "lon": 10.9508,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.87,
+     "landKm": 1.57,
+     "nearestKm": 0.87,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1332,10.9614",
+      "benchmark": "54.1332,10.9614",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.87,
+     "landKm": 1.57,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1332,10.9614",
+      "benchmark": "54.1332,10.9614",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Pelzerhaken",
+   "region": "baltic",
+   "lat": 54.0868,
+   "lon": 10.872,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.56,
+     "landKm": 1.65,
+     "nearestKm": 0.56,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0821,10.8691",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.56,
+     "landKm": 1.65,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0821,10.8691",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Scharbeutz",
+   "region": "baltic",
+   "lat": 54.0206,
+   "lon": 10.7626,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.97,
+     "landKm": 0.79,
+     "nearestKm": 0.79,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0146,10.7734",
+      "benchmark": "54.0146,10.7734",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.97,
+     "landKm": 0.79,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0146,10.7734",
+      "benchmark": "54.0146,10.7734",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Travemünde",
+   "region": "baltic",
+   "lat": 53.96,
+   "lon": 10.88,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.74,
+     "landKm": 0.58,
+     "nearestKm": 0.58,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.9545,10.9048",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.74,
+     "landKm": 0.58,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.9545,10.9048",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Damp Nordstrand",
+   "region": "baltic",
+   "lat": 54.59,
+   "lon": 10.02,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.88,
+     "landKm": 0.64,
+     "nearestKm": 0.64,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6010,10.0422",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.88,
+     "landKm": 0.64,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6010,10.0422",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Weidefeld",
+   "region": "baltic",
+   "lat": 54.66,
+   "lon": 10.03,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.66,
+     "landKm": 1.69,
+     "nearestKm": 1.66,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6694,10.0099",
+      "benchmark": "54.6694,10.0099",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.66,
+     "landKm": 1.69,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6694,10.0099",
+      "benchmark": "54.6694,10.0099",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kleinwaabs",
+   "region": "baltic",
+   "lat": 54.525,
+   "lon": 10,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.29,
+     "landKm": 0.56,
+     "nearestKm": 0.56,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5195,10.0175",
+      "benchmark": "54.5195,10.0175",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.29,
+     "landKm": 0.56,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5195,10.0175",
+      "benchmark": "54.5195,10.0175",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Surendorf",
+   "region": "baltic",
+   "lat": 54.4798,
+   "lon": 10.0758,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.26,
+     "landKm": 0.77,
+     "nearestKm": 0.77,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4898,10.0848",
+      "benchmark": "54.4898,10.0848",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.26,
+     "landKm": 0.77,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4898,10.0848",
+      "benchmark": "54.4898,10.0848",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Heidkate",
+   "region": "baltic",
+   "lat": 54.4349,
+   "lon": 10.3175,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.35,
+     "landKm": 1.32,
+     "nearestKm": 1.32,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4331,10.2969",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.35,
+     "landKm": 1.32,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4331,10.2969",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Brasilien",
+   "region": "baltic",
+   "lat": 54.4235,
+   "lon": 10.3964,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.26,
+     "landKm": 1.93,
+     "nearestKm": 0.26,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4258,10.3958",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.26,
+     "landKm": 1.93,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4258,10.3958",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hohwacht",
+   "region": "baltic",
+   "lat": 54.3259,
+   "lon": 10.6637,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.39,
+     "landKm": 0.44,
+     "nearestKm": 0.44,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3323,10.6452",
+      "benchmark": "54.3323,10.6452",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.39,
+     "landKm": 0.44,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3323,10.6452",
+      "benchmark": "54.3323,10.6452",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "St. Peter Ording",
+   "region": "north_sea",
+   "lat": 54.3334,
+   "lon": 8.5949,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.01,
+     "landKm": 1.93,
+     "nearestKm": 1.01,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3404,8.5852",
+      "benchmark": "54.3404,8.5852",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.01,
+     "landKm": 1.93,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3404,8.5852",
+      "benchmark": "54.3404,8.5852",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Weißenhaus",
+   "region": "baltic",
+   "lat": 54.3064,
+   "lon": 10.7653,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.92,
+     "landKm": 0.92,
+     "nearestKm": 0.92,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3147,10.7646",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.92,
+     "landKm": 0.92,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3147,10.7646",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Weißenhäuser Strand",
+   "region": "baltic",
+   "lat": 54.3129,
+   "lon": 10.7915,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.9,
+     "landKm": 1.47,
+     "nearestKm": 0.9,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3210,10.7930",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.9,
+     "landKm": 1.47,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3210,10.7930",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Großenbrode Westufer",
+   "region": "baltic",
+   "lat": 54.3823,
+   "lon": 11.0815,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.95,
+     "landKm": 1.1,
+     "nearestKm": 0.95,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3890,11.0905",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.95,
+     "landKm": 1.1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3890,11.0905",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Norddorf",
+   "region": "inland",
+   "lat": 54.688,
+   "lon": 8.3221,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.84,
+     "landKm": 0.28,
+     "nearestKm": 0.28,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7045,8.3206",
+      "benchmark": "54.6883,8.3178",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 1.84,
+     "landKm": 0.28,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7045,8.3206",
+      "benchmark": "54.6883,8.3178",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Nebel",
+   "region": "inland",
+   "lat": 54.6456,
+   "lon": 8.3185,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.06,
+     "landKm": 1.26,
+     "nearestKm": 1.06,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6393,8.3061",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.06,
+     "landKm": 1.26,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6393,8.3061",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Langholz",
+   "region": "baltic",
+   "lat": 54.5171,
+   "lon": 9.989,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.86,
+     "landKm": 1.46,
+     "nearestKm": 1.46,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5195,10.0175",
+      "benchmark": "54.5195,10.0175",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.86,
+     "landKm": 1.46,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5195,10.0175",
+      "benchmark": "54.5195,10.0175",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Selenter See",
+   "region": "inland",
+   "lat": 54.2984,
+   "lon": 10.4187,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.97,
+     "landKm": 1.13,
+     "nearestKm": 0.97,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.2984,10.4336",
+      "benchmark": "54.2920,10.4053",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 0.97,
+     "landKm": 1.13,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.2984,10.4336",
+      "benchmark": "54.2920,10.4053",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kaarster See",
+   "region": "inland",
+   "lat": 51.2301,
+   "lon": 6.5729,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.55,
+     "landKm": 0.55,
+     "nearestKm": 0.55,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.2254,6.5705",
+      "benchmark": "51.2254,6.5705",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.55,
+     "landKm": 0.55,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.2254,6.5705",
+      "benchmark": "51.2254,6.5705",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wusterwitzer See",
+   "region": "inland",
+   "lat": 52.3706,
+   "lon": 12.4052,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 3.12,
+     "landKm": 0.45,
+     "nearestKm": 0.45,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3704,12.4511",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 3.12,
+     "landKm": 0.45,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3704,12.4511",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Seddiner See",
+   "region": "inland",
+   "lat": 52.2713,
+   "lon": 13.0149,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.57,
+     "landKm": 0.57,
+     "nearestKm": 0.57,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.2749,13.0207",
+      "benchmark": "52.2749,13.0207",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.57,
+     "landKm": 0.57,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.2749,13.0207",
+      "benchmark": "52.2749,13.0207",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Trebelsee Schmergow",
+   "region": "inland",
+   "lat": 52.4654,
+   "lon": 12.8003,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.32,
+     "landKm": 0.32,
+     "nearestKm": 0.32,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4639,12.7962",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.32,
+     "landKm": 0.32,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4639,12.7962",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Weiße Düne",
+   "region": "inland",
+   "lat": 53.7224,
+   "lon": 7.208,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.73,
+     "landKm": 0.23,
+     "nearestKm": 0.23,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7280,7.2325",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.73,
+     "landKm": 0.23,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7280,7.2325",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hüde",
+   "region": "inland",
+   "lat": 52.49,
+   "lon": 8.36,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.09,
+     "landKm": 0.96,
+     "nearestKm": 0.96,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.5075,8.3487",
+      "benchmark": "52.4909,8.3460",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 2.09,
+     "landKm": 0.96,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.5075,8.3487",
+      "benchmark": "52.4909,8.3460",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Mommark",
+   "region": "inland",
+   "lat": 54.9305,
+   "lon": 10.0443,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.24,
+     "landKm": 1.77,
+     "nearestKm": 1.24,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9233,10.0590",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.24,
+     "landKm": 1.77,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9233,10.0590",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hørup Hav",
+   "region": "inland",
+   "lat": 54.91,
+   "lon": 9.88,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.51,
+     "landKm": 0.26,
+     "nearestKm": 0.26,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9012,9.8981",
+      "benchmark": "54.9113,9.8766",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 1.51,
+     "landKm": 0.26,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9012,9.8981",
+      "benchmark": "54.9113,9.8766",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kiel Falkensteiner Strand",
+   "region": "baltic",
+   "lat": 54.4047,
+   "lon": 10.1911,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.41,
+     "landKm": 2.16,
+     "nearestKm": 0.41,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4077,10.1873",
+      "benchmark": "54.4077,10.1873",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.41,
+     "landKm": 2.16,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4077,10.1873",
+      "benchmark": "54.4077,10.1873",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Harderwijk",
+   "region": "inland",
+   "lat": 52.35,
+   "lon": 5.62,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.1,
+     "landKm": 0.65,
+     "nearestKm": 0.65,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3558,5.5907",
+      "benchmark": "52.3467,5.6122",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 2.1,
+     "landKm": 0.65,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3558,5.5907",
+      "benchmark": "52.3467,5.6122",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Dagebüll",
+   "region": "north_sea",
+   "lat": 54.7309,
+   "lon": 8.6914,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.62,
+     "landKm": 1.53,
+     "nearestKm": 0.62,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7325,8.6821",
+      "benchmark": "54.7325,8.6821",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.62,
+     "landKm": 1.53,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7325,8.6821",
+      "benchmark": "54.7325,8.6821",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Lippe",
+   "region": "baltic",
+   "lat": 54.3364,
+   "lon": 10.6483,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.5,
+     "landKm": 1.96,
+     "nearestKm": 0.5,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3323,10.6452",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.5,
+     "landKm": 1.96,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3323,10.6452",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Stohl",
+   "region": "inland",
+   "lat": 54.4772,
+   "lon": 10.1513,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.49,
+     "landKm": 1.91,
+     "nearestKm": 1.49,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4862,10.1344",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.49,
+     "landKm": 1.91,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4862,10.1344",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Eckernförde Südstrand",
+   "region": "baltic",
+   "lat": 54.4496,
+   "lon": 9.8581,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.13,
+     "landKm": 1.4,
+     "nearestKm": 1.13,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4550,9.8729",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.13,
+     "landKm": 1.4,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4550,9.8729",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Sehlendorf",
+   "region": "baltic",
+   "lat": 54.3093,
+   "lon": 10.6871,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.1,
+     "landKm": 1.5,
+     "nearestKm": 1.5,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3184,10.7153",
+      "benchmark": "54.3184,10.7153",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.1,
+     "landKm": 1.5,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3184,10.7153",
+      "benchmark": "54.3184,10.7153",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Dazendorf",
+   "region": "baltic",
+   "lat": 54.3705,
+   "lon": 10.9131,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.87,
+     "landKm": 1.03,
+     "nearestKm": 0.87,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3782,10.9103",
+      "benchmark": "54.3782,10.9103",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.87,
+     "landKm": 1.03,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3782,10.9103",
+      "benchmark": "54.3782,10.9103",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Nordhagen Schönhagen",
+   "region": "baltic",
+   "lat": 54.6347,
+   "lon": 10.0307,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.18,
+     "landKm": 0.93,
+     "nearestKm": 0.93,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6171,10.0456",
+      "benchmark": "54.6171,10.0456",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.18,
+     "landKm": 0.93,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6171,10.0456",
+      "benchmark": "54.6171,10.0456",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Strande",
+   "region": "baltic",
+   "lat": 54.445,
+   "lon": 10.1815,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.19,
+     "landKm": 1.46,
+     "nearestKm": 1.19,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4403,10.1980",
+      "benchmark": "54.4403,10.1980",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.19,
+     "landKm": 1.46,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4403,10.1980",
+      "benchmark": "54.4403,10.1980",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Damp Südstrand",
+   "region": "baltic",
+   "lat": 54.58,
+   "lon": 10.02,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.5,
+     "landKm": 0.65,
+     "nearestKm": 0.65,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5683,10.0316",
+      "benchmark": "54.5683,10.0316",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.5,
+     "landKm": 0.65,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5683,10.0316",
+      "benchmark": "54.5683,10.0316",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kegnæs",
+   "region": "inland",
+   "lat": 54.8531,
+   "lon": 9.9876,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.88,
+     "landKm": 1.61,
+     "nearestKm": 0.88,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8454,9.9842",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.88,
+     "landKm": 1.61,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8454,9.9842",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Vemmingbund",
+   "region": "inland",
+   "lat": 54.8974,
+   "lon": 9.7017,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.3,
+     "landKm": 0.51,
+     "nearestKm": 0.51,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8890,9.7158",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.3,
+     "landKm": 0.51,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8890,9.7158",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ristinge Strand",
+   "region": "inland",
+   "lat": 54.8007,
+   "lon": 10.6575,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.56,
+     "landKm": 0.52,
+     "nearestKm": 0.52,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7980,10.6337",
+      "benchmark": "54.8044,10.6624",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 1.56,
+     "landKm": 0.52,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7980,10.6337",
+      "benchmark": "54.8044,10.6624",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wangerooge",
+   "region": "north_sea",
+   "lat": 53.7942,
+   "lon": 7.8929,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.48,
+     "landKm": 0.48,
+     "nearestKm": 0.48,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7922,7.8864",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.48,
+     "landKm": 0.48,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7922,7.8864",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Mellensee Festwiese",
+   "region": "inland",
+   "lat": 52.1646,
+   "lon": 13.4048,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.07,
+     "landKm": 1.07,
+     "nearestKm": 1.07,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.1635,13.3892",
+      "benchmark": "52.1635,13.3892",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.07,
+     "landKm": 1.07,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.1635,13.3892",
+      "benchmark": "52.1635,13.3892",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Rømø Surfstrand",
+   "region": "north_sea",
+   "lat": 55.1355,
+   "lon": 8.4749,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.21,
+     "landKm": 0.78,
+     "nearestKm": 0.78,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "55.1521,8.4559",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.21,
+     "landKm": 0.78,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "55.1521,8.4559",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hüde Surfeinsatzstelle",
+   "region": "inland",
+   "lat": 52.5,
+   "lon": 8.37,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.66,
+     "landKm": 1.61,
+     "nearestKm": 1.61,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.5075,8.3487",
+      "benchmark": "52.5142,8.3751",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 1.66,
+     "landKm": 1.61,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.5075,8.3487",
+      "benchmark": "52.5142,8.3751",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kühlungsborn",
+   "region": "baltic",
+   "lat": 54.1536,
+   "lon": 11.7268,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.57,
+     "landKm": 1.5,
+     "nearestKm": 1.5,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1606,11.7478",
+      "benchmark": "54.1606,11.7478",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.57,
+     "landKm": 1.5,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1606,11.7478",
+      "benchmark": "54.1606,11.7478",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Bülk Klärwerk",
+   "region": "baltic",
+   "lat": 54.4497,
+   "lon": 10.1946,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.87,
+     "landKm": 2.39,
+     "nearestKm": 0.87,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4565,10.2015",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.87,
+     "landKm": 2.39,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4565,10.2015",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Grönwohld",
+   "region": "baltic",
+   "lat": 54.4755,
+   "lon": 10.028,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.31,
+     "landKm": 1.67,
+     "nearestKm": 0.31,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4772,10.0319",
+      "benchmark": "54.4772,10.0319",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.31,
+     "landKm": 1.67,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4772,10.0319",
+      "benchmark": "54.4772,10.0319",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Dänisch Nienhof Hohenhain",
+   "region": "baltic",
+   "lat": 54.4828,
+   "lon": 10.1022,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.36,
+     "landKm": 1.69,
+     "nearestKm": 1.36,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4898,10.0848",
+      "benchmark": "54.4898,10.0848",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.36,
+     "landKm": 1.69,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4898,10.0848",
+      "benchmark": "54.4898,10.0848",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Dänisch Nienhof Badestrand",
+   "region": "baltic",
+   "lat": 54.4842,
+   "lon": 10.1125,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.34,
+     "landKm": 1.97,
+     "nearestKm": 1.34,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4963,10.1132",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.34,
+     "landKm": 1.97,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4963,10.1132",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Noer",
+   "region": "baltic",
+   "lat": 54.4707,
+   "lon": 10.0049,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.83,
+     "landKm": 0.09,
+     "nearestKm": 0.09,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4807,9.9824",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.83,
+     "landKm": 0.09,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4807,9.9824",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Füsing",
+   "region": "baltic",
+   "lat": 54.5285,
+   "lon": 9.6315,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.95,
+     "landKm": 0.95,
+     "nearestKm": 0.95,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5211,9.6388",
+      "benchmark": "54.5211,9.6388",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.95,
+     "landKm": 0.95,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5211,9.6388",
+      "benchmark": "54.5211,9.6388",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Flügger Leuchtturm",
+   "region": "baltic",
+   "lat": 54.4397,
+   "lon": 11.0148,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.8,
+     "landKm": 1.9,
+     "nearestKm": 0.8,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4454,11.0072",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.8,
+     "landKm": 1.9,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4454,11.0072",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Januskopf",
+   "region": "inland",
+   "lat": 53.7135,
+   "lon": 7.1513,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.17,
+     "landKm": 0.74,
+     "nearestKm": 0.74,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7235,7.1569",
+      "benchmark": "53.7071,7.1545",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 1.17,
+     "landKm": 0.74,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.7235,7.1569",
+      "benchmark": "53.7071,7.1545",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wilhelmshaven Südstrand",
+   "region": "inland",
+   "lat": 53.5099,
+   "lon": 8.129,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.09,
+     "landKm": 1.45,
+     "nearestKm": 1.09,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.5032,8.1409",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.09,
+     "landKm": 1.45,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.5032,8.1409",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kellenhusen Südstrand",
+   "region": "baltic",
+   "lat": 54.1844,
+   "lon": 11.0575,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.51,
+     "landKm": 1.79,
+     "nearestKm": 1.51,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1904,11.0784",
+      "benchmark": "54.1904,11.0784",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.51,
+     "landKm": 1.79,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1904,11.0784",
+      "benchmark": "54.1904,11.0784",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kägsdorf",
+   "region": "baltic",
+   "lat": 54.1435,
+   "lon": 11.6656,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.64,
+     "landKm": 0.12,
+     "nearestKm": 0.12,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1527,11.6459",
+      "benchmark": "54.1527,11.6459",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.64,
+     "landKm": 0.12,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1527,11.6459",
+      "benchmark": "54.1527,11.6459",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hoerup Hav",
+   "region": "baltic",
+   "lat": 54.87,
+   "lon": 9.98,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.9,
+     "landKm": 1.31,
+     "nearestKm": 0.9,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8716,9.9662",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.9,
+     "landKm": 1.31,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8716,9.9662",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kegnaes",
+   "region": "baltic",
+   "lat": 54.87,
+   "lon": 9.97,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.3,
+     "landKm": 1.68,
+     "nearestKm": 0.3,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8716,9.9662",
+      "benchmark": "54.8716,9.9662",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.3,
+     "landKm": 1.68,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8716,9.9662",
+      "benchmark": "54.8716,9.9662",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Klausdorfer Strand",
+   "region": "baltic",
+   "lat": 54.4577,
+   "lon": 11.2737,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.35,
+     "landKm": 0.51,
+     "nearestKm": 0.51,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.35,
+     "landKm": 0.51,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Timmendorfer Strand",
+   "region": "baltic",
+   "lat": 54.0007,
+   "lon": 10.782,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.65,
+     "landKm": 0.84,
+     "nearestKm": 0.84,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0146,10.7734",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.65,
+     "landKm": 0.84,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0146,10.7734",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Weidefeld - Weidefelder Strand",
+   "region": "baltic",
+   "lat": 54.65,
+   "lon": 10.02,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.26,
+     "landKm": 0.9,
+     "nearestKm": 0.9,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6694,10.0099",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.26,
+     "landKm": 0.9,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6694,10.0099",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Klintholm Havn",
+   "region": "inland",
+   "lat": 54.9519,
+   "lon": 12.4717,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.82,
+     "landKm": 0.98,
+     "nearestKm": 0.82,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9457,12.4787",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.82,
+     "landKm": 0.98,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9457,12.4787",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kessenich",
+   "region": "inland",
+   "lat": 51.145,
+   "lon": 5.8282,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.47,
+     "landKm": 0.47,
+     "nearestKm": 0.47,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1422,5.8231",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.47,
+     "landKm": 0.47,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1422,5.8231",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Neuteschendorf Blank-Eck",
+   "region": "baltic",
+   "lat": 54.3542,
+   "lon": 10.8662,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.42,
+     "landKm": 0.79,
+     "nearestKm": 0.79,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3659,10.8573",
+      "benchmark": "54.3659,10.8573",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.42,
+     "landKm": 0.79,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3659,10.8573",
+      "benchmark": "54.3659,10.8573",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Schönberger Strand",
+   "region": "baltic",
+   "lat": 54.4148,
+   "lon": 10.4143,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.19,
+     "landKm": 1.69,
+     "nearestKm": 0.19,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4157,10.4168",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.19,
+     "landKm": 1.69,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4157,10.4168",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hohenfelde Hubertsberg",
+   "region": "baltic",
+   "lat": 54.3842,
+   "lon": 10.514,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.9,
+     "landKm": 1.98,
+     "nearestKm": 0.9,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3922,10.5120",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.9,
+     "landKm": 1.98,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3922,10.5120",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Møns Klint",
+   "region": "inland",
+   "lat": 54.9439,
+   "lon": 12.5146,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.95,
+     "landKm": 0.96,
+     "nearestKm": 0.95,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9413,12.5287",
+      "benchmark": "54.9517,12.5081",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 0.95,
+     "landKm": 0.96,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9413,12.5287",
+      "benchmark": "54.9517,12.5081",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Gammelmark",
+   "region": "inland",
+   "lat": 54.8863,
+   "lon": 9.73,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.95,
+     "landKm": 1.86,
+     "nearestKm": 0.95,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8890,9.7158",
+      "benchmark": "54.8729,9.7125",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 0.95,
+     "landKm": 1.86,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8890,9.7158",
+      "benchmark": "54.8729,9.7125",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Norddeich",
+   "region": "north_sea",
+   "lat": 53.62,
+   "lon": 7.16,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.34,
+     "landKm": 1.71,
+     "nearestKm": 1.34,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.6318,7.1639",
+      "benchmark": "53.6318,7.1639",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.34,
+     "landKm": 1.71,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.6318,7.1639",
+      "benchmark": "53.6318,7.1639",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Aschau",
+   "region": "baltic",
+   "lat": 54.462,
+   "lon": 9.9322,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.96,
+     "landKm": 1.27,
+     "nearestKm": 1.27,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4742,9.9541",
+      "benchmark": "54.4742,9.9541",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.96,
+     "landKm": 1.27,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4742,9.9541",
+      "benchmark": "54.4742,9.9541",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Lindhöft",
+   "region": "baltic",
+   "lat": 54.4633,
+   "lon": 9.947,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.3,
+     "landKm": 0.63,
+     "nearestKm": 0.63,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4742,9.9541",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.3,
+     "landKm": 0.63,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4742,9.9541",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Vollerwiek",
+   "region": "north_sea",
+   "lat": 54.2819,
+   "lon": 8.7805,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.72,
+     "landKm": 1.24,
+     "nearestKm": 0.72,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.2792,8.7705",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.72,
+     "landKm": 1.24,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.2792,8.7705",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kellenhusen Nordstrand",
+   "region": "baltic",
+   "lat": 54.1928,
+   "lon": 11.0701,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.6,
+     "landKm": 1.18,
+     "nearestKm": 0.6,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1904,11.0784",
+      "benchmark": "54.1904,11.0784",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.6,
+     "landKm": 1.18,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1904,11.0784",
+      "benchmark": "54.1904,11.0784",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wackerballig",
+   "region": "inland",
+   "lat": 54.7539,
+   "lon": 9.8738,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.12,
+     "landKm": 1.1,
+     "nearestKm": 1.1,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7549,9.8564",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.12,
+     "landKm": 1.1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.7549,9.8564",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wormshöfter Noor",
+   "region": "baltic",
+   "lat": 54.699,
+   "lon": 9.9838,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.19,
+     "landKm": 0.65,
+     "nearestKm": 0.65,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6795,9.9886",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.19,
+     "landKm": 0.65,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6795,9.9886",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Krusendorf",
+   "region": "baltic",
+   "lat": 54.4769,
+   "lon": 10.0462,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.92,
+     "landKm": 1.17,
+     "nearestKm": 0.92,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4772,10.0319",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.92,
+     "landKm": 1.17,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4772,10.0319",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ritenrade",
+   "region": "baltic",
+   "lat": 54.5417,
+   "lon": 10.0116,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.58,
+     "landKm": 0.88,
+     "nearestKm": 0.88,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5522,10.0281",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.58,
+     "landKm": 0.88,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5522,10.0281",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Büsum Sandstrand",
+   "region": "north_sea",
+   "lat": 54.1343,
+   "lon": 8.8366,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.98,
+     "landKm": 1.53,
+     "nearestKm": 0.98,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1259,8.8321",
+      "benchmark": "54.1259,8.8321",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.98,
+     "landKm": 1.53,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1259,8.8321",
+      "benchmark": "54.1259,8.8321",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "List Königshafen",
+   "region": "north_sea",
+   "lat": 55.0183,
+   "lon": 8.4392,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.34,
+     "landKm": 1.1,
+     "nearestKm": 1.1,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "55.0283,8.4510",
+      "benchmark": "55.0283,8.4510",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.34,
+     "landKm": 1.1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "55.0283,8.4510",
+      "benchmark": "55.0283,8.4510",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Laboe",
+   "region": "baltic",
+   "lat": 54.4127,
+   "lon": 10.2284,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.84,
+     "landKm": 1.1,
+     "nearestKm": 0.84,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4141,10.2156",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.84,
+     "landKm": 1.1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4141,10.2156",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Hohenfelder Strand",
+   "region": "baltic",
+   "lat": 54.3879,
+   "lon": 10.4911,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.43,
+     "landKm": 0.54,
+     "nearestKm": 0.54,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3922,10.5120",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.43,
+     "landKm": 0.54,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3922,10.5120",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Westerland Brandenburger Strand",
+   "region": "north_sea",
+   "lat": 54.9146,
+   "lon": 8.301,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.38,
+     "landKm": 1.63,
+     "nearestKm": 0.38,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9133,8.2956",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.38,
+     "landKm": 1.63,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.9133,8.2956",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Gahlendorf",
+   "region": "baltic",
+   "lat": 54.4496,
+   "lon": 11.2769,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.64,
+     "landKm": 1.21,
+     "nearestKm": 0.64,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": "54.4481,11.2866",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.64,
+     "landKm": 1.21,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": "54.4481,11.2866",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Insel Poel Timmendorf",
+   "region": "baltic",
+   "lat": 53.9946,
+   "lon": 11.3758,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.75,
+     "landKm": 1.1,
+     "nearestKm": 0.75,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0006,11.3706",
+      "benchmark": "54.0006,11.3706",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.75,
+     "landKm": 1.1,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0006,11.3706",
+      "benchmark": "54.0006,11.3706",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Fehmarnsund Miramar",
+   "region": "baltic",
+   "lat": 54.4043,
+   "lon": 11.1421,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.8,
+     "landKm": 1.47,
+     "nearestKm": 1.47,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3952,11.1191",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.8,
+     "landKm": 1.47,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3952,11.1191",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Meeschendorf Südstrand",
+   "region": "baltic",
+   "lat": 54.4122,
+   "lon": 11.2428,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.55,
+     "landKm": 1.68,
+     "nearestKm": 0.55,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4097,11.2502",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.55,
+     "landKm": 1.68,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4097,11.2502",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Meeschendorf Camping Europa",
+   "region": "baltic",
+   "lat": 54.4118,
+   "lon": 11.2497,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.24,
+     "landKm": 1.58,
+     "nearestKm": 0.24,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4097,11.2502",
+      "benchmark": "54.4097,11.2502",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.24,
+     "landKm": 1.58,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4097,11.2502",
+      "benchmark": "54.4097,11.2502",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ahrenshoop",
+   "region": "baltic",
+   "lat": 54.3919,
+   "lon": 12.4373,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.96,
+     "landKm": 0.88,
+     "nearestKm": 0.88,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4005,12.4370",
+      "benchmark": "54.4005,12.4370",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.96,
+     "landKm": 0.88,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4005,12.4370",
+      "benchmark": "54.4005,12.4370",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Staberhuk",
+   "region": "baltic",
+   "lat": 54.4148,
+   "lon": 11.3054,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.79,
+     "landKm": 1.08,
+     "nearestKm": 0.79,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4218,11.3034",
+      "benchmark": "54.4218,11.3034",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.79,
+     "landKm": 1.08,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4218,11.3034",
+      "benchmark": "54.4218,11.3034",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Kalifornien",
+   "region": "baltic",
+   "lat": 54.4312,
+   "lon": 10.3587,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.7,
+     "landKm": 0.82,
+     "nearestKm": 0.82,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4456,10.3499",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.7,
+     "landKm": 0.82,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4456,10.3499",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Burgtiefe Südstrand",
+   "region": "baltic",
+   "lat": 54.4117,
+   "lon": 11.217,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.96,
+     "landKm": 2.16,
+     "nearestKm": 0.96,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4035,11.2216",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.96,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4035,11.2216",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Burger Binnensee",
+   "region": "baltic",
+   "lat": 54.4131,
+   "lon": 11.2067,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.38,
+     "landKm": 1.86,
+     "nearestKm": 0.38,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4137,11.2009",
+      "benchmark": "54.4137,11.2009",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.38,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4137,11.2009",
+      "benchmark": "54.4137,11.2009",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Katharinenhof",
+   "region": "baltic",
+   "lat": 54.439,
+   "lon": 11.2861,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.02,
+     "landKm": 0.8,
+     "nearestKm": 0.8,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": "54.4481,11.2866",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.02,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4481,11.2866",
+      "benchmark": "54.4481,11.2866",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Marienleuchte",
+   "region": "baltic",
+   "lat": 54.495,
+   "lon": 11.2382,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.14,
+     "landKm": 2.18,
+     "nearestKm": 1.14,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5007,11.2528",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.14,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5007,11.2528",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Nieblum",
+   "region": "north_sea",
+   "lat": 54.6813,
+   "lon": 8.4834,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.05,
+     "landKm": 1.8,
+     "nearestKm": 1.05,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6794,8.4675",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.05,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.6794,8.4675",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Meldorf Speicherkoog",
+   "region": "north_sea",
+   "lat": 54.0941,
+   "lon": 8.9541,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.36,
+     "landKm": 1.61,
+     "nearestKm": 0.36,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0936,8.9486",
+      "benchmark": "54.0936,8.9486",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.36,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0936,8.9486",
+      "benchmark": "54.0936,8.9486",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Meldorf Meldorfer Bucht",
+   "region": "north_sea",
+   "lat": 54.095,
+   "lon": 8.9485,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.16,
+     "landKm": 1.91,
+     "nearestKm": 0.16,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0936,8.9486",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.16,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0936,8.9486",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Flügger Strand",
+   "region": "baltic",
+   "lat": 54.4523,
+   "lon": 11.005,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.78,
+     "landKm": 1.99,
+     "nearestKm": 0.78,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4454,11.0072",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.78,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4454,11.0072",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Lemkenhafen Orther Reede",
+   "region": "baltic",
+   "lat": 54.4467,
+   "lon": 11.0882,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.12,
+     "landKm": 0.23,
+     "nearestKm": 0.23,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4415,11.0566",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.12,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4415,11.0566",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Püttsee",
+   "region": "baltic",
+   "lat": 54.4648,
+   "lon": 11.0084,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.41,
+     "landKm": 1.61,
+     "nearestKm": 1.41,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4717,10.9901",
+      "benchmark": "54.4717,10.9901",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.41,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4717,10.9901",
+      "benchmark": "54.4717,10.9901",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wulfener Hals Burger Binnensee",
+   "region": "baltic",
+   "lat": 54.41,
+   "lon": 11.18,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.58,
+     "landKm": 2.03,
+     "nearestKm": 0.58,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4074,11.1723",
+      "benchmark": "54.4074,11.1723",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.58,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4074,11.1723",
+      "benchmark": "54.4074,11.1723",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Presen",
+   "region": "baltic",
+   "lat": 54.48,
+   "lon": 11.25,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.52,
+     "landKm": 1.93,
+     "nearestKm": 0.52,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4846,11.2490",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.52,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4846,11.2490",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Teichhof",
+   "region": "baltic",
+   "lat": 54.528,
+   "lon": 11.116,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.55,
+     "landKm": 1.5,
+     "nearestKm": 1.5,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5349,11.1369",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.55,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.5349,11.1369",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ludwigsburg",
+   "region": "inland",
+   "lat": 54.112,
+   "lon": 13.4825,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.64,
+     "landKm": 1.27,
+     "nearestKm": 0.64,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1126,13.4727",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.64,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.1126,13.4727",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wustrow",
+   "region": "baltic",
+   "lat": 54.3413,
+   "lon": 12.3795,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.85,
+     "landKm": 1.34,
+     "nearestKm": 0.85,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3404,12.3665",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.85,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3404,12.3665",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Prerow",
+   "region": "baltic",
+   "lat": 54.4548,
+   "lon": 12.5561,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.8,
+     "landKm": 1.6,
+     "nearestKm": 1.6,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4665,12.5368",
+      "benchmark": "54.4665,12.5368",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.8,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "sea",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4665,12.5368",
+      "benchmark": "54.4665,12.5368",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ummanz Suhrendorf",
+   "region": "baltic",
+   "lat": 54.4678,
+   "lon": 13.1379,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.85,
+     "landKm": 0.97,
+     "nearestKm": 0.85,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4709,13.1259",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.85,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.4709,13.1259",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ückeritz Achterwasser",
+   "region": "inland",
+   "lat": 54.01,
+   "lon": 14.05,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.89,
+     "landKm": 1.46,
+     "nearestKm": 0.89,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0064,14.0379",
+      "benchmark": "54.0224,14.0426",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 0.89,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.0064,14.0379",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Starnberger See Sankt Heinrich",
+   "region": "inland",
+   "lat": 47.8261,
+   "lon": 11.3368,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.01,
+     "landKm": 1,
+     "nearestKm": 1,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "47.8269,11.3233",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.01,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "47.8269,11.3233",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Großer Wannsee",
+   "region": "inland",
+   "lat": 52.455,
+   "lon": 13.1884,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.71,
+     "landKm": 1.06,
+     "nearestKm": 0.71,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4604,13.1829",
+      "benchmark": "52.4502,13.2018",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 0.71,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4604,13.1829",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Großer Zernsee Werder",
+   "region": "inland",
+   "lat": 52.3969,
+   "lon": 12.9263,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.74,
+     "landKm": 0.74,
+     "nearestKm": 0.74,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4020,12.9193",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.74,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4020,12.9193",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Aartalsee",
+   "region": "inland",
+   "lat": 50.6978,
+   "lon": 8.4786,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.23,
+     "landKm": 0.23,
+     "nearestKm": 0.23,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.6989,8.4813",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.23,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.6989,8.4813",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Nieder-Mooser See",
+   "region": "inland",
+   "lat": 50.4653,
+   "lon": 9.3729,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.98,
+     "landKm": 0.98,
+     "nearestKm": 0.98,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.4640,9.3592",
+      "benchmark": "50.4640,9.3592",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.98,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.4640,9.3592",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Salzgittersee",
+   "region": "inland",
+   "lat": 52.1653,
+   "lon": 10.3064,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.9,
+     "landKm": 0.9,
+     "nearestKm": 0.9,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.1728,10.3113",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.9,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.1728,10.3113",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Großes Meer",
+   "region": "north_sea",
+   "lat": 53.4446,
+   "lon": 7.3037,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.72,
+     "landKm": 0.72,
+     "nearestKm": 0.72,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.4502,7.2984",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.72,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.4502,7.2984",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Mardorf Weißer Berg",
+   "region": "inland",
+   "lat": 52.4942,
+   "lon": 9.3416,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.45,
+     "landKm": 1.34,
+     "nearestKm": 0.45,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4930,9.3479",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.45,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.4930,9.3479",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Köln Westhoven",
+   "region": "inland",
+   "lat": 50.8961,
+   "lon": 7.0119,
+   "inBenchmark": true,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.64,
+     "landKm": 0.64,
+     "nearestKm": 0.64,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.9011,7.0165",
+      "benchmark": "50.9011,7.0165",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.64,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.9011,7.0165",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Auesee",
+   "region": "inland",
+   "lat": 51.6707,
+   "lon": 6.5842,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.42,
+     "landKm": 1.42,
+     "nearestKm": 1.42,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.6758,6.6032",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.42,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.6758,6.6032",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Ristinge Havn",
+   "region": "inland",
+   "lat": 54.8329,
+   "lon": 10.6374,
+   "inBenchmark": false,
+   "inlandWater": false,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.67,
+     "landKm": 0.55,
+     "nearestKm": 0.55,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8242,10.6162",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.67,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.8242,10.6162",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Plobsheim Plobsheimer Becken",
+   "region": "inland",
+   "lat": 48.47,
+   "lon": 7.72,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.84,
+     "landKm": 0.31,
+     "nearestKm": 0.31,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "48.4676,7.7584",
+      "benchmark": "48.4701,7.7157",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": false,
+      "ruc": null
+     },
+     "consistent": false
+    },
+    "icon_d2": {
+     "seaKm": 2.84,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "48.4676,7.7584",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Bleipet Earnewald",
+   "region": "inland",
+   "lat": 53.13,
+   "lon": 5.91,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.28,
+     "landKm": 1.28,
+     "nearestKm": 1.28,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.1330,5.9285",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.28,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "53.1330,5.9285",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Oolder Plas",
+   "region": "inland",
+   "lat": 51.1884,
+   "lon": 5.9433,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.03,
+     "landKm": 1.49,
+     "nearestKm": 1.03,
+     "nearestKind": "sea",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1791,5.9427",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.03,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1791,5.9427",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Aplerstedter See Lago Di Alpi",
+   "region": "inland",
+   "lat": 51.09,
+   "lon": 11.04,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.3,
+     "landKm": 0.3,
+     "nearestKm": 0.3,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.0926,11.0385",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.3,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.0926,11.0385",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Talsperre Seebach Palumpa",
+   "region": "inland",
+   "lat": 51.17,
+   "lon": 10.44,
+   "inBenchmark": true,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.61,
+     "landKm": 0.61,
+     "nearestKm": 0.61,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1661,10.4339",
+      "benchmark": "51.1661,10.4339",
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": true,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.61,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": "land",
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.1661,10.4339",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Wittensee Badestelle Hoheluft",
+   "region": "baltic",
+   "lat": 54.41,
+   "lon": 9.72,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.8,
+     "landKm": 0.94,
+     "nearestKm": 0.94,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3969,9.7570",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.8,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "54.3969,9.7570",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Trechtingshausen",
+   "region": "inland",
+   "lat": 50.01,
+   "lon": 7.8522,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 0.84,
+     "landKm": 0.84,
+     "nearestKm": 0.84,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.0054,7.8615",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 0.84,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "50.0054,7.8615",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Süßer See",
+   "region": "inland",
+   "lat": 51.4941,
+   "lon": 11.6909,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 1.28,
+     "landKm": 1.28,
+     "nearestKm": 1.28,
+     "nearestKind": "same",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.4826,11.6896",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 1.28,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "51.4826,11.6896",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  },
+  {
+   "name": "Strand Horst",
+   "region": "inland",
+   "lat": 52.3118,
+   "lon": 5.5609,
+   "inBenchmark": false,
+   "inlandWater": true,
+   "models": {
+    "icon_seamless": {
+     "seaKm": 2.24,
+     "landKm": 1.46,
+     "nearestKm": 1.46,
+     "nearestKind": "land",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3319,5.5634",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    },
+    "icon_d2": {
+     "seaKm": 2.24,
+     "landKm": null,
+     "nearestKm": null,
+     "nearestKind": "unknown",
+     "selection": {
+      "app": "sea",
+      "benchmark": null,
+      "ruc": null
+     },
+     "cell": {
+      "app": "52.3319,5.5634",
+      "benchmark": null,
+      "ruc": null
+     },
+     "usesSeaCell": {
+      "app": true,
+      "benchmark": null,
+      "ruc": null
+     },
+     "consistent": true
+    }
+   },
+   "appCoastal": true
+  }
+ ]
+}
