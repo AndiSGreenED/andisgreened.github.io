@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  appInlandWater, appSelection, auditSpot, benchmarkSelection, classifyNearest,
+  appInlandWater, appSelection, auditSpot, a2Selection, classifyNearest,
   summarize, RUC_SELECTION, APP_COASTAL_MAX_KM
 } from "./grid-audit.mjs";
 
@@ -17,11 +17,10 @@ test("audit rules are bound to the real source code", () => {
     assert.ok(html.includes(line.replace(/^return /, "return ")), `index.html enthält nicht: ${line}`);
   assert.match(html, /distanceKm\(s\.lat,s\.lon,sea\[i\]\.latitude,sea\[i\]\.longitude\) <= 8/);
   assert.equal(APP_COASTAL_MAX_KM, 8);
-  // Benchmark: inland → land, sonst sea
-  assert.match(bench, /cell_selection", region === "inland" \? "land" : "sea"\)/);
-  // RUC: nearest
-  assert.match(ruc, /url\.searchParams\.set\("cell_selection", "nearest"\)/);
-  assert.equal(RUC_SELECTION, "nearest");
+  // A2: Benchmark und RUC wählen die Zelle je Spot über die gemeinsame Regel (scripts/spot-cells.mjs)
+  assert.match(bench, /const plan = cellPlan\(cells\?\.spots\?\.\[spot\.key\], model\);/);
+  assert.match(ruc, /cellPlan\(cells\.spots\[spot\.key\], RUC_MODEL_ID\)\?\.selection/);
+  assert.equal(RUC_SELECTION, "a2");
 });
 
 test("app selection follows the 8 km coastal rule", () => {
@@ -33,8 +32,10 @@ test("app selection follows the 8 km coastal rule", () => {
   assert.equal(appSelection(lake, "gfs_seamless", 2, 30), "land");
   assert.equal(appSelection(baltic, "icon_d2", 3, 9), null);
   assert.equal(appSelection(baltic, "dwd_icon_d2_ruc_native", 3, 1), null);
-  assert.equal(benchmarkSelection("baltic"), "sea");
-  assert.equal(benchmarkSelection("inland"), "land");
+  assert.equal(a2Selection(baltic, "gfs_seamless", 3), "sea");
+  assert.equal(a2Selection(baltic, "gfs_seamless", 9), "land");
+  assert.equal(a2Selection(lake, "gfs_seamless", 2), "land");
+  assert.equal(a2Selection(lake, "dwd_icon_d2_ruc_native", 2), "sea");
 });
 
 test("classifies the nearest cell as sea or land", () => {
@@ -45,7 +46,7 @@ test("classifies the nearest cell as sea or land", () => {
   assert.equal(classifyNearest({ sea, land }), "unknown");
 });
 
-test("flags a coastal spot whose RUC value comes from a land cell", () => {
+test("A2: RUC uses the sea cell at a coastal spot", () => {
   const spot = { name: "Testspot", area: "Ostsee", region: "baltic", lat: 54.39, lon: 11.01, inBenchmark: true };
   const sea = { latitude: 54.40, longitude: 11.00 }, land = { latitude: 54.38, longitude: 11.02 };
   const audited = auditSpot(spot, {
@@ -55,9 +56,10 @@ test("flags a coastal spot whose RUC value comes from a land cell", () => {
   assert.equal(audited.appCoastal, true);
   assert.equal(audited.models.icon_seamless.usesSeaCell.app, true);
   assert.equal(audited.models.icon_seamless.usesSeaCell.benchmark, true);
-  assert.equal(audited.models.dwd_icon_d2_ruc_native.usesSeaCell.ruc, false);
+  // seit A2 nimmt RUC an Küstenspots die Meereszelle
+  assert.equal(audited.models.dwd_icon_d2_ruc_native.usesSeaCell.ruc, true);
   const summary = summarize([audited]);
-  assert.equal(summary.rucWithoutSeaCell, 1);
+  assert.equal(summary.rucWithoutSeaCell, 0);
   assert.equal(summary.benchmarkWithoutSeaCell, 0);
 });
 

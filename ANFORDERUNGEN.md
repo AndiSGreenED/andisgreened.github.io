@@ -14,7 +14,7 @@ Für jede Stunde wählt die App die Modelle nach **Region und Vorlaufzeit**: 0�
 - **Abnahme:** Ein Test mit fester Benchmark-Datei zeigt je Region und Zeitfenster die gewählten Modelle bzw. Gewichte. Ohne ausreichende Daten zeigt er den Rückfall auf den Median. Die App zeigt je Stunde, welche Regel gegriffen hat.
 - **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle, unabhängig vom Vorlauf (`scoreRows`, `medianModelEntry` in `docs/index.html`). `forecast-benchmark.json` wird von der App nicht gelesen.
 
-## A2 Richtiger Gitterpunkt für Küstenspots ❌
+## A2 Richtiger Gitterpunkt für Küstenspots ⚠️
 **Entschieden 14.12.2026:** App, Tagesbenchmark und RUC-Sammler verwenden dieselbe Zellregel. Mit der Umstellung beginnt eine neue Messreihe; die Altdaten bleiben getrennt markiert.
 
 **Abstufung je Modell (vom besten zum schlechtesten Fall):**
@@ -28,6 +28,13 @@ Jeder Wert trägt seine Qualitätsstufe. Der Benchmark wertet die Stufen getrenn
 Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km Entfernung, der kein Binnengewässer ist. Für Küstenspots verwenden **alle Modelle in allen drei Pfaden** – App, Tagesbenchmark und RUC-Sammler – die **Meereszelle**. Binnenspots und Binnenseen folgen der App-Regel: ICON nimmt die Seezelle, die groben Modelle nehmen den Landpunkt.
 
 - **Abnahme:** `scripts/grid-audit.mjs` meldet 0 Abweichungen (Workflow „Grid audit“, Bericht `docs/data/grid-audit.json`).
+- **Umgesetzt in den Sammlern (14.12.2026):**
+  - Die feste Zuordnung `docs/data/spot-cells.json` wird aus dem vollständigen Audit erzeugt, ohne zusätzliche Abfragen. Ein neues vollständiges Audit (Workflow „Grid audit“, manuell) erneuert sie.
+  - Tagesbenchmark und RUC-Sammler fragen je Spot `sea` oder `land` nach derselben Regel ab (`scripts/spot-cells.mjs`).
+  - Küstenspots, die das Namensmuster verfehlt, kommen in ihre Küstenregion, z. B. Januskopf und Norddorf → Nordsee.
+  - Neue Werte tragen `cellRule: A2-v1` und die schlechteste Qualitätsstufe der Spotgruppe. Sie bilden eine eigene Messreihe; Altdaten bleiben unverändert und an der fehlenden `cellRule` erkennbar.
+  - Stand der Qualitätsstufen bei den Benchmark-Spots: ICON, ICON-D2, DMI und RUC durchweg A. ECMWF: 9 A, 20 B, 25 C. GFS: 45 A, 6 B, 3 C. Binnenspots: L.
+- **Offen in der App:** Die App nimmt ICON-D2 und DMI nur bis 8 km und verwirft sie darüber, statt sie mit B oder C zu kennzeichnen. Eine Anpassung ändert sichtbare Werte und braucht eine neue App-Version.
 - **Ist:**
   - Die **App** setzt die Regel um (`docs/index.html`, Kommentar 5.17.0, „Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt“). ICON-D2 und DMI nutzen die Meereszelle nur innerhalb von 8 km.
   - Der **Tagesbenchmark** fragt `cell_selection=sea` für alle Nicht-Binnen-Regionen ab, ohne Abstandsprüfung. Ob ein Spot Küste ist, entscheidet ein Namensmuster (`regionForSpot`), nicht die 8-km-Regel.
@@ -41,7 +48,7 @@ Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km E
 Der Benchmark verwendet dieselben Modell-IDs, dieselbe Zellwahl (A2) und dieselben Spotpositionen wie die App, einschließlich `spot-updates.json`.
 
 - **Abnahme:** Ein Test vergleicht die Modell-IDs und Zellregeln aus `docs/index.html` mit denen der Bewertungsskripte.
-- **Ist:** Die Modell-IDs stimmen überein (`icon_seamless`, `gfs_seamless`, `ecmwf_ifs025`, `icon_d2`, `dmi_harmonie_arome_europe`). Die Zellwahl weicht ab (siehe A2). RUC gibt es in der App nicht.
+- **Ist:** Die Modell-IDs stimmen überein (`icon_seamless`, `gfs_seamless`, `ecmwf_ifs025`, `icon_d2`, `dmi_harmonie_arome_europe`). Die Zellwahl folgt seit 14.12.2026 der gemeinsamen Regel (A2); Ausnahme siehe dort. RUC gibt es in der App nicht.
 
 ## A4 Messreferenz ❓
 Gegen welche Messungen wird bewertet, und ist das für Wind über dem Wasser repräsentativ?
@@ -146,7 +153,7 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
 | Cádiz AEMET | Dez. 2026 | im Aufbau | |
 
 ## Reihenfolge der Umsetzung
-1. A2: Gitterwahl in Benchmark und RUC an die App angleichen. Danach beginnt eine neue, saubere Messreihe; Altdaten bleiben getrennt markiert.
+1. ~~A2: Gitterwahl in Benchmark und RUC an die App angleichen~~ – erledigt 14.12.2026, neue Messreihe `A2-v1`.
 2. A6: RUC-Sammeln zuverlässig machen.
 3. A5/A1: feinere Zeitfenster im Benchmark, dann die Modellwahl in der App, gesteuert durch die Benchmark-Datei, mit Rückfall auf den Median.
 4. A4/A7: Messreferenz und Welle.

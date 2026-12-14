@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
+import { CELL_RULE, cellPlan, loadSpotCells } from "./spot-cells.mjs";
 import {
   runSamplerWithRetries,
   samplerFailureMetadata,
@@ -110,6 +111,17 @@ export function selectRucSpots(spots) {
 
 // Anforderung A10: Favoriten zuerst und in einer eigenen Abfrage, damit sie auch dann archiviert werden,
 // wenn die übrigen Spots wegen eines Limits oder Fehlers ausfallen.
+// A2: innerhalb jeder Gruppe nach Zellwahl (sea/land) trennen; ohne Zuordnung bleibt "nearest".
+export function splitBySelection(group, cells) {
+  const out = new Map();
+  for (const spot of group) {
+    const selection = cells ? (cellPlan(cells.spots[spot.key], RUC_MODEL_ID)?.selection ?? "nearest") : "nearest";
+    if (!out.has(selection)) out.set(selection, []);
+    out.get(selection).push(spot);
+  }
+  return [...out.entries()];
+}
+
 export function splitFavoritesFirst(spots) {
   const favorites = spots.filter(spot => spot.favoriteGroup);
   const rest = spots.filter(spot => !spot.favoriteGroup);
@@ -389,7 +401,7 @@ function metadataUrl() {
   return url;
 }
 
-function forecastUrl(spots) {
+function forecastUrl(spots, selection = "nearest") {
   const url = new URL(RUC_FORECAST_URL);
   url.searchParams.set("latitude", spots.map(spot => spot.lat).join(","));
   url.searchParams.set("longitude", spots.map(spot => spot.lon).join(","));
@@ -398,7 +410,7 @@ function forecastUrl(spots) {
   url.searchParams.set("wind_speed_unit", "kn");
   url.searchParams.set("timezone", "UTC");
   url.searchParams.set("forecast_hours", String(RUC_FORECAST_HOURS));
-  url.searchParams.set("cell_selection", "nearest");
+  url.searchParams.set("cell_selection", selection);
   return url;
 }
 
@@ -416,7 +428,9 @@ async function run() {
     await writeControl(control);
     const html = await readFile(SPOTS_FILE, "utf8");
     const updates = JSON.parse(await readFile(SPOT_UPDATES_FILE, "utf8"));
-    const allSpots = selectBenchmarkSpots(parseSpots(html), updates.changes);
+    const cells = await loadSpotCells();
+    if (!cells) console.warn("[RUC] docs/data/spot-cells.json missing; using nearest grid cells");
+    const allSpots = selectBenchmarkSpots(parseSpots(html), updates.changes, cells);
     const spots = selectRucSpots(allSpots);
     if (!spots.length) throw new Error("RUC sampler has no supported German spot locations");
 
@@ -451,8 +465,17 @@ async function run() {
     console.log("[RUC] " + (withRest ? "Favorites and remaining spots" : "Favorites only") + ": " + selectedCount + " of " + spots.length + " locations.");
     for (const [index, group] of selectedGroups.entries()) {
       try {
-        const response = await fetchWithRetries(forecastUrl(group));
-        groupResults.push(normalizeRucForecastResponse(response, group, metadata));
+        const parts = [];
+        for (const [selection, part] of splitBySelection(group, cells)) {
+          const response = await fetchWithRetries(forecastUrl(part, selection));
+          const normalized = normalizeRucForecastResponse(response, part, metadata);
+          for (const location of normalized.locations) {
+            location.cellSelection = selection;
+            if (cells) location.cellQuality = cellPlan(cells.spots[location.key], RUC_MODEL_ID)?.quality ?? null;
+          }
+          parts.push(normalized);
+        }
+        groupResults.push(combineRucResults(parts, group.length));
       } catch (error) {
         // Scheitern die Favoriten, gilt der Lauf als fehlgeschlagen; scheitert nur der Rest, bleiben die Favoriten.
         if (index === 0) throw error;
@@ -461,6 +484,7 @@ async function run() {
     }
     const result = combineRucResults(groupResults, selectedCount);
     result.scope = withRest || groups.length === 1 ? "all" : "favorites";
+    if (cells) result.cellSelection = CELL_RULE;
     if (result.scope === "all" && groupResults.length === selectedGroups.length)
       control.lastFullRunIssuedAt = metadata.issuedAt;
     const checkedAt = new Date().toISOString();
@@ -475,6 +499,7 @@ async function run() {
       status: result.status,
       scope: result.scope,
       cellSelection: result.cellSelection,
+      ...(cells ? { cellRule: CELL_RULE } : {}),
       requestedLocations: result.requestedLocations,
       storedLocations: result.storedLocations,
       times: result.times,

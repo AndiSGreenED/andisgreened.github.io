@@ -8,6 +8,7 @@ import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
 import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observations.mjs";
 import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
 import { samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
+import { CELL_RULE, cellPlan, effectiveRegion, loadSpotCells, worstQuality } from "./spot-cells.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -140,14 +141,14 @@ function sampleEvenly(items, count) {
   );
 }
 
-export function selectCandidateSpots(rawSpots, limit = MAX_SPOTS) {
+export function selectCandidateSpots(rawSpots, limit = MAX_SPOTS, cells = null) {
   const unique = new Map();
   for (const spot of rawSpots) {
     const lat = Number(spot?.lat), lon = Number(spot?.lon);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
         lat < 47 || lat > 55.2 || lon < 5.5 || lon > 15.5) continue;
     const key = spotKey({ lat, lon });
-    if (!unique.has(key)) unique.set(key, { key, lat, lon, region: regionForSpot(spot) });
+    if (!unique.has(key)) unique.set(key, { key, lat, lon, region: effectiveRegion(regionForSpot(spot), cells?.spots?.[key], lat, lon) });
   }
 
   const groups = new Map();
@@ -180,8 +181,8 @@ export function selectCandidateSpots(rawSpots, limit = MAX_SPOTS) {
     .sort((a, b) => a.region.localeCompare(b.region) || a.lat - b.lat || a.lon - b.lon);
 }
 
-export function selectBenchmarkSpots(rawSpots, updates = {}) {
-  const selected = selectCandidateSpots(rawSpots);
+export function selectBenchmarkSpots(rawSpots, updates = {}, cells = null) {
+  const selected = selectCandidateSpots(rawSpots, MAX_SPOTS, cells);
   const byKey = new Map(selected.map(spot => [spot.key, spot]));
   for (const [group, config] of Object.entries(FAVORITE_GROUPS)) {
     for (const name of config.names) {
@@ -198,7 +199,7 @@ export function selectBenchmarkSpots(rawSpots, updates = {}) {
       const key = spotKey({ lat, lon });
       let spot = byKey.get(key);
       if (!spot) {
-        spot = { key, lat, lon, region: regionForSpot(raw), favoriteOnly: true };
+        spot = { key, lat, lon, region: effectiveRegion(regionForSpot(raw), cells?.spots?.[key], lat, lon), favoriteOnly: true };
         byKey.set(key, spot);
       }
       if (spot.favoriteGroup && spot.favoriteGroup !== group)
@@ -557,7 +558,9 @@ function metricKey(metric) {
     metric.model,
     metric.region,
     metric.stationTier,
-    metric.leadBand ?? `legacy-day-${metric.leadDay}`
+    metric.leadBand ?? `legacy-day-${metric.leadDay}`,
+    // A2: neue Messreihe mit einheitlicher Zellregel, getrennt nach Qualitätsstufe
+    ...(metric.cellRule ? [metric.cellRule, metric.cellQuality ?? "?"] : [])
   ].join("|");
 }
 
@@ -574,6 +577,7 @@ export function addMetric(metrics, pending, actual, verifiedAt) {
       month,
       model: pending.model,
       ...(pending.dataSource ? { dataSource: pending.dataSource } : {}),
+      ...(pending.cellRule ? { cellRule: pending.cellRule, cellQuality: pending.cellQuality ?? null } : {}),
       region: pending.region,
       stationTier: pending.stationTier,
       leadBand,
@@ -698,6 +702,7 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
     throw new Error("Invalid RUC model run timestamps");
 
   const forecastsBySpot = new Map();
+  const qualityBySpot = new Map(run.locations.map(location => [location?.key, location?.cellQuality]));
   for (const location of run.locations) {
     if (!location || typeof location.key !== "string" ||
         !Number.isFinite(location.gridDistanceKm) || location.gridDistanceKm > MAX_STATION_DISTANCE_KM ||
@@ -764,7 +769,8 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
           leadDay: Math.ceil(leadHours / 24),
           meanWindKnots: forecast.meanWindKnots,
           meanDirectionDeg: forecast.meanDirectionDeg,
-          expectedCount: cohort.length
+          expectedCount: cohort.length,
+          ...(run.cellRule ? { cellRule: run.cellRule, cellQuality: worstQuality(matchingSpots.map(spot => qualityBySpot.get(spot.key) ?? "L")) } : {})
         };
         addMetric(metrics, pending, actual, verifiedAt);
         verifiedKeys.add(key);
@@ -805,40 +811,59 @@ function pendingKey(row) {
   return [row.issuedAt, row.targetTime, row.model, row.region, row.stationTier].join("|");
 }
 
-async function fetchModelForecasts(region, cohort, model) {
+function forecastUrl(group, model, selection) {
   const url = new URL(OPEN_METEO_URL);
-  url.searchParams.set("latitude", cohort.map(spot => spot.lat).join(","));
-  url.searchParams.set("longitude", cohort.map(spot => spot.lon).join(","));
+  url.searchParams.set("latitude", group.map(spot => spot.lat).join(","));
+  url.searchParams.set("longitude", group.map(spot => spot.lon).join(","));
   url.searchParams.set("hourly", "wind_speed_10m,wind_direction_10m");
   url.searchParams.set("models", model);
   url.searchParams.set("wind_speed_unit", "kn");
   url.searchParams.set("timezone", "UTC");
   url.searchParams.set("forecast_days", "8");
-  url.searchParams.set("cell_selection", region === "inland" ? "land" : "sea");
-
-  const data = await retryForecastRequest(() => fetchJson(url));
-  const locations = Array.isArray(data) ? data : [data];
-  if (locations.length !== cohort.length)
-    throw new Error(`${model}/${region}: expected ${cohort.length} locations, received ${locations.length}`);
-  return new Map(locations.map((location, index) => {
-    const hourly = location?.hourly;
-    if (!Array.isArray(hourly?.time) || !Array.isArray(hourly?.wind_speed_10m))
-      return [cohort[index].key, new Map()];
-    const byTime = new Map();
-    hourly.time.forEach((time, hourIndex) => {
-      const timestamp = parseUtcTime(time);
-      const speed = finiteNumber(hourly.wind_speed_10m[hourIndex]);
-      if (timestamp === null || speed === null || speed < 0) return;
-      byTime.set(new Date(timestamp).toISOString(), {
-        speed,
-        direction: finiteNumber(hourly.wind_direction_10m?.[hourIndex])
-      });
-    });
-    return [cohort[index].key, byTime];
-  }));
+  url.searchParams.set("cell_selection", selection);
+  return url;
 }
 
-export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetchForecasts = fetchModelForecasts) {
+// A2: Zelle je Spot nach der gemeinsamen Regel; ohne Zuordnungsdatei gilt die alte Regionsregel.
+export function groupBySelection(region, cohort, model, cells) {
+  const groups = new Map();
+  for (const spot of cohort) {
+    const plan = cellPlan(cells?.spots?.[spot.key], model);
+    const selection = plan ? plan.selection : region === "inland" ? "land" : "sea";
+    if (!groups.has(selection)) groups.set(selection, []);
+    groups.get(selection).push(spot);
+  }
+  return groups;
+}
+
+async function fetchModelForecasts(region, cohort, model, cells = null) {
+  const result = new Map();
+  for (const [selection, group] of groupBySelection(region, cohort, model, cells)) {
+    const data = await retryForecastRequest(() => fetchJson(forecastUrl(group, model, selection)));
+    const locations = Array.isArray(data) ? data : [data];
+    if (locations.length !== group.length)
+      throw new Error(`${model}/${region}: expected ${group.length} locations, received ${locations.length}`);
+    locations.forEach((location, index) => {
+      const hourly = location?.hourly;
+      const byTime = new Map();
+      if (Array.isArray(hourly?.time) && Array.isArray(hourly?.wind_speed_10m)) {
+        hourly.time.forEach((time, hourIndex) => {
+          const timestamp = parseUtcTime(time);
+          const speed = finiteNumber(hourly.wind_speed_10m[hourIndex]);
+          if (timestamp === null || speed === null || speed < 0) return;
+          byTime.set(new Date(timestamp).toISOString(), {
+            speed,
+            direction: finiteNumber(hourly.wind_direction_10m?.[hourIndex])
+          });
+        });
+      }
+      result.set(group[index].key, byTime);
+    });
+  }
+  return result;
+}
+
+export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetchForecasts = fetchModelForecasts, cells = null) {
   const cohorts = buildCohorts(spots, stationData);
   const regions = [
     "north_sea", "baltic", "inland",
@@ -859,7 +884,7 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
     for (const model of models) {
       let forecasts;
       try {
-        forecasts = await fetchForecasts(region, extended, model);
+        forecasts = await fetchForecasts(region, extended, model, cells);
       } catch (error) {
         throw new Error(`[Open-Meteo] ${model}/${region} failed: ${error.message}`, { cause: error });
       }
@@ -888,6 +913,10 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
             meanDirectionDeg: aggregate.meanDirectionDeg,
             expectedCount: aggregate.expectedCount
           };
+          if (cells) {
+            row.cellRule = CELL_RULE;
+            row.cellQuality = worstQuality(cohort.map(spot => cellPlan(cells.spots[spot.key], model)?.quality ?? "L"));
+          }
           if (FAVORITE_GROUPS[region]) row.cohortFingerprint = cohortFingerprint(cohort);
           if (region === "favorites_cadiz")
             row.stationFingerprint = aemetStationFingerprint(cohort, stationData);
@@ -905,7 +934,9 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
 async function run() {
   const html = await readFile(SPOTS_FILE, "utf8");
   const updates = JSON.parse(await readFile(SPOT_UPDATES_FILE, "utf8"));
-  const spots = selectBenchmarkSpots(parseSpots(html), updates.changes);
+  const cells = await loadSpotCells();
+  if (!cells) console.warn("[Benchmark] docs/data/spot-cells.json missing; using the legacy region cell rule");
+  const spots = selectBenchmarkSpots(parseSpots(html), updates.changes, cells);
   if (spots.length < MIN_REGION_SPOTS)
     throw new Error(`Only ${spots.length} candidate spots found`);
   console.log(`[Benchmark] ${spots.length} deterministic regional and favorite spots selected`);
@@ -1086,7 +1117,7 @@ async function run() {
   }
 
   const yesterdayData = observationsByDate.get(yesterday);
-  const newPending = await buildPendingForecasts(spots, yesterdayData, now);
+  const newPending = await buildPendingForecasts(spots, yesterdayData, now, fetchModelForecasts, cells);
   const deduplicated = new Map();
   for (const row of [...remainingPending, ...newPending]) deduplicated.set(pendingKey(row), row);
 
