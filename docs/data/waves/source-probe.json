@@ -1,0 +1,183 @@
+{
+ "createdAt": "2026-12-14T11:16:45.081Z",
+ "servers": [
+  "https://nrt.cmems-du.eu/erddap",
+  "https://erddap.emodnet-physics.eu/erddap"
+ ],
+ "searches": [
+  {
+   "server": "https://nrt.cmems-du.eu/erddap",
+   "term": "VHM0",
+   "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+  },
+  {
+   "server": "https://nrt.cmems-du.eu/erddap",
+   "term": "sea_surface_wave_significant_height",
+   "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+  },
+  {
+   "server": "https://nrt.cmems-du.eu/erddap",
+   "term": "insitu nrt",
+   "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "term": "VHM0",
+   "found": 1
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "term": "sea_surface_wave_significant_height",
+   "found": 2
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "term": "insitu nrt",
+   "found": 4
+  }
+ ],
+ "datasets": [
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "id": "EMODPACE_NMDIS_CCS",
+   "title": "EMODPACE - CCS Stations",
+   "variables": [
+    "time",
+    "longitude",
+    "latitude",
+    "StationName",
+    "DRYT",
+    "WDIR",
+    "WSPD",
+    "ATMP",
+    "PSAL",
+    "WVST",
+    "VHM0"
+   ],
+   "areas": {
+    "ostsee_favoriten": 0,
+    "hanstholm": 0,
+    "cadiz": 0,
+    "ohiggins": 0
+   }
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "id": "SPI_10_5281_zenodo_4541563",
+   "title": "SPI - Reconstructed sea state using ship motion data recorded during the Antarctic Circumnavigation Expedition (ACE).",
+   "variables": [
+    "time",
+    "latitude",
+    "longitude",
+    "sea_surface_wave_significant_height",
+    "sea_surface_wave_period_at_variance_spectral_density_maximum",
+    "sea_surface_wave_mean_period_from_variance_spectral_density_inverse_frequency_moment",
+    "sea_surface_wave_mean_period_from_variance_spectral_density_first_frequency_moment",
+    "sea_surface_wave_mean_period_from_variance_spectral_density_second_frequency_moment"
+   ],
+   "skipped": "keine Wellenhöhe/Koordinaten"
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "id": "ERD_EP_SLEV_NRT_60m",
+   "title": "EMODnet Physics, Collection of Water Surface Height Above a Specific Datum (SLEV) TimeSeries, MultiPointTimeSeriesObservation - 60 minutes frequency",
+   "variables": [
+    "PLATFORMCODE",
+    "SOURCE",
+    "SENSOR",
+    "time",
+    "TIME_QC",
+    "depth",
+    "DEPTH_QC",
+    "latitude",
+    "longitude",
+    "POSITION_QC",
+    "SLEV",
+    "SLEV_QC",
+    "SLEV_DM"
+   ],
+   "skipped": "keine Wellenhöhe/Koordinaten"
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "id": "ERD_EP_SLEV_NRT_60m_medsea",
+   "title": "EMODnet Physics, Collection of Water Surface Height Above a Specific Datum (SLEV) TimeSeries, MultiPointTimeSeriesObservation - 60 minutes frequency - medsea",
+   "variables": [
+    "PLATFORMCODE",
+    "SOURCE",
+    "SENSOR",
+    "time",
+    "TIME_QC",
+    "depth",
+    "DEPTH_QC",
+    "latitude",
+    "longitude",
+    "POSITION_QC",
+    "SLEV",
+    "SLEV_QC",
+    "SLEV_DM"
+   ],
+   "skipped": "keine Wellenhöhe/Koordinaten"
+  },
+  {
+   "server": "https://erddap.emodnet-physics.eu/erddap",
+   "id": "ERD_EP_SLEV_NRT_5m",
+   "title": "EMODnet Physics, Collection of Water Surface Height Above a Specific Datum (SLEV) TimeSeries, MultiPointTimeSeriesObservation - 5 minutes frequency",
+   "variables": [
+    "PLATFORMCODE",
+    "SOURCE",
+    "SENSOR",
+    "time",
+    "TIME_QC",
+    "depth",
+    "DEPTH_QC",
+    "latitude",
+    "longitude",
+    "POSITION_QC",
+    "SLEV",
+    "SLEV_QC",
+    "SLEV_DM",
+    "url_metadata",
+    "qc_entity"
+   ],
+   "skipped": "keine Wellenhöhe/Koordinaten"
+  }
+ ],
+ "hits": [],
+ "stac": [
+  {
+   "url": "https://stac.marine.copernicus.eu/metadata/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest/dataset.stac.json",
+   "status": 200,
+   "assets": {
+    "native": "https://s3.waw3-1.cloudferro.com/mdl-native-08/native/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311/latest",
+    "platforms": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-056/arco/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest/platforms.json.gz",
+    "wmts": "https://wmts.marine.copernicus.eu/teroWmts/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest?service=WMTS&request=GetCapabilities",
+    "timeChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-056/arco/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest/timeChunked",
+    "geoChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-geo-056/arco/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest/geoChunked",
+    "platformChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-056/arco/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311--ext--latest/platformChunked"
+   },
+   "links": [
+    "../../catalog.stac.json",
+    "../product.stac.json",
+    "../product.stac.json"
+   ]
+  },
+  {
+   "url": "https://stac.marine.copernicus.eu/metadata/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest/dataset.stac.json",
+   "status": 200,
+   "assets": {
+    "native": "https://s3.waw3-1.cloudferro.com/mdl-native-03/native/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311/latest",
+    "platforms": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-058/arco/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest/platforms.json.gz",
+    "wmts": "https://wmts.marine.copernicus.eu/teroWmts/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest?service=WMTS&request=GetCapabilities",
+    "timeChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-058/arco/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest/timeChunked",
+    "geoChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-geo-058/arco/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest/geoChunked",
+    "platformChunked": "https://s3.waw3-1.cloudferro.com/mdl-arco-time-058/arco/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311--ext--latest/platformChunked"
+   },
+   "links": [
+    "../../catalog.stac.json",
+    "../product.stac.json",
+    "../product.stac.json"
+   ]
+  }
+ ]
+}
