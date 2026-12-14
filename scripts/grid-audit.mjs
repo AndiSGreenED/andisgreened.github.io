@@ -145,7 +145,9 @@ export function auditSpotList(rawSpots, updates = {}) {
     const u = updates[raw.name];
     const lat = Number(Number.isFinite(u?.lat) ? u.lat : raw.lat);
     const lon = Number(Number.isFinite(u?.lon) ? u.lon : raw.lon);
-    if (!(lat >= 47 && lat <= 55.2 && lon >= 5.5 && lon <= 15.5)) return [];
+    // Gebiet: Vereinigung der ICON-D2- und DMI-Gebiete aus docs/index.html (EXTRA_MODELS.box), damit auch
+    // Dänemark, die Niederlande und Belgien geprüft werden.
+    if (!((lat >= 46 && lat <= 58 && lon >= 2 && lon <= 18) || (lat >= 50 && lat <= 66 && lon >= 3 && lon <= 18))) return [];
     const key = `${lat.toFixed(5)},${lon.toFixed(5)}`;
     if (seen.has(key)) return [];
     seen.add(key);
