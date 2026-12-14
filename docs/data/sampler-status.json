@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:03:25.542Z",
+  "updatedAt": "2026-12-14T12:05:39.800Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,94 +47,54 @@
       "lastRun": {
         "id": 49281072676,
         "createdAt": "2026-12-14T11:59:21Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "push"
       },
       "runsLast24h": 8,
-      "lastCheckedAt": "2026-12-14T11:48:15.916Z",
+      "lastCheckedAt": "2026-12-14T11:59:31Z",
       "lastChecks": [
         {
-          "source": "reola",
-          "stationId": 4743,
-          "name": "Puerto de Conil",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
+          "source": "copernicus",
+          "stationId": "darss",
+          "name": "Boje Darßer Schwelle (BSH)",
+          "status": "available",
+          "usable": 54,
+          "latestObservationAt": "2026-12-14T02:30:00Z"
         },
         {
-          "source": "reola",
-          "stationId": 4742,
-          "name": "Puerto de Barbate",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
+          "source": "copernicus",
+          "stationId": "fjaltring",
+          "name": "Fjaltring (Kystdirektoratet)",
+          "status": "available",
+          "usable": 57,
+          "latestObservationAt": "2026-12-14T04:00:00Z"
         },
         {
-          "source": "reola",
-          "stationId": 4741,
-          "name": "Puerto de Tarifa",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
+          "source": "copernicus",
+          "stationId": "sylt",
+          "name": "Boje Sylt (LKN.SH)",
+          "status": "available",
+          "usable": 58,
+          "latestObservationAt": "2026-12-14T04:32:00Z"
         },
         {
-          "source": "reola",
-          "stationId": 4481,
-          "name": "La Barrosa",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
-        },
-        {
-          "source": "reola",
-          "stationId": 4480,
-          "name": "Camposoto",
-          "status": "empty",
-          "records": 0,
-          "usable": 0,
-          "invalid": 0,
-          "latestObservationAt": null,
-          "ageMinutes": null
-        },
-        {
-          "source": "kystatlas",
-          "stationId": 2041,
-          "name": "Nymindegab",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
-        },
-        {
-          "source": "kystatlas",
-          "stationId": 3071,
-          "name": "Fanø Bugt",
-          "status": "error",
-          "error": "fetch failed <- Connect Timeout Error (attempted address: kystatlas.kyst.dk:443, timeout: 10000ms) [UND_ERR_CONNECT_TIMEOUT]"
+          "source": "copernicus",
+          "stationId": "tarifa",
+          "name": "Tarifa Küstenboje (Puertos del Estado)",
+          "status": "available",
+          "usable": 35,
+          "latestObservationAt": "2026-12-14T10:00:00Z"
         }
       ],
       "lastHealth": {
-        "status": "unavailable",
-        "stationsChecked": 7,
-        "stationsWithData": 0,
-        "observationsCollected": 0,
-        "emptyStations": 5,
-        "staleStations": 0,
-        "invalidStations": 0,
-        "errorStations": 2
+        "status": "healthy",
+        "stationsChecked": 4,
+        "stationsWithData": 4,
+        "observationsCollected": 204,
+        "errorStations": 0
       },
-      "checksLast24h": 7
+      "checksLast24h": 1
     },
     "benchmark": {
       "lastRun": {
