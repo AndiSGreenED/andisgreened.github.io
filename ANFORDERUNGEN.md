@@ -21,7 +21,7 @@ Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km E
 - **Ist:**
   - Die **App** setzt die Regel um (`docs/index.html`, Kommentar 5.17.0, „Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt“). ICON-D2 und DMI nutzen die Meereszelle nur innerhalb von 8 km.
   - Der **Tagesbenchmark** fragt `cell_selection=sea` für alle Nicht-Binnen-Regionen ab, ohne Abstandsprüfung. Ob ein Spot Küste ist, entscheidet ein Namensmuster (`regionForSpot`), nicht die 8-km-Regel.
-  - Der **RUC-Sammler** fragt `cell_selection=nearest` ab (`scripts/ruc-forecast-sampler.mjs`). An Küstenspots kann das eine Landzelle sein. RUC wird damit nicht unter denselben Bedingungen bewertet wie die anderen Modelle.
+  - Der **RUC-Sammler** fragt `cell_selection=nearest` ab (`scripts/ruc-forecast-sampler.mjs`). An Küstenspots kann das eine Landzelle sein. RUC wird damit nicht unter denselben Bedingungen bewertet wie die anderen Modelle. Belegt aus Open-Meteo-Antworten des Audit-Laufs vom 14.12.2026: Für Katharinenhof, Lemkenhafen Orther Reede, Prerow und Teichhof liefert RUC mit `nearest` die Landzelle statt der Meereszelle. Der vollständige Bericht steht noch aus, weil die Abfragen aus GitHub Actions wiederholt am Rate-Limit (HTTP 429) und an Verbindungsfehlern gescheitert sind.
 
 ## A3 Bewertet wird, was die App zeigt ⚠️
 Der Benchmark verwendet dieselben Modell-IDs, dieselbe Zellwahl (A2) und dieselben Spotpositionen wie die App, einschließlich `spot-updates.json`.
