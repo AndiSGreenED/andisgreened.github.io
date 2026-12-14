@@ -72,9 +72,24 @@ Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert
 - **Grenze:** Ein stündlicher Lauf ist damit nicht garantiert. Externe Zeitgeber sind nicht gewünscht (Entscheidung 14.12.2026).
 
 ## A7 Welle ❌
-Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet, sobald eine geeignete Messquelle bestätigt ist.
+Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Dafür braucht es eine verlässliche, frei abrufbare Messquelle nahe den Favoriten.
 
-- **Ist:** Es gibt keinen Vorhersagevergleich für Wellen. Der letzte Lauf des Wellensammlers ist fehlgeschlagen: 0 von 7 Stationen lieferten Daten (`docs/data/sampler-status.json`, 14.12.2026).
+- **Ist:** Der bisherige Wellensammler (REOLA Andalusien, Kystatlas DK) liefert seit mindestens 06.12.2026 keine Messwerte (`docs/data/waves/status.json`: 0 von 7 Stationen).
+- **Erkundung 14.12.2026** (Workflow „Wave source probe“ im Zweig `wellenquelle`, Berichte unter `docs/data/waves/source-probe*.json`):
+  - EMODnet-Physics-ERDDAP: keine Zeitreihen von Wellenmessstationen gefunden. Der Copernicus-ERDDAP `nrt.cmems-du.eu` liefert nur noch eine HTML-Seite.
+  - **Copernicus Marine In Situ NRT:** Der Ordner mit den neuesten Messdateien ist ohne Login lesbar, Lizenz „public and free of charge“. Messpunkte mit aktuellen Wellenhöhen (VHM0, mit Qualitätskennzeichen) am 14.12.2026:
+
+| Revier | Messpunkt | Betreiber | Lage | Werte heute | Letzter Wert (UTC) |
+|---|---|---|---|---|---|
+| Ostsee (Mecklenburg) | Boje Darßer Schwelle 6600367 | BSH | 54,69 N 12,69 E | halbstündlich | 07:30, 0,47 m |
+| Hanstholm (Ersatz) | Fjaltring | Kystdirektoratet | 56,48 N 8,05 E, rund 75 km SW | stündlich | 09:00, 1,28 m |
+| Sylt | Boje Sylt 6202602 | LKN.SH | 54,92 N 8,09 E | halbstündlich | 09:32, 0,91 m |
+| Cádiz/Bolonia | Tarifa Küstenboje | Puertos del Estado | 36,00 N 5,59 W | stündlich | 09:00, 0,34 m |
+
+  - Heiligenhafen und Kühlungsborn erscheinen dort ebenfalls, melden aber keine Wellen, nur Wasserstand. Die Boje Golfo de Cádiz und Algeciras hatten am 14.12. keine gültigen Wellenwerte.
+  - Für Fehmarn, die Kieler Bucht und O’Higgins gibt es keine aktuelle Wellenmessung in dieser Quelle.
+  - Die Daten kommen rund 2–4 h verzögert an. Das reicht für die Bewertung, nicht für eine Live-Anzeige.
+- **Nächster Schritt:** Ein Wellensammler für diese vier Messpunkte, der Dateien nur dann lädt, wenn sie sich geändert haben (A10). Danach folgt der Vorhersagevergleich je Messpunkt. Ob die Quelle dauerhaft liefert, zeigt erst die Sammlung über mehrere Tage.
 
 ## A8 Testbarkeit ⚠️
 Jede Anforderung hat mindestens einen automatischen Test. Die Tests laufen bei jedem Push auf jedem Zweig (`tests.yml`).
@@ -94,6 +109,18 @@ Begründung: Open-Meteo begrenzt kostenlose Abrufe je IP auf 600 pro Minute, 5.0
 
 - **Abnahme:** Tests in `scripts/sampler-retry.test.mjs` prüfen Abstand, Zählung, Staffel und Rücksetzen.
 - **Ist (im Zweig):** Umgesetzt in `scripts/sampler-retry.mjs` (`throttledFetch`, `samplerFailureMetadata`) und eingebunden in Pudumaps, AEMET, Wellen, RUC, Benchmark und Gitter-Audit. Die vorherige feste Pause von 60 Minuten nach einem Fehlschlag entfällt. Der Wellensammler schreibt noch keinen Pausen-Zustand; das fehlt noch.
+
+## A10 Nicht öfter fragen als nötig ⚠️
+Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. Favoriten kommen zuerst, damit sie auch bei einem Limit oder Ausfall gesichert sind.
+
+- **Ist je Quelle:**
+  - **RUC:** fragt zuerst die Modell-Metadaten ab und lädt einen Lauf nur, wenn er neu und seit 10 Minuten verfügbar ist. ✅ Neu im Zweig: Favoriten in einer eigenen ersten Abfrage. Scheitern nur die übrigen Spots, bleiben die Favoriten archiviert.
+  - **Tagesbenchmark:** einmal pro Tag. ✅
+  - **AEMET:** alle 6 h; AEMET liefert die letzten 12 h. ✅
+  - **Pudumaps:** stündlich, auch wenn der letzte Messwert schon alt ist. ⚠️
+  - **Wellen:** stündlich, obwohl seit Tagen alle Stationen leer sind. ❌ Wird durch den neuen Wellensammler ersetzt.
+  - **App:** Daten gelten, bis das Modell einen neuen Lauf veröffentlicht, höchstens 3 h (Version 5.17.0). ✅
+- **Offen:** Soll RUC nur noch die Favoriten abfragen? Der Rest der Spots dient bisher als regionale Stichprobe für den Benchmark. Bei 66 statt 8 Orten zählt jede stündliche Abfrage bei Open-Meteo etwa achtmal so viel.
 
 ---
 
