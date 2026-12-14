@@ -1,0 +1,42 @@
+name: Grid audit
+
+# Prüft Anforderung A2: Welche Gitterzelle nutzen App, Benchmark und RUC-Sammler je Spot und Modell?
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/grid-audit.yml"
+      - "scripts/grid-audit.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grid-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run grid audit against Open-Meteo
+        run: node scripts/grid-audit.mjs
+      - name: Commit report to the same branch
+        if: always() && hashFiles('docs/data/grid-audit.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/grid-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Grid audit report"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && exit 0
+            sleep 2
+          done
+          exit 1
