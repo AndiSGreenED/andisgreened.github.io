@@ -1,0 +1,286 @@
+{
+ "schemaVersion": 1,
+ "updatedAt": "2026-12-14T11:59:31Z",
+ "leadBands": [
+  "0-6h",
+  "6-12h",
+  "12-24h",
+  "24-48h",
+  "48h+"
+ ],
+ "stations": [
+  {
+   "id": "darss",
+   "name": "Boje Darßer Schwelle (BSH)",
+   "lat": 54.687,
+   "lon": 12.689,
+   "favorites": [
+    "Kühlungsborn",
+    "Kägsdorf"
+   ],
+   "regional": [
+    "Altenteil",
+    "Heiligenhafen",
+    "Dazendorf",
+    "Kellenhusen Südstrand",
+    "Kellenhusen Nordstrand",
+    "Dahmeshöved"
+   ]
+  },
+  {
+   "id": "fjaltring",
+   "name": "Fjaltring (Kystdirektoratet)",
+   "lat": 56.475,
+   "lon": 8.048,
+   "favorites": [],
+   "regional": [
+    "Hanstholm Middles",
+    "Hanstholm Fischfabrik"
+   ]
+  },
+  {
+   "id": "sylt",
+   "name": "Boje Sylt (LKN.SH)",
+   "lat": 54.9189,
+   "lon": 8.0893,
+   "favorites": [],
+   "regional": []
+  },
+  {
+   "id": "tarifa",
+   "name": "Tarifa Küstenboje (Puertos del Estado)",
+   "lat": 36.0025,
+   "lon": -5.5924,
+   "favorites": [
+    "Bolonia"
+   ],
+   "regional": [
+    "Conil de la Frontera"
+   ]
+  }
+ ],
+ "best": [],
+ "rows": [
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "alle",
+   "leadBand": "0-6h",
+   "samples": 18,
+   "maeM": 0.092,
+   "rmseM": 0.104,
+   "biasM": -0.007,
+   "sumAbs": 1.6600000000000001,
+   "sumSq": 0.19559999999999994,
+   "sumBias": -0.11999999999999994
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "alle",
+   "leadBand": "6-12h",
+   "samples": 4,
+   "maeM": 0.26,
+   "rmseM": 0.262,
+   "biasM": 0.26,
+   "sumAbs": 1.04,
+   "sumSq": 0.2738,
+   "sumBias": 1.04
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "darss",
+   "leadBand": "0-6h",
+   "samples": 3,
+   "maeM": 0.133,
+   "rmseM": 0.135,
+   "biasM": -0.133,
+   "sumAbs": 0.3999999999999999,
+   "sumSq": 0.054599999999999975,
+   "sumBias": -0.3999999999999999
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "fjaltring",
+   "leadBand": "0-6h",
+   "samples": 4,
+   "maeM": 0.073,
+   "rmseM": 0.084,
+   "biasM": -0.073,
+   "sumAbs": 0.29000000000000004,
+   "sumSq": 0.0285,
+   "sumBias": -0.29000000000000004
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "sylt",
+   "leadBand": "0-6h",
+   "samples": 5,
+   "maeM": 0.04,
+   "rmseM": 0.045,
+   "biasM": -0.04,
+   "sumAbs": 0.19999999999999996,
+   "sumSq": 0.009999999999999985,
+   "sumBias": -0.19999999999999996
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "tarifa",
+   "leadBand": "0-6h",
+   "samples": 6,
+   "maeM": 0.128,
+   "rmseM": 0.131,
+   "biasM": 0.128,
+   "sumAbs": 0.77,
+   "sumSq": 0.1025,
+   "sumBias": 0.77
+  },
+  {
+   "month": "2026-12",
+   "model": "dwd_ewam",
+   "station": "tarifa",
+   "leadBand": "6-12h",
+   "samples": 4,
+   "maeM": 0.26,
+   "rmseM": 0.262,
+   "biasM": 0.26,
+   "sumAbs": 1.04,
+   "sumSq": 0.2738,
+   "sumBias": 1.04
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "alle",
+   "leadBand": "12-24h",
+   "samples": 22,
+   "maeM": 0.136,
+   "rmseM": 0.149,
+   "biasM": 0.085,
+   "sumAbs": 2.9999999999999996,
+   "sumSq": 0.48899999999999993,
+   "sumBias": 1.8799999999999994
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "alle",
+   "leadBand": "6-12h",
+   "samples": 4,
+   "maeM": 0.135,
+   "rmseM": 0.148,
+   "biasM": 0.03,
+   "sumAbs": 0.54,
+   "sumSq": 0.08779999999999999,
+   "sumBias": 0.11999999999999994
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "darss",
+   "leadBand": "12-24h",
+   "samples": 3,
+   "maeM": 0.187,
+   "rmseM": 0.187,
+   "biasM": -0.187,
+   "sumAbs": 0.5599999999999999,
+   "sumSq": 0.10499999999999998,
+   "sumBias": -0.5599999999999999
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "darss",
+   "leadBand": "6-12h",
+   "samples": 1,
+   "maeM": 0.18,
+   "rmseM": 0.18,
+   "biasM": -0.18,
+   "sumAbs": 0.18,
+   "sumSq": 0.0324,
+   "sumBias": -0.18
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "fjaltring",
+   "leadBand": "12-24h",
+   "samples": 4,
+   "maeM": 0.053,
+   "rmseM": 0.071,
+   "biasM": 0.053,
+   "sumAbs": 0.2100000000000002,
+   "sumSq": 0.020100000000000035,
+   "sumBias": 0.2100000000000002
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "fjaltring",
+   "leadBand": "6-12h",
+   "samples": 1,
+   "maeM": 0.03,
+   "rmseM": 0.03,
+   "biasM": -0.03,
+   "sumAbs": 0.030000000000000027,
+   "sumSq": 0.0009000000000000016,
+   "sumBias": -0.030000000000000027
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "sylt",
+   "leadBand": "12-24h",
+   "samples": 5,
+   "maeM": 0.132,
+   "rmseM": 0.134,
+   "biasM": 0.132,
+   "sumAbs": 0.6599999999999997,
+   "sumSq": 0.08959999999999992,
+   "sumBias": 0.6599999999999997
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "sylt",
+   "leadBand": "6-12h",
+   "samples": 1,
+   "maeM": 0.16,
+   "rmseM": 0.16,
+   "biasM": 0.16,
+   "sumAbs": 0.15999999999999992,
+   "sumSq": 0.025599999999999973,
+   "sumBias": 0.15999999999999992
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "tarifa",
+   "leadBand": "12-24h",
+   "samples": 10,
+   "maeM": 0.157,
+   "rmseM": 0.166,
+   "biasM": 0.157,
+   "sumAbs": 1.5699999999999996,
+   "sumSq": 0.27429999999999993,
+   "sumBias": 1.5699999999999996
+  },
+  {
+   "month": "2026-12",
+   "model": "meteofrance_wave",
+   "station": "tarifa",
+   "leadBand": "6-12h",
+   "samples": 1,
+   "maeM": 0.17,
+   "rmseM": 0.17,
+   "biasM": 0.17,
+   "sumAbs": 0.17000000000000004,
+   "sumSq": 0.028900000000000012,
+   "sumBias": 0.17000000000000004
+  }
+ ]
+}
