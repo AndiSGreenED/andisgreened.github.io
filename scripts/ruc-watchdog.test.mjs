@@ -77,3 +77,18 @@ test("fails closed for malformed control state and retry deadlines", () => {
   assert.throws(() => isRucDue({ schemaVersion: 2 }, now), /Invalid RUC sampler control state/);
   assert.throws(() => isRucDue({ schemaVersion: 1, lastAttempt: { nextAttemptAt: "bad" } }, now), /Invalid RUC retry deadline/);
 });
+
+test("A6: the central watchdog also checks RUC on every run, each source isolated", async () => {
+  const { readFileSync } = await import("node:fs");
+  const wf = readFileSync(new URL("../.github/workflows/forecast-watchdog.yml", import.meta.url), "utf8");
+  assert.match(wf, /for source in ruc pudumaps aemet benchmark waves downloads; do/);
+  assert.match(wf, /checker=\(node scripts\/ruc-watchdog\.mjs "\$file"\)/);
+  assert.doesNotMatch(wf, /github\.event\.workflow_run\.name == 'APK Download Statistik'/);
+  // Ein Fehler bei einer Quelle bricht die Schleife nicht ab, sondern markiert nur den Lauf.
+  assert.ok((wf.match(/failed=1\n\s+continue/g) || []).length >= 3);
+  // Nur der zentrale Wächter hat einen Zeitplan; alle anderen werden von ihm gestartet.
+  const { readdirSync } = await import("node:fs");
+  const dir = new URL("../.github/workflows/", import.meta.url);
+  const scheduled = readdirSync(dir).filter(f => /^\s*schedule:/m.test(readFileSync(new URL(f, dir), "utf8")));
+  assert.deepEqual(scheduled, ["forecast-watchdog.yml"]);
+});

@@ -6,7 +6,8 @@ import { execFileSync } from "node:child_process";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import {
   runSamplerWithRetries,
-  samplerFailureMetadata
+  samplerFailureMetadata,
+  throttledFetch
 } from "./sampler-retry.mjs";
 
 export const RUC_MODEL_ID = "dwd_icon_d2_ruc_native";
@@ -330,7 +331,7 @@ async function fetchOpenMeteoJson(url) {
   await waitForRequestSlot();
   let response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    response = await throttledFetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   } catch (error) {
     const detail = error.cause?.code || error.cause?.message || error.message;
     throw new Error("Open-Meteo request failed: " + detail, { cause: error });
@@ -460,7 +461,7 @@ async function run() {
       control.archivedRuns + " runs."
     );
   } catch (error) {
-    control.lastAttempt = samplerFailureMetadata(error);
+    control.lastAttempt = samplerFailureMetadata(error, Date.now(), control.lastAttempt);
     control.updatedAt = new Date().toISOString();
     try {
       await writeUpdatedFileList(changedFiles);

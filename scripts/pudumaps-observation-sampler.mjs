@@ -10,7 +10,7 @@ import {
   PUDUMAPS_PICHILEMU_STATION_CODE,
   summarizePudumapsAttempt
 } from "./pudumaps-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata } from "./sampler-retry.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -32,7 +32,7 @@ function haversineKm(a, b) {
 async function fetchPudumapsJson(url, apiKey) {
   let response;
   try {
-    response = await fetch(url, {
+    response = await throttledFetch(url, {
       headers: { "X-API-Key": apiKey },
       signal: AbortSignal.timeout(20000)
     });
@@ -116,7 +116,7 @@ async function run() {
   } catch (error) {
     const history = previous ?? { schemaVersion: 1, updatedAt: null, stations: [], observations: [] };
     if (history.schemaVersion === 1 && Array.isArray(history.stations) && Array.isArray(history.observations)) {
-      history.lastAttempt = samplerFailureMetadata(error);
+      history.lastAttempt = samplerFailureMetadata(error, Date.now(), history.lastAttempt);
       try {
         await writeHistory(history);
       } catch (persistError) {

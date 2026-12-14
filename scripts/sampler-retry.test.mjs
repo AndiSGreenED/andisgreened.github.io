@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fatalSamplerError, runSamplerWithRetries, SAMPLER_BACKOFF_MS, SAMPLER_MAX_ATTEMPTS, SAMPLER_RETRY_INTERVAL_MS, samplerFailureMetadata } from "./sampler-retry.mjs";
+import { backoffAfterFailures, fatalSamplerError, REQUEST_MIN_INTERVAL_MS, runSamplerWithRetries, SAMPLER_BACKOFF_LADDER_MIN, SAMPLER_BACKOFF_MS, SAMPLER_MAX_ATTEMPTS, SAMPLER_RETRY_INTERVAL_MS, samplerFailureMetadata, waitForRequestSlot } from "./sampler-retry.mjs";
 
 test("retries transient sampler failures no faster than once per minute", async () => {
   let attempts = 0;
@@ -59,11 +59,58 @@ test("honors provider Retry After when it exceeds the one minute minimum", async
   assert.equal(attempts, 2);
   assert.deepEqual(waits, [90000]);
 });
-test("records a one-hour cooldown after the final failed attempt", () => {
+test("A9: pauses 10, 31, 61, then at most 121 minutes after every third failed attempt", () => {
   const now = Date.parse("2026-12-09T12:00:00Z");
-  assert.equal(SAMPLER_BACKOFF_MS, 3600000);
-  assert.deepEqual(samplerFailureMetadata(new Error("HTTP 500"), now), {
-    status: "error", checkedAt: "2026-12-09T12:00:00.000Z",
-    nextAttemptAt: "2026-12-09T13:00:00.000Z", error: "HTTP 500"
-  });
+  assert.deepEqual(SAMPLER_BACKOFF_LADDER_MIN, [10, 31, 61, 121]);
+  assert.equal(SAMPLER_BACKOFF_MS, 600000);
+  // Ein Lauf mit drei Versuchen (runSamplerWithRetries setzt error.attempts) → 10 min
+  const first = samplerFailureMetadata(Object.assign(new Error("HTTP 500"), { attempts: 3 }), now);
+  assert.deepEqual(first, { status: "error", checkedAt: "2026-12-09T12:00:00.000Z", failedAttempts: 3,
+    nextAttemptAt: "2026-12-09T12:10:00.000Z", pauseMinutes: 10, error: "HTTP 500" });
+  const second = samplerFailureMetadata(Object.assign(new Error("HTTP 500"), { attempts: 3 }), now, first);
+  assert.equal(second.failedAttempts, 6);
+  assert.equal(second.pauseMinutes, 31);
+  const third = samplerFailureMetadata(Object.assign(new Error("x"), { attempts: 3 }), now, second);
+  assert.equal(third.pauseMinutes, 61);
+  let last = third;
+  for (let i = 0; i < 5; i++) last = samplerFailureMetadata(Object.assign(new Error("x"), { attempts: 3 }), now, last);
+  assert.equal(last.pauseMinutes, 121);
+});
+
+test("A9: single failed attempts accumulate and only every third one pauses", () => {
+  const now = Date.parse("2026-12-09T12:00:00Z");
+  const a = samplerFailureMetadata(new Error("x"), now);
+  assert.equal(a.failedAttempts, 1);
+  assert.equal(a.pauseMinutes, undefined);
+  assert.equal(a.nextAttemptAt, "2026-12-09T12:00:03.000Z");
+  const b = samplerFailureMetadata(new Error("x"), now, a);
+  assert.equal(b.pauseMinutes, undefined);
+  const c = samplerFailureMetadata(new Error("x"), now, b);
+  assert.equal(c.failedAttempts, 3);
+  assert.equal(c.pauseMinutes, 10);
+  // Ein Erfolg setzt die Zählung zurück
+  const afterSuccess = samplerFailureMetadata(new Error("x"), now, { status: "fresh", checkedAt: "x" });
+  assert.equal(afterSuccess.failedAttempts, 1);
+  assert.equal(backoffAfterFailures(0), 0);
+  assert.equal(backoffAfterFailures(9), 61 * 60000);
+});
+
+test("A9: requests start at least three seconds apart", async () => {
+  assert.equal(REQUEST_MIN_INTERVAL_MS, 3000);
+  let clock = 1_000_000;
+  const waits = [];
+  const wait = async ms => { waits.push(ms); clock += ms; };
+  const now = () => clock;
+  await waitForRequestSlot(wait, now);
+  clock += 1000;
+  await waitForRequestSlot(wait, now);
+  clock += 5000;
+  await waitForRequestSlot(wait, now);
+  assert.deepEqual(waits, [2000]);
+});
+
+test("runSamplerWithRetries reports how many attempts were made", async () => {
+  const error = await runSamplerWithRetries(async () => { throw new Error("down"); },
+    { wait: async () => {}, warn() {} }).catch(e => e);
+  assert.equal(error.attempts, 3);
 });
