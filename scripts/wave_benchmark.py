@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WAVES = os.path.join(ROOT, "docs", "data", "waves")
+WAVES = os.environ.get("WAVE_DATA_DIR") or os.path.join(ROOT, "docs", "data", "waves")
 STATE_FILE = os.path.join(WAVES, "copernicus-state.json")
 PENDING_FILE = os.path.join(WAVES, "wave-forecasts-pending.json")
 STATUS_FILE = os.path.join(WAVES, "status.json")
@@ -30,16 +30,18 @@ S3 = "https://s3.waw3-1.cloudferro.com"
 PRODUCTS = {
     "BAL": ("mdl-native-08", "native/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311/latest"),
     "IBI": ("mdl-native-03", "native/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311/latest"),
+    "NWS": ("mdl-native-03", "native/INSITU_NWS_PHYBGCWAV_DISCRETE_MYNRT_013_036/cmems_obs-ins_nws_phybgcwav_mynrt_na_irr_202311/latest"),
 }
 # Belegt durch die Erkundung vom 14.12.2026 (docs/data/waves/source-probe-cmems-nc.json).
+# Dieselbe Station steht teils in zwei Produkten; die NWS-Kopie war am 14.12. aktueller als die BAL-Kopie.
 STATIONS = [
-    {"id": "darss", "platform": "6600367", "product": "BAL", "name": "Boje Darßer Schwelle (BSH)", "lat": 54.687, "lon": 12.689,
+    {"id": "darss", "platform": "6600367", "products": ["NWS", "BAL"], "name": "Boje Darßer Schwelle (BSH)", "lat": 54.687, "lon": 12.689,
      "favorites": ["Kühlungsborn", "Kägsdorf"], "regional": ["Altenteil", "Heiligenhafen", "Dazendorf", "Kellenhusen Südstrand", "Kellenhusen Nordstrand", "Dahmeshöved"]},
-    {"id": "fjaltring", "platform": "Fjaltring", "product": "BAL", "name": "Fjaltring (Kystdirektoratet)", "lat": 56.475, "lon": 8.048,
+    {"id": "fjaltring", "platform": "Fjaltring", "products": ["NWS", "BAL"], "name": "Fjaltring (Kystdirektoratet)", "lat": 56.475, "lon": 8.048,
      "favorites": [], "regional": ["Hanstholm Middles", "Hanstholm Fischfabrik"]},
-    {"id": "sylt", "platform": "6202602", "product": "BAL", "name": "Boje Sylt (LKN.SH)", "lat": 54.9189, "lon": 8.0893,
+    {"id": "sylt", "platform": "6202602", "products": ["NWS", "BAL"], "name": "Boje Sylt (LKN.SH)", "lat": 54.9189, "lon": 8.0893,
      "favorites": [], "regional": []},
-    {"id": "tarifa", "platform": "Tarifa-coast-buoy", "product": "IBI", "name": "Tarifa Küstenboje (Puertos del Estado)", "lat": 36.0025, "lon": -5.5924,
+    {"id": "tarifa", "platform": "Tarifa-coast-buoy", "products": ["IBI"], "name": "Tarifa Küstenboje (Puertos del Estado)", "lat": 36.0025, "lon": -5.5924,
      "favorites": ["Bolonia"], "regional": ["Conil de la Frontera"]},
 ]
 # Wie in der App (docs/index.html, META_IDS): EWAM direkt, Best Match aus drei globalen Wellenmodellen.
@@ -154,14 +156,24 @@ def ranking(rows, min_samples=24):
 
 # ---------- Netz (nur im Lauf, nicht in den Tests) ----------
 
-def http(url, method="GET"):
-    wait = MIN_REQUEST_INTERVAL_S - (time.time() - _last_request[0])
-    if wait > 0:
-        time.sleep(wait)
-    _last_request[0] = time.time()
-    req = urllib.request.Request(url, method=method, headers={"User-Agent": "ANDIsGREENed-WaveBenchmark/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return r.read(), dict(r.headers)
+def http(url, method="GET", attempts=3, retry_pause_s=20):
+    """A9: höchstens ein Abruf je 3 s, bis zu 3 Versuche; danach greift die Pause des nächsten Laufs."""
+    for attempt in range(1, attempts + 1):
+        wait = MIN_REQUEST_INTERVAL_S - (time.time() - _last_request[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_request[0] = time.time()
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": "ANDIsGREENed-WaveBenchmark/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read(), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            if e.code not in (408, 425, 429) and e.code < 500 or attempt == attempts:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt == attempts:
+                raise
+        time.sleep(retry_pause_s)
 
 
 def list_day(product, day):
@@ -214,23 +226,25 @@ def collect_observations(state, now, checks):
                  "usable": 0, "latestObservationAt": None}
         try:
             for day in sorted({(now - dt.timedelta(days=1)).strftime("%Y%m%d"), now.strftime("%Y%m%d")}):
-                key_list = listings.get((station["product"], day))
-                if key_list is None:
-                    key_list = listings[(station["product"], day)] = list_day(station["product"], day)
-                key = next((k for k in key_list if re.search(rf"_TS_MO_{re.escape(station['platform'])}_{day}\.nc$", k)), None)
-                if not key:
-                    continue
-                if etags.get(key) == key_list[key]:
-                    check["status"] = check["status"] if check["status"] != "empty" else "unchanged"
-                    continue
-                data, _ = http(f"{S3}/{PRODUCTS[station['product']][0]}/{key}")
-                rows = read_vhm0(data)
-                etags[key] = key_list[key]
-                added += store_observations(station["id"], rows)
-                check["usable"] += len(rows)
-                if rows:
-                    check["status"] = "available"
-                    check["latestObservationAt"] = max(check["latestObservationAt"] or "", rows[-1][0])
+                for product in station["products"]:
+                    key_list = listings.get((product, day))
+                    if key_list is None:
+                        key_list = listings[(product, day)] = list_day(product, day)
+                    key = next((k for k in key_list if re.search(rf"_TS_MO_{re.escape(station['platform'])}_{day}\.nc$", k)), None)
+                    if not key:
+                        continue
+                    if etags.get(key) == key_list[key]:
+                        if check["status"] == "empty":
+                            check["status"] = "unchanged"
+                        continue
+                    data, _ = http(f"{S3}/{PRODUCTS[product][0]}/{key}")
+                    rows = read_vhm0(data)
+                    etags[key] = key_list[key]
+                    added += store_observations(station["id"], rows)
+                    check["usable"] += len(rows)
+                    if rows:
+                        check["status"] = "available"
+                        check["latestObservationAt"] = max(check["latestObservationAt"] or "", rows[-1][0])
         except Exception as e:  # eine Station darf die anderen nicht blockieren
             check["status"] = "error"
             check["error"] = str(e)[:200]
