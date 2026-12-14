@@ -7,6 +7,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, regionForSpot, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
+import { throttledFetch } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_FILE = resolve(process.env.GRID_AUDIT_OUT || resolve(ROOT, "docs/data/grid-audit.json"));
@@ -167,7 +168,7 @@ async function fetchCells(spots, model, selection) {
   let res;
   for (let attempt = 0; ; attempt++) {
     try {
-      res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+      res = await throttledFetch(url, { signal: AbortSignal.timeout(60000) });
     } catch (error) {
       if (attempt >= 3) throw new Error(`${model}/${selection}: ${error.cause?.code || error.message}`);
       await new Promise(r => setTimeout(r, 30000 * (attempt + 1)));

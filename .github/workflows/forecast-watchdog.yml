@@ -44,14 +44,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # A6: GitHub startet die Zeitpläne nur sporadisch (z. B. RUC-Wächter 2 von 96 Slots am 13./14.12.2026).
+      # Deshalb prüft jeder Wächterlauf alle Quellen, auch nach abgeschlossenen Sammlungen. Schleifen verhindern
+      # die Fälligkeitsprüfung je Quelle und die Pausenstaffel nach Fehlern (A9).
       - name: Dispatch only due workflows
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == 'APK Download Statistik'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .benchmark
           failed=0
-          for source in pudumaps aemet benchmark waves; do
+          for source in pudumaps aemet benchmark waves ruc; do
             case "$source" in
               pudumaps)
                 workflow=pudumaps-observation-sampler.yml
@@ -73,6 +75,11 @@ jobs:
                 file=docs/data/waves/status.json
                 artifact=
                 ;;
+              ruc)
+                workflow=ruc-forecast-sampler.yml
+                file=.benchmark/ruc-sampler-state.json
+                artifact=ruc
+                ;;
             esac
             if ! runs="$(gh run list --workflow "$workflow" --limit 100 --json databaseId,status,conclusion)"; then
               echo "::error::Could not list $workflow runs."
@@ -83,20 +90,36 @@ jobs:
               echo "$workflow is already active."
               continue
             fi
-            if [ -n "$artifact" ]; then
+            if [ "$source" = "ruc" ]; then
+              if ! bash scripts/sampler-state.sh restore-ruc-history 0; then
+                echo "::error::Could not restore RUC control state."
+                failed=1
+                continue
+              fi
+            elif [ -n "$artifact" ]; then
               if ! bash scripts/sampler-state.sh restore "$(basename "$file")"; then
                 echo "::error::Could not restore $artifact."
                 failed=1
                 continue
               fi
             fi
-            if ! due="$(node scripts/forecast-watchdog.mjs "$source" "$file")"; then
+            if [ "$source" = "ruc" ]; then
+              checker=(node scripts/ruc-watchdog.mjs "$file")
+            else
+              checker=(node scripts/forecast-watchdog.mjs "$source" "$file")
+            fi
+            if ! due="$("${checker[@]}")"; then
               echo "::error::Could not check $source freshness."
               failed=1
               continue
             fi
             if [ "$due" = "true" ]; then
-              if ! gh workflow run "$workflow" --ref main -f only_if_due=true; then
+              if [ "$source" = "ruc" ]; then
+                dispatch=(gh workflow run "$workflow" --ref main)
+              else
+                dispatch=(gh workflow run "$workflow" --ref main -f only_if_due=true)
+              fi
+              if ! "${dispatch[@]}"; then
                 echo "::error::Could not dispatch $workflow."
                 failed=1
               fi

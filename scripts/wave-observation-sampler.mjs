@@ -2,6 +2,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { throttledFetch } from "./sampler-retry.mjs";
 
 const BASE = "https://ws229.juntadeandalucia.es/agenciaagrariaypesquera/pleamar/conectormarabierto/apiboyachica/proyecto/AgapaMancadiz/boyachica/";
 const REQUEST_TIMEOUT_MS = 20000;
@@ -118,7 +119,7 @@ function isRetryableWaveError(error) {
 }
 
 export async function requestText(url, {
-  fetchImpl = fetch,
+  fetchImpl = throttledFetch,
   wait = sleep,
   timeoutMs = REQUEST_TIMEOUT_MS,
   retryDelayMs = REQUEST_RETRY_DELAY_MS

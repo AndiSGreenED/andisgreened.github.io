@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm";
 import { mapPudumapsHistoryToSpots } from "./pudumaps-observations.mjs";
 import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observations.mjs";
 import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
-import { samplerFailureMetadata } from "./sampler-retry.mjs";
+import { samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -72,7 +72,7 @@ const MAX_VERIFIED_PAIR_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 const MAX_LEAD_HOURS = 7 * 24;
 const MIN_REGION_SPOTS = 3;
 const MIN_OBSERVATION_COVERAGE = 0.8;
-const REQUEST_INTERVAL_MS = 1100;
+const REQUEST_INTERVAL_MS = 3000; // Anforderung A9: höchstens ein Abruf je 3 s
 const FORECAST_REQUEST_TIMEOUT_MS = 45000;
 const FORECAST_RETRY_DELAYS_MS = [60 * 1000, 60 * 1000];
 const TRANSIENT_NETWORK_ERROR_CODES = new Set([
@@ -347,7 +347,7 @@ async function fetchJson(url) {
 
   let response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(FORECAST_REQUEST_TIMEOUT_MS) });
+    response = await throttledFetch(url, { signal: AbortSignal.timeout(FORECAST_REQUEST_TIMEOUT_MS) });
   } catch (error) {
     const detail = error.cause?.code || error.cause?.message || error.message;
     throw new Error(`Network request failed for ${new URL(url).hostname}: ${detail}`, { cause: error });
@@ -1130,7 +1130,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
         throw readError;
       });
       const state = readState(rawState);
-      state.lastAttempt = samplerFailureMetadata(error);
+      state.lastAttempt = samplerFailureMetadata(error, Date.now(), state.lastAttempt);
       await mkdir(dirname(STATE_FILE), { recursive: true });
       await writeFile(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
       console.error(`[Benchmark] Failed attempt recorded; next retry not before ${state.lastAttempt.nextAttemptAt}.`);

@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { distanceKm, mergeAemetHistory, normalizeAemetObservations } from "./aemet-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata } from "./sampler-retry.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
 import { observationArchiveFreshness } from "./observation-health.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,7 +12,7 @@ const STATE_FILE = resolve(process.env.AEMET_STATE_FILE || resolve(ROOT, ".bench
 const ENDPOINT = "https://opendata.aemet.es/opendata/api/observacion/convencional/todas";
 
 async function getJson(url, options = {}) {
-  const response = await fetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(45000) });
+  const response = await throttledFetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(45000) });
   if (!response.ok) {
     const error = new Error(`AEMET request failed: HTTP ${response.status}`);
     error.status = response.status;
@@ -115,7 +115,7 @@ async function run() {
   } catch (error) {
     const history = previous ?? { schemaVersion: 1, updatedAt: null, observations: [] };
     if (history.schemaVersion === 1 && Array.isArray(history.observations)) {
-      history.lastAttempt = samplerFailureMetadata(error);
+      history.lastAttempt = samplerFailureMetadata(error, Date.now(), history.lastAttempt);
       try {
         await writeHistory(history);
       } catch (persistError) {
