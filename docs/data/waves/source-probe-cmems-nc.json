@@ -1,0 +1,542 @@
+{
+ "createdAt": "2026-12-14T11:20:20.934641Z",
+ "products": {
+  "BAL": {
+   "native": "https://s3.waw3-1.cloudferro.com/mdl-native-08/native/INSITU_BAL_PHYBGCWAV_DISCRETE_MYNRT_013_032/cmems_obs-ins_bal_phybgcwav_mynrt_na_irr_202311/latest",
+   "moFiles": 47
+  },
+  "IBI": {
+   "native": "https://s3.waw3-1.cloudferro.com/mdl-native-03/native/INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033/cmems_obs-ins_ibi_phybgcwav_mynrt_na_irr_202311/latest",
+   "moFiles": 252
+  },
+  "NWS": {
+   "native": "https://s3.waw3-1.cloudferro.com/mdl-native-03/native/INSITU_NWS_PHYBGCWAV_DISCRETE_MYNRT_013_036/cmems_obs-ins_nws_phybgcwav_mynrt_na_irr_202311/latest",
+   "moFiles": 218
+  }
+ },
+ "stations": [
+  {
+   "product": "BAL",
+   "file": "BO_TS_MO_SpodsbjergLtCU_20261214.nc",
+   "lat": 54.916,
+   "lon": 10.848,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "SpodsbjergLtCU",
+   "name": "Spodsbjerg Lt",
+   "institution": "GEOMETOC",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "PSAL",
+    "HCDT",
+    "TEMP",
+    "HCSP"
+   ]
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_6202602_20261214.nc",
+   "lat": 54.9189,
+   "lon": 8.0893,
+   "areas": [
+    "sylt_nordsee"
+   ],
+   "platform": "6202602",
+   "name": "Sylt",
+   "institution": "State Agency for Coastal Protection- National Park and Marine Protection Schleswig-Holstein LKN.SH",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VPED",
+    "VTPK",
+    "VTM02",
+    "TEMP",
+    "VTM10",
+    "VHM0",
+    "VPSP",
+    "PRECISE_LONGITUDE",
+    "PRECISE_LATITUDE"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 10,
+   "latestWaveTime": "2026-12-14 04:32:00",
+   "latestWaveM": 1.03
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_6600024_20261214.nc",
+   "lat": 54.7,
+   "lon": 12.7,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "6600024",
+   "name": "Darsser Schwelle Monopile",
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "OSAT",
+    "CHLT",
+    "TEMP",
+    "DOX1",
+    "TUR4",
+    "WSPD",
+    "ATMP",
+    "DRYT",
+    "RELH",
+    "PSAL",
+    "SINC",
+    "WDIR"
+   ]
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_6600367_20261214.nc",
+   "lat": 54.687,
+   "lon": 12.689,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "6600367",
+   "name": "Buoy Darsser Schwelle1",
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VPED",
+    "VTPK",
+    "VTM02",
+    "TEMP",
+    "VZMX",
+    "VHM0",
+    "VPSP"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 6,
+   "latestWaveTime": "2026-12-14 02:30:00",
+   "latestWaveM": 0.5
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_Fjaltring_20261214.nc",
+   "lat": 56.475,
+   "lon": 8.048,
+   "areas": [
+    "hanstholm"
+   ],
+   "platform": "Fjaltring",
+   "name": "Fjaltring Datawell DWR4/ACM - MkII/MkIII buoy",
+   "institution": "Danish Coastal Authority- Ministry of Transport and Energy",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VAVT",
+    "VH110",
+    "VZMX",
+    "VTZA",
+    "VT110",
+    "VPED",
+    "VTPK",
+    "VHZA",
+    "VTM02",
+    "TEMP",
+    "VAVH",
+    "VTZM",
+    "VHM0",
+    "VPSP"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 9,
+   "latestWaveTime": "2026-12-14 04:00:00",
+   "latestWaveM": 1.24
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_Heiligenhafen_20261214.nc",
+   "lat": 54.372886,
+   "lon": 11.005524,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "Heiligenhafen",
+   "name": null,
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "TEMP"
+   ]
+  },
+  {
+   "product": "BAL",
+   "file": "NO_TS_MO_Hoernum_20261214.nc",
+   "lat": 54.758164,
+   "lon": 8.296092,
+   "areas": [
+    "sylt_nordsee"
+   ],
+   "platform": "Hoernum",
+   "name": null,
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "TEMP"
+   ]
+  },
+  {
+   "product": "IBI",
+   "file": "IR_TS_MO_6101404_20261214.nc",
+   "lat": 36.07,
+   "lon": -5.42,
+   "areas": [
+    "cadiz"
+   ],
+   "platform": "6101404",
+   "name": "Algeciras-Pta. Carnero coastal buoy",
+   "institution": "Puertos del Estado",
+   "variables": [
+    "TIME",
+    "DEPH",
+    "STATION",
+    "LATITUDE",
+    "LONGITUDE",
+    "PRECISE_LATITUDE",
+    "PRECISE_LONGITUDE",
+    "VTZA",
+    "VT110",
+    "VAVT",
+    "VHZA",
+    "VH110",
+    "VAVH",
+    "VTPK",
+    "VZMX",
+    "TEMP",
+    "HCDT",
+    "HCSP",
+    "VMDR",
+    "VTM02",
+    "VHM0",
+    "WDIR",
+    "WSPD",
+    "DRYT",
+    "ATMS"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 0
+  },
+  {
+   "product": "IBI",
+   "file": "IR_TS_MO_6200085_20261214.nc",
+   "lat": 36.4879,
+   "lon": -6.9643,
+   "areas": [
+    "cadiz"
+   ],
+   "platform": "6200085",
+   "name": "Golfo de Cadiz buoy",
+   "institution": "Puertos del Estado",
+   "variables": [
+    "TIME",
+    "DEPH",
+    "STATION",
+    "LATITUDE",
+    "LONGITUDE",
+    "PRECISE_LATITUDE",
+    "PRECISE_LONGITUDE",
+    "CNDC",
+    "PSAL",
+    "TEMP",
+    "VPED",
+    "VMDR",
+    "VTPK",
+    "VTM02",
+    "VZMX",
+    "VHM0",
+    "WDIR",
+    "WSPD",
+    "DRYT",
+    "ATMS"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 0
+  },
+  {
+   "product": "IBI",
+   "file": "IR_TS_MO_Tarifa-coast-buoy_20261214.nc",
+   "lat": 36.0025,
+   "lon": -5.5924,
+   "areas": [
+    "cadiz"
+   ],
+   "platform": "Tarifa-coast-buoy",
+   "name": "Tarifa coastal buoy",
+   "institution": "Puertos del Estado",
+   "variables": [
+    "TIME",
+    "DEPH",
+    "STATION",
+    "LATITUDE",
+    "LONGITUDE",
+    "PRECISE_LATITUDE",
+    "PRECISE_LONGITUDE",
+    "VTZA",
+    "VT110",
+    "VAVT",
+    "VHZA",
+    "VH110",
+    "VAVH",
+    "VTPK",
+    "VZMX",
+    "TEMP",
+    "VMDR",
+    "VTM02",
+    "VHM0"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 10,
+   "latestWaveTime": "2026-12-14 09:00:00",
+   "latestWaveM": 0.34
+  },
+  {
+   "product": "IBI",
+   "file": "IR_WS_MO_6200085_20261214.nc",
+   "lat": 36.4879,
+   "lon": -6.9643,
+   "areas": [
+    "cadiz"
+   ],
+   "platform": "6200085",
+   "name": "Golfo de Cadiz buoy",
+   "institution": "Puertos del Estado",
+   "variables": [
+    "TIME",
+    "FREQ",
+    "FREQ_BOUNDS",
+    "STATION",
+    "LATITUDE",
+    "LONGITUDE",
+    "PRECISE_LATITUDE",
+    "PRECISE_LONGITUDE",
+    "VSPEC1D",
+    "THETA1",
+    "STHETA1"
+   ]
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_6202602_20261214.nc",
+   "lat": 54.9189,
+   "lon": 8.0893,
+   "areas": [
+    "sylt_nordsee"
+   ],
+   "platform": "6202602",
+   "name": "Sylt",
+   "institution": "State Agency for Coastal Protection- National Park and Marine Protection Schleswig-Holstein LKN.SH",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VPED",
+    "VTPK",
+    "VTM02",
+    "TEMP",
+    "VTM10",
+    "VHM0",
+    "VPSP",
+    "PRECISE_LONGITUDE",
+    "PRECISE_LATITUDE"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 20,
+   "latestWaveTime": "2026-12-14 09:32:00",
+   "latestWaveM": 0.91
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_6600024_20261214.nc",
+   "lat": 54.7,
+   "lon": 12.7,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "6600024",
+   "name": "Darsser Schwelle Monopile",
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "OSAT",
+    "CHLT",
+    "TEMP",
+    "DOX1",
+    "TUR4",
+    "WSPD",
+    "ATMP",
+    "DRYT",
+    "RELH",
+    "PSAL",
+    "SINC",
+    "WDIR"
+   ]
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_6600367_20261214.nc",
+   "lat": 54.687,
+   "lon": 12.689,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "6600367",
+   "name": "Buoy Darsser Schwelle1",
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VPED",
+    "VTPK",
+    "VTM02",
+    "TEMP",
+    "VZMX",
+    "VHM0",
+    "VPSP"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 16,
+   "latestWaveTime": "2026-12-14 07:30:00",
+   "latestWaveM": 0.47
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_Fjaltring_20261214.nc",
+   "lat": 56.475,
+   "lon": 8.048,
+   "areas": [
+    "hanstholm"
+   ],
+   "platform": "Fjaltring",
+   "name": "Fjaltring Datawell DWR4/ACM - MkII/MkIII buoy",
+   "institution": "Danish Coastal Authority- Ministry of Transport and Energy",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "VAVT",
+    "VH110",
+    "VZMX",
+    "VTZA",
+    "VT110",
+    "VPED",
+    "VTPK",
+    "VHZA",
+    "VTM02",
+    "TEMP",
+    "VAVH",
+    "VTZM",
+    "VHM0",
+    "VPSP"
+   ],
+   "waveVariable": "VHM0",
+   "waveValuesToday": 19,
+   "latestWaveTime": "2026-12-14 09:00:00",
+   "latestWaveM": 1.28
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_Heiligenhafen_20261214.nc",
+   "lat": 54.372886,
+   "lon": 11.005524,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "Heiligenhafen",
+   "name": null,
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "TEMP"
+   ]
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_Hoernum_20261214.nc",
+   "lat": 54.758164,
+   "lon": 8.296092,
+   "areas": [
+    "sylt_nordsee"
+   ],
+   "platform": "Hoernum",
+   "name": null,
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "TEMP"
+   ]
+  },
+  {
+   "product": "NWS",
+   "file": "NO_TS_MO_Kuehlungsborn_20261214.nc",
+   "lat": 54.155985,
+   "lon": 11.762917,
+   "areas": [
+    "ostsee_favoriten"
+   ],
+   "platform": "Kuehlungsborn",
+   "name": null,
+   "institution": "Federal Maritime and Hydrographic Agency- Dept. Oceanography",
+   "variables": [
+    "TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "DEPH",
+    "STATION",
+    "TEMP"
+   ]
+  }
+ ],
+ "outside": 499
+}
