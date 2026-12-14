@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-12-14T11:59:31Z",
+ "updatedAt": "2026-12-14T12:07:51Z",
  "source": "Copernicus Marine In Situ NRT",
  "health": {
   "status": "healthy",
   "stationsChecked": 4,
   "stationsWithData": 4,
-  "observationsCollected": 204,
+  "observationsCollected": 36,
   "errorStations": 0
  },
  "lastAttempt": {
   "status": "healthy",
-  "checkedAt": "2026-12-14T11:59:31Z"
+  "checkedAt": "2026-12-14T12:07:51Z"
  },
  "checks": [
   {
@@ -54,6 +54,50 @@
      "status": "available",
      "usable": 35,
      "latestObservationAt": "2026-12-14T10:00:00Z"
+    }
+   ]
+  },
+  {
+   "checkedAt": "2026-12-14T12:07:51Z",
+   "health": {
+    "status": "healthy",
+    "stationsChecked": 4,
+    "stationsWithData": 4,
+    "observationsCollected": 36,
+    "errorStations": 0
+   },
+   "sources": [
+    {
+     "source": "copernicus",
+     "stationId": "darss",
+     "name": "Boje Darßer Schwelle (BSH)",
+     "status": "available",
+     "usable": 66,
+     "latestObservationAt": "2026-12-14T08:30:00Z"
+    },
+    {
+     "source": "copernicus",
+     "stationId": "fjaltring",
+     "name": "Fjaltring (Kystdirektoratet)",
+     "status": "available",
+     "usable": 69,
+     "latestObservationAt": "2026-12-14T10:00:00Z"
+    },
+    {
+     "source": "copernicus",
+     "stationId": "sylt",
+     "name": "Boje Sylt (LKN.SH)",
+     "status": "available",
+     "usable": 70,
+     "latestObservationAt": "2026-12-14T10:32:00Z"
+    },
+    {
+     "source": "copernicus",
+     "stationId": "tarifa",
+     "name": "Tarifa Küstenboje (Puertos del Estado)",
+     "status": "unchanged",
+     "usable": 0,
+     "latestObservationAt": null
     }
    ]
   }
