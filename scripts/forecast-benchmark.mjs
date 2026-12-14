@@ -425,11 +425,12 @@ export async function retryForecastRequest(request, wait = sleep) {
   throw new Error("Forecast retry loop exited unexpectedly");
 }
 
-function urlForBrightSky(spot, date) {
+function urlForBrightSky(spot, date, lastDate = null) {
   const url = new URL(BRIGHTSKY_URL);
   url.searchParams.set("lat", String(spot.lat));
   url.searchParams.set("lon", String(spot.lon));
   url.searchParams.set("date", date);
+  if (lastDate) url.searchParams.set("last_date", lastDate);
   url.searchParams.set("tz", "UTC");
   url.searchParams.set("units", "dwd");
   return url;
@@ -452,6 +453,50 @@ export function normalizeBrightSkyResponse(response) {
     return source && source.distanceKm <= MAX_STATION_DISTANCE_KM;
   });
   return { distanceKm, hourly: aggregateObservationRows(weather) };
+}
+
+// A10: zusammenhängende Tage in einer Abfrage je Spot statt einer Abfrage je Spot und Tag.
+export function dateChunks(dates, maxSpanDays = 10) {
+  const sorted = [...new Set(dates)].sort();
+  const chunks = [];
+  for (const date of sorted) {
+    const last = chunks.at(-1);
+    if (last && (Date.parse(date) - Date.parse(last[0])) / 864e5 < maxSpanDays) last.push(date);
+    else chunks.push([date]);
+  }
+  return chunks;
+}
+
+const nextDate = date => new Date(Date.parse(date) + 864e5).toISOString().slice(0, 10);
+
+async function loadObservationRange(spots, dates) {
+  const byDate = new Map(dates.map(date => [date, new Map()]));
+  for (const chunk of dateChunks(dates)) {
+    const first = chunk[0], last = nextDate(chunk.at(-1));
+    const label = chunk.length > 1 ? `${first}..${chunk.at(-1)}` : first;
+    let completed = 0, noObservation = 0;
+    for (const spot of spots) {
+      let response = null;
+      for (let attempt = 1; attempt <= 2 && response === null; attempt++) {
+        try {
+          response = await fetchJson(urlForBrightSky(spot, first, last));
+        } catch (error) {
+          if (error.status !== 404) throw error;
+          if (attempt === 2) noObservation++;
+        }
+      }
+      const data = response ? normalizeBrightSkyResponse(response) : { distanceKm: null, hourly: new Map() };
+      for (const date of chunk) {
+        const hourly = new Map([...data.hourly].filter(([time]) => time.startsWith(date)));
+        byDate.get(date).set(spot.key, { distanceKm: data.distanceKm, hourly });
+      }
+      completed++;
+      if (completed % 10 === 0 || completed === spots.length)
+        console.log(`[DWD] ${label}: ${completed}/${spots.length} spots`);
+    }
+    if (noObservation) console.warn(`[DWD] ${label}: ${noObservation} locations had no observation records`);
+  }
+  return byDate;
 }
 
 async function loadObservationDay(spots, date) {
@@ -997,6 +1042,8 @@ async function run() {
   }
   const orderedDates = [...neededDates].sort((a, b) => b.localeCompare(a));
   const observationsByDate = new Map();
+  const germanSpotsAll = spots.filter(spot => !["favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"].includes(spot.favoriteGroup));
+  const germanByDate = orderedDates.length ? await loadObservationRange(germanSpotsAll, orderedDates) : new Map();
   for (const date of orderedDates) {
     const nonEuropeanFavorites = new Set([
       "favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"
@@ -1005,7 +1052,7 @@ async function run() {
     const danishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_hanstholm");
     const chileanSpots = spots.filter(spot => spot.favoriteGroup === "favorites_ohiggins");
     const spanishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_cadiz");
-    const observations = await loadObservationDay(germanSpots, date);
+    const observations = new Map(germanByDate.get(date) ?? await loadObservationDay(germanSpots, date));
     try {
       for (const [key, value] of await loadDmiObservationDay(danishSpots, date))
         observations.set(key, value);
@@ -1051,13 +1098,15 @@ async function run() {
   const germanSpotsForRuc = spots.filter(spot =>
     !["favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"].includes(spot.favoriteGroup)
   );
-  for (const date of rucDatesToLoad) {
-    if (observationsByDate.has(date)) continue;
+  const missingRucDates = rucDatesToLoad.filter(date => !observationsByDate.has(date));
+  if (missingRucDates.length) {
     try {
-      observationsByDate.set(date, await loadObservationDay(germanSpotsForRuc, date));
-      console.log(`[RUC benchmark] Loaded DWD observations for ${date}.`);
+      for (const [date, data] of await loadObservationRange(germanSpotsForRuc, missingRucDates)) {
+        observationsByDate.set(date, data);
+        console.log(`[RUC benchmark] Loaded DWD observations for ${date}.`);
+      }
     } catch (error) {
-      console.warn(`[RUC benchmark] DWD observations for ${date} unavailable; RUC verification will remain pending: ${error.message}`);
+      console.warn(`[RUC benchmark] DWD observations for ${missingRucDates.join(", ")} unavailable; RUC verification will remain pending: ${error.message}`);
     }
   }
 

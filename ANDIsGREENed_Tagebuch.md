@@ -8,6 +8,7 @@ Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`
 - Eine Zellregel für Tagesbenchmark und RUC-Sammler (A2): Küstenspots nutzen die Meereszelle, grobe Modelle an Binnengewässern den Landpunkt, Binnenspots den Landpunkt. Die Zuordnung je Spot steht fest in `docs/data/spot-cells.json` (aus dem Gitter-Audit, keine Zusatzabfragen).
 - Jede Vorhersage trägt ihre Qualitätsstufe: Meereszelle bis 8 km A, bis 12 km B, weiter C, Landzelle L. Die neue Messreihe heißt `A2-v1` und wird getrennt von den Altdaten ausgewertet.
 - Küstenspots, die das Namensmuster der Regionen verfehlte (z. B. Januskopf, Norddorf), zählen jetzt zu ihrer Küstenregion.
+- Der Tagesbenchmark holt DWD-Messungen je Spot für einen ganzen Zeitraum in einer Abfrage statt je Tag (A10). Mit der 3-Sekunden-Regel war er auf 26 Minuten gewachsen; das Zeitlimit beträgt jetzt 45 Minuten.
 
 ## Sammler-Infrastruktur 14.12.2026, Teil 2 (App unverändert, Version 6.0.30)
 - Neuer Wellenvergleich (`scripts/wave_benchmark.py`): Messungen von Copernicus Marine In Situ (Darßer Schwelle, Fjaltring, Sylt, Tarifa), Vorhersagen von EWAM, Best Match und den drei Einzelmodellen dahinter. Auswertung je Modell, Messpunkt und Vorlaufzeit. Ersetzt die leeren REOLA- und Kystatlas-Abfragen.

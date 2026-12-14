@@ -568,3 +568,11 @@ test("keeps future regional means pending and expires them after seven days", ()
     targetTime: "2026-11-25T03:00:00.000Z"
   }, Date.parse("2026-11-26T03:00:00.000Z")), "expired");
 });
+
+test("A10: observation days are grouped into ranges of at most ten days", async () => {
+  const { dateChunks } = await import("./forecast-benchmark.mjs");
+  assert.deepEqual(dateChunks(["2026-12-13", "2026-12-11", "2026-12-12"]), [["2026-12-11", "2026-12-12", "2026-12-13"]]);
+  assert.deepEqual(dateChunks(["2026-10-01", "2026-12-13", "2026-12-12"]), [["2026-10-01"], ["2026-12-12", "2026-12-13"]]);
+  assert.equal(dateChunks(Array.from({ length: 12 }, (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`)).length, 2);
+  assert.deepEqual(dateChunks([]), []);
+});
