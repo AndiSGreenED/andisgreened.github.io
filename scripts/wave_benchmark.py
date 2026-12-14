@@ -41,6 +41,18 @@ STATIONS = [
      "favorites": [], "regional": ["Hanstholm Middles", "Hanstholm Fischfabrik"]},
     {"id": "sylt", "platform": "6202602", "products": ["NWS", "BAL"], "name": "Boje Sylt (LKN.SH)", "lat": 54.9189, "lon": 8.0893,
      "favorites": [], "regional": []},
+    # Wartend: liefern derzeit nicht an Copernicus (Index vom 14.12.2026), werden automatisch genutzt, sobald
+    # sie wieder in den Tagesordnern erscheinen. Keine zusätzlichen Abrufe: die Tageslisten werden ohnehin geladen.
+    {"id": "heiligenhafen", "platform": "HeiligenhafenBuoy", "products": ["NWS", "BAL"], "name": "Boje Heiligenhafen (LKN.SH)",
+     "lat": 54.39666, "lon": 10.93, "candidate": True, "lastSeen": "2024-02-20",
+     "favorites": ["Heiligenhafen", "Altenteil", "Dazendorf"], "regional": ["Kellenhusen Südstrand", "Kellenhusen Nordstrand", "Dahmeshöved"]},
+    {"id": "stohl", "platform": "StohlBuoy", "products": ["NWS", "BAL"], "name": "Boje Stohl (LKN.SH)",
+     "lat": 54.4871, "lon": 10.20127, "candidate": True, "lastSeen": "2024-02-20", "favorites": [], "regional": []},
+    {"id": "kiel", "platform": "1000044", "products": ["NWS", "BAL"], "name": "Kiel Leuchtturm (BSH)",
+     "lat": 54.5, "lon": 10.266667, "candidate": True, "lastSeen": "2026-06-26", "favorites": [], "regional": []},
+    {"id": "hanstholm", "platform": "HanstholmWR", "products": ["NWS", "BAL"], "name": "Waverider Hanstholm (Kystdirektoratet)",
+     "lat": 57.134, "lon": 8.583, "candidate": True, "lastSeen": "2021-03-16",
+     "favorites": ["Hanstholm Middles", "Hanstholm Fischfabrik"], "regional": []},
     {"id": "tarifa", "platform": "Tarifa-coast-buoy", "products": ["IBI"], "name": "Tarifa Küstenboje (Puertos del Estado)", "lat": 36.0025, "lon": -5.5924,
      "favorites": ["Bolonia"], "regional": ["Conil de la Frontera"]},
 ]
@@ -223,7 +235,7 @@ def collect_observations(state, now, checks):
     listings = {}
     for station in STATIONS:
         check = {"source": "copernicus", "stationId": station["id"], "name": station["name"], "status": "empty",
-                 "usable": 0, "latestObservationAt": None}
+                 "usable": 0, "latestObservationAt": None, "candidate": bool(station.get("candidate"))}
         try:
             for day in sorted({(now - dt.timedelta(days=1)).strftime("%Y%m%d"), now.strftime("%Y%m%d")}):
                 for product in station["products"]:
@@ -347,9 +359,12 @@ def main():
                for r in metrics_doc.get("rows", [])}
     pending = verify(pending, observations, metrics, now)
     rows = metrics_table(metrics)
-    with_data = [c for c in checks if c["status"] in ("available", "unchanged")]
-    health = {"status": "healthy" if len(with_data) == len(checks) else "partial" if with_data else "unavailable",
-              "stationsChecked": len(checks), "stationsWithData": len(with_data), "observationsCollected": added,
+    active = [c for c in checks if not c.get("candidate")]
+    with_data = [c for c in active if c["status"] in ("available", "unchanged")]
+    returned = [c["stationId"] for c in checks if c.get("candidate") and c["status"] == "available"]
+    health = {"status": "healthy" if len(with_data) == len(active) else "partial" if with_data else "unavailable",
+              "stationsChecked": len(active), "stationsWithData": len(with_data), "observationsCollected": added,
+              "candidatesReturned": returned,
               "errorStations": sum(c["status"] == "error" for c in checks)}
     cutoff = iso(now - dt.timedelta(days=90))
     status = {"updatedAt": iso(now), "source": "Copernicus Marine In Situ NRT", "health": health,
@@ -361,7 +376,7 @@ def main():
     save(PENDING_FILE, {"updatedAt": iso(now), "pending": pending})
     save(STATUS_FILE, status)
     save(METRICS_FILE, {"schemaVersion": 1, "updatedAt": iso(now), "leadBands": [n for _, n in LEAD_BANDS],
-                        "stations": [{k: s[k] for k in ("id", "name", "lat", "lon", "favorites", "regional")} for s in STATIONS],
+                        "stations": [{**{k: s[k] for k in ("id", "name", "lat", "lon", "favorites", "regional")}, "candidate": bool(s.get("candidate"))} for s in STATIONS],
                         "best": ranking(rows), "rows": rows})
     print(json.dumps({"observationsAdded": added, "newForecastRuns": new_runs, "pending": len(pending),
                       "metricRows": len(rows), "health": health, "checks": checks}, ensure_ascii=False, indent=1))

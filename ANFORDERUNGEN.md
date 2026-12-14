@@ -95,7 +95,13 @@ Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Daf�
   - **Vergleich:** Jede archivierte Vorhersagestunde wird mit der Messung derselben Stunde (±30 min) verglichen. Ausgewertet wird MAE, RMSE und Bias je Modell × Messpunkt × Vorlaufzeit (0–6, 6–12, 12–24, 24–48, 48+ h). `docs/data/wave-benchmark.json` nennt das beste Modell je Messpunkt und Vorlaufzeit, sobald mindestens 24 Vergleiche vorliegen.
   - **Zuordnung zu den Favoriten:** Kühlungsborn und Kägsdorf → Darßer Schwelle (rund 60 km). Bolonia → Tarifa (rund 15 km). Nur regional übertragen: die Fehmarn-Favoriten → Darßer Schwelle (rund 100 km), Hanstholm → Fjaltring (rund 75 km), Conil → Tarifa (rund 40 km).
   - REOLA und Kystatlas entfallen (Entscheidung 14.12.2026).
-- **Lücken:** Für die Fehmarn-Favoriten und die Kieler Bucht gibt es keine nahe Wellenmessung. Die BSH-Stationen Fehmarnbelt und Kiel Leuchtturm meldeten am 14.12. keine Wellen an Copernicus. Für O’Higgins gibt es keine öffentliche Echtzeitquelle; SHOA betreibt sieben Echtzeit-Bojen, frei abrufbar ist aber nur ein historisches Archiv.
+- **Lücken und wartende Stationen** (Copernicus-Index `index_platform.txt` und `index_history.txt`, 14.12.2026):
+  - **Heiligenhafen-Boje** (LKN.SH, 54,40 N 10,93 E): bis 20.02.2024.
+  - **Stohl-Boje** (LKN.SH, Kieler Bucht): bis 20.02.2024.
+  - **Kiel Leuchtturm** (BSH, 1000044): bis 26.06.2026.
+  - **Hanstholm-Waverider** (Kystdirektoratet, 3 km vom Spot): bis 16.03.2021.
+  - Alle vier sind im Sammler als „wartend“ eingetragen und werden automatisch genutzt, sobald sie wieder in den Tagesordnern erscheinen. Das kostet keine zusätzlichen Abrufe. Laut [BSH-Stationsliste](https://www.bsh.de/DE/DATEN/Klima-und-Meer/Seegang/_Anlagen/Downloads/BSH_sea_state_station_and_sensor_list_en.pdf?__blob=publicationFile&v=5) gehören Heiligenhafen und Stohl zum Seegangsbestand des BSH; Zugang über das [BSH-Insitu-Portal](https://login.bsh.de/fachverfahren/).
+  - **O’Higgins:** Der Copernicus-Index enthält keinen Messpunkt im Umkreis von 200 km. Die [SHOA-Bojenseite](https://www.shoa.cl/php/boyas?idioma=es) ist durch eine Captcha-Prüfung geschützt und wird deshalb nicht automatisch abgefragt; Zugang nur auf Anfrage bei SHOA.
 
 ## A8 Testbarkeit ⚠️
 Jede Anforderung hat mindestens einen automatischen Test. Die Tests laufen bei jedem Push auf jedem Zweig (`tests.yml`).

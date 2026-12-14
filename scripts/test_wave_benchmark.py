@@ -61,5 +61,13 @@ class WaveBenchmarkTest(unittest.TestCase):
                 self.assertIn(f'name:"{name}"', html, name)
 
 
+    def test_each_favorite_has_at_most_one_primary_station(self):
+        seen = {}
+        for station in wb.STATIONS:
+            for name in station["favorites"]:
+                self.assertNotIn(name, seen, f"{name} doppelt: {seen.get(name)} und {station['id']}")
+                seen[name] = station["id"]
+
+
 if __name__ == "__main__":
     unittest.main()
