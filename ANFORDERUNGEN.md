@@ -66,8 +66,10 @@ Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert
   - Archiviert wurden 2, 2, 4, 3 und 2 RUC-Läufe am 9., 10., 11., 12. und 13.12.
   - **Ursache, belegt mit `gh run list` (24 h bis 14.12., 11:15 MEZ):** GitHub führt die Zeitpläne nur sporadisch aus. Der RUC-Wächter (`*/15`) lief 2-mal statt 96-mal, der zentrale Wächter per Zeitplan 2-mal statt 96-mal, Pudumaps 4-mal statt 48-mal. Der zentrale Wächter wirkt nur deshalb zuverlässig, weil er zusätzlich nach jedem abgeschlossenen Sammellauf startet (10 von 12 Läufen). Den RUC-Sampler stieß bisher nur sein eigener Wächter an.
   - Außerdem startete der zentrale Wächter nach abgeschlossenen Sammelläufen bisher keine fälligen Sammler (Tagebuch 6.0.27).
-- **Geändert im Zweig:** Der zentrale Wächter prüft jetzt auch RUC und startet fällige Sammler bei jedem Lauf. Jede Quelle bleibt einzeln abgesichert: Scheitert eine, laufen die anderen weiter. Der eigene RUC-Wächter bleibt als zusätzlicher Auslöser bestehen. Schleifen verhindern die Fälligkeitsprüfung je Quelle und die Pausenstaffel nach A9.
-- **Grenze:** Auch das garantiert keinen stündlichen Lauf, weil am Ende alles an GitHub-Zeitplänen oder vorherigen Läufen hängt. Für 20 von 24 Läufen braucht es einen verlässlichen Zeitgeber (siehe offene Entscheidung im Abschnitt Reihenfolge).
+- **Beobachtung (11.–14.12.2026, `gh run list --event schedule`):** Jeder Workflow mit Zeitplan bekam 1–5 Zeitplan-Starts pro Tag, unabhängig davon, ob er alle 15 Minuten oder alle 6 Stunden geplant war. Die Starts kamen reihum: zentraler Wächter → Pudumaps → RUC-Wächter → Wellen → AEMET → zentraler Wächter, im Abstand von je etwa 1–3 h. Das spricht dafür, dass GitHub diesem Repo nur wenige Zeitplan-Starts gibt und sie auf alle Workflows mit Zeitplan verteilt. Bewiesen ist das nicht; GitHub dokumentiert nur, dass Zeitpläne verzögert und bei hoher Last ganz verworfen werden können.
+- **Geändert im Zweig:** Nur noch der zentrale Wächter hat einen Zeitplan. Pudumaps, AEMET, Wellen, Benchmark, Download-Statistik und RUC-Wächter startet er bei Fälligkeit (Test: genau ein Workflow mit `schedule`). Der zentrale Wächter prüft jetzt auch RUC und startet fällige Sammler bei jedem Lauf. Jede Quelle bleibt einzeln abgesichert: Scheitert eine, laufen die anderen weiter. Der RUC-Wächter bleibt manuell startbar. Schleifen verhindern die Fälligkeitsprüfung je Quelle und die Pausenstaffel nach A9.
+- **Messung nach dem Merge:** Ob die Bündelung mehr Starts bringt, zeigt die Zahl der Zeitplan-Starts des zentralen Wächters und der archivierten RUC-Läufe pro Tag. Erwartet, nicht garantiert: deutlich mehr als bisher 2 pro Tag.
+- **Grenze:** Ein stündlicher Lauf ist damit nicht garantiert. Externe Zeitgeber sind nicht gewünscht (Entscheidung 14.12.2026).
 
 ## A7 Welle ❌
 Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet, sobald eine geeignete Messquelle bestätigt ist.
@@ -84,11 +86,11 @@ Damit keine Quelle die Sammler sperrt, gelten für alle automatischen Abrufe (Ac
 
 1. Zwei Abrufe starten nie in weniger als **3 Sekunden** Abstand.
 2. Nach **3 erfolglosen Versuchen** folgt eine **Pause von 10 Minuten**.
-3. Jeder weitere Block von 3 erfolglosen Versuchen verlängert die Pause: **10 → 31 → 61 → 121 → 241 → 361 Minuten**. Danach bleibt sie bei 361 Minuten (gut 6 h).
+3. Jeder weitere Block von 3 erfolglosen Versuchen verlängert die Pause: **10 → 31 → 61 → 121 Minuten**. Danach bleibt sie bei 121 Minuten (entschieden 14.12.2026).
 4. Ein erfolgreicher Abruf setzt die Zählung zurück.
 5. Die Pause wird im Zustand der Quelle gespeichert (`lastAttempt.failedAttempts`, `nextAttemptAt`). Sie gilt deshalb auch über einzelne Workflow-Läufe hinweg, und Wächter halten sie ein.
 
-Die Reihe nach 61 Minuten ist so von mir fortgesetzt (Schritte grob verdoppelt, je +1 Minute, damit Wiederholungen nicht im Takt der stündlichen Modellläufe liegen). Bitte bestätigen.
+Begründung: Open-Meteo begrenzt kostenlose Abrufe je IP auf 600 pro Minute, 5.000 pro Stunde und 10.000 pro Tag ([Bedingungen](https://open-meteo.com/en/terms)). Nach 10 bzw. 61 Minuten ist das Minuten- bzw. Stundenfenster sicher abgelaufen. Bei einem Tageslimit kosten 121-Minuten-Pausen höchstens 3 Abrufe alle 2 h. Die +1 Minute verhindert, dass Wiederholungen im Takt der stündlichen Modellläufe liegen.
 
 - **Abnahme:** Tests in `scripts/sampler-retry.test.mjs` prüfen Abstand, Zählung, Staffel und Rücksetzen.
 - **Ist (im Zweig):** Umgesetzt in `scripts/sampler-retry.mjs` (`throttledFetch`, `samplerFailureMetadata`) und eingebunden in Pudumaps, AEMET, Wellen, RUC, Benchmark und Gitter-Audit. Die vorherige feste Pause von 60 Minuten nach einem Fehlschlag entfällt. Der Wellensammler schreibt noch keinen Pausen-Zustand; das fehlt noch.
@@ -109,8 +111,3 @@ Die Reihe nach 61 Minuten ist so von mir fortgesetzt (Schritte grob verdoppelt, 
 2. A6: RUC-Sammeln zuverlässig machen.
 3. A5/A1: feinere Zeitfenster im Benchmark, dann die Modellwahl in der App, gesteuert durch die Benchmark-Datei, mit Rückfall auf den Median.
 4. A4/A7: Messreferenz und Welle.
-
-**Offene Entscheidung zu A6 – verlässlicher Zeitgeber für RUC:**
-- **(a) Externer Taktgeber:** Ein kostenloser Cron-Dienst ruft stündlich per `repository_dispatch` den Wächter auf. Das braucht ein Fine-grained-Token mit dem Recht „Actions: write“ nur für dieses Repo, das du beim Dienst hinterlegst.
-- **(b) Dauerläufer in Actions:** Ein Workflow wartet bis zu knapp 6 h, sammelt in dieser Zeit jeden fälligen RUC-Lauf und startet sich am Ende selbst neu. Das braucht kein externes Konto, belegt aber dauerhaft einen Runner. Das ist ein Graubereich der GitHub-Nutzungsbedingungen für Actions.
-- **(c) Beim jetzigen Stand bleiben:** zentraler Wächter plus eigener RUC-Wächter. Die Lücken bleiben dann sichtbar, das Ziel von 20 Läufen wird voraussichtlich verfehlt.

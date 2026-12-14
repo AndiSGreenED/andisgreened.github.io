@@ -44,7 +44,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # A6: GitHub startet die Zeitpläne nur sporadisch (z. B. RUC-Wächter 2 von 96 Slots am 13./14.12.2026).
+      # A6: GitHub startet die Zeitpläne nur sporadisch (z. B. RUC-Wächter 2 von 96 Slots am 13./14.12.2026)
+      # und verteilt die Starts offenbar reihum auf alle Workflows mit Zeitplan. Deshalb hat nur noch dieser
+      # Wächter einen Zeitplan; er startet alle Sammler. RUC steht zuerst, weil es am häufigsten fällig ist.
       # Deshalb prüft jeder Wächterlauf alle Quellen, auch nach abgeschlossenen Sammlungen. Schleifen verhindern
       # die Fälligkeitsprüfung je Quelle und die Pausenstaffel nach Fehlern (A9).
       - name: Dispatch only due workflows
@@ -53,7 +55,7 @@ jobs:
         run: |
           mkdir -p .benchmark
           failed=0
-          for source in pudumaps aemet benchmark waves ruc; do
+          for source in ruc pudumaps aemet benchmark waves downloads; do
             case "$source" in
               pudumaps)
                 workflow=pudumaps-observation-sampler.yml
@@ -73,6 +75,11 @@ jobs:
               waves)
                 workflow=wave-observation-sampler.yml
                 file=docs/data/waves/status.json
+                artifact=
+                ;;
+              downloads)
+                workflow=download-stats.yml
+                file=docs/data/download-stats.json
                 artifact=
                 ;;
               ruc)
@@ -114,7 +121,7 @@ jobs:
               continue
             fi
             if [ "$due" = "true" ]; then
-              if [ "$source" = "ruc" ]; then
+              if [ "$source" = "ruc" ] || [ "$source" = "downloads" ]; then
                 dispatch=(gh workflow run "$workflow" --ref main)
               else
                 dispatch=(gh workflow run "$workflow" --ref main -f only_if_due=true)

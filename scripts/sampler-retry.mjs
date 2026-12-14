@@ -2,7 +2,8 @@ export const SAMPLER_MAX_ATTEMPTS = 3;
 export const SAMPLER_RETRY_INTERVAL_MS = 60 * 1000;
 // Anforderung A9: Nach jeweils 3 erfolglosen Versuchen eine Pause, die stufenweise wächst.
 // Die ungeraden Minuten verhindern, dass Wiederholungen dauerhaft im Takt der Modellläufe liegen.
-export const SAMPLER_BACKOFF_LADDER_MIN = [10, 31, 61, 121, 241, 361];
+// Die Stufen folgen den Fenstern der Anbieter-Limits (Minute, Stunde); 121 min ist die Obergrenze.
+export const SAMPLER_BACKOFF_LADDER_MIN = [10, 31, 61, 121];
 export const SAMPLER_BACKOFF_MS = SAMPLER_BACKOFF_LADDER_MIN[0] * 60 * 1000;
 // Anforderung A9: Zwei Abrufe starten nie in weniger als 3 Sekunden Abstand (je Prozess).
 export const REQUEST_MIN_INTERVAL_MS = 3000;

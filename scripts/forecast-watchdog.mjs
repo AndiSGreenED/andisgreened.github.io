@@ -8,7 +8,8 @@ const SOURCES = {
   pudumaps: { interval: HOUR, maxObservationAge: 4 * HOUR },
   aemet: { interval: 6 * HOUR, maxObservationAge: 8 * HOUR },
   waves: { interval: HOUR },
-  benchmark: { interval: 24 * HOUR }
+  benchmark: { interval: 24 * HOUR },
+  downloads: { interval: 24 * HOUR }
 };
 
 export function isDue(source, data, now = Date.now()) {

@@ -7,8 +7,8 @@ on:
       - ".github/workflows/ruc-forecast-watchdog.yml"
       - "scripts/ruc-watchdog.mjs"
       - "scripts/ruc-watchdog.test.mjs"
-  schedule:
-    - cron: "*/15 * * * *"
+  # A6: kein eigener Zeitplan mehr – der zentrale Wächter (forecast-watchdog.yml) startet diesen Workflow,
+  # sobald er fällig ist. GitHub verteilt Zeitplan-Starts offenbar reihum auf die Workflows eines Repos.
   workflow_dispatch:
 
 permissions:

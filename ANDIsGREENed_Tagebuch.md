@@ -4,6 +4,12 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Sammler-Infrastruktur 14.12.2026 (App unverändert, Version 6.0.30)
+- Neue Datei `ANFORDERUNGEN.md` mit prüfbaren Anforderungen für die Nahvorhersage (A1–A9) und belegtem Ist-Stand.
+- Gitterpunkt-Audit (`scripts/grid-audit.mjs`, Workflow „Grid audit“, Bericht `docs/data/grid-audit.json`): Die App nutzt an Küstenspots die Meereszelle. Der RUC-Sammler nutzt bei 27 Küstenspots die Landzelle, der Tagesbenchmark wertet 10 Küstenspots als Binnenspots. Angleichung folgt.
+- Nur noch der zentrale Wächter hat einen GitHub-Zeitplan und startet alle Sammler, jetzt auch RUC und die Download-Statistik, auch nach abgeschlossenen Sammelläufen. Grund: Jeder Workflow mit Zeitplan erhielt nur 1–5 Starts pro Tag, reihum verteilt. Jede Quelle wird weiterhin einzeln geprüft; ein Fehler setzt die anderen nicht außer Kraft.
+- Abrufregeln: höchstens ein Abruf alle 3 Sekunden; nach je 3 erfolglosen Versuchen Pausen von 10, 31, 61 und höchstens 121 Minuten, gespeichert im Zustand der Quelle. Ersetzt die feste 60-Minuten-Pause.
+
 ## 6.0.30
 - O’Higgins kann jetzt mit einem einzigen Spot bewertet werden, wenn dafür eine geeignete nahe Messstation existiert. Die DMC-Station Pichilemu aeródromo liegt rund 0,92 km vom Spot Pichilemu entfernt; weiter entfernte Spots werden nicht in diesen Messvergleich aufgenommen.
 

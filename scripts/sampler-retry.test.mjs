@@ -59,9 +59,9 @@ test("honors provider Retry After when it exceeds the one minute minimum", async
   assert.equal(attempts, 2);
   assert.deepEqual(waits, [90000]);
 });
-test("A9: pauses 10, 31, 61 ... minutes after every third failed attempt", () => {
+test("A9: pauses 10, 31, 61, then at most 121 minutes after every third failed attempt", () => {
   const now = Date.parse("2026-12-09T12:00:00Z");
-  assert.deepEqual(SAMPLER_BACKOFF_LADDER_MIN, [10, 31, 61, 121, 241, 361]);
+  assert.deepEqual(SAMPLER_BACKOFF_LADDER_MIN, [10, 31, 61, 121]);
   assert.equal(SAMPLER_BACKOFF_MS, 600000);
   // Ein Lauf mit drei Versuchen (runSamplerWithRetries setzt error.attempts) → 10 min
   const first = samplerFailureMetadata(Object.assign(new Error("HTTP 500"), { attempts: 3 }), now);
@@ -74,7 +74,7 @@ test("A9: pauses 10, 31, 61 ... minutes after every third failed attempt", () =>
   assert.equal(third.pauseMinutes, 61);
   let last = third;
   for (let i = 0; i < 5; i++) last = samplerFailureMetadata(Object.assign(new Error("x"), { attempts: 3 }), now, last);
-  assert.equal(last.pauseMinutes, 361);
+  assert.equal(last.pauseMinutes, 121);
 });
 
 test("A9: single failed attempts accumulate and only every third one pauses", () => {

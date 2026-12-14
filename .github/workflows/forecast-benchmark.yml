@@ -13,8 +13,8 @@ on:
       - "scripts/forecast-watchdog.mjs"
       - "scripts/sampler-state.sh"
       - "scripts/coordinate-samplers.mjs"
-  schedule:
-    - cron: "17 3 * * *"
+  # A6: kein eigener Zeitplan mehr – der zentrale Wächter (forecast-watchdog.yml) startet diesen Workflow,
+  # sobald er fällig ist. GitHub verteilt Zeitplan-Starts offenbar reihum auf die Workflows eines Repos.
   workflow_dispatch:
     inputs:
       only_if_due:
