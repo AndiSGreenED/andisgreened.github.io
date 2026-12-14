@@ -89,7 +89,13 @@ Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Daf�
   - Heiligenhafen und Kühlungsborn erscheinen dort ebenfalls, melden aber keine Wellen, nur Wasserstand. Die Boje Golfo de Cádiz und Algeciras hatten am 14.12. keine gültigen Wellenwerte.
   - Für Fehmarn, die Kieler Bucht und O’Higgins gibt es keine aktuelle Wellenmessung in dieser Quelle.
   - Die Daten kommen rund 2–4 h verzögert an. Das reicht für die Bewertung, nicht für eine Live-Anzeige.
-- **Nächster Schritt:** Ein Wellensammler für diese vier Messpunkte, der Dateien nur dann lädt, wenn sie sich geändert haben (A10). Danach folgt der Vorhersagevergleich je Messpunkt. Ob die Quelle dauerhaft liefert, zeigt erst die Sammlung über mehrere Tage.
+- **Umgesetzt (14.12.2026, `scripts/wave_benchmark.py`, Workflow „Wave observation sampler“):**
+  - **Messungen:** Die vier Copernicus-Messpunkte, nur VHM0 mit Qualitätskennzeichen 1. Eine Tagesdatei wird nur geladen, wenn sich ihr ETag geändert hat (A10). Archiv: `docs/data/waves/copernicus-JJJJ-MM.json`.
+  - **Vorhersagen:** Open-Meteo Marine an den Messpunkten mit denselben Modellen wie die App (EWAM, Best Match) sowie die drei Einzelmodelle hinter Best Match (ECMWF WAM, Météo-France, NCEP GFS-Wave). Jeder Modelllauf wird genau einmal mit seiner Ausgabezeit archiviert; ob es einen neuen gibt, sagt die `meta.json` des Modells (A10).
+  - **Vergleich:** Jede archivierte Vorhersagestunde wird mit der Messung derselben Stunde (±30 min) verglichen. Ausgewertet wird MAE, RMSE und Bias je Modell × Messpunkt × Vorlaufzeit (0–6, 6–12, 12–24, 24–48, 48+ h). `docs/data/wave-benchmark.json` nennt das beste Modell je Messpunkt und Vorlaufzeit, sobald mindestens 24 Vergleiche vorliegen.
+  - **Zuordnung zu den Favoriten:** Kühlungsborn und Kägsdorf → Darßer Schwelle (rund 60 km). Bolonia → Tarifa (rund 15 km). Nur regional übertragen: die Fehmarn-Favoriten → Darßer Schwelle (rund 100 km), Hanstholm → Fjaltring (rund 75 km), Conil → Tarifa (rund 40 km).
+  - REOLA und Kystatlas entfallen (Entscheidung 14.12.2026).
+- **Lücken:** Für die Fehmarn-Favoriten und die Kieler Bucht gibt es keine nahe Wellenmessung. Die BSH-Stationen Fehmarnbelt und Kiel Leuchtturm meldeten am 14.12. keine Wellen an Copernicus. Für O’Higgins gibt es keine öffentliche Echtzeitquelle; SHOA betreibt sieben Echtzeit-Bojen, frei abrufbar ist aber nur ein historisches Archiv.
 
 ## A8 Testbarkeit ⚠️
 Jede Anforderung hat mindestens einen automatischen Test. Die Tests laufen bei jedem Push auf jedem Zweig (`tests.yml`).
@@ -118,9 +124,9 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
   - **Tagesbenchmark:** einmal pro Tag. ✅
   - **AEMET:** alle 6 h; AEMET liefert die letzten 12 h. ✅
   - **Pudumaps:** stündlich, auch wenn der letzte Messwert schon alt ist. ⚠️
-  - **Wellen:** stündlich, obwohl seit Tagen alle Stationen leer sind. ❌ Wird durch den neuen Wellensammler ersetzt.
+  - **Wellen:** Messdateien nur bei geändertem ETag, Vorhersagen nur bei neuem Modelllauf. ✅
   - **App:** Daten gelten, bis das Modell einen neuen Lauf veröffentlicht, höchstens 3 h (Version 5.17.0). ✅
-- **Offen:** Soll RUC nur noch die Favoriten abfragen? Der Rest der Spots dient bisher als regionale Stichprobe für den Benchmark. Bei 66 statt 8 Orten zählt jede stündliche Abfrage bei Open-Meteo etwa achtmal so viel.
+- **Entschieden 14.12.2026:** RUC fragt die Favoriten bei jedem Lauf ab. Die übrigen Spots folgen nur, wenn ihr letzter Abruf mindestens 3 h zurückliegt (Test in `scripts/ruc-forecast-sampler.test.mjs`).
 
 ---
 

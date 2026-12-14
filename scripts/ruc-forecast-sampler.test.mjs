@@ -134,3 +134,15 @@ test("A10: favorites are fetched first and kept when the remaining spots fail", 
   assert.equal(full.status, "complete");
   assert.throws(() => combineRucResults([], 4), /no usable result/);
 });
+
+test("A10: remaining spots are fetched at most every three hours", async () => {
+  const { includeRemainingSpots, RUC_REST_INTERVAL_MS } = await import("./ruc-forecast-sampler.mjs");
+  assert.equal(RUC_REST_INTERVAL_MS, 3 * 3600000);
+  assert.equal(includeRemainingSpots({}, "2026-12-14T10:00:00Z"), true);
+  const control = { lastFullRunIssuedAt: "2026-12-14T10:00:00.000Z" };
+  assert.equal(includeRemainingSpots(control, "2026-12-14T11:00:00Z"), false);
+  assert.equal(includeRemainingSpots(control, "2026-12-14T12:00:00Z"), false);
+  assert.equal(includeRemainingSpots(control, "2026-12-14T13:00:00Z"), true);
+  // fällt ein Lauf aus, kommt der Rest beim nächsten verfügbaren Lauf
+  assert.equal(includeRemainingSpots(control, "2026-12-14T15:00:00Z"), true);
+});

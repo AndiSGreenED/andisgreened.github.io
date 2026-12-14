@@ -1,0 +1,65 @@
+import datetime as dt
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(__file__))
+import wave_benchmark as wb
+
+UTC = dt.timezone.utc
+
+
+class WaveBenchmarkTest(unittest.TestCase):
+    def test_lead_bands_follow_a1(self):
+        self.assertEqual([wb.lead_band(h) for h in (1, 6, 7, 12, 13, 24, 25, 48, 49)],
+                         ["0-6h", "0-6h", "6-12h", "6-12h", "12-24h", "12-24h", "24-48h", "24-48h", "48h+"])
+        with self.assertRaises(ValueError):
+            wb.lead_band(0)
+
+    def test_matches_nearest_observation_within_30_minutes(self):
+        obs = [("2026-12-14T09:00:00Z", 0.4), ("2026-12-14T09:32:00Z", 0.5)]
+        self.assertEqual(wb.match_observation(obs, dt.datetime(2026, 12, 14, 9, 0, tzinfo=UTC)), 0.4)
+        self.assertEqual(wb.match_observation(obs, dt.datetime(2026, 12, 14, 10, 0, tzinfo=UTC)), 0.5)
+        self.assertIsNone(wb.match_observation(obs, dt.datetime(2026, 12, 14, 11, 0, tzinfo=UTC)))
+
+    def test_verify_scores_by_model_station_and_lead_time(self):
+        pending = [{"model": "dwd_ewam", "station": "darss", "issuedAt": "2026-12-14T00:00:00Z",
+                    "times": ["2026-12-14T03:00:00Z", "2026-12-14T09:00:00Z", "2026-12-14T20:00:00Z"],
+                    "values": [0.6, 0.5, 0.7]}]
+        obs = {"darss": [("2026-12-14T03:00:00Z", 0.5), ("2026-12-14T09:00:00Z", 0.4)]}
+        metrics = {}
+        now = dt.datetime(2026, 12, 14, 12, 0, tzinfo=UTC)
+        remaining = wb.verify(pending, obs, metrics, now)
+        self.assertAlmostEqual(metrics["2026-12|dwd_ewam|darss|0-6h"]["sumAbs"], 0.1)
+        self.assertAlmostEqual(metrics["2026-12|dwd_ewam|darss|6-12h"]["sumBias"], 0.1)
+        self.assertEqual(metrics["2026-12|dwd_ewam|alle|0-6h"]["samples"], 1)
+        # 20:00 liegt in der Zukunft und bleibt offen; Verglichenes wird nicht doppelt gezählt
+        self.assertEqual(remaining[0]["times"], ["2026-12-14T20:00:00Z"])
+        wb.verify(remaining, obs, metrics, now)
+        self.assertEqual(metrics["2026-12|dwd_ewam|darss|0-6h"]["samples"], 1)
+
+    def test_missed_hours_are_dropped_after_12_hours(self):
+        pending = [{"model": "m", "station": "s", "issuedAt": "2026-12-13T00:00:00Z",
+                    "times": ["2026-12-13T01:00:00Z"], "values": [1.0]}]
+        self.assertEqual(wb.verify(pending, {}, {}, dt.datetime(2026, 12, 13, 14, tzinfo=UTC)), [])
+
+    def test_ranking_picks_lowest_mae_with_enough_samples(self):
+        rows = [{"station": "darss", "leadBand": "0-6h", "model": "a", "samples": 30, "sumAbs": 6.0},
+                {"station": "darss", "leadBand": "0-6h", "model": "b", "samples": 30, "sumAbs": 3.0},
+                {"station": "darss", "leadBand": "0-6h", "model": "c", "samples": 5, "sumAbs": 0.1}]
+        self.assertEqual(wb.ranking(rows)[0]["model"], "b")
+
+    def test_models_match_the_app(self):
+        html = open(os.path.join(wb.ROOT, "docs", "index.html"), encoding="utf8").read()
+        self.assertIn('dwd_ewam:["@dwd_ewam"], best_match:["@ecmwf_wam025","@meteofrance_wave","@ncep_gfswave025"]', html)
+        self.assertEqual(wb.WAVE_MODELS["best_match"], ["ecmwf_wam025", "meteofrance_wave", "ncep_gfswave025"])
+
+    def test_favorites_exist_in_the_app(self):
+        html = open(os.path.join(wb.ROOT, "docs", "index.html"), encoding="utf8").read()
+        for station in wb.STATIONS:
+            for name in station["favorites"] + station["regional"]:
+                self.assertIn(f'name:"{name}"', html, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
