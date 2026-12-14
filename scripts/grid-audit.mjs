@@ -8,6 +8,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, regionForSpot, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { throttledFetch } from "./sampler-retry.mjs";
+import { appInlandWater, buildSpotCells, FINE_MODELS, SPOT_CELLS_FILE } from "./spot-cells.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_FILE = resolve(process.env.GRID_AUDIT_OUT || resolve(ROOT, "docs/data/grid-audit.json"));
@@ -35,14 +36,7 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// Wortgleich mit docs/index.html (inlandWater); der Test prüft die Übereinstimmung.
-export function appInlandWater(s) {
-  const name = s.name || "", area = s.area || "", type = s.type || "";
-  return /(see|sø)(\s|$)|plas\b|großes meer|\blake\b|\blac\s+(?:de|du|des)\b|\blago\b|\btalsperre\b|\bstausee\b|\breservoir\b|\bbecken\b|\bbinnensee\b|\brietvlei\b|\bearnewald\b/i.test(name)
-    || /\b(?:ijsselmeer|markermeer|veluwemeer|grevelingenmeer|steinhuder meer)\b/i.test(area)
-    || /\briver\b/i.test(type)
-    || (/\b(?:rio|río)\b/i.test(name) && !/\bwave\b/i.test(type));
-}
+export { appInlandWater };
 
 const cellKey = cell => cell ? `${cell.latitude.toFixed(4)},${cell.longitude.toFixed(4)}` : null;
 
@@ -59,11 +53,14 @@ export function appSelection(spot, model, iconSeaDistanceKm, modelSeaDistanceKm)
   return null; // RUC ist in der App nicht vorhanden
 }
 
-export function benchmarkSelection(region) {
-  return region === "inland" ? "land" : "sea";
+// Seit A2 (14.12.2026) nutzen Benchmark und RUC dieselbe Regel: Küstenspot → Meereszelle,
+// grobe Modelle an Binnengewässern → Landpunkt, sonst Landpunkt (scripts/spot-cells.mjs).
+export function a2Selection(spot, model, iconSeaDistanceKm) {
+  const coastal = Number.isFinite(iconSeaDistanceKm) && iconSeaDistanceKm <= APP_COASTAL_MAX_KM;
+  return coastal && (FINE_MODELS.has(model) || !appInlandWater(spot)) ? "sea" : "land";
 }
 
-export const RUC_SELECTION = "nearest";
+export const RUC_SELECTION = "a2";
 
 // Ein Modell-Abruf je Auswahl liefert eine Zelle; daraus folgt die Art der "nearest"-Zelle.
 export function classifyNearest(cells) {
@@ -89,8 +86,8 @@ export function auditSpot(spot, cellsByModel) {
       ? cellKey(cells.nearest)
       : sel ? cellKey(cells[sel]) : null;
     const app = appSelection(spot, model, iconSeaKm, dist(cells.sea));
-    const bench = spot.inBenchmark && model !== "dwd_icon_d2_ruc_native" ? benchmarkSelection(spot.region) : null;
-    const ruc = spot.inBenchmark && model === "dwd_icon_d2_ruc_native" ? RUC_SELECTION : null;
+    const bench = spot.inBenchmark && model !== "dwd_icon_d2_ruc_native" ? a2Selection(spot, model, iconSeaKm) : null;
+    const ruc = spot.inBenchmark && model === "dwd_icon_d2_ruc_native" ? a2Selection(spot, model, iconSeaKm) : null;
     const used = { app: cellFor(app), benchmark: cellFor(bench), ruc: cellFor(ruc) };
     const keys = Object.values(used).filter(Boolean);
     out.models[model] = {
@@ -196,7 +193,7 @@ async function main() {
     const audited = spots.map((spot, i) => auditSpot(spot, cells[i]));
     const report = { schemaVersion: 1, createdAt: new Date().toISOString(), complete, source: "Open-Meteo",
       rules: { appCoastalMaxKm: APP_COASTAL_MAX_KM, appExtraMaxKm: APP_EXTRA_MAX_KM,
-        benchmark: "inland → land, sonst sea (ohne Abstandsprüfung)", ruc: RUC_SELECTION },
+        benchmark: "A2: Küstenspot → sea, sonst land", ruc: "A2: Küstenspot → sea, sonst land" },
       errors, summary: summarize(audited), spots: audited };
     await mkdir(dirname(OUT_FILE), { recursive: true });
     await writeFile(OUT_FILE, JSON.stringify(report, null, 1) + "\n");
@@ -218,6 +215,8 @@ async function main() {
     }
   }
   const report = await writeReport(errors.length === 0);
+  // A2: vollständiges Audit erneuert die feste Zellzuordnung für die Sammler.
+  if (report.complete) await writeFile(SPOT_CELLS_FILE, JSON.stringify(buildSpotCells(report), null, 1) + "\n");
   const { findingsList, ...short } = report.summary;
   console.log(JSON.stringify({ errors, ...short }, null, 1));
   if (errors.length) process.exitCode = 1;
