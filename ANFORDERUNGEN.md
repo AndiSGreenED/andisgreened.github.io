@@ -73,10 +73,14 @@ Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert
   - Archiviert wurden 2, 2, 4, 3 und 2 RUC-Läufe am 9., 10., 11., 12. und 13.12.
   - **Ursache, belegt mit `gh run list` (24 h bis 14.12., 11:15 MEZ):** GitHub führt die Zeitpläne nur sporadisch aus. Der RUC-Wächter (`*/15`) lief 2-mal statt 96-mal, der zentrale Wächter per Zeitplan 2-mal statt 96-mal, Pudumaps 4-mal statt 48-mal. Der zentrale Wächter wirkt nur deshalb zuverlässig, weil er zusätzlich nach jedem abgeschlossenen Sammellauf startet (10 von 12 Läufen). Den RUC-Sampler stieß bisher nur sein eigener Wächter an.
   - Außerdem startete der zentrale Wächter nach abgeschlossenen Sammelläufen bisher keine fälligen Sammler (Tagebuch 6.0.27).
-- **Beobachtung (11.–14.12.2026, `gh run list --event schedule`):** Jeder Workflow mit Zeitplan bekam 1–5 Zeitplan-Starts pro Tag, unabhängig davon, ob er alle 15 Minuten oder alle 6 Stunden geplant war. Die Starts kamen reihum: zentraler Wächter → Pudumaps → RUC-Wächter → Wellen → AEMET → zentraler Wächter, im Abstand von je etwa 1–3 h. Das spricht dafür, dass GitHub diesem Repo nur wenige Zeitplan-Starts gibt und sie auf alle Workflows mit Zeitplan verteilt. Bewiesen ist das nicht; GitHub dokumentiert nur, dass Zeitpläne verzögert und bei hoher Last ganz verworfen werden können.
-- **Geändert im Zweig:** Nur noch der zentrale Wächter hat einen Zeitplan. Pudumaps, AEMET, Wellen, Benchmark, Download-Statistik und RUC-Wächter startet er bei Fälligkeit (Test: genau ein Workflow mit `schedule`). Der zentrale Wächter prüft jetzt auch RUC und startet fällige Sammler bei jedem Lauf. Jede Quelle bleibt einzeln abgesichert: Scheitert eine, laufen die anderen weiter. Der RUC-Wächter bleibt manuell startbar. Schleifen verhindern die Fälligkeitsprüfung je Quelle und die Pausenstaffel nach A9.
-- **Messung nach dem Merge:** Ob die Bündelung mehr Starts bringt, zeigt die Zahl der Zeitplan-Starts des zentralen Wächters und der archivierten RUC-Läufe pro Tag. Erwartet, nicht garantiert: deutlich mehr als bisher 2 pro Tag.
-- **Grenze:** Ein stündlicher Lauf ist damit nicht garantiert. Externe Zeitgeber sind nicht gewünscht (Entscheidung 14.12.2026).
+- **Beobachtung (11.–14.12.2026, `gh run list --event schedule`):** Jeder Workflow mit Zeitplan bekam nur 1–5 Zeitplan-Starts pro Tag, unabhängig vom geplanten Takt.
+- **Fehlversuch 14.12.2026:** Ich hatte alle Zeitpläne beim zentralen Wächter gebündelt, in der Annahme, GitHub verteile die Starts reihum. Das war falsch:
+  - Der gebündelte Zeitplan startete in 21 h genau einmal (14.12., 22:17 UTC).
+  - Sammelläufe, die der Wächter selbst startet, lösen über `workflow_run` keinen neuen Wächter-Lauf aus. Belegt am 14.12. um 22:17 UTC: 4 Sammler liefen, danach kein Wächter-Lauf.
+  - Ergebnis: von 22:17 bis 08:00 UTC kein einziger Lauf.
+  - Am 15.12. zurückgenommen.
+- **Stand seit 15.12.2026:** Jeder Sammler hat wieder seinen eigenen Zeitplan. Der zentrale Wächter prüft zusätzlich alle Quellen einschließlich RUC und startet fällige Sammler, und zwar bei jedem seiner Läufe. Jede Quelle wird einzeln geprüft; ein Fehler setzt die anderen nicht außer Kraft. Ein Test stellt sicher, dass alle Sammler ihren Zeitplan behalten.
+- **Grenze:** Mit GitHub-Zeitplänen allein sind etwa 2–4 RUC-Läufe pro Tag zu erwarten (Stand vor der Bündelung). 20 von 24 Läufen erreicht das nicht. Dafür bräuchte es einen Zeitgeber, der zuverlässig stündlich auslöst; externe Zeitgeber sind nicht gewünscht (Entscheidung 14.12.2026).
 
 ## A7 Welle ❌
 Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Dafür braucht es eine verlässliche, frei abrufbare Messquelle nahe den Favoriten.

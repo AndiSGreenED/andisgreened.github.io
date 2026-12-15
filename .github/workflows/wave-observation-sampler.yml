@@ -6,8 +6,10 @@ on:
     paths:
       - ".github/workflows/wave-observation-sampler.yml"
       - "scripts/wave_benchmark.py"
-  # A6: kein eigener Zeitplan mehr – der zentrale Wächter (forecast-watchdog.yml) startet diesen Workflow,
-  # sobald er fällig ist. GitHub verteilt Zeitplan-Starts offenbar reihum auf die Workflows eines Repos.
+  # A6: eigener Zeitplan als unabhängiger Auslöser. Nur so lösen Sammelläufe den zentralen Wächter aus
+  # (von Workflows selbst gestartete Läufe tun das nicht, belegt 14.12.2026 23:17).
+  schedule:
+    - cron: "1,31 * * * *"
   workflow_dispatch:
     inputs:
       only_if_due:

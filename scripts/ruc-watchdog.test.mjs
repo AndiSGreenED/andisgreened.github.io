@@ -89,9 +89,11 @@ test("A6: the central watchdog also checks RUC on every run, each source isolate
   // Download-Statistik: Fälligkeit nach dem letzten Lauf, nicht nach der Datei (die sich ohne neue Downloads nicht ändert).
   assert.match(wf, /file=\.benchmark\/download-stats-last-run\.json/);
   assert.match(wf, /jq '\{updatedAt: \(\[\.\[\] \| \.createdAt\] \| max\)\}'/);
-  // Nur der zentrale Wächter hat einen Zeitplan; alle anderen werden von ihm gestartet.
+  // Jede Quelle behält einen eigenen Zeitplan: Nur zeitgesteuerte (nicht vom Wächter gestartete) Sammelläufe
+  // lösen den Wächter über workflow_run aus. Ohne sie bricht die Kette ab (14.12.2026: 0 Läufe von 23:17 bis 09:00).
   const { readdirSync } = await import("node:fs");
   const dir = new URL("../.github/workflows/", import.meta.url);
-  const scheduled = readdirSync(dir).filter(f => /^\s*schedule:/m.test(readFileSync(new URL(f, dir), "utf8")));
-  assert.deepEqual(scheduled, ["forecast-watchdog.yml"]);
+  const scheduled = readdirSync(dir).filter(f => /^\s*schedule:/m.test(readFileSync(new URL(f, dir), "utf8"))).sort();
+  assert.deepEqual(scheduled, ["aemet-observation-sampler.yml", "download-stats.yml", "forecast-benchmark.yml",
+    "forecast-watchdog.yml", "pudumaps-observation-sampler.yml", "ruc-forecast-watchdog.yml", "wave-observation-sampler.yml"]);
 });

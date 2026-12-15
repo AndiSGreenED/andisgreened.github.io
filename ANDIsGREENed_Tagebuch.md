@@ -4,6 +4,9 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Sammler-Infrastruktur 15.12.2026 (App unverändert, Version 6.0.30)
+- Bündelung der Zeitpläne zurückgenommen: Nach der Umstellung vom 14.12. lief von 22:17 bis 08:00 UTC nichts. Der einzige verbliebene Zeitplan wurde von GitHub in 21 h einmal gestartet, und vom Wächter gestartete Sammelläufe lösen den Wächter nicht erneut aus. Alle Sammler haben wieder ihren eigenen Zeitplan; die zentrale Prüfung inklusive RUC bleibt zusätzlich bestehen.
+
 ## Sammler-Infrastruktur 14.12.2026, Teil 3 (App unverändert, Version 6.0.30)
 - Eine Zellregel für Tagesbenchmark und RUC-Sammler (A2): Küstenspots nutzen die Meereszelle, grobe Modelle an Binnengewässern den Landpunkt, Binnenspots den Landpunkt. Die Zuordnung je Spot steht fest in `docs/data/spot-cells.json` (aus dem Gitter-Audit, keine Zusatzabfragen).
 - Jede Vorhersage trägt ihre Qualitätsstufe: Meereszelle bis 8 km A, bis 12 km B, weiter C, Landzelle L. Die neue Messreihe heißt `A2-v1` und wird getrennt von den Altdaten ausgewertet.
