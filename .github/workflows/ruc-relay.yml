@@ -1,0 +1,57 @@
+name: Sammler-Relais
+
+# A6: GitHub startet Zeitpläne in diesem Repo nur 1–5 Mal am Tag. Das Relais sorgt befristet für einen
+# verlässlichen Takt: Es läuft knapp 6 h, stößt alle 15 min den zentralen Wächter an (der nur Fälliges startet)
+# und startet sich am Ende selbst neu. Fällt es aus, startet der Wächter es wieder.
+# Befristet bis RELAY_UNTIL (Entscheidung 15.12.2026: Nutzung für 3 Wochen).
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: sammler-relais
+  cancel-in-progress: false
+
+env:
+  RELAY_UNTIL: "2027-01-05T23:59:00Z"
+  TICK_SECONDS: "900"
+  RUN_SECONDS: "20700"
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Tick every 15 minutes until the run window ends
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          start=$(date +%s)
+          until_ts=$(date -d "$RELAY_UNTIL" +%s)
+          while :; do
+            now=$(date +%s)
+            if [ "$now" -ge "$until_ts" ]; then
+              echo "Relais endet: $RELAY_UNTIL erreicht."
+              exit 0
+            fi
+            # Ein Fehlschlag beim Anstoßen beendet das Relais nicht; der nächste Takt versucht es erneut.
+            gh workflow run forecast-watchdog.yml --ref main || echo "::warning::Wächter konnte nicht gestartet werden."
+            if [ $(( now - start + TICK_SECONDS )) -ge "$RUN_SECONDS" ]; then
+              break
+            fi
+            sleep "$TICK_SECONDS"
+          done
+      - name: Hand over to the next relay run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "$(date +%s)" -lt "$(date -d "$RELAY_UNTIL" +%s)" ]; then
+            gh workflow run ruc-relay.yml --ref main
+          fi

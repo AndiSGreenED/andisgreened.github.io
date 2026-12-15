@@ -97,3 +97,19 @@ test("A6: the central watchdog also checks RUC on every run, each source isolate
   assert.deepEqual(scheduled, ["aemet-observation-sampler.yml", "download-stats.yml", "forecast-benchmark.yml",
     "forecast-watchdog.yml", "pudumaps-observation-sampler.yml", "ruc-forecast-watchdog.yml", "wave-observation-sampler.yml"]);
 });
+
+test("A6: the relay ticks the watchdog, hands over to itself and ends on the agreed date", async () => {
+  const { readFileSync } = await import("node:fs");
+  const relay = readFileSync(new URL("../.github/workflows/ruc-relay.yml", import.meta.url), "utf8");
+  const watchdog = readFileSync(new URL("../.github/workflows/forecast-watchdog.yml", import.meta.url), "utf8");
+  const until = relay.match(/RELAY_UNTIL: "([^"]+)"/)[1];
+  assert.equal(until, "2027-01-05T23:59:00Z");
+  assert.ok(watchdog.includes(`RELAY_UNTIL: "${until}"`), "Wächter und Relais nutzen dieselbe Frist");
+  assert.match(relay, /gh workflow run forecast-watchdog\.yml --ref main/);
+  assert.match(relay, /gh workflow run ruc-relay\.yml --ref main/);
+  assert.match(relay, /group: sammler-relais\n\s+cancel-in-progress: false/);
+  const runSeconds = Number(relay.match(/RUN_SECONDS: "(\d+)"/)[1]);
+  const timeoutMinutes = Number(relay.match(/timeout-minutes: (\d+)/)[1]);
+  assert.ok(runSeconds / 60 + 5 < timeoutMinutes && timeoutMinutes < 360, "Übergabe vor dem Job-Zeitlimit");
+  assert.match(watchdog, /gh run list --workflow ruc-relay\.yml/);
+});

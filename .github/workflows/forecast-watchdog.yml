@@ -44,6 +44,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # A6: Relais (ruc-relay.yml) wieder starten, falls es nicht läuft und die Frist noch nicht abgelaufen ist.
+      - name: Keep the relay alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELAY_UNTIL: "2027-01-05T23:59:00Z"
+        run: |
+          if [ "$(date +%s)" -ge "$(date -d "$RELAY_UNTIL" +%s)" ]; then
+            echo "Relais-Frist abgelaufen."
+            exit 0
+          fi
+          active="$(gh run list --workflow ruc-relay.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length' || echo error)"
+          if [ "$active" = "0" ]; then
+            gh workflow run ruc-relay.yml --ref main || echo "::warning::Relais konnte nicht gestartet werden."
+          else
+            echo "Relais aktiv oder Status unbekannt: $active"
+          fi
       # A6: GitHub startet die Zeitpläne nur sporadisch (z. B. RUC-Wächter 2 von 96 Slots am 13./14.12.2026)
       # und verteilt die Starts offenbar reihum auf alle Workflows mit Zeitplan. Deshalb hat nur noch dieser
       # Wächter einen Zeitplan; er startet alle Sammler. RUC steht zuerst, weil es am häufigsten fällig ist.

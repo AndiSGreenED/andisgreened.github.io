@@ -6,6 +6,7 @@ Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`
 
 ## Sammler-Infrastruktur 15.12.2026 (App unverändert, Version 6.0.30)
 - Bündelung der Zeitpläne zurückgenommen: Nach der Umstellung vom 14.12. lief von 22:17 bis 08:00 UTC nichts. Der einzige verbliebene Zeitplan wurde von GitHub in 21 h einmal gestartet, und vom Wächter gestartete Sammelläufe lösen den Wächter nicht erneut aus. Alle Sammler haben wieder ihren eigenen Zeitplan; die zentrale Prüfung inklusive RUC bleibt zusätzlich bestehen.
+- Sammler-Relais (`ruc-relay.yml`), befristet bis 05.01.2027: stößt alle 15 min den Wächter an und startet sich nach knapp 6 h selbst neu, damit RUC stündlich gesammelt wird. Der Wächter startet das Relais neu, falls es nicht läuft.
 
 ## Sammler-Infrastruktur 14.12.2026, Teil 3 (App unverändert, Version 6.0.30)
 - Eine Zellregel für Tagesbenchmark und RUC-Sammler (A2): Küstenspots nutzen die Meereszelle, grobe Modelle an Binnengewässern den Landpunkt, Binnenspots den Landpunkt. Die Zuordnung je Spot steht fest in `docs/data/spot-cells.json` (aus dem Gitter-Audit, keine Zusatzabfragen).
