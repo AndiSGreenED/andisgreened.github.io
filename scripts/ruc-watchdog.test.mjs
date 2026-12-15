@@ -103,7 +103,7 @@ test("A6: the relay ticks the watchdog, hands over to itself and ends on the agr
   const relay = readFileSync(new URL("../.github/workflows/ruc-relay.yml", import.meta.url), "utf8");
   const watchdog = readFileSync(new URL("../.github/workflows/forecast-watchdog.yml", import.meta.url), "utf8");
   const until = relay.match(/RELAY_UNTIL: "([^"]+)"/)[1];
-  assert.equal(until, "2027-01-05T23:59:00Z");
+  assert.equal(until, "2027-01-14T23:59:00Z");
   assert.ok(watchdog.includes(`RELAY_UNTIL: "${until}"`), "Wächter und Relais nutzen dieselbe Frist");
   assert.match(relay, /gh workflow run forecast-watchdog\.yml --ref main/);
   assert.match(relay, /gh workflow run ruc-relay\.yml --ref main/);

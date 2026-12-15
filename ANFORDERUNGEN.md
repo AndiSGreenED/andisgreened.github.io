@@ -80,7 +80,7 @@ Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert
   - Ergebnis: von 22:17 bis 08:00 UTC kein einziger Lauf.
   - Am 15.12. zurückgenommen.
 - **Stand seit 15.12.2026:** Jeder Sammler hat wieder seinen eigenen Zeitplan. Der zentrale Wächter prüft zusätzlich alle Quellen einschließlich RUC und startet fällige Sammler, und zwar bei jedem seiner Läufe. Jede Quelle wird einzeln geprüft; ein Fehler setzt die anderen nicht außer Kraft. Ein Test stellt sicher, dass alle Sammler ihren Zeitplan behalten.
-- **Relais (15.12.2026, befristet bis 05.01.2027):** `ruc-relay.yml` läuft knapp 6 h und stößt alle 15 min den zentralen Wächter an, der nur Fälliges startet. Danach startet es sich selbst neu. Läuft es nicht, startet der Wächter es wieder. Nach der Frist endet es von selbst. Das belegt dauerhaft einen GitHub-Runner (für öffentliche Repos kostenlos, aber nicht der vorgesehene Einsatz von Actions); deshalb ist es befristet.
+- **Relais (15.12.2026, befristet bis 14.01.2027):** `ruc-relay.yml` läuft knapp 6 h und stößt alle 15 min den zentralen Wächter an, der nur Fälliges startet. Danach startet es sich selbst neu. Läuft es nicht, startet der Wächter es wieder. Nach der Frist endet es von selbst. Das belegt dauerhaft einen GitHub-Runner (für öffentliche Repos kostenlos, aber nicht der vorgesehene Einsatz von Actions); deshalb ist es befristet.
 - **Geplanter Backup:** ein externer Zeitgeber, der den Wächter stündlich anstößt, falls das Relais ausfällt.
 
 ## A7 Welle ❌

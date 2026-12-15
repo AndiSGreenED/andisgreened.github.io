@@ -3,7 +3,7 @@ name: Sammler-Relais
 # A6: GitHub startet Zeitpläne in diesem Repo nur 1–5 Mal am Tag. Das Relais sorgt befristet für einen
 # verlässlichen Takt: Es läuft knapp 6 h, stößt alle 15 min den zentralen Wächter an (der nur Fälliges startet)
 # und startet sich am Ende selbst neu. Fällt es aus, startet der Wächter es wieder.
-# Befristet bis RELAY_UNTIL (Entscheidung 15.12.2026: Nutzung für 3 Wochen).
+# Befristet bis RELAY_UNTIL (Entscheidung 15.12.2026: Nutzung bis 14.01.2027).
 on:
   workflow_dispatch:
 
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RELAY_UNTIL: "2027-01-05T23:59:00Z"
+  RELAY_UNTIL: "2027-01-14T23:59:00Z"
   TICK_SECONDS: "900"
   RUN_SECONDS: "20700"
 
