@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-16T07:16:39.762Z",
+  "updatedAt": "2026-12-16T07:23:46.305Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 49742205000,
         "createdAt": "2026-12-16T07:16:19Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 23,
-      "lastCollectedAt": "2026-12-16T06:01:24.214Z",
+      "lastCollectedAt": "2026-12-16T07:16:34.652Z",
       "lastAttempt": {
-        "status": "stale",
-        "checkedAt": "2026-12-16T06:01:24.214Z",
+        "status": "fresh",
+        "checkedAt": "2026-12-16T07:16:34.652Z",
         "responseRecords": 5,
         "usableObservations": 1,
-        "latestObservationAt": "2026-12-15T07:00:00.000Z",
-        "ageMinutes": 1381
+        "latestObservationAt": "2026-12-16T07:00:00.000Z",
+        "ageMinutes": 16
       },
-      "latestObservationAt": "2026-12-15T07:00:00.000Z",
-      "archivedObservations": 47
+      "latestObservationAt": "2026-12-16T07:00:00.000Z",
+      "archivedObservations": 48
     },
     "aemet": {
       "lastRun": {
@@ -47,12 +47,12 @@
       "lastRun": {
         "id": 49742226190,
         "createdAt": "2026-12-16T07:16:28Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 22,
-      "lastCheckedAt": "2026-12-16T06:01:31Z",
+      "lastCheckedAt": "2026-12-16T07:16:51Z",
       "lastChecks": [
         {
           "source": "copernicus",
@@ -68,8 +68,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 55,
-          "latestObservationAt": "2026-12-16T04:00:00Z",
+          "usable": 56,
+          "latestObservationAt": "2026-12-16T04:30:00Z",
           "candidate": false
         },
         {
@@ -77,8 +77,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 58,
-          "latestObservationAt": "2026-12-16T04:32:00Z",
+          "usable": 60,
+          "latestObservationAt": "2026-12-16T05:32:00Z",
           "candidate": false
         },
         {
@@ -122,8 +122,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 29,
-          "latestObservationAt": "2026-12-16T04:00:00Z",
+          "usable": 30,
+          "latestObservationAt": "2026-12-16T05:00:00Z",
           "candidate": false
         }
       ],
@@ -131,11 +131,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 10,
+        "observationsCollected": 4,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
