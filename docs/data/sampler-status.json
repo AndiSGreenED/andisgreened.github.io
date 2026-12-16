@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T19:48:28.098Z",
+  "updatedAt": "2026-12-16T20:03:35.066Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,12 +47,12 @@
       "lastRun": {
         "id": 49888916824,
         "createdAt": "2026-12-16T19:48:17Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 23,
-      "lastCheckedAt": "2026-12-16T18:33:22Z",
+      "lastCheckedAt": "2026-12-16T19:48:32Z",
       "lastChecks": [
         {
           "source": "copernicus",
@@ -68,8 +68,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 79,
-          "latestObservationAt": "2026-12-16T16:00:00Z",
+          "usable": 114,
+          "latestObservationAt": "2026-12-16T17:00:00Z",
           "candidate": false
         },
         {
@@ -77,8 +77,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 82,
-          "latestObservationAt": "2026-12-16T16:32:00Z",
+          "usable": 118,
+          "latestObservationAt": "2026-12-16T17:32:00Z",
           "candidate": false
         },
         {
@@ -122,8 +122,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 41,
-          "latestObservationAt": "2026-12-16T16:00:00Z",
+          "usable": 43,
+          "latestObservationAt": "2026-12-16T18:00:00Z",
           "candidate": false
         }
       ],
@@ -131,11 +131,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 5,
+        "observationsCollected": 6,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
@@ -162,10 +162,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 49879423575,
-        "createdAt": "2026-12-16T19:03:00Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 49892023031,
+        "createdAt": "2026-12-16T20:03:13Z",
+        "status": "queued",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 26,
