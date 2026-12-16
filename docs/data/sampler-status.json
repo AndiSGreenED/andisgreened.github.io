@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:47:09.692Z",
+  "updatedAt": "2026-12-16T11:02:16.624Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,19 +47,19 @@
       "lastRun": {
         "id": 49778573974,
         "createdAt": "2026-12-16T10:46:57Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 22,
-      "lastCheckedAt": "2026-12-16T09:32:01Z",
+      "lastCheckedAt": "2026-12-16T10:47:11Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 46,
+          "usable": 92,
           "latestObservationAt": "2026-12-15T23:30:00Z",
           "candidate": false
         },
@@ -68,8 +68,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 60,
-          "latestObservationAt": "2026-12-16T06:30:00Z",
+          "usable": 118,
+          "latestObservationAt": "2026-12-16T08:00:00Z",
           "candidate": false
         },
         {
@@ -77,8 +77,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 64,
-          "latestObservationAt": "2026-12-16T07:32:00Z",
+          "usable": 124,
+          "latestObservationAt": "2026-12-16T08:32:00Z",
           "candidate": false
         },
         {
@@ -122,8 +122,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 32,
-          "latestObservationAt": "2026-12-16T07:00:00Z",
+          "usable": 33,
+          "latestObservationAt": "2026-12-16T08:00:00Z",
           "candidate": false
         }
       ],
@@ -131,11 +131,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 4,
+        "observationsCollected": 6,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
@@ -162,10 +162,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 49770239986,
-        "createdAt": "2026-12-16T10:01:32Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 49781220279,
+        "createdAt": "2026-12-16T11:01:51Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
