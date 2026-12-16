@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T15:20:01.855Z",
+  "updatedAt": "2026-12-16T15:29:49.462Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,19 +47,19 @@
       "lastRun": {
         "id": 49831162639,
         "createdAt": "2026-12-16T15:19:49Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 23,
-      "lastCheckedAt": "2026-12-16T14:17:40Z",
+      "lastCheckedAt": "2026-12-16T15:20:03Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 92,
+          "usable": 46,
           "latestObservationAt": "2026-12-15T23:30:00Z",
           "candidate": false
         },
@@ -68,8 +68,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 138,
-          "latestObservationAt": "2026-12-16T12:00:00Z",
+          "usable": 73,
+          "latestObservationAt": "2026-12-16T13:00:00Z",
           "candidate": false
         },
         {
@@ -77,8 +77,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 144,
-          "latestObservationAt": "2026-12-16T12:32:00Z",
+          "usable": 76,
+          "latestObservationAt": "2026-12-16T13:32:00Z",
           "candidate": false
         },
         {
@@ -122,8 +122,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 37,
-          "latestObservationAt": "2026-12-16T12:00:00Z",
+          "usable": 38,
+          "latestObservationAt": "2026-12-16T13:00:00Z",
           "candidate": false
         }
       ],
@@ -135,7 +135,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
