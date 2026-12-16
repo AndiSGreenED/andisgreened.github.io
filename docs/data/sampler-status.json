@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:31:56.650Z",
+  "updatedAt": "2026-12-16T09:46:50.783Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -47,12 +47,12 @@
       "lastRun": {
         "id": 49764797129,
         "createdAt": "2026-12-16T09:31:43Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 22,
-      "lastCheckedAt": "2026-12-16T08:24:00Z",
+      "lastCheckedAt": "2026-12-16T09:32:01Z",
       "lastChecks": [
         {
           "source": "copernicus",
@@ -68,8 +68,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 59,
-          "latestObservationAt": "2026-12-16T06:00:00Z",
+          "usable": 60,
+          "latestObservationAt": "2026-12-16T06:30:00Z",
           "candidate": false
         },
         {
@@ -77,8 +77,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 62,
-          "latestObservationAt": "2026-12-16T06:32:00Z",
+          "usable": 64,
+          "latestObservationAt": "2026-12-16T07:32:00Z",
           "candidate": false
         },
         {
@@ -122,8 +122,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 31,
-          "latestObservationAt": "2026-12-16T06:00:00Z",
+          "usable": 32,
+          "latestObservationAt": "2026-12-16T07:00:00Z",
           "candidate": false
         }
       ],
@@ -131,11 +131,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 6,
+        "observationsCollected": 4,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
