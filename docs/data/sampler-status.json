@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T08:19:54.723Z",
+  "updatedAt": "2026-12-17T08:35:00.572Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -26,22 +26,22 @@
       "lastRun": {
         "id": 50008919224,
         "createdAt": "2026-12-17T08:19:36Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCollectedAt": "2026-12-17T02:19:03.790Z",
+      "lastCollectedAt": "2026-12-17T08:19:48.235Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-17T02:19:03.790Z",
+        "checkedAt": "2026-12-17T08:19:48.235Z",
         "responseRecords": 9617,
         "usableObservations": 58,
-        "latestObservationAt": "2026-12-17T01:00:00.000Z",
+        "latestObservationAt": "2026-12-17T07:00:00.000Z",
         "ageMinutes": 79
       },
-      "latestObservationAt": "2026-12-17T01:00:00.000Z",
-      "archivedObservations": 1778
+      "latestObservationAt": "2026-12-17T07:00:00.000Z",
+      "archivedObservations": 1808
     },
     "waves": {
       "lastRun": {
@@ -51,7 +51,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 24,
+      "runsLast24h": 23,
       "lastCheckedAt": "2026-12-17T07:35:13Z",
       "lastChecks": [
         {
@@ -135,27 +135,27 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 20
     },
     "benchmark": {
       "lastRun": {
         "id": 50008930215,
         "createdAt": "2026-12-17T08:19:40Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 2,
-      "lastCalculatedAt": "2026-12-16T08:17:24.424Z",
+      "lastCalculatedAt": "2026-12-17T08:19:55.949Z",
       "observationFreshness": {
         "pudumaps": {
-          "latestObservationAt": "2026-12-16T07:00:00.000Z",
-          "ageMinutes": 77,
+          "latestObservationAt": "2026-12-17T07:00:00.000Z",
+          "ageMinutes": 79,
           "fresh": true
         },
         "aemet": {
-          "latestObservationAt": "2026-12-16T07:00:00.000Z",
-          "ageMinutes": 77,
+          "latestObservationAt": "2026-12-17T07:00:00.000Z",
+          "ageMinutes": 79,
           "fresh": true
         }
       }
