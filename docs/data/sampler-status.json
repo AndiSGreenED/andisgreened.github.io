@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T14:06:45.070Z",
+  "updatedAt": "2026-12-17T14:20:37.973Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -25,11 +25,11 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 50071212889,
-        "createdAt": "2026-12-17T14:05:28Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 50074264396,
+        "createdAt": "2026-12-17T14:20:20Z",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
       "runsLast24h": 12,
       "lastCollectedAt": "2026-12-17T08:19:48.235Z",
@@ -52,7 +52,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 25,
+      "runsLast24h": 24,
       "lastCheckedAt": "2026-12-17T13:20:31Z",
       "lastChecks": [
         {
@@ -136,7 +136,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 20
     },
     "benchmark": {
       "lastRun": {
@@ -165,31 +165,31 @@
       "lastRun": {
         "id": 50071160286,
         "createdAt": "2026-12-17T14:05:13Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 29,
-      "lastCollectedAt": "2026-12-17T13:06:38.899Z",
+      "lastCollectedAt": "2026-12-17T14:08:39.281Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-17T13:06:38.899Z",
-        "issuedAt": "2026-12-17T12:00:00.000Z",
-        "availableAt": "2026-12-17T12:47:16.000Z",
+        "checkedAt": "2026-12-17T14:08:39.281Z",
+        "issuedAt": "2026-12-17T13:00:00.000Z",
+        "availableAt": "2026-12-17T13:44:54.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 13
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 14
       },
-      "latestModelRunInitializedAt": "2026-12-17T12:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-17T12:47:16.000Z",
+      "latestModelRunInitializedAt": "2026-12-17T13:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-17T13:44:54.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 72
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 73
     }
   }
 }
