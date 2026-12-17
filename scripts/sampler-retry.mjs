@@ -45,6 +45,20 @@ export function samplerFailureMetadata(error, nowMs = Date.now(), previous = nul
   };
 }
 
+// A10: Antwortet eine Quelle, liefert aber nur alte Messwerte, gilt dieselbe Pausenstaffel wie bei Fehlern
+// (je 3 veraltete Abrufe eine Stufe: 10, 31, 61, höchstens 121 min), mindestens aber das normale Intervall.
+// Ein frischer Messwert setzt die Zählung zurück.
+export function staleBackoff(status, previous, nowMs, intervalMs) {
+  if (status === "fresh") return {};
+  const before = previous && previous.status !== "fresh" && previous.status !== "error" && Number.isInteger(previous.staleChecks)
+    ? previous.staleChecks : 0;
+  const staleChecks = before + 1;
+  const pauseMs = backoffAfterFailures(staleChecks);
+  if (!pauseMs) return { staleChecks };
+  return { staleChecks, pauseMinutes: pauseMs / 60000,
+    nextAttemptAt: new Date(nowMs + Math.max(pauseMs, intervalMs)).toISOString() };
+}
+
 export async function waitForRequestSlot(wait = sleep, now = () => Date.now()) {
   const delay = REQUEST_MIN_INTERVAL_MS - (now() - lastRequestStartedAt);
   if (lastRequestStartedAt && delay > 0) await wait(delay);

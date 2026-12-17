@@ -114,3 +114,23 @@ test("runSamplerWithRetries reports how many attempts were made", async () => {
     { wait: async () => {}, warn() {} }).catch(e => e);
   assert.equal(error.attempts, 3);
 });
+
+test("A10: stale data backs off like failures, never below the normal interval, reset by fresh data", async () => {
+  const { staleBackoff } = await import("./sampler-retry.mjs");
+  const now = Date.parse("2026-12-17T08:00:00Z"), hour = 3600000;
+  assert.deepEqual(staleBackoff("fresh", { status: "stale", staleChecks: 8 }, now, hour), {});
+  let prev = null;
+  const pauses = [];
+  for (let i = 0; i < 14; i++) {
+    const meta = staleBackoff("stale", prev, now, hour);
+    pauses.push(meta.pauseMinutes ?? 0);
+    prev = { status: "stale", ...meta };
+  }
+  assert.deepEqual(pauses, [0, 0, 10, 10, 10, 31, 31, 31, 61, 61, 61, 121, 121, 121]);
+  assert.equal(prev.staleChecks, 14);
+  // die Pause unterschreitet nie das normale Intervall
+  assert.equal(staleBackoff("stale", { status: "stale", staleChecks: 2 }, now, hour).nextAttemptAt, "2026-12-17T09:00:00.000Z");
+  assert.equal(staleBackoff("stale", { status: "stale", staleChecks: 11 }, now, hour).nextAttemptAt, "2026-12-17T10:01:00.000Z");
+  // nach einem Fehler beginnt die Zählung neu
+  assert.equal(staleBackoff("stale", { status: "error", staleChecks: 9 }, now, hour).staleChecks, 1);
+});

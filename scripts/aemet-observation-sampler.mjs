@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSpots, selectBenchmarkSpots } from "./forecast-benchmark.mjs";
 import { distanceKm, mergeAemetHistory, normalizeAemetObservations } from "./aemet-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, staleBackoff, throttledFetch } from "./sampler-retry.mjs";
 import { observationArchiveFreshness } from "./observation-health.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -99,7 +99,8 @@ async function run() {
       responseRecords: data.length,
       usableObservations: rows.length,
       latestObservationAt: freshness.latestObservationAt,
-      ageMinutes: freshness.ageMinutes
+      ageMinutes: freshness.ageMinutes,
+      ...staleBackoff(freshness.fresh ? "fresh" : "stale", previous?.lastAttempt, now, 6 * 60 * 60 * 1000)
     };
     await writeHistory(history);
 

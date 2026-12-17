@@ -4,6 +4,10 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Sammler-Infrastruktur 17.12.2026 (App unverändert, Version 6.0.30)
+- Pudumaps und AEMET pausieren gestaffelt, wenn die Quelle nur alte Messwerte liefert (10, 31, 61, höchstens 121 min, nie kürzer als das normale Intervall). Anlass: Pudumaps lieferte seit 16.12. 08:00 nichts Neues.
+- Beobachtet: Die Boje Darßer Schwelle meldet seit 16.12. 00:30 UTC nicht mehr an Copernicus. Der Wellensammler nimmt sie automatisch wieder auf, sobald Daten kommen. RUC am 16.12.: 24 von 24 Läufen archiviert.
+
 ## Sammler-Infrastruktur 15.12.2026 (App unverändert, Version 6.0.30)
 - Bündelung der Zeitpläne zurückgenommen: Nach der Umstellung vom 14.12. lief von 22:17 bis 08:00 UTC nichts. Der einzige verbliebene Zeitplan wurde von GitHub in 21 h einmal gestartet, und vom Wächter gestartete Sammelläufe lösen den Wächter nicht erneut aus. Alle Sammler haben wieder ihren eigenen Zeitplan; die zentrale Prüfung inklusive RUC bleibt zusätzlich bestehen.
 - Sammler-Relais (`ruc-relay.yml`), befristet bis 14.01.2027: stößt alle 15 min den Wächter an und startet sich nach knapp 6 h selbst neu, damit RUC stündlich gesammelt wird. Der Wächter startet das Relais neu, falls es nicht läuft.

@@ -141,7 +141,7 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
   - **RUC:** fragt zuerst die Modell-Metadaten ab und lädt einen Lauf nur, wenn er neu und seit 10 Minuten verfügbar ist. ✅ Neu im Zweig: Favoriten in einer eigenen ersten Abfrage. Scheitern nur die übrigen Spots, bleiben die Favoriten archiviert.
   - **Tagesbenchmark:** einmal pro Tag. ✅
   - **AEMET:** alle 6 h; AEMET liefert die letzten 12 h. ✅
-  - **Pudumaps:** stündlich, auch wenn der letzte Messwert schon alt ist. ⚠️
+  - **Pudumaps und AEMET:** Liefert die Quelle nur alte Messwerte, greift seit 17.12.2026 dieselbe Pausenstaffel wie bei Fehlern (je 3 veraltete Abrufe eine Stufe: 10, 31, 61, höchstens 121 min), nie kürzer als das normale Intervall. Ein frischer Wert setzt die Zählung zurück. Anlass: Pudumaps lieferte seit 16.12. 08:00 nichts Neues, wurde aber weiter stündlich abgefragt. ✅
   - **Wellen:** Messdateien nur bei geändertem ETag, Vorhersagen nur bei neuem Modelllauf. ✅
   - **App:** Daten gelten, bis das Modell einen neuen Lauf veröffentlicht, höchstens 3 h (Version 5.17.0). ✅
 - **Entschieden 14.12.2026:** RUC fragt die Favoriten bei jedem Lauf ab. Die übrigen Spots folgen nur, wenn ihr letzter Abruf mindestens 3 h zurückliegt (Test in `scripts/ruc-forecast-sampler.test.mjs`).

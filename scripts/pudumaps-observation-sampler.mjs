@@ -10,7 +10,7 @@ import {
   PUDUMAPS_PICHILEMU_STATION_CODE,
   summarizePudumapsAttempt
 } from "./pudumaps-observations.mjs";
-import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
+import { fatalSamplerError, runSamplerWithRetries, samplerFailureMetadata, staleBackoff, throttledFetch } from "./sampler-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_FILE = resolve(process.env.PUDUMAPS_STATE_FILE ||
@@ -102,7 +102,9 @@ async function run() {
     const observations = normalizePudumapsObservations(observationResponse, stations);
     const now = Date.now();
     const history = mergePudumapsHistory(previous, stations, observations, now);
+    const previousAttempt = previous?.lastAttempt;
     history.lastAttempt = summarizePudumapsAttempt(observations, now, observationResponse);
+    Object.assign(history.lastAttempt, staleBackoff(history.lastAttempt.status, previousAttempt, now, 60 * 60 * 1000));
 
     await writeHistory(history);
     logStationCoverage(stations);
