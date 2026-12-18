@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:25:13.065Z",
+  "updatedAt": "2026-12-18T14:39:43.070Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 22,
+      "runsLast24h": 21,
       "lastCollectedAt": "2026-12-18T14:22:51.287Z",
       "lastAttempt": {
         "status": "stale",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 50314729482,
         "createdAt": "2026-12-18T14:23:37Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 27,
-      "lastCheckedAt": "2026-12-18T13:09:52Z",
+      "runsLast24h": 26,
+      "lastCheckedAt": "2026-12-18T14:24:15Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 64,
-          "latestObservationAt": "2026-12-18T09:30:00Z",
+          "usable": 128,
+          "latestObservationAt": "2026-12-18T10:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 71,
-          "latestObservationAt": "2026-12-18T11:00:00Z",
+          "usable": 142,
+          "latestObservationAt": "2026-12-18T12:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 72,
-          "latestObservationAt": "2026-12-18T11:32:00Z",
+          "usable": 144,
+          "latestObservationAt": "2026-12-18T12:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 36,
-          "latestObservationAt": "2026-12-18T11:00:00Z",
+          "usable": 37,
+          "latestObservationAt": "2026-12-18T12:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 13,
+        "observationsCollected": 7,
         "candidatesReturned": [],
         "errorStations": 0
       },
