@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T02:07:30.097Z",
+  "updatedAt": "2026-12-18T02:22:25.945Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,11 +27,11 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 50175428762,
-        "createdAt": "2026-12-17T22:41:30Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 50208817692,
+        "createdAt": "2026-12-18T02:22:12Z",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
       "lastCollectedAt": "2026-12-17T20:21:21.927Z",
@@ -167,31 +167,31 @@
       "lastRun": {
         "id": 50206767216,
         "createdAt": "2026-12-18T02:07:13Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 30,
-      "lastCollectedAt": "2026-12-18T01:01:11.851Z",
+      "lastCollectedAt": "2026-12-18T02:11:49.423Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-18T01:01:11.851Z",
-        "issuedAt": "2026-12-18T00:00:00.000Z",
-        "availableAt": "2026-12-18T00:45:26.000Z",
+        "checkedAt": "2026-12-18T02:11:49.423Z",
+        "issuedAt": "2026-12-18T01:00:00.000Z",
+        "availableAt": "2026-12-18T01:45:16.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 1
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 2
       },
-      "latestModelRunInitializedAt": "2026-12-18T00:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-18T00:45:26.000Z",
+      "latestModelRunInitializedAt": "2026-12-18T01:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-18T01:45:16.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 84
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 85
     }
   }
 }
