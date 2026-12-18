@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:40:03.563Z",
+  "updatedAt": "2026-12-18T16:55:01.192Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 22,
+      "runsLast24h": 21,
       "lastCollectedAt": "2026-12-18T16:25:05.641Z",
       "lastAttempt": {
         "status": "stale",
@@ -50,12 +50,12 @@
       "lastRun": {
         "id": 50340515489,
         "createdAt": "2026-12-18T16:39:52Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 27,
-      "lastCheckedAt": "2026-12-18T15:24:54Z",
+      "runsLast24h": 26,
+      "lastCheckedAt": "2026-12-18T16:40:11Z",
       "lastChecks": [
         {
           "source": "copernicus",
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 75,
-          "latestObservationAt": "2026-12-18T13:00:00Z",
+          "usable": 77,
+          "latestObservationAt": "2026-12-18T14:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 76,
-          "latestObservationAt": "2026-12-18T13:32:00Z",
+          "usable": 78,
+          "latestObservationAt": "2026-12-18T14:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 38,
-          "latestObservationAt": "2026-12-18T13:00:00Z",
+          "usable": 39,
+          "latestObservationAt": "2026-12-18T14:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 5,
         "candidatesReturned": [],
         "errorStations": 0
       },
@@ -171,7 +171,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 35,
+      "runsLast24h": 34,
       "lastCollectedAt": "2026-12-18T16:12:12.711Z",
       "lastAttempt": {
         "status": "complete",
