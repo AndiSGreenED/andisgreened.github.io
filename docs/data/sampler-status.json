@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T02:11:30.809Z",
+  "updatedAt": "2026-12-19T02:23:45.889Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -33,7 +33,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 10,
+      "runsLast24h": 9,
       "lastCollectedAt": "2026-12-18T20:25:49.030Z",
       "lastAttempt": {
         "status": "fresh",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 50430005414,
         "createdAt": "2026-12-19T02:11:20Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 26,
-      "lastCheckedAt": "2026-12-19T00:56:32Z",
+      "lastCheckedAt": "2026-12-19T02:11:36Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 44,
-          "latestObservationAt": "2026-12-18T21:30:00Z",
+          "usable": 46,
+          "latestObservationAt": "2026-12-18T22:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 47,
-          "latestObservationAt": "2026-12-18T23:00:00Z",
+          "usable": 49,
+          "latestObservationAt": "2026-12-19T00:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 48,
-          "latestObservationAt": "2026-12-18T23:32:00Z",
+          "usable": 49,
+          "latestObservationAt": "2026-12-19T00:02:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 24,
-          "latestObservationAt": "2026-12-18T23:00:00Z",
+          "usable": 25,
+          "latestObservationAt": "2026-12-19T00:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 14,
+        "observationsCollected": 6,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
@@ -167,31 +167,31 @@
       "lastRun": {
         "id": 50429989166,
         "createdAt": "2026-12-19T02:11:12Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 38,
-      "lastCollectedAt": "2026-12-19T01:06:35.682Z",
+      "lastCollectedAt": "2026-12-19T02:15:51.862Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-19T01:06:35.682Z",
-        "issuedAt": "2026-12-19T00:00:00.000Z",
-        "availableAt": "2026-12-19T00:46:44.000Z",
+        "checkedAt": "2026-12-19T02:15:51.862Z",
+        "issuedAt": "2026-12-19T01:00:00.000Z",
+        "availableAt": "2026-12-19T01:44:07.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 1
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 2
       },
-      "latestModelRunInitializedAt": "2026-12-19T00:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-19T00:46:44.000Z",
+      "latestModelRunInitializedAt": "2026-12-19T01:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-19T01:44:07.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 107
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 108
     }
   }
 }
