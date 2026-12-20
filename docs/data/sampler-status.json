@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T19:17:34.924Z",
+  "updatedAt": "2026-12-20T19:24:03.828Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 50668504092,
         "createdAt": "2026-12-20T19:17:22Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-20T18:16:56Z",
+      "lastCheckedAt": "2026-12-20T19:17:43Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 74,
-          "latestObservationAt": "2026-12-20T14:30:00Z",
+          "usable": 76,
+          "latestObservationAt": "2026-12-20T15:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 81,
-          "latestObservationAt": "2026-12-20T16:00:00Z",
+          "usable": 83,
+          "latestObservationAt": "2026-12-20T17:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 82,
-          "latestObservationAt": "2026-12-20T16:32:00Z",
+          "usable": 84,
+          "latestObservationAt": "2026-12-20T17:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 41,
-          "latestObservationAt": "2026-12-20T16:00:00Z",
+          "usable": 42,
+          "latestObservationAt": "2026-12-20T17:00:00Z",
           "candidate": false
         }
       ],
@@ -138,7 +138,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 22
     },
     "benchmark": {
       "lastRun": {
