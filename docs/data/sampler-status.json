@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:50:40.376Z",
+  "updatedAt": "2026-12-21T21:05:41.146Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 17,
+      "runsLast24h": 16,
       "lastCollectedAt": "2026-12-21T19:28:04.690Z",
       "lastAttempt": {
         "status": "stale",
@@ -29,41 +29,41 @@
       "lastRun": {
         "id": 50896062293,
         "createdAt": "2026-12-21T20:50:23Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCollectedAt": "2026-12-21T14:49:44.908Z",
+      "lastCollectedAt": "2026-12-21T20:50:42.569Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-21T14:49:44.908Z",
-        "responseRecords": 10586,
+        "checkedAt": "2026-12-21T20:50:42.569Z",
+        "responseRecords": 10623,
         "usableObservations": 63,
-        "latestObservationAt": "2026-12-21T14:00:00.000Z",
-        "ageMinutes": 49
+        "latestObservationAt": "2026-12-21T20:00:00.000Z",
+        "ageMinutes": 50
       },
-      "latestObservationAt": "2026-12-21T14:00:00.000Z",
-      "archivedObservations": 2323
+      "latestObservationAt": "2026-12-21T20:00:00.000Z",
+      "archivedObservations": 2353
     },
     "waves": {
       "lastRun": {
         "id": 50896078962,
         "createdAt": "2026-12-21T20:50:28Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 24,
-      "lastCheckedAt": "2026-12-21T19:43:08Z",
+      "lastCheckedAt": "2026-12-21T20:50:44Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 126,
-          "latestObservationAt": "2026-12-21T15:30:00Z",
+          "usable": 111,
+          "latestObservationAt": "2026-12-21T16:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 131,
-          "latestObservationAt": "2026-12-21T17:00:00Z",
+          "usable": 117,
+          "latestObservationAt": "2026-12-21T18:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 132,
-          "latestObservationAt": "2026-12-21T17:32:00Z",
+          "usable": 120,
+          "latestObservationAt": "2026-12-21T18:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 41,
-          "latestObservationAt": "2026-12-21T17:00:00Z",
+          "usable": 42,
+          "latestObservationAt": "2026-12-21T18:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 8,
+        "observationsCollected": 7,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
@@ -165,10 +165,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 50887536130,
-        "createdAt": "2026-12-21T20:05:13Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 50898887506,
+        "createdAt": "2026-12-21T21:05:19Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 33,
