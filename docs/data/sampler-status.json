@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T16:23:49.545Z",
+  "updatedAt": "2026-12-21T16:34:55.086Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 19,
+      "runsLast24h": 18,
       "lastCollectedAt": "2026-12-21T15:20:08.339Z",
       "lastAttempt": {
         "status": "stale",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 50845333699,
         "createdAt": "2026-12-21T16:23:38Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-21T15:19:54Z",
+      "lastCheckedAt": "2026-12-21T16:24:23Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 71,
-          "latestObservationAt": "2026-12-21T11:30:00Z",
+          "usable": 73,
+          "latestObservationAt": "2026-12-21T12:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 75,
-          "latestObservationAt": "2026-12-21T13:00:00Z",
+          "usable": 77,
+          "latestObservationAt": "2026-12-21T14:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 76,
-          "latestObservationAt": "2026-12-21T13:32:00Z",
+          "usable": 78,
+          "latestObservationAt": "2026-12-21T14:32:00Z",
           "candidate": false
         },
         {
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 8,
+        "observationsCollected": 6,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "benchmark": {
       "lastRun": {
@@ -171,7 +171,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 35,
+      "runsLast24h": 34,
       "lastCollectedAt": "2026-12-21T16:21:57.424Z",
       "lastAttempt": {
         "status": "complete",
