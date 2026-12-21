@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-21T08:33:45.641Z",
+  "updatedAt": "2026-12-21T08:48:49.657Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 50761149849,
         "createdAt": "2026-12-21T08:33:29Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 19,
-      "lastCollectedAt": "2026-12-21T06:23:46.665Z",
+      "lastCollectedAt": "2026-12-21T08:33:57.615Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-21T06:23:46.665Z",
+        "checkedAt": "2026-12-21T08:33:57.615Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 5723,
-        "staleChecks": 47,
+        "ageMinutes": 5853,
+        "staleChecks": 48,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-21T08:24:46.665Z"
+        "nextAttemptAt": "2026-12-21T10:34:57.615Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
     },
     "aemet": {
       "lastRun": {
-        "id": 50747414005,
-        "createdAt": "2026-12-21T06:59:34Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 50763514723,
+        "createdAt": "2026-12-21T08:48:35Z",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 9,
+      "runsLast24h": 10,
       "lastCollectedAt": "2026-12-21T02:39:37.881Z",
       "lastAttempt": {
         "status": "fresh",
@@ -144,21 +144,21 @@
       "lastRun": {
         "id": 50761161521,
         "createdAt": "2026-12-21T08:33:34Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 2,
-      "lastCalculatedAt": "2026-12-20T08:30:54.835Z",
+      "lastCalculatedAt": "2026-12-21T08:34:10.097Z",
       "observationFreshness": {
         "pudumaps": {
           "latestObservationAt": "2026-12-17T07:00:00.000Z",
-          "ageMinutes": 4410,
+          "ageMinutes": 5854,
           "fresh": false
         },
         "aemet": {
-          "latestObservationAt": "2026-12-20T07:00:00.000Z",
-          "ageMinutes": 90,
+          "latestObservationAt": "2026-12-21T02:00:00.000Z",
+          "ageMinutes": 394,
           "fresh": true
         }
       }
