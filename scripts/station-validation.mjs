@@ -72,12 +72,16 @@ export function wantedRuns(nowMs, days) {
 }
 export const runKey = r => `${r.model}|${r.area}|${new Date(r.init).toISOString().slice(11, 13)}`;
 
-let lastRequest = 0;
+// Startzeiten werden reserviert: Auch bei parallelen Abfragen liegen zwei Starts nie dichter als 3 s (A9)
+let nextStart = 0;
+export function reserveStart(nowMs, pauseMs) {
+  const start = Math.max(nowMs, nextStart);
+  nextStart = start + Math.max(pauseMs, 3000);
+  return start;
+}
 async function getJson(url, pauseMs) {
   for (let attempt = 1; ; attempt++) {
-    const wait = lastRequest + Math.max(pauseMs, 3000) - Date.now(); // V5: nie dichter als 3 s
-    if (wait > 0) await sleep(wait);
-    lastRequest = Date.now();
+    await sleep(reserveStart(Date.now(), pauseMs) - Date.now());
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
       const text = await response.text();
@@ -92,21 +96,32 @@ async function getJson(url, pauseMs) {
   }
 }
 
-async function collectRuns(nowMs, { days, budget }) {
+// Dauerhaft fehlende Läufe merken, damit sie weder ständig neu abgefragt werden noch das Nachladen blockieren (V5)
+export function failedEntry(known, error, ageMs) {
+  if (error.status === 429 || ageMs < 2 * DAY) return null; // Limit oder frischer Lauf: einfach später erneut
+  if (error.status === 400) return { missing: true };
+  const fails = (known?.fails ?? 0) + 1;
+  return fails >= 3 ? { missing: true, reason: error.message.slice(0, 120) } : { fails };
+}
+
+async function collectRuns(nowMs, { days, budget, minutes, parallel }) {
+  const deadline = Date.now() + minutes * 60000;
   const files = new Map();
   const load = async day => {
-    if (!files.has(day)) files.set(day, { dirty: false, data: await readJson(resolve(DATA, "runs", `${day}.json`), {}) });
+    if (!files.has(day)) files.set(day, readJson(resolve(DATA, "runs", `${day}.json`), {}).then(data => ({ dirty: false, data })));
     return files.get(day);
   };
   const save = async () => {
-    for (const [day, f] of files) if (f.dirty) { await saveJson(resolve(DATA, "runs", `${day}.json`), f.data); f.dirty = false; }
+    for (const [day, pending] of files) { const f = await pending; if (f.dirty) { await saveJson(resolve(DATA, "runs", `${day}.json`), f.data); f.dirty = false; } }
   };
   let used = 0, fetched = 0, open = 0, failure = null;
-  for (const run of wantedRuns(nowMs, days)) {
+  const queue = wantedRuns(nowMs, days);
+  const loadRun = async run => {
     const file = await load(dayOf(run.init)), key = runKey(run);
-    if (file.data[key]) continue;
+    const known = file.data[key];
+    if (known && !known.fails) return;
     const stations = STATIONS.filter(s => areaOf(s) === run.area);
-    if (used + stations.length > budget) { open++; continue; }
+    if (failure || Date.now() > deadline || used + stations.length > budget) { open++; return; }
     const url = new URL("https://single-runs-api.open-meteo.com/v1/forecast");
     const params = { latitude: stations.map(s => s.lat), longitude: stations.map(s => s.lon), hourly: "wind_speed_10m,wind_direction_10m",
       wind_speed_unit: "kn", timezone: "UTC", cell_selection: "nearest", models: run.model,
@@ -128,15 +143,18 @@ async function collectRuns(nowMs, { days, budget }) {
       });
       file.data[key] = entry; file.dirty = true; fetched++;
     } catch (error) {
-      // Ältere, dauerhaft fehlende Läufe merken, damit sie nicht immer wieder abgefragt werden (V5)
-      if (error.status === 400 && nowMs - run.init > 2 * DAY) { file.data[key] = { missing: true }; file.dirty = true; }
-      else open++;
       console.warn(`[Runs] ${dayOf(run.init)} ${key}: ${error.message}`);
+      const entry = failedEntry(known, error, nowMs - run.init);
+      if (entry) { file.data[key] = entry; file.dirty = true; }
+      if (!entry?.missing) open++;
       // A9: Limit oder Ausfall nach 3 Versuchen: Rest im nächsten 3-h-Fenster, statt weiter anzufragen
-      if (error.status !== 400) { failure = error.message; break; }
+      if (error.status !== 400) failure = error.message;
     }
-    if (fetched % 20 === 0) await save();
-  }
+  };
+  // Ältere ICON-Läufe brauchen beim Anbieter rund 30 s; deshalb laufen wenige Abfragen gleichzeitig
+  await Promise.all(Array.from({ length: parallel }, async () => {
+    for (let run = queue.shift(); run; run = queue.shift()) await loadRun(run);
+  }));
   await save();
   console.log(`[Runs] ${fetched} neu geladen, ${used} Ortsabrufe, noch offen: ${open}`);
   return { fetched, used, open, failure };
@@ -299,7 +317,7 @@ async function evaluate(nowMs, collection) {
   let runCount = 0, firstRun = null;
   for (const name of (await readdir(resolve(DATA, "runs")).catch(() => [])).filter(n => /^\d{4}-\d\d-\d\d\.json$/.test(n)).sort()) {
     for (const [key, entry] of Object.entries(await readJson(resolve(DATA, "runs", name), {}))) {
-      if (entry.missing) continue;
+      if (!entry.s) continue;
       const [model, , hour] = key.split("|"), init = Date.parse(`${name.slice(0, 10)}T${hour}:00:00Z`);
       if (!MODELS[model]) continue;
       runCount++; firstRun = Math.min(firstRun ?? init, init);
@@ -334,7 +352,7 @@ async function main() {
   let collection = {};
   if (mode !== "evaluate") {
     const errors = await collectObservations(now, days);
-    const result = await collectRuns(now, { days, budget });
+    const result = await collectRuns(now, { days, budget, parallel: 4, minutes: Number(process.env.VALIDATION_MINUTES || 60) });
     collection = { openRuns: result.open, observationErrors: errors };
     if (result.failure) errors.push(`Vorhersagen: ${result.failure}`);
     await saveJson(resolve(ROOT, ".benchmark/validation-state.json"), { updatedAt: new Date(now).toISOString(), openRuns: result.open, errors });

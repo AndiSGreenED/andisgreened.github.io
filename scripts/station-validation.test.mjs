@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCases, delayOf, describe, errorTable, latestRun, leadWeights, MODELS, modelsFor, outOfSample, runKey, STATIONS, wantedRuns } from "./station-validation.mjs";
+import { buildCases, delayOf, describe, errorTable, failedEntry, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, STATIONS, wantedRuns } from "./station-validation.mjs";
 
 const H = 3600000, at = t => Date.parse(t);
 const station = STATIONS.find(s => s.id === "06101");
@@ -78,4 +78,20 @@ test("V5: runs are requested newest first, once, and only after they can be avai
   assert.ok(runs.every((r, i) => !i || r.init <= runs[i - 1].init));
   assert.equal(new Set(runs.map(r => r.init + runKey(r))).size, runs.length);
   assert.ok(runs.filter(r => r.model === "gfs_seamless").every(r => new Date(r.init).getUTCHours() % 6 === 0));
+});
+
+test("V5: parallel requests never start closer than three seconds", () => {
+  const starts = [0, 0, 0, 100, 50000].map(now => reserveStart(now, 1000));
+  assert.ok(starts.every((t, i) => !i || t - starts[i - 1] >= 3000), starts.join(","));
+  const slow = reserveStart(100000, 6750);
+  assert.equal(reserveStart(100000, 3000) - slow, 6750);
+});
+
+test("V5: a broken archived run cannot block the backfill, a rate limit never marks data as missing", () => {
+  const day = 24 * H, down = new Error("HTTP 502");
+  assert.equal(failedEntry(undefined, Object.assign(new Error("x"), { status: 429 }), 9 * day), null);
+  assert.equal(failedEntry(undefined, down, day), null);
+  assert.deepEqual(failedEntry(undefined, Object.assign(new Error("x"), { status: 400 }), 9 * day), { missing: true });
+  assert.deepEqual(failedEntry({ fails: 1 }, down, 9 * day), { fails: 2 });
+  assert.equal(failedEntry({ fails: 2 }, down, 9 * day).missing, true);
 });
