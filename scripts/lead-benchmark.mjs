@@ -68,10 +68,12 @@ export function addLeadMetric(rows, pending, actual) {
 
 const countDays = mask => { let n = 0; for (let m = mask >>> 0; m; m >>>= 1) n += m & 1; return n; };
 
-export function summarizeLead(rows, tier = "near") {
+// Stationen bis 10 km ("near"); Regionen ohne solche Station (Cádiz) werden mit Stationen bis 25 km bewertet.
+export function summarizeLead(rows) {
   const groups = new Map();
+  const withNear = new Set(rows.filter(row => row.tier === "near").map(row => row.region));
   for (const row of rows) {
-    if (row.tier !== tier) continue;
+    if (row.tier !== (withNear.has(row.region) ? "near" : "extended")) continue;
     const band = LEAD_BANDS.find(b => row.step >= b.from && row.step < b.to);
     const key = `${row.region}|${band.name}|${row.model}`;
     let g = groups.get(key);
@@ -79,7 +81,7 @@ export function summarizeLead(rows, tier = "near") {
     g.n += row.n; g.abs += row.abs; g.bias += row.bias;
     g.months[row.month] = ((g.months[row.month] ?? 0) | row.days) >>> 0;
   }
-  const out = [...groups.values()].map(g => ({ region: g.region, band: g.band, model: g.model, samples: g.n,
+  const out = [...groups.values()].map(g => ({ region: g.region, tier: withNear.has(g.region) ? "near" : "extended", band: g.band, model: g.model, samples: g.n,
     days: Object.values(g.months).reduce((sum, mask) => sum + countDays(mask), 0),
     maeKnots: Number((g.abs / g.n).toFixed(2)), biasKnots: Number((g.bias / g.n).toFixed(2)) }));
   for (const item of out) {

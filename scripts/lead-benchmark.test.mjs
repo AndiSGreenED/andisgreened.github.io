@@ -83,3 +83,11 @@ test("A1: RUC joins with the newest run available at retrieval that holds all sp
   assert.equal(rows[0].targetTime, "2026-12-22T07:00:00.000Z");
   assert.ok(Math.abs(rows[0].meanWindKnots - 10) < 1e-9);
 });
+
+test("A5: regions without a station within 10 km are rated with stations up to 25 km", () => {
+  const rows = new Map();
+  const add = (region, stationTier) => addLeadMetric(rows, { ...pending("a", "2026-12-22T08:00:00.000Z", 12), region, stationTier }, { meanWindKnots: 10 });
+  add("favorites_cadiz", "extended"); add("baltic", "near"); add("baltic", "extended");
+  assert.deepEqual(summarizeLead([...rows.values()]).map(s => [s.region, s.tier, s.samples]),
+    [["baltic", "near", 1], ["favorites_cadiz", "extended", 1]]);
+});
