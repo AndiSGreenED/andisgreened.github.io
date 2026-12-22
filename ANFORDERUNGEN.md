@@ -18,9 +18,9 @@ Für jede Stunde wählt die App die Modelle nach **Region und Vorlaufzeit**: 0�
 Umgesetzt in `scripts/lead-benchmark.mjs` (Wind) und `scripts/wave_benchmark.py` (Welle). Ergebnisse: `docs/data/lead-benchmark.json` und `leadRows` in `docs/data/wave-benchmark.json`. Die App ist unverändert.
 
 1. **Vorlauf zählt ab dem Abruf**, nicht ab dem Start des Modelllaufs und nicht ab Mitternacht. „In 5 h“ heißt für alle Modelle dasselbe. Das Alter eines Modelllaufs steckt damit im Fehler.
-2. **Vier Abrufe pro Tag** (je 6-h-Fenster ab 00/06/12/18 UTC). Erst dadurch enthält jeder Bereich alle Tageszeiten. Mit nur einem Abruf wäre „0–6 h“ immer der Vormittag gewesen. Einmal täglich 7 Tage, sonst nur die nächsten 48 h.
+2. **Bis 12 h voraus wird jede Stunde neu bewertet**, mit der Vorhersage, die bis dahin vorlag. Dadurch kommt jeder 1-h-Schritt zu allen 24 Tagesstunden vor. Weiter voraus genügt eine Bewertung alle 3 h. Geladen wird alle 3 h und nur, wenn ein Modell einen neuen Lauf hat (A10); einmal täglich alle Modelle mit 7 Tagen.
 3. **Gleiche Bedingungen:** Alle Modelle werden zum selben Zeitpunkt, für dieselben Stunden und Stationen verglichen, auch RUC. Verglichen werden nur Modelle mit mindestens 90 % der größten Stichprobe.
-4. **Gespeichert wird in 3-h-Schritten**, ausgewertet in den Bereichen 0–6, 6–12, 12–24, 24–48 und 48+ h. Die Bereiche lassen sich später ändern, ohne neu zu sammeln.
+4. **Gespeichert und ausgewertet wird in 1-h-Schritten bis 12 h** (Wunsch vom 22.12.2026), danach in 3-h-Schritten bis 48 h. Für die Modellwahl werden sie zu 0–6, 6–12, 12–24, 24–48 und 48+ h zusammengefasst. Anzeige: `docs/sammler.html`.
 5. **Übergänge ohne Sprung:** Jeder Bereich gilt voll in seiner Mitte (3, 9, 18, 36, 72 h); dazwischen werden die Modellgewichte linear überblendet. Referenz mit Test: `blendedWeights`.
 6. **Freigabe** je Region und Bereich ab 21 Messtagen und 200 Werten (A5), sonst Median. Die Zählung beginnt am 22.12.2026, die Freigabe ist damit frühestens Mitte Januar 2027 möglich.
 
@@ -60,7 +60,14 @@ Der Benchmark verwendet dieselben Modell-IDs, dieselbe Zellwahl (A2) und dieselb
 - **Abnahme:** Ein Test vergleicht die Modell-IDs und Zellregeln aus `docs/index.html` mit denen der Bewertungsskripte.
 - **Ist:** Die Modell-IDs stimmen überein (`icon_seamless`, `gfs_seamless`, `ecmwf_ifs025`, `icon_d2`, `dmi_harmonie_arome_europe`). Die Zellwahl folgt seit 14.12.2026 der gemeinsamen Regel (A2); Ausnahme siehe dort. RUC gibt es in der App nicht.
 
-## A4 Messreferenz ❓
+## A4 Messreferenz ⚠️
+**Umgesetzt 22.12.2026:** Jeder deutsche Spot hat eine feste DWD-Station, und zwar die nächste mit nachgewiesenen Windwerten bis 25 km (`docs/data/wind-stations.json`, erzeugt mit `scripts/wind-stations.mjs`). Abgefragt wird je Station, nicht mehr nach Koordinaten.
+
+- **Anlass:** Bright Sky ergänzte fehlenden Wind still aus weiter entfernten Stationen und wählte je nach Zeitraum andere. Kägsdorf galt als „1,3 km entfernt gemessen“, der Wind kam aber aus Warnemünde (27 km). Einstufungen wie „near“ und die Fehlerwerte der deutschen Regionen vor dem 22.12.2026 sind deshalb nicht belastbar.
+- **Neue Werte** tragen `stationRule: S1` und werden getrennt gezählt. Eine Stunde wird erst gewertet, wenn alle Stationen der Gruppe gemeldet haben; manche liefern erst nach 1–2 Tagen.
+- **Ostsee-Favoriten:** Kägsdorf und Kühlungsborn → Bastorf-Kägsdorf (1,3 und 4,3 km), Altenteil → Westermarkelsdorf (1,0 km), Dazendorf und Heiligenhafen → Putlos (9,5 und 12,6 km), Dahmeshöved und Kellenhusen → Pelzerhaken (16–19 km).
+- **Cádiz:** Conil → Vejer de la Frontera (11,9 km), Bolonia → Barbate (17,0 km; Tarifa liegt 17,1 km entfernt).
+
 Gegen welche Messungen wird bewertet, und ist das für Wind über dem Wasser repräsentativ?
 
 - **Ist:** Für DE werden DWD-Stationen über Bright Sky bis 25 km Entfernung verwendet, je in den Stufen „near“ (bis 10 km) und „extended“. Für Hanstholm DMI 06021, für O’Higgins DMC über Pudumaps, für Cádiz AEMET. Ob eine Station an der Küste oder im Binnenland steht, wird nicht gespeichert.

@@ -8,6 +8,10 @@
     body { font: 16px/1.5 system-ui, sans-serif; max-width: 900px; margin: auto; padding: 1rem; color: #173d32; background: #f4faf6; }
     section { background: white; border: 1px solid #c9ded0; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
     h2 { margin: 0 0 .4rem; } p { margin: .4rem 0; } a { color: #087147; }
+    .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { padding: .3rem .45rem; text-align: right; border-bottom: 1px solid #dcebe1; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; } td.best { background: #cdebd8; font-weight: 700; } td.uneven { color: #6b7f76; }
+    select { font: inherit; padding: .35rem; max-width: 100%; }
     .warning { color: #a13a12; font-weight: 600; } ul { padding-left: 1.4rem; }
   </style>
 </head>
@@ -15,6 +19,11 @@
   <h1>Sammlerstatus</h1>
   <p><a href="./">Zurück zur App</a> · <a href="data/sampler-status.json">Statusdaten</a> · <a href="data/waves/status.json">Wellenprotokoll</a></p>
   <p>Alle Zeiten werden in deiner lokalen Zeitzone angezeigt. Ein erfolgreicher Workflow kann auch eine übersprungene oder leere Abfrage sein. Die Statusseite wird nur aktualisiert, wenn der GitHub-Wächter tatsächlich startet.</p>
+  <section aria-labelledby="hourly-title">
+    <h2 id="hourly-title">Vorhersagefehler nach Vorlaufzeit</h2>
+    <p><label for="hourly-region">Gebiet:</label> <select id="hourly-region"></select></p>
+    <div id="hourly" aria-live="polite">Auswertung wird geladen …</div>
+  </section>
   <main id="status" aria-live="polite">Status wird geladen …</main>
   <script>
     const root = document.getElementById("status");
@@ -53,6 +62,62 @@
         section.append(link);
       }
     };
+    // Mittlerer Fehler je Vorlaufstunde (A1): docs/data/lead-benchmark.json und leadHourly im Wellenvergleich
+    const REGION_NAMES = { favorites_baltic: "Ostsee-Favoriten", baltic: "Ostsee", north_sea: "Nordsee", inland: "Binnen",
+      favorites_hanstholm: "Hanstholm", favorites_cadiz: "Conil und Bolonia", favorites_ohiggins: "O’Higgins" };
+    const MODEL_NAMES = { dwd_icon_d2_ruc_native: "RUC", icon_d2: "ICON-D2", icon_seamless: "ICON", dmi_harmonie_arome_europe: "DMI",
+      ecmwf_ifs025: "ECMWF", gfs_seamless: "GFS", dwd_ewam: "EWAM", best_match: "Best Match", ecmwf_wam025: "ECMWF WAM",
+      meteofrance_wave: "Météo-France", ncep_gfswave025: "GFS Wave" };
+    const loadJson = path => fetch(`${path}?_=${Date.now()}`, { cache: "no-store" }).then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    });
+    const number = (value, digits) => value.toLocaleString("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    function renderHourly(target, group) {
+      target.replaceChildren();
+      if (!group.rows.length) {
+        line(target, "Noch keine Auswertung. Die Werte erscheinen, sobald Messungen zu den Vorhersagen vorliegen.");
+        return;
+      }
+      const models = Object.keys(MODEL_NAMES).filter(model => group.rows.some(row => row.model === model));
+      const table = document.createElement("table"), head = table.createTHead().insertRow(), body = table.createTBody();
+      for (const text of ["Vorlauf", ...models.map(model => MODEL_NAMES[model]), "Vergleiche"]) {
+        const cell = document.createElement("th");
+        cell.scope = "col"; cell.textContent = text; head.append(cell);
+      }
+      for (const band of [...new Set(group.rows.map(row => row.band))].sort((a, b) => parseInt(a) - parseInt(b))) {
+        const rows = group.rows.filter(row => row.band === band), tr = body.insertRow();
+        const best = Math.min(...rows.filter(row => row.comparable).map(row => row.mae));
+        tr.insertCell().textContent = band.replace(/h/, " h").replace("-", "–");
+        for (const model of models) {
+          const row = rows.find(item => item.model === model), cell = tr.insertCell();
+          cell.textContent = row ? number(row.mae, group.digits) : "–";
+          if (row?.comparable && row.mae === best) cell.className = "best";
+          else if (row && !row.comparable) cell.className = "uneven";
+        }
+        tr.insertCell().textContent = Math.max(...rows.map(row => row.samples));
+      }
+      const scroll = document.createElement("div");
+      scroll.className = "scroll"; scroll.append(table); target.append(scroll);
+      line(target, `Mittlerer Fehler in ${group.unit}, kleiner ist besser. Grün: bestes Modell. Grau: weniger Vergleiche als die anderen, daher nicht gewertet. Belastbar ab 21 Messtagen.`);
+    }
+    Promise.allSettled([loadJson("data/lead-benchmark.json"), loadJson("data/wave-benchmark.json")]).then(([wind, wave]) => {
+      const select = document.getElementById("hourly-region"), target = document.getElementById("hourly"), groups = [];
+      if (wind.status === "fulfilled") {
+        const rows = [...(wind.value.hourly || []), ...(wind.value.summary || []).filter(row => !["0-6h", "6-12h"].includes(row.band))]
+          .map(row => ({ ...row, mae: row.maeKnots }));
+        for (const [region, name] of Object.entries(REGION_NAMES))
+          groups.push({ name: `Wind: ${name}`, unit: "Knoten", digits: 1, rows: rows.filter(row => row.region === region) });
+      }
+      if (wave.status === "fulfilled")
+        for (const station of (wave.value.stations || []).filter(item => !item.candidate))
+          groups.push({ name: `Welle: ${station.name}`, unit: "Metern", digits: 2, rows: (wave.value.leadHourly || []).filter(row => row.region === station.id) });
+      if (!groups.length) { target.textContent = "Auswertung konnte nicht geladen werden."; target.className = "warning"; return; }
+      groups.forEach((group, index) => select.add(new Option(group.name, index)));
+      select.addEventListener("change", () => renderHourly(target, groups[select.value]));
+      renderHourly(target, groups[0]);
+    });
+
     const statusUrl = new URL("data/sampler-status.json", location.href);
     statusUrl.searchParams.set("_", Date.now());
     fetch(statusUrl, { cache: "no-store" }).then(response => {

@@ -82,24 +82,29 @@ def lead_band(hours):
 
 
 def lead_step(hours):
-    """Wie scripts/lead-benchmark.mjs: 3-h-Schritte bis 48 h, danach 24 h."""
+    """Wie scripts/lead-benchmark.mjs: 1-h-Schritte bis 12 h, 3-h-Schritte bis 48 h, danach 24 h."""
     if not hours > 0:
         raise ValueError(f"invalid lead time {hours}")
-    size = 3 if hours <= 48 else 24
+    size = 1 if hours <= 12 else 3 if hours <= 48 else 24
     return (math.ceil(hours / size) - 1) * size
 
 
-SNAP_SLOT_H = 6
+SNAP_LONG_SLOT_H = 3
+LEAD_SERIES = "V2"
 
 
 def snapshot(state, pending, now):
-    """Fairer Vergleich (A1): je 6-h-Fenster der jeweils neueste Lauf aller Modelle, Vorlauf ab jetzt.
+    """Fairer Vergleich (A1): stündlich der jeweils neueste Lauf aller Modelle, Vorlauf ab jetzt.
+
+    Jede Stunde bis 12 h voraus, einmal je 3-h-Fenster bis zum Ende der Vorhersage.
 
     Nutzt die schon archivierten Vorhersagen, also ohne zusätzliche Abrufe. Fehlt an einem Messpunkt ein Modell,
     wird er für dieses Fenster ausgelassen, damit alle Modelle dieselben Stunden bewerten.
     """
-    slot = int(now.timestamp() // (SNAP_SLOT_H * 3600))
-    if state.get("lastSnapshotSlot") == slot:
+    hour = int(now.timestamp() // 3600)
+    long_slot = hour // SNAP_LONG_SLOT_H
+    is_long = state.get("lastLongSnapshot") != long_slot
+    if state.get("lastSnapshotHour") == hour:
         return []
     latest = {}
     for entry in pending:
@@ -114,12 +119,15 @@ def snapshot(state, pending, now):
         if any(e is None for e in entries):
             continue
         for e in entries:
-            keep = [(t, v) for t, v in zip(e["times"], e["values"]) if parse_time(t) > now]
+            keep = [(t, v) for t, v in zip(e["times"], e["values"]) if parse_time(t) > now
+                    and (is_long or parse_time(t) <= now + dt.timedelta(hours=12))]
             if keep:
                 out.append({"snap": True, "model": e["model"], "station": station, "issuedAt": iso(now),
                             "modelRunAt": e["issuedAt"], "times": [t for t, _ in keep], "values": [v for _, v in keep]})
     if out:
-        state["lastSnapshotSlot"] = slot
+        state["lastSnapshotHour"] = hour
+        if is_long:
+            state["lastLongSnapshot"] = long_slot
     return out
 
 
@@ -129,6 +137,24 @@ def lead_table(metrics):
         month, model, station, step = key.split("|")
         rows.append({"month": month, "model": model, "station": station, "step": int(step), "samples": m["samples"],
                      **{k: round(m[k], 4) for k in ("sumAbs", "sumSq", "sumBias")}})
+    return rows
+
+
+def hourly_table(metrics):
+    """Mittlerer Fehler je Messpunkt, Modell und Vorlaufstunde 1–12 über alle Monate."""
+    acc = {}
+    for key, m in metrics.items():
+        _, model, station, step = key.split("|")
+        if int(step) < 12:
+            a = acc.setdefault((station, int(step), model), [0, 0.0, 0.0])
+            a[0] += m["samples"]
+            a[1] += m["sumAbs"]
+            a[2] += m["sumBias"]
+    rows = []
+    for (station, step, model), (n, s, b) in sorted(acc.items()):
+        largest = max(v[0] for k, v in acc.items() if k[:2] == (station, step))
+        rows.append({"region": station, "band": f"{step + 1}h", "model": model, "samples": n, "mae": round(s / n, 3),
+                     "bias": round(b / n, 3), "comparable": n >= 0.9 * largest})
     return rows
 
 
@@ -414,7 +440,7 @@ def main():
                for r in metrics_doc.get("rows", [])}
     pending += snapshot(state, pending, now)
     lead_metrics = {f"{r['month']}|{r['model']}|{r['station']}|{r['step']}": {k: r[k] for k in ("samples", "sumAbs", "sumSq", "sumBias")}
-                    for r in metrics_doc.get("leadRows", [])}
+                    for r in metrics_doc.get("leadRows", []) if metrics_doc.get("leadSeries") == LEAD_SERIES}
     pending = verify(pending, observations, metrics, now, lead_metrics)
     rows = metrics_table(metrics)
     active = [c for c in checks if not c.get("candidate")]
@@ -435,7 +461,8 @@ def main():
     save(STATUS_FILE, status)
     save(METRICS_FILE, {"schemaVersion": 1, "updatedAt": iso(now), "leadBands": [n for _, n in LEAD_BANDS],
                         "stations": [{**{k: s[k] for k in ("id", "name", "lat", "lon", "favorites", "regional")}, "candidate": bool(s.get("candidate"))} for s in STATIONS],
-                        "best": ranking(rows), "rows": rows, "leadRows": lead_table(lead_metrics)})
+                        "best": ranking(rows), "rows": rows, "leadSeries": LEAD_SERIES,
+                        "leadHourly": hourly_table(lead_metrics), "leadRows": lead_table(lead_metrics)})
     print(json.dumps({"observationsAdded": added, "newForecastRuns": new_runs, "pending": len(pending),
                       "metricRows": len(rows), "health": health, "checks": checks}, ensure_ascii=False, indent=1))
     return 0 if with_data else 1

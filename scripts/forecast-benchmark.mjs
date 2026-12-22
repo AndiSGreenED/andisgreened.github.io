@@ -9,7 +9,8 @@ import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observa
 import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
 import { samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
 import { CELL_RULE, cellPlan, effectiveRegion, loadSpotCells, worstQuality } from "./spot-cells.mjs";
-import { addLeadMetric, issueKind, leadReport, readLeadMetrics, SHORT_ISSUE_MAX_LEAD_HOURS, slotOf } from "./lead-benchmark.mjs";
+import { loadWindStations, nearestStation, STATION_RULE } from "./wind-stations.mjs";
+import { addLeadMetric, HOURLY_MAX_LEAD_HOURS, hourlyIssues, issueKind, leadReport, readLeadMetrics, reissue, SERIES_MAX_LEAD_HOURS, SHORT_ISSUE_MAX_LEAD_HOURS, slotOf } from "./lead-benchmark.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
@@ -427,37 +428,17 @@ export async function retryForecastRequest(request, wait = sleep) {
   throw new Error("Forecast retry loop exited unexpectedly");
 }
 
-function urlForBrightSky(spot, date, lastDate = null) {
+function urlForStation(stationId, date, lastDate) {
   const url = new URL(BRIGHTSKY_URL);
-  url.searchParams.set("lat", String(spot.lat));
-  url.searchParams.set("lon", String(spot.lon));
+  url.searchParams.set("dwd_station_id", stationId);
   url.searchParams.set("date", date);
-  if (lastDate) url.searchParams.set("last_date", lastDate);
+  url.searchParams.set("last_date", lastDate);
   url.searchParams.set("tz", "UTC");
   url.searchParams.set("units", "dwd");
   return url;
 }
 
-export function normalizeBrightSkyResponse(response) {
-  const sources = new Map();
-  for (const source of response?.sources ?? []) {
-    const id = finiteNumber(source?.id);
-    const distance = finiteNumber(source?.distance);
-    if (id === null || distance === null || distance < 0 ||
-        !["historical", "current"].includes(source?.observation_type)) continue;
-    sources.set(id, { distanceKm: distance / 1000 });
-  }
-  const distances = [...sources.values()].map(source => source.distanceKm);
-  const distanceKm = distances.length ? Math.min(...distances) : null;
-  const weather = (response?.weather ?? []).filter(row => {
-    const sourceId = finiteNumber(row?.source_id);
-    const source = sourceId === null ? null : sources.get(sourceId);
-    return source && source.distanceKm <= MAX_STATION_DISTANCE_KM;
-  });
-  return { distanceKm, hourly: aggregateObservationRows(weather) };
-}
-
-// A10: zusammenhängende Tage in einer Abfrage je Spot statt einer Abfrage je Spot und Tag.
+// A10: zusammenhängende Tage in einer Abfrage je Station statt einer Abfrage je Spot und Tag.
 export function dateChunks(dates, maxSpanDays = 10) {
   const sorted = [...new Set(dates)].sort();
   const chunks = [];
@@ -471,65 +452,42 @@ export function dateChunks(dates, maxSpanDays = 10) {
 
 const nextDate = date => new Date(Date.parse(date) + 864e5).toISOString().slice(0, 10);
 
+// A4: feste Station je Spot mit nachgewiesenem Wind (docs/data/wind-stations.json), kein stilles Ausweichen.
+export function assignStations(spots, stations) {
+  return new Map(spots.flatMap(spot => {
+    const station = nearestStation(spot, stations, MAX_STATION_DISTANCE_KM);
+    return station ? [[spot.key, station]] : [];
+  }));
+}
+
 async function loadObservationRange(spots, dates) {
+  const assigned = assignStations(spots, await loadWindStations());
+  const stationIds = [...new Set([...assigned.values()].map(station => station.id))].sort();
   const byDate = new Map(dates.map(date => [date, new Map()]));
   for (const chunk of dateChunks(dates)) {
     const first = chunk[0], last = nextDate(chunk.at(-1));
     const label = chunk.length > 1 ? `${first}..${chunk.at(-1)}` : first;
-    let completed = 0, noObservation = 0;
-    for (const spot of spots) {
-      let response = null;
-      for (let attempt = 1; attempt <= 2 && response === null; attempt++) {
-        try {
-          response = await fetchJson(urlForBrightSky(spot, first, last));
-        } catch (error) {
-          if (error.status !== 404) throw error;
-          if (attempt === 2) noObservation++;
-        }
+    const hourlyByStation = new Map(), silent = [];
+    for (const id of stationIds) {
+      try {
+        const response = await fetchJson(urlForStation(id, first, last));
+        hourlyByStation.set(id, aggregateObservationRows(response?.weather));
+      } catch (error) {
+        if (error.status !== 404) throw error;
+        hourlyByStation.set(id, new Map());
       }
-      const data = response ? normalizeBrightSkyResponse(response) : { distanceKm: null, hourly: new Map() };
-      for (const date of chunk) {
-        const hourly = new Map([...data.hourly].filter(([time]) => time.startsWith(date)));
-        byDate.get(date).set(spot.key, { distanceKm: data.distanceKm, hourly });
-      }
-      completed++;
-      if (completed % 10 === 0 || completed === spots.length)
-        console.log(`[DWD] ${label}: ${completed}/${spots.length} spots`);
+      if (!hourlyByStation.get(id).size) silent.push(id);
     }
-    if (noObservation) console.warn(`[DWD] ${label}: ${noObservation} locations had no observation records`);
+    console.log(`[DWD] ${label}: ${stationIds.length} stations for ${assigned.size}/${spots.length} spots`);
+    if (silent.length) console.warn(`[DWD] ${label}: no wind from stations ${silent.join(", ")}`);
+    for (const date of chunk) {
+      for (const [key, station] of assigned) {
+        byDate.get(date).set(key, { distanceKm: station.distanceKm, stationCode: station.id,
+          hourly: new Map([...hourlyByStation.get(station.id)].filter(([time]) => time.startsWith(date))) });
+      }
+    }
   }
   return byDate;
-}
-
-async function loadObservationDay(spots, date) {
-  const stationData = new Map();
-  let completed = 0;
-  let noObservation = 0;
-  for (const spot of spots) {
-    let response;
-    try {
-      response = await fetchJson(urlForBrightSky(spot, date));
-    } catch (error) {
-      if (error.status !== 404) throw error;
-      console.warn(`[DWD] ${date}: HTTP 404 for one location; retrying once`);
-      try {
-        response = await fetchJson(urlForBrightSky(spot, date));
-      } catch (retryError) {
-        if (retryError.status !== 404) throw retryError;
-        noObservation++;
-        stationData.set(spot.key, { distanceKm: null, hourly: new Map() });
-        completed++;
-        continue;
-      }
-    }
-    stationData.set(spot.key, normalizeBrightSkyResponse(response));
-    completed++;
-    if (completed % 10 === 0 || completed === spots.length)
-      console.log(`[DWD] ${date}: ${completed}/${spots.length} spots`);
-  }
-  if (noObservation)
-    console.warn(`[DWD] ${date}: ${noObservation} locations had no observation records`);
-  return stationData;
 }
 
 export function normalizeDmiObservations(response) {
@@ -607,7 +565,8 @@ function metricKey(metric) {
     metric.stationTier,
     metric.leadBand ?? `legacy-day-${metric.leadDay}`,
     // A2: neue Messreihe mit einheitlicher Zellregel, getrennt nach Qualitätsstufe
-    ...(metric.cellRule ? [metric.cellRule, metric.cellQuality ?? "?"] : [])
+    ...(metric.cellRule ? [metric.cellRule, metric.cellQuality ?? "?"] : []),
+    ...(metric.stationRule ? [metric.stationRule] : [])
   ].join("|");
 }
 
@@ -625,6 +584,7 @@ export function addMetric(metrics, pending, actual, verifiedAt) {
       model: pending.model,
       ...(pending.dataSource ? { dataSource: pending.dataSource } : {}),
       ...(pending.cellRule ? { cellRule: pending.cellRule, cellQuality: pending.cellQuality ?? null } : {}),
+      ...(pending.stationRule ? { stationRule: pending.stationRule } : {}),
       region: pending.region,
       stationTier: pending.stationTier,
       leadBand,
@@ -725,6 +685,7 @@ function readState(raw) {
   return state;
 }
 
+const GERMAN_REGIONS = new Set(["north_sea", "baltic", "inland", "favorites_baltic"]);
 const RUC_REGION_CODES = { north_sea: "n", baltic: "b", inland: "i", favorites_baltic: "f" };
 const RUC_TIER_CODES = { near: "n", extended: "e" };
 
@@ -817,6 +778,7 @@ export function evaluateRucForecastRun(run, spots, stationData, metrics, verifie
           meanWindKnots: forecast.meanWindKnots,
           meanDirectionDeg: forecast.meanDirectionDeg,
           expectedCount: cohort.length,
+          stationRule: STATION_RULE,
           ...(run.cellRule ? { cellRule: run.cellRule, cellQuality: worstQuality(matchingSpots.map(spot => qualityBySpot.get(spot.key) ?? "L")) } : {})
         };
         addMetric(metrics, pending, actual, verifiedAt);
@@ -910,6 +872,33 @@ async function fetchModelForecasts(region, cohort, model, cells = null) {
   return result;
 }
 
+// Wie META_IDS in docs/index.html: aus welchen Modellläufen sich eine Vorhersage zusammensetzt.
+export const MODEL_META = {
+  icon_seamless: ["dwd_icon_d2", "dwd_icon_eu", "dwd_icon"], gfs_seamless: ["ncep_gfs013"],
+  ecmwf_ifs025: ["ecmwf_ifs025"], icon_d2: ["dwd_icon_d2"], dmi_harmonie_arome_europe: ["dmi_harmonie_arome_europe"]
+};
+
+// A10: Schlüssel des aktuellen Laufs je Modell. Unbekannt (null) heißt: vorsichtshalber laden.
+async function currentModelRuns() {
+  const runs = new Map();
+  for (const id of new Set(Object.values(MODEL_META).flat())) {
+    try {
+      const meta = await fetchJson(new URL(`https://api.open-meteo.com/data/${id}/static/meta.json`));
+      runs.set(id, Number.isFinite(meta?.last_run_initialisation_time) ? meta.last_run_initialisation_time : null);
+    } catch (error) {
+      console.warn(`[Open-Meteo] ${id}: run metadata unavailable (${error.message}); the model will be fetched`);
+      runs.set(id, null);
+    }
+  }
+  return Object.fromEntries(Object.entries(MODEL_META).map(([model, ids]) =>
+    [model, ids.some(id => runs.get(id) === null) ? null : ids.map(id => runs.get(id)).join("|")]));
+}
+
+export function modelsToFetch(kind, current, previous, series) {
+  return new Set(MODEL_IDS.filter(model => kind === "full" || !current[model] ||
+    current[model] !== previous?.[model] || !series?.[model]?.length));
+}
+
 // RUC im gleichen Vergleich: je Region der neueste Lauf, der beim Abruf verfügbar war und alle Spots enthält.
 export function buildRucPending(runs, spots, stationData, issuedAtMs) {
   const cohorts = buildCohorts(spots, stationData);
@@ -949,7 +938,7 @@ export function buildRucPending(runs, spots, stationData, issuedAtMs) {
           issuedAt: new Date(issuedAtMs).toISOString(), modelRunAt: run.issuedAt, targetTime,
           model: RUC_MODEL_ID, region, stationTier, leadHours, leadDay: Math.ceil(leadHours / 24),
           meanWindKnots: aggregate.meanWindKnots, meanDirectionDeg: aggregate.meanDirectionDeg,
-          expectedCount: aggregate.expectedCount, cellRule: CELL_RULE,
+          expectedCount: aggregate.expectedCount, cellRule: CELL_RULE, stationRule: STATION_RULE,
           cellQuality: worstQuality(cohort.map(spot => byKey.get(spot.key).cellQuality ?? "L")),
           ...(FAVORITE_GROUPS[region] ? { cohortFingerprint: cohortFingerprint(cohort) } : {})
         });
@@ -959,7 +948,7 @@ export function buildRucPending(runs, spots, stationData, issuedAtMs) {
   return pending;
 }
 
-export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetchForecasts = fetchModelForecasts, cells = null) {
+export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetchForecasts = fetchModelForecasts, cells = null, onlyModels = null) {
   const cohorts = buildCohorts(spots, stationData);
   const regions = [
     "north_sea", "baltic", "inland",
@@ -976,7 +965,7 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
       }
       throw new Error(`[Open-Meteo] ${region}: fewer than ${minSpots} spots with nearby observations`);
     }
-    const models = modelsForRegion(region);
+    const models = modelsForRegion(region).filter(model => !onlyModels || onlyModels.has(model));
     for (const model of models) {
       let forecasts;
       try {
@@ -1013,6 +1002,7 @@ export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetc
             row.cellRule = CELL_RULE;
             row.cellQuality = worstQuality(cohort.map(spot => cellPlan(cells.spots[spot.key], model)?.quality ?? "L"));
           }
+          if (GERMAN_REGIONS.has(region)) row.stationRule = STATION_RULE;
           if (FAVORITE_GROUPS[region]) row.cohortFingerprint = cohortFingerprint(cohort);
           if (region === "favorites_cadiz")
             row.stationFingerprint = aemetStationFingerprint(cohort, stationData);
@@ -1084,7 +1074,10 @@ async function run() {
   reportObservationFreshness("AEMET (threshold 8 h)", observationFreshness.aemet);
   const today = utcDate(now);
   const yesterday = utcDate(now - 24 * 60 * 60 * 1000);
-  const pending = state.pending.filter(row => pendingStatus(row, now) !== "expired");
+  // Vorhersagen vor der festen Stationszuordnung (A4) lassen sich nicht mehr passend vergleichen.
+  const currentRule = row => !GERMAN_REGIONS.has(row.region) || row.stationRule === STATION_RULE;
+  const pending = state.pending.filter(row => pendingStatus(row, now) !== "expired" && currentRule(row));
+  state.series = Object.fromEntries(Object.entries(state.series ?? {}).filter(([, rows]) => rows.every(currentRule)));
 
   const neededDates = new Set([yesterday]);
   for (const row of pending) {
@@ -1096,14 +1089,10 @@ async function run() {
   const germanSpotsAll = spots.filter(spot => !["favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"].includes(spot.favoriteGroup));
   const germanByDate = orderedDates.length ? await loadObservationRange(germanSpotsAll, orderedDates) : new Map();
   for (const date of orderedDates) {
-    const nonEuropeanFavorites = new Set([
-      "favorites_hanstholm", "favorites_ohiggins", "favorites_cadiz"
-    ]);
-    const germanSpots = spots.filter(spot => !nonEuropeanFavorites.has(spot.favoriteGroup));
     const danishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_hanstholm");
     const chileanSpots = spots.filter(spot => spot.favoriteGroup === "favorites_ohiggins");
     const spanishSpots = spots.filter(spot => spot.favoriteGroup === "favorites_cadiz");
-    const observations = new Map(germanByDate.get(date) ?? await loadObservationDay(germanSpots, date));
+    const observations = new Map(germanByDate.get(date));
     try {
       for (const [key, value] of await loadDmiObservationDay(danishSpots, date))
         observations.set(key, value);
@@ -1197,6 +1186,7 @@ async function run() {
       remainingPending.push(row);
       continue;
     }
+    if (row.leadOnly && now - targetMs > 96 * 60 * 60 * 1000) continue;
     if (status === "expired" || targetMs < todayStart - 7 * 24 * 60 * 60 * 1000) continue;
     const stationData = observationsByDate.get(targetDate);
     if (!stationData) {
@@ -1211,7 +1201,8 @@ async function run() {
     const valuesBySpot = new Map([...stationData.entries()].map(([key, data]) => [key, data.hourly]));
     const actual = aggregateCohort(cohort, valuesBySpot, row.targetTime,
       FAVORITE_GROUPS[row.region]?.minSpots ?? MIN_REGION_SPOTS);
-    if (!actual) {
+    // DWD-Stationen liefern teils erst nach 1–2 Tagen: warten, bis alle Stationen der Gruppe gemeldet haben.
+    if (!actual || (row.stationRule && actual.sampleCount < actual.expectedCount)) {
       remainingPending.push(row);
       continue;
     }
@@ -1223,13 +1214,31 @@ async function run() {
   }
 
   const yesterdayData = observationsByDate.get(yesterday);
-  // A1/A10: je 6-h-Fenster ein Abruf; einmal täglich voll (168 h), sonst nur die nächsten 48 h.
+  // A1/A10: je 3-h-Fenster prüfen, nur Modelle mit neuem Lauf laden; einmal täglich alle voll (168 h).
   const kind = issueKind(state, now);
-  const newPending = kind === "none" ? [] : await buildPendingForecasts(spots, yesterdayData, now, fetchModelForecasts, cells);
-  if (kind !== "none") newPending.push(...buildRucPending(rucArchive?.runs ?? [], spots, yesterdayData, now));
-  const keptPending = newPending
-    .filter(row => kind === "full" || row.leadHours <= SHORT_ISSUE_MAX_LEAD_HOURS)
-    .map(row => ({ ...row, lead: true, ...(kind === "short" || row.model === RUC_MODEL_ID ? { leadOnly: true } : {}) }));
+  const rucRuns = rucArchive?.runs ?? [];
+  const markRuc = rows => rows.map(row => ({ ...row, lead: true, leadOnly: true }));
+  let keptPending = [], series = state.series ?? {}, modelRuns = state.modelRuns ?? {}, rucIssues = state.rucIssues ?? [];
+  // Stündliche RUC-Bewertungen seit dem letzten Fenster: jeweils mit dem damals schon vorliegenden Lauf
+  for (const issue of rucIssues.filter(value => value <= now))
+    keptPending.push(...markRuc(buildRucPending(rucRuns, spots, yesterdayData, issue)
+      .filter(row => row.leadHours <= HOURLY_MAX_LEAD_HOURS)));
+  rucIssues = rucIssues.filter(value => value > now);
+  if (kind !== "none") {
+    const current = await currentModelRuns();
+    const wanted = modelsToFetch(kind, current, modelRuns, series);
+    const fetched = wanted.size
+      ? await buildPendingForecasts(spots, yesterdayData, now, fetchModelForecasts, cells, wanted) : [];
+    series = { ...series };
+    for (const model of wanted) series[model] = fetched.filter(row => row.model === model && row.leadHours <= SERIES_MAX_LEAD_HOURS);
+    modelRuns = { ...modelRuns, ...current };
+    console.log(`[Open-Meteo] New runs fetched: ${[...wanted].join(", ") || "none"}`);
+    const all = Object.values(series).flat();
+    keptPending.push(...(kind === "full" ? fetched.map(row => ({ ...row, lead: true })) : reissue(all, now, SHORT_ISSUE_MAX_LEAD_HOURS)));
+    keptPending.push(...markRuc(buildRucPending(rucRuns, spots, yesterdayData, now)));
+    for (const issue of hourlyIssues(now)) keptPending.push(...reissue(all, issue, HOURLY_MAX_LEAD_HOURS));
+    rucIssues = hourlyIssues(now);
+  }
   console.log(`[Benchmark] Forecast issue: ${kind}, ${keptPending.length} new aggregates`);
   const deduplicated = new Map();
   for (const row of [...remainingPending, ...keptPending]) deduplicated.set(pendingKey(row), row);
@@ -1239,6 +1248,7 @@ async function run() {
     schemaVersion: 1,
     updatedAt,
     lastAttempt: { status: "success", checkedAt: updatedAt },
+    series, modelRuns, rucIssues,
     lastIssueSlot: kind === "none" ? state.lastIssueSlot : slotOf(now),
     lastFullIssueAt: kind === "full" ? updatedAt : state.lastFullIssueAt ?? null,
     pending: [...deduplicated.values()]

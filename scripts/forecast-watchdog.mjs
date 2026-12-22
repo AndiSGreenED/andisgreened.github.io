@@ -8,7 +8,7 @@ const SOURCES = {
   pudumaps: { interval: HOUR, maxObservationAge: 4 * HOUR },
   aemet: { interval: 6 * HOUR, maxObservationAge: 8 * HOUR },
   waves: { interval: HOUR },
-  benchmark: { slot: 6 * HOUR }, // A1: ein Abruf je 6-h-Fenster (00/06/12/18 UTC)
+  benchmark: { slot: 3 * HOUR }, // A1: je 3-h-Fenster (00/03/06 … UTC) auf neue Modellläufe prüfen
   downloads: { interval: 24 * HOUR }
 };
 

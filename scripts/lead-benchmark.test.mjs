@@ -1,33 +1,57 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addLeadMetric, blendedWeights, issueKind, leadReport, leadStep, readLeadMetrics, slotOf, summarizeLead } from "./lead-benchmark.mjs";
-import { buildRucPending } from "./forecast-benchmark.mjs";
+import { addLeadMetric, blendedWeights, HOUR_BANDS, hourlyIssues, issueKind, reissue, leadReport, leadStep, readLeadMetrics, slotOf, summarizeLead } from "./lead-benchmark.mjs";
+import { buildRucPending, MODEL_META, modelsToFetch } from "./forecast-benchmark.mjs";
 
 const at = t => Date.parse(t);
 
 test("A1: lead steps never straddle a band edge", () => {
   assert.deepEqual([0.5, 3, 3.1, 6, 6.1, 12, 12.5, 24, 24.1, 48, 48.1, 72, 73].map(leadStep),
-    [0, 0, 3, 3, 6, 9, 12, 21, 24, 45, 48, 48, 72]);
+    [0, 2, 3, 5, 6, 11, 12, 21, 24, 45, 48, 48, 72]);
   assert.throws(() => leadStep(0), /Invalid/);
 });
 
-test("A1: one issue per 6 h slot, full once a day", () => {
+test("A1: one issue per 3 h slot, full once a day", () => {
   const now = at("2026-12-22T12:05:00Z");
   assert.equal(issueKind({}, now), "full");
   assert.equal(issueKind({ lastIssueSlot: slotOf(now), lastFullIssueAt: "2026-12-20T00:00:00Z" }, now), "none");
   assert.equal(issueKind({ lastIssueSlot: slotOf(now) - 1, lastFullIssueAt: "2026-12-22T06:05:00Z" }, now), "short");
   assert.equal(issueKind({ lastIssueSlot: slotOf(now) - 1, lastFullIssueAt: "2026-12-21T12:06:00Z" }, now), "full");
+  assert.equal(issueKind({ lastIssueSlot: slotOf(now) - 1, lastFullIssueAt: "2026-12-21T15:06:00Z" }, now), "short");
 });
 
-test("A1: four issues a day cover every hour of the day once per 6 h band", () => {
-  for (const [from, to] of [[0, 6], [6, 12]]) {
-    const hours = [];
-    for (const issue of [0, 6, 12, 18]) for (let h = 1; h <= 24; h++) {
-      const step = leadStep(h - 5 / 60);
-      if (step >= from && step < to) hours.push((issue + h) % 24);
-    }
-    assert.deepEqual(hours.sort((a, b) => a - b), Array.from({ length: 24 }, (_, i) => i));
+test("A1: every 1 h step up to 12 h meets each hour of the day exactly once", () => {
+  const issues = [];
+  for (let slot = 0; slot < 8; slot++) {
+    const now = at("2026-12-22T00:05:00Z") + slot * 3 * 3600000;
+    issues.push(now, ...hourlyIssues(now));
   }
+  assert.equal(issues.length, 24);
+  const rows = Array.from({ length: 60 }, (_, h) => ({ model: "a", targetTime: new Date(at("2026-12-22T00:00:00Z") + h * 3600000).toISOString() }));
+  const seen = new Map();
+  for (const issue of issues) for (const row of reissue(rows, issue, 12)) {
+    const step = leadStep((at(row.targetTime) - issue) / 3600000);
+    if (!seen.has(step)) seen.set(step, []);
+    seen.get(step).push(new Date(row.targetTime).getUTCHours());
+  }
+  assert.equal(seen.size, 12);
+  for (const hours of seen.values())
+    assert.deepEqual(hours.sort((a, b) => a - b), Array.from({ length: 24 }, (_, i) => i));
+  assert.equal(HOUR_BANDS.length, 12);
+});
+
+test("A10: only models with a new run are fetched", async () => {
+  const runs = Object.fromEntries(Object.keys(MODEL_META).map(m => [m, "1"]));
+  const series = Object.fromEntries(Object.keys(MODEL_META).map(m => [m, [{}]]));
+  assert.equal(modelsToFetch("short", runs, runs, series).size, 0);
+  assert.deepEqual([...modelsToFetch("short", { ...runs, icon_d2: "2" }, runs, series)], ["icon_d2"]);
+  assert.deepEqual([...modelsToFetch("short", { ...runs, gfs_seamless: null }, runs, series)], ["gfs_seamless"]);
+  assert.equal(modelsToFetch("full", runs, runs, series).size, 5);
+  assert.equal(modelsToFetch("short", runs, undefined, undefined).size, 5);
+  // gleiche Zuordnung wie in der App
+  const { readFileSync } = await import("node:fs");
+  const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+  for (const [model, ids] of Object.entries(MODEL_META)) assert.ok(html.includes(`${model}:${JSON.stringify(ids)}`), model);
 });
 
 const pending = (model, target, wind) => ({ model, targetTime: target, issuedAt: "2026-12-22T06:05:00.000Z",
@@ -38,8 +62,9 @@ test("A5: errors, independent days and round trip", () => {
   addLeadMetric(rows, pending("a", "2026-12-22T08:00:00.000Z", 12), { meanWindKnots: 10, meanDirectionDeg: 350 });
   addLeadMetric(rows, pending("a", "2026-12-22T09:00:00.000Z", 9), { meanWindKnots: 10, meanDirectionDeg: 10 });
   const report = leadReport(rows, "2026-12-22T12:00:00Z");
-  assert.equal(report.rows.length, 1);
-  assert.equal(report.rows[0].dirAbs, 20);
+  assert.equal(report.rows.length, 2);
+  assert.deepEqual(report.hourly.map(h => [h.band, h.maeKnots]), [["2h", 2], ["3h", 1]]);
+  assert.equal(report.rows.find(r => r.step === 1).dirAbs, 20);
   const [s] = report.summary;
   assert.deepEqual([s.band, s.samples, s.days, s.maeKnots, s.biasKnots, s.ready], ["0-6h", 2, 1, 1.5, 0.5, false]);
   assert.deepEqual([...readLeadMetrics(JSON.stringify(report)).values()], report.rows);

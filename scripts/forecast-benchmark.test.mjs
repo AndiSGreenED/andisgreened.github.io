@@ -11,7 +11,6 @@ import {
   leadBandForHours,
   makeVerifiedPair,
   matchesPendingCohort,
-  normalizeBrightSkyResponse,
   normalizeDmiObservations,
   parseSpots,
   pendingStatus,
@@ -500,23 +499,6 @@ test("aggregates Bright Sky km/h readings into UTC hourly knots", () => {
   assert.equal(value.observationEndAt, "2026-11-18T10:45:00.000Z");
   assert.ok(value.meanDirectionDeg < 1 || value.meanDirectionDeg > 359);
   assert.equal(hourly.size, 1);
-});
-
-test("uses only nearby historical/current station rows, never forecast rows", () => {
-  const data = normalizeBrightSkyResponse({
-    sources: [
-      { id: 1, observation_type: "historical", distance: 10000 },
-      { id: 2, observation_type: "forecast", distance: 100 },
-      { id: 3, observation_type: "current", distance: 30000 }
-    ],
-    weather: [
-      { timestamp: "2026-11-18T10:00:00Z", source_id: 1, wind_speed: 18.52, wind_direction: 270 },
-      { timestamp: "2026-11-18T10:00:00Z", source_id: 2, wind_speed: 100, wind_direction: 90 },
-      { timestamp: "2026-11-18T10:00:00Z", source_id: 3, wind_speed: 36, wind_direction: 180 }
-    ]
-  });
-  assert.equal(data.distanceKm, 10);
-  assert.equal(data.hourly.get("2026-11-18T10:00:00.000Z").meanWindKnots, 10);
 });
 
 test("requires matching, sufficiently complete station cohorts", () => {

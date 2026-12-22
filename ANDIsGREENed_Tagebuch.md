@@ -5,7 +5,9 @@
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
 ## Sammler-Infrastruktur 22.12.2026 (App unverändert, Version 6.0.30)
-- Neue Messreihe nach Vorlaufzeit für Wind und Welle: 3-h-Schritte bis 48 h, Vorlauf ab Abruf, vier Abrufe pro Tag, alle Modelle einschließlich RUC zu denselben Stunden. Die bisherigen Reihen laufen weiter.
+- Neue Messreihe nach Vorlaufzeit für Wind und Welle: 1-h-Schritte bis 12 h, 3-h-Schritte bis 48 h, Vorlauf ab Abruf, alle Modelle einschließlich RUC zu denselben Stunden. Neue Modellläufe werden alle 3 h geprüft und nur dann geladen. Die bisherigen Reihen laufen weiter.
+- Die Sammlerstatus-Seite zeigt den Vorhersagefehler je Vorlaufstunde.
+- Messreferenz korrigiert (A4): Bright Sky lieferte für manche Spots Wind aus einer weiter entfernten Station als angegeben (Kägsdorf: Warnemünde statt Bastorf). Jetzt feste Station je Spot mit nachgewiesenem Wind. Fehlerwerte der deutschen Regionen vor dem 22.12. sind nicht belastbar.
 - Strategie für die Übergänge zwischen den Zeitfenstern festgelegt: Gewichte werden überblendet, siehe `ANFORDERUNGEN.md` A1.
 - Kägsdorf: Der Wellenstern gilt nur bei Südwest (213–236°). Der Test prüft das jetzt inhaltlich statt auf feste Kommazahlen.
 

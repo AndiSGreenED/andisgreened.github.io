@@ -2,14 +2,19 @@
 //
 // - Vorlauf = Zielstunde minus Abrufzeitpunkt, also "wie weit schaue ich von jetzt aus voraus". Für alle Modelle
 //   gleich, auch für RUC; das Alter des Modelllaufs steckt damit im Fehler, so wie es die App erlebt.
-// - Abgerufen wird je 6-h-Fenster (UTC) einmal. Damit deckt jeder 6-h-Vorlaufbereich alle Tageszeiten ab; mit nur
-//   einem Abruf am Tag wäre "0-6 h" immer der Vormittag.
-// - Gespeichert wird in 3-h-Schritten bis 48 h. Größere Bereiche entstehen erst bei der Auswertung.
+// - Je 3-h-Fenster (UTC) wird geprüft, ob es neue Modellläufe gibt; nur diese werden geladen (A10).
+// - Bis 12 h Vorlauf wird zu jeder vollen Stunde dazwischen neu bewertet, mit der bis dahin vorliegenden Vorhersage.
+//   So kommt jeder 1-h-Schritt zu allen 24 Tagesstunden vor; mit wenigen Abrufen am Tag wäre "in 1 h" immer
+//   dieselbe Uhrzeit.
+// - Gespeichert wird in 1-h-Schritten bis 12 h, in 3-h-Schritten bis 48 h, danach in 24-h-Schritten.
 // - Übergänge: Gewichte werden zwischen den Bereichsmitten linear überblendet, es gibt keinen Sprung bei 6/12/24 h.
-export const SLOT_MS = 6 * 60 * 60 * 1000;
-export const FULL_ISSUE_MIN_GAP_MS = 20 * 60 * 60 * 1000;
+export const SLOT_MS = 3 * 60 * 60 * 1000;
+export const FULL_ISSUE_MIN_GAP_MS = 22 * 60 * 60 * 1000;
 export const SHORT_ISSUE_MAX_LEAD_HOURS = 48;
-export const LEAD_SERIES = "V1";
+export const LEAD_SERIES = "V2";
+export const HOURLY_MAX_LEAD_HOURS = 12;
+export const SERIES_MAX_LEAD_HOURS = 72;
+const HOUR_MS = 60 * 60 * 1000;
 export const LEAD_BANDS = [
   { name: "0-6h", from: 0, to: 6, center: 3 },
   { name: "6-12h", from: 6, to: 12, center: 9 },
@@ -32,15 +37,15 @@ export function issueKind(state, nowMs) {
 
 export function leadStep(leadHours) {
   if (!Number.isFinite(leadHours) || leadHours <= 0) throw new Error(`Invalid forecast lead time: ${leadHours}`);
-  const size = leadHours <= 48 ? 3 : 24;
+  const size = leadHours <= 12 ? 1 : leadHours <= 48 ? 3 : 24;
   return (Math.ceil(leadHours / size) - 1) * size;
 }
 
 export function readLeadMetrics(raw) {
   if (!raw) return new Map();
   const data = JSON.parse(raw);
-  if (data.schemaVersion !== 1 || data.series !== LEAD_SERIES || !Array.isArray(data.rows))
-    throw new Error("Unexpected lead benchmark schema");
+  if (data.schemaVersion !== 1 || !Array.isArray(data.rows)) throw new Error("Unexpected lead benchmark schema");
+  if (data.series !== LEAD_SERIES) return new Map(); // andere Schrittweite, nicht mischbar
   return new Map(data.rows.map(row => [leadKey(row), row]));
 }
 
@@ -69,12 +74,13 @@ export function addLeadMetric(rows, pending, actual) {
 const countDays = mask => { let n = 0; for (let m = mask >>> 0; m; m >>>= 1) n += m & 1; return n; };
 
 // Stationen bis 10 km ("near"); Regionen ohne solche Station (Cádiz) werden mit Stationen bis 25 km bewertet.
-export function summarizeLead(rows) {
+export function summarizeLead(rows, bands = LEAD_BANDS) {
   const groups = new Map();
   const withNear = new Set(rows.filter(row => row.tier === "near").map(row => row.region));
   for (const row of rows) {
     if (row.tier !== (withNear.has(row.region) ? "near" : "extended")) continue;
-    const band = LEAD_BANDS.find(b => row.step >= b.from && row.step < b.to);
+    const band = bands.find(b => row.step >= b.from && row.step < b.to);
+    if (!band) continue;
     const key = `${row.region}|${band.name}|${row.model}`;
     let g = groups.get(key);
     if (!g) groups.set(key, g = { region: row.region, band: band.name, model: row.model, n: 0, abs: 0, bias: 0, months: {} });
@@ -89,9 +95,24 @@ export function summarizeLead(rows) {
     item.comparable = item.samples >= largest * MIN_SHARE_OF_LARGEST;
     item.ready = item.comparable && item.days >= MIN_DAYS && item.samples >= MIN_SAMPLES;
   }
-  const order = LEAD_BANDS.map(b => b.name);
+  const order = bands.map(b => b.name);
   return out.sort((a, b) => a.region.localeCompare(b.region) || order.indexOf(a.band) - order.indexOf(b.band) || a.maeKnots - b.maeKnots);
 }
+
+export const HOUR_BANDS = Array.from({ length: HOURLY_MAX_LEAD_HOURS }, (_, i) => ({ name: `${i + 1}h`, from: i, to: i + 1 }));
+
+// Zuletzt geladene Vorhersage eines Modells ab einem späteren Zeitpunkt neu bewerten, ohne neuen Abruf.
+export function reissue(rows, issuedAtMs, maxLeadHours) {
+  const issuedAt = new Date(issuedAtMs).toISOString();
+  return rows.flatMap(row => {
+    const leadHours = Math.ceil((Date.parse(row.targetTime) - issuedAtMs) / HOUR_MS);
+    return leadHours > 0 && leadHours <= maxLeadHours
+      ? [{ ...row, issuedAt, leadHours, leadDay: Math.ceil(leadHours / 24), lead: true, leadOnly: true }] : [];
+  });
+}
+
+// Stündliche Bewertungen zwischen diesem und dem nächsten 3-h-Fenster
+export const hourlyIssues = nowMs => Array.from({ length: SLOT_MS / HOUR_MS - 1 }, (_, i) => nowMs + (i + 1) * HOUR_MS);
 
 function bandWeights(summary, region, band) {
   const usable = summary.filter(s => s.region === region && s.band === band && s.ready);
@@ -123,7 +144,7 @@ export function leadReport(rows, updatedAt) {
     bias: Number(r.bias.toFixed(3)), dirAbs: Number(r.dirAbs.toFixed(1)) }))
     .sort((a, b) => leadKey(a).localeCompare(leadKey(b)));
   return { schemaVersion: 1, series: LEAD_SERIES, updatedAt, startedAt: "2026-12-22",
-    lead: "target minus retrieval time; one retrieval per 6 h UTC slot; steps of 3 h up to 48 h, then 24 h",
+    lead: "target minus retrieval time; rated every hour up to 12 h lead, every 3 h beyond; steps of 1 h up to 12 h, 3 h up to 48 h, then 24 h",
     release: { minDays: MIN_DAYS, minSamples: MIN_SAMPLES },
-    summary: summarizeLead(list), rows: list };
+    summary: summarizeLead(list), hourly: summarizeLead(list, HOUR_BANDS), rows: list };
 }

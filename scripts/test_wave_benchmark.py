@@ -62,7 +62,7 @@ class WaveBenchmarkTest(unittest.TestCase):
 
 
     def test_lead_steps_match_wind(self):
-        self.assertEqual([wb.lead_step(h) for h in (0.5, 3, 6, 6.1, 12, 24, 24.1, 48, 48.1)], [0, 0, 3, 6, 9, 21, 24, 45, 48])
+        self.assertEqual([wb.lead_step(h) for h in (0.5, 1, 1.1, 6, 11.9, 12, 12.1, 24, 48, 48.1)], [0, 0, 1, 5, 11, 11, 12, 21, 45, 48])
 
     def test_snapshot_compares_all_models_on_the_same_hours(self):
         now = dt.datetime(2026, 12, 22, 6, 7, tzinfo=UTC)
@@ -79,7 +79,8 @@ class WaveBenchmarkTest(unittest.TestCase):
         self.assertEqual(len(snaps), len(wb.WAVE_MODELS))
         ewam = next(s for s in snaps if s["model"] == "dwd_ewam")
         self.assertEqual((ewam["values"], ewam["times"]), ([2.0, 2.0], times[1:]))
-        self.assertEqual(wb.snapshot(state, pending, now + dt.timedelta(hours=1)), [])
+        self.assertEqual(wb.snapshot(state, pending, now + dt.timedelta(minutes=30)), [])
+        self.assertEqual(len(wb.snapshot(state, pending, now + dt.timedelta(hours=1))), len(wb.WAVE_MODELS))
         metrics, lead = {}, {}
         obs = {"sylt": [("2026-12-22T07:00:00Z", 1.5), ("2026-12-22T10:00:00Z", 1.5)]}
         self.assertEqual(wb.verify(snaps, obs, metrics, now + dt.timedelta(hours=6), lead), [])
@@ -87,6 +88,7 @@ class WaveBenchmarkTest(unittest.TestCase):
         self.assertEqual(lead["2026-12|dwd_ewam|sylt|0"]["samples"], 1)
         self.assertEqual(lead["2026-12|dwd_ewam|sylt|3"]["sumBias"], 0.5)
         self.assertEqual(wb.lead_table(lead)[0]["step"], 0)
+        self.assertEqual({r["band"] for r in wb.hourly_table(lead)}, {"1h", "4h"})
 
     def test_each_favorite_has_at_most_one_primary_station(self):
         seen = {}
