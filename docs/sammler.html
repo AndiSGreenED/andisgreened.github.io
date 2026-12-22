@@ -68,10 +68,13 @@
     const MODEL_NAMES = { dwd_icon_d2_ruc_native: "RUC", icon_d2: "ICON-D2", icon_seamless: "ICON", dmi_harmonie_arome_europe: "DMI",
       ecmwf_ifs025: "ECMWF", gfs_seamless: "GFS", dwd_ewam: "EWAM", best_match: "Best Match", ecmwf_wam025: "ECMWF WAM",
       meteofrance_wave: "Météo-France", ncep_gfswave025: "GFS Wave" };
-    const loadJson = path => fetch(`${path}?_=${Date.now()}`, { cache: "no-store" }).then(r => {
+    // Sammler-Commits lösen keine Website-Veröffentlichung aus: zuerst direkt aus dem Repo lesen, sonst die Website-Kopie.
+    const getJson = url => fetch(`${url}?_=${Date.now()}`, { cache: "no-store" }).then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     });
+    const loadJson = path => getJson(`https://raw.githubusercontent.com/AndiSGreenED/andisgreened.github.io/main/docs/${path}`)
+      .catch(() => getJson(path));
     const number = (value, digits) => value.toLocaleString("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
     function renderHourly(target, group) {
       target.replaceChildren();
@@ -118,12 +121,7 @@
       renderHourly(target, groups[0]);
     });
 
-    const statusUrl = new URL("data/sampler-status.json", location.href);
-    statusUrl.searchParams.set("_", Date.now());
-    fetch(statusUrl, { cache: "no-store" }).then(response => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    }).then(data => {
+    loadJson("data/sampler-status.json").then(data => {
       root.replaceChildren();
       const elapsed = Date.now() - Date.parse(data.updatedAt);
       line(root, `Statusstand: ${time(data.updatedAt)} (${age(data.updatedAt)})`, !Number.isFinite(elapsed) || elapsed > 2 * 3600000);
