@@ -4,6 +4,12 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Stationsvalidierung 22.12.2026 (App unverändert, Version 6.0.30)
+- Modelle werden nur noch dort verglichen, wo gemessen wird: Vorhersage für den Stationsstandort gegen die Messung derselben Station (12 Stationen, Vorlauf 1–48 h in 1-h-Schritten). Der Vergleich Spot gegen entfernte Station ist abgeschaltet, seine Daten bleiben erhalten.
+- Archivierte Modellläufe werden bis 60 Tage rückwirkend geladen. Rohdaten bleiben dauerhaft im Zweig `sampler-state`, die Auswertung wird jedes Mal neu gerechnet.
+- RUC steckt bereits in ICON seamless; frühere Aussagen über einen Vorsprung von RUC gegenüber ICON sind hinfällig.
+- `ANFORDERUNGEN.md` neu gefasst: Grundregeln, Stationsliste, Freigabekriterien, Fahrplan.
+
 ## Sammler-Infrastruktur 22.12.2026 (App unverändert, Version 6.0.30)
 - Neue Messreihe nach Vorlaufzeit für Wind und Welle: 1-h-Schritte bis 12 h, 3-h-Schritte bis 48 h, Vorlauf ab Abruf, alle Modelle einschließlich RUC zu denselben Stunden. Neue Modellläufe werden alle 3 h geprüft und nur dann geladen. Die bisherigen Reihen laufen weiter.
 - Die Sammlerstatus-Seite zeigt den Vorhersagefehler je Vorlaufstunde.

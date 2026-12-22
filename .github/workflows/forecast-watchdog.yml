@@ -18,7 +18,7 @@ on:
       - "Pudumaps DMC observation sampler"
       - "AEMET observation sampler"
       - "Wave observation sampler"
-      - "Forecast benchmark"
+      - "Station validation"
       - "DWD ICON D2 RUC sampler"
     types: [completed]
     branches: [main]
@@ -72,7 +72,7 @@ jobs:
         run: |
           mkdir -p .benchmark
           failed=0
-          for source in ruc pudumaps aemet benchmark waves downloads; do
+          for source in ruc pudumaps aemet validation waves downloads; do
             case "$source" in
               pudumaps)
                 workflow=pudumaps-observation-sampler.yml
@@ -84,10 +84,10 @@ jobs:
                 file=.benchmark/aemet-observations.json
                 artifact=aemet-observation-history
                 ;;
-              benchmark)
-                workflow=forecast-benchmark.yml
-                file=.benchmark/forecast-benchmark-pending.json
-                artifact=forecast-benchmark-pending
+              validation)
+                workflow=station-validation.yml
+                file=.benchmark/validation-state.json
+                artifact=validation
                 ;;
               waves)
                 workflow=wave-observation-sampler.yml
@@ -165,7 +165,7 @@ jobs:
           bash scripts/sampler-state.sh restore-ruc-history 0
           git fetch origin main
           git show origin/main:docs/data/waves/status.json > .benchmark/current-waves.json
-          git show origin/main:docs/data/forecast-benchmark.json > .benchmark/current-benchmark.json
+          bash scripts/sampler-state.sh restore validation-state.json
           node scripts/sampler-status.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

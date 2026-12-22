@@ -30,12 +30,12 @@ test("failed samplers wait until their persisted one-hour retry time", () => {
   assert.equal(isDue("aemet", failed, Date.parse("2026-12-03T13:00:00Z")), true);
 });
 
-test("benchmark and wave schedules use their last collection time", () => {
+test("validation and wave schedules use their last collection time", () => {
   const at = time => Date.parse(`2026-12-22T${time}:00Z`);
-  assert.equal(isDue("benchmark", { updatedAt: "2026-12-22T09:04:00Z" }, at("11:59")), false);
-  assert.equal(isDue("benchmark", { updatedAt: "2026-12-22T11:50:00Z" }, at("12:01")), true);
-  assert.equal(isDue("benchmark", { updatedAt: "2026-12-22T00:05:00Z" }, at("06:01")), true);
-  assert.equal(isDue("benchmark", null, now), true);
+  assert.equal(isDue("validation", { updatedAt: "2026-12-22T09:04:00Z" }, at("11:59")), false);
+  assert.equal(isDue("validation", { updatedAt: "2026-12-22T11:50:00Z" }, at("12:01")), true);
+  assert.equal(isDue("validation", { updatedAt: "2026-12-22T00:05:00Z" }, at("06:01")), true);
+  assert.equal(isDue("validation", null, now), true);
   assert.equal(isDue("waves", { updatedAt: "2026-12-03T11:30:00Z" }, now), false);
   assert.equal(isDue("waves", { updatedAt: "2026-12-03T11:00:00Z" }, now), true);
 });

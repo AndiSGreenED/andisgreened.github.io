@@ -51,9 +51,21 @@ if [ "$operation" = "restore-ruc-history" ]; then
   exit 0
 fi
 
+# Rohdaten der Stationsvalidierung (V5): ganzer Ordner state/validation, wird nur ergänzt, nie gekürzt
+if [ "$operation" = "restore-validation" ]; then
+  mkdir -p .validation
+  if fetch_state && git cat-file -e "FETCH_HEAD:state/validation" 2>/dev/null; then
+    git archive FETCH_HEAD:state/validation | tar -x -C .validation
+    echo "[State] Restored validation archive ($(find .validation/runs -name '*.json' | wc -l) days)."
+  else
+    echo "[State] No previous validation archive."
+  fi
+  exit 0
+fi
+
 file="${2:?state filename required}"
 case "$file" in
-  aemet-observations.json|pudumaps-observations.json|forecast-benchmark-pending.json|ruc-forecast-archive.json|ruc-sampler-state.json|ruc-forecast-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json) ;;
+  aemet-observations.json|pudumaps-observations.json|forecast-benchmark-pending.json|validation-state.json|ruc-forecast-archive.json|ruc-sampler-state.json|ruc-forecast-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json) ;;
   *) echo "Unsupported state file: $file" >&2; exit 1 ;;
 esac
 
@@ -68,7 +80,7 @@ if [ "$operation" = "restore" ]; then
     pudumaps-observations.json) workflow=pudumaps-observation-sampler.yml; artifact=pudumaps-observation-history ;;
     forecast-benchmark-pending.json) workflow=forecast-benchmark.yml; artifact=forecast-benchmark-pending ;;
     ruc-forecast-archive.json) workflow=ruc-forecast-sampler.yml; artifact=ruc-forecast-history ;;
-    ruc-sampler-state.json|ruc-forecast-*.json) echo "[State] No previous $file"; exit 0 ;;
+    validation-state.json|ruc-sampler-state.json|ruc-forecast-*.json) echo "[State] No previous $file"; exit 0 ;;
   esac
   run_id="$(gh run list --workflow "$workflow" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
   if [ -n "$run_id" ]; then
@@ -100,6 +112,11 @@ elif [ "$operation" = "publish" ]; then
   git -C "$worktree" config user.name "github-actions[bot]"
   git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git -C "$worktree" add "state/$file"
+  if [ "$file" = "validation-state.json" ]; then
+    mkdir -p "$worktree/state/validation"
+    cp -R .validation/. "$worktree/state/validation/"
+    git -C "$worktree" add state/validation
+  fi
   if git -C "$worktree" diff --cached --quiet; then exit 0; fi
   git -C "$worktree" commit -m "Update $file"
   for attempt in 1 2 3; do

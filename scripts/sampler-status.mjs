@@ -8,7 +8,7 @@ const workflows = {
   pudumaps: "pudumaps-observation-sampler.yml",
   aemet: "aemet-observation-sampler.yml",
   waves: "wave-observation-sampler.yml",
-  benchmark: "forecast-benchmark.yml",
+  validation: "station-validation.yml",
   ruc: "ruc-forecast-sampler.yml"
 };
 async function optionalJson(path) {
@@ -51,7 +51,7 @@ export function rucSummary(archive) {
   };
 }
 
-export async function makeStatus({ runs, archives, waves, benchmark, previousStatus = null, now = Date.now() }) {
+export async function makeStatus({ runs, archives, waves, validation, previousStatus = null, now = Date.now() }) {
   const cutoff = now - 24 * 3600000;
   const sources = {};
   for (const name of Object.keys(workflows)) {
@@ -73,8 +73,9 @@ export async function makeStatus({ runs, archives, waves, benchmark, previousSta
   sources.waves.lastChecks = waves?.checks?.at(-1)?.sources || [];
   sources.waves.lastHealth = waves?.checks?.at(-1)?.health || waves?.health || null;
   sources.waves.checksLast24h = (waves?.checks || []).filter(check => Date.parse(check.checkedAt) >= cutoff).length;
-  sources.benchmark.lastCalculatedAt = benchmark?.updatedAt || null;
-  sources.benchmark.observationFreshness = benchmark?.observationFreshness || null;
+  sources.validation.lastCalculatedAt = validation?.updatedAt || null;
+  sources.validation.openRuns = validation?.openRuns ?? null;
+  sources.validation.errors = validation?.errors || [];
   const previousTimestamp = previousStatus?.updatedAt;
   const unchanged = previousStatus && isDeepStrictEqual(previousStatus.sources, sources);
   const updatedAt = unchanged && typeof previousTimestamp === "string" &&
@@ -101,7 +102,7 @@ async function main() {
   const previousStatus = await optionalJson("docs/data/sampler-status.json");
   const status = await makeStatus({
     runs, archives, waves: await optionalJson(".benchmark/current-waves.json"),
-    benchmark: await optionalJson(".benchmark/current-benchmark.json"), previousStatus
+    validation: await optionalJson(".benchmark/validation-state.json"), previousStatus
   });
   if (previousStatus && isDeepStrictEqual(previousStatus, status)) {
     console.log("[Status] No material status change; keeping the published snapshot.");

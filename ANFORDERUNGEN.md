@@ -1,28 +1,28 @@
-# Anforderungen – Wind- und Wellenvorhersage (Entwurf)
+# Anforderungen – Wind- und Wellenvorhersage
 
-Ziel: die genaueste **Nahvorhersage** für die eigenen Spots. Entscheidend sind die nächsten **12 h**, danach die nächsten **24 h**. Alles darüber hinaus ist Ausblick.
+Ziel: die genaueste **Nahvorhersage** für die eigenen Spots. Entscheidend sind die nächsten **12 h**, danach 24 h, danach 48 h. Alles darüber hinaus ist Ausblick.
 
-Jede Anforderung hat ein prüfbares Abnahmekriterium und einen automatischen Test. Der Status beruht nur auf Belegen aus Code, Daten oder Workflow-Läufen; die Belege stehen dabei.
+Jede Anforderung hat ein prüfbares Abnahmekriterium und einen automatischen Test. Der Status beruht nur auf Belegen aus Code, Daten oder Workflow-Läufen.
 
-Stand: 14.12.2026 · Status: ✅ erfüllt · ⚠️ teilweise · ❌ nicht erfüllt · ❓ Entscheidung offen
+Stand: 22.12.2026 · Status: ✅ erfüllt · ⚠️ teilweise · ❌ nicht erfüllt
+
+## Grundregeln (22.12.2026, gelten vor allem anderen)
+
+1. **Verglichen wird nur am selben Ort.** Vorhersage für den Standort der Messstation gegen die Messung dieser Station. Nie Vorhersage Spot X gegen Messung Ort Y.
+2. **Gesammelte Daten werden nie verworfen.** Vorhersagen und Messungen liegen roh im Zweig `sampler-state`. Jede Auswertung wird daraus vollständig neu gerechnet. Eine neue Auswertungsregel darf nie verlangen, dass die Sammlung von vorn beginnt.
+3. **Erst belegen, dann einbauen.** Eine neue Modellmischung kommt nur in die App, wenn sie auf Tagen, mit denen sie nicht berechnet wurde, besser ist als der heutige Median.
+4. **Ein Fehler einer Quelle hält die anderen nicht auf.**
 
 ---
 
 ## A1 Modellwahl nach Vorlaufzeit ❌
-Für jede Stunde wählt die App die Modelle nach **Region und Vorlaufzeit**: 0–6 h, 6–12 h, 12–24 h, 24–48 h, über 48 h. Grundlage ist die Messbewertung (A5). Wenn dafür noch zu wenige Daten vorliegen, gilt der Median der aktiven Modelle wie bisher.
+Für jede Stunde gewichtet die App die Modelle nach **Gebiet und Vorlaufzeit**. Der Vorlauf zählt ab jetzt, nicht ab dem Start des Modelllaufs.
 
-- **Abnahme:** Ein Test mit fester Benchmark-Datei zeigt je Region und Zeitfenster die gewählten Modelle bzw. Gewichte. Ohne ausreichende Daten zeigt er den Rückfall auf den Median. Die App zeigt je Stunde, welche Regel gegriffen hat.
-- **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle, unabhängig vom Vorlauf (`scoreRows`, `medianModelEntry` in `docs/index.html`). `forecast-benchmark.json` wird von der App nicht gelesen.
-
-### Messreihe nach Vorlaufzeit und Strategie für die Übergänge (22.12.2026)
-Umgesetzt in `scripts/lead-benchmark.mjs` (Wind) und `scripts/wave_benchmark.py` (Welle). Ergebnisse: `docs/data/lead-benchmark.json` und `leadRows` in `docs/data/wave-benchmark.json`. Die App ist unverändert.
-
-1. **Vorlauf zählt ab dem Abruf**, nicht ab dem Start des Modelllaufs und nicht ab Mitternacht. „In 5 h“ heißt für alle Modelle dasselbe. Das Alter eines Modelllaufs steckt damit im Fehler.
-2. **Bis 12 h voraus wird jede Stunde neu bewertet**, mit der Vorhersage, die bis dahin vorlag. Dadurch kommt jeder 1-h-Schritt zu allen 24 Tagesstunden vor. Weiter voraus genügt eine Bewertung alle 3 h. Geladen wird alle 3 h und nur, wenn ein Modell einen neuen Lauf hat (A10); einmal täglich alle Modelle mit 7 Tagen.
-3. **Gleiche Bedingungen:** Alle Modelle werden zum selben Zeitpunkt, für dieselben Stunden und Stationen verglichen, auch RUC. Verglichen werden nur Modelle mit mindestens 90 % der größten Stichprobe.
-4. **Gespeichert und ausgewertet wird in 1-h-Schritten bis 12 h** (Wunsch vom 22.12.2026), danach in 3-h-Schritten bis 48 h. Für die Modellwahl werden sie zu 0–6, 6–12, 12–24, 24–48 und 48+ h zusammengefasst. Anzeige: `docs/sammler.html`.
-5. **Übergänge ohne Sprung:** Jeder Bereich gilt voll in seiner Mitte (3, 9, 18, 36, 72 h); dazwischen werden die Modellgewichte linear überblendet. Referenz mit Test: `blendedWeights`.
-6. **Freigabe** je Region und Bereich ab 21 Messtagen und 200 Werten (A5), sonst Median. Die Zählung beginnt am 22.12.2026, die Freigabe ist damit frühestens Mitte Januar 2027 möglich.
+- **Auflösung:** 1-h-Schritte von 0 bis 48 h, mit Schwerpunkt auf 0–12 h.
+- **Übergänge ohne Sprung:** Gewichte 1/MAE² je Vorlaufstunde, geglättet über die Nachbarstunden (bis 12 h ±1 h, danach ±3 h).
+- **Freigabe je Gebiet:** mindestens 21 Messtage und 200 Fälle je Vorlaufstunde, **und** auf dem jüngsten Drittel der Tage genauer als der Median. Sonst gilt der Median wie bisher.
+- **Abnahme:** Tests V3 und V4 in `scripts/station-validation.test.mjs`; vor dem App-Einbau zusätzlich ein App-Test mit fester Datei, einschließlich Rückfall auf den Median. Die App zeigt an, welche Regel gegriffen hat.
+- **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle (`scoreRows`, `medianModelEntry`).
 
 ## A2 Richtiger Gitterpunkt für Küstenspots ⚠️
 **Entschieden 14.12.2026:** App, Tagesbenchmark und RUC-Sammler verwenden dieselbe Zellregel. Mit der Umstellung beginnt eine neue Messreihe; die Altdaten bleiben getrennt markiert.
@@ -54,33 +54,42 @@ Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km E
   - **Benchmark:** 10 Spots, die die App als Küste wertet, landen wegen des Namensmusters in „inland“ und werden mit Landzelle bewertet, darunter Norddorf (Amrum), Januskopf (Norderney), Møns Klint und Ückeritz Achterwasser. Außerdem liegt die ECMWF-Meereszelle bei 36 Benchmark-Spots weiter als 8 km entfernt (GFS: 6).
   - **App:** Für ECMWF und GFS nimmt sie die Meereszelle „egal wie grob“. Das sind 56 Fälle mit mehr als 12 km Abstand, bis 35 km (Eckernförde Südstrand). Nach der Abstufung oben ist das künftig Qualität C und wird markiert.
 
-## A3 Bewertet wird, was die App zeigt ⚠️
-Der Benchmark verwendet dieselben Modell-IDs, dieselbe Zellwahl (A2) und dieselben Spotpositionen wie die App, einschließlich `spot-updates.json`.
+## A3 Validierung an Messstationen ⚠️
+Umgesetzt in `scripts/station-validation.mjs`, Workflow „Station validation“ (alle 3 h), Ergebnis `docs/data/station-validation.json`, Anzeige `docs/sammler.html`.
 
-- **Abnahme:** Ein Test vergleicht die Modell-IDs und Zellregeln aus `docs/index.html` mit denen der Bewertungsskripte.
-- **Ist:** Die Modell-IDs stimmen überein (`icon_seamless`, `gfs_seamless`, `ecmwf_ifs025`, `icon_d2`, `dmi_harmonie_arome_europe`). Die Zellwahl folgt seit 14.12.2026 der gemeinsamen Regel (A2); Ausnahme siehe dort. RUC gibt es in der App nicht.
+| Nr. | Anforderung | Test |
+|---|---|---|
+| V1 | Vorhersage an den Koordinaten der Station, Messung derselben Station. | ja |
+| V2 | Alle Modelle an identischen Fällen: je Messstunde und Vorlauf 1–48 h der neueste Lauf, der damals schon verfügbar war. Fehlt ein Modell, zählt der Fall für keines. | ja |
+| V3 | Gewichte lernen auf den älteren zwei Dritteln der Tage, prüfen auf dem jüngsten Drittel. | ja |
+| V4 | Gewichte ohne Sprung zwischen Vorlaufstunden. | ja |
+| V5 | Neueste Läufe zuerst, jeder Lauf nur einmal, Abstand mindestens 3 s, höchstens 4.800 Ortsabrufe pro Stunde. Rohdaten werden nur ergänzt. | ja |
 
-## A4 Messreferenz ⚠️
-**Umgesetzt 22.12.2026:** Jeder deutsche Spot hat eine feste DWD-Station, und zwar die nächste mit nachgewiesenen Windwerten bis 25 km (`docs/data/wind-stations.json`, erzeugt mit `scripts/wind-stations.mjs`). Abgefragt wird je Station, nicht mehr nach Koordinaten.
+- **Rückwirkend:** Die [Single Runs API](https://open-meteo.com/en/docs/single-runs-api) von Open-Meteo liefert archivierte Modellläufe. Damit werden 60 Tage nachgeladen, statt 21 Tage zu warten.
+- **Modelle:** ICON seamless, DMI (nicht Cádiz), ECMWF, GFS. RUC ist in ICON seamless bereits enthalten: Die ersten rund 27 h sind identisch (Abgleich 22.12.2026). Ein eigener RUC-Vergleich entfällt, das RUC-Archiv bleibt.
+- **Messwert:** DWD meldet das Mittel der vergangenen Stunde, deshalb wird mit dem Mittel aus Vorhersage t−1 und t verglichen. DMI und AEMET melden Mittel zur vollen Stunde.
+- **Offen:** O’Higgins fehlt, weil Pudumaps seit 17.12.2026 nichts Neues liefert und davor nur wenige Werte.
+- **Ersetzt:** den bisherigen Spot-Benchmark (`forecast-benchmark.yml`, nur noch von Hand startbar). Seine Daten bleiben erhalten, steuern aber keine Modellwahl.
 
-- **Anlass:** Bright Sky ergänzte fehlenden Wind still aus weiter entfernten Stationen und wählte je nach Zeitraum andere. Kägsdorf galt als „1,3 km entfernt gemessen“, der Wind kam aber aus Warnemünde (27 km). Einstufungen wie „near“ und die Fehlerwerte der deutschen Regionen vor dem 22.12.2026 sind deshalb nicht belastbar.
-- **Neue Werte** tragen `stationRule: S1` und werden getrennt gezählt. Eine Stunde wird erst gewertet, wenn alle Stationen der Gruppe gemeldet haben; manche liefern erst nach 1–2 Tagen.
-- **Ostsee-Favoriten:** Kägsdorf und Kühlungsborn → Bastorf-Kägsdorf (1,3 und 4,3 km), Altenteil → Westermarkelsdorf (1,0 km), Dazendorf und Heiligenhafen → Putlos (9,5 und 12,6 km), Dahmeshöved und Kellenhusen → Pelzerhaken (16–19 km).
-- **Cádiz:** Conil → Vejer de la Frontera (11,9 km), Bolonia → Barbate (17,0 km; Tarifa liegt 17,1 km entfernt).
+## A4 Messstationen ✅
 
-Gegen welche Messungen wird bewertet, und ist das für Wind über dem Wasser repräsentativ?
+| Gebiet | Station | Repräsentativ für |
+|---|---|---|
+| Ostsee | Bastorf-Kägsdorf 06101 | Kägsdorf, Kühlungsborn |
+| Ostsee | Westermarkelsdorf 05516 | Altenteil |
+| Ostsee | Putlos 05877 | Dazendorf, Heiligenhafen |
+| Ostsee | Pelzerhaken 03897 | Dahmeshöved, Kellenhusen |
+| Ostsee | Warnemünde 04271, Darßer Ort 06097 | zusätzliche Validierung |
+| Nordsee | List auf Sylt 03032, St. Peter-Ording 04393 | zusätzliche Validierung |
+| Hanstholm | DMI 06021 | Hanstholm Middles, Fischfabrik |
+| Cádiz | Vejer 5995B | Conil |
+| Cádiz | Barbate 5996B, Tarifa 6001 | Bolonia (17 km zu beiden) |
 
-- **Ist:** Für DE werden DWD-Stationen über Bright Sky bis 25 km Entfernung verwendet, je in den Stufen „near“ (bis 10 km) und „extended“. Für Hanstholm DMI 06021, für O’Higgins DMC über Pudumaps, für Cádiz AEMET. Ob eine Station an der Küste oder im Binnenland steht, wird nicht gespeichert.
-- **Offen:** Sollen Küstenspots nur gegen Küstenstationen bewertet werden? Darf ein systematischer Fehler (Bias) korrigiert werden, oder zählt nur die Rangfolge der Modelle?
+- **Übertragen wird nur die Modellgewichtung des Gebiets**, nie ein Messwert oder Korrekturfaktor einer Station auf einen Spot.
+- **Leuchtturm Dahmeshöved:** Windfinder zeigt dort Messwerte. Betreiber, Messhöhe und eine freie Schnittstelle sind nicht genannt, in den DWD-Daten von Bright Sky kommt die Station nicht vor. Sie wird deshalb nicht verwendet. Ein Faktor von etwa 0,8 ist plausibel, aber nicht belegt.
 
-## A5 Entscheidungsreife der Daten ❌
-Eine Modellrangfolge je Region und Zeitfenster darf die App erst steuern, wenn genug unabhängige Messtage vorliegen.
-
-- **Entschieden 14.12.2026:** mindestens 21 verifizierte Tage und mindestens 200 Stundenwerte je Region, Modell und Zeitfenster. Darunter bleibt der Median.
-- **Ist** (`docs/data/forecast-benchmark.json`):
-  - Tagesbenchmark (Open-Meteo): verifizierte Tage vom 30.11. bis 13.12.2026, also 14 Tage. Die Zeitfenster sind 0–30, 30–48, 48–72 und 72+ h; die geforderte Trennung von 0–12 und 12–24 h fehlt.
-  - RUC: 5 Tage (9.–13.12.2026).
-  - O’Higgins: 156 verifizierte Paare ab 9.12.2026.
+## A5 Entscheidungsreife der Daten ⚠️
+Die Freigabe steht je Gebiet in `station-validation.json`: `ready` (21 Tage, 200 Fälle je Vorlaufstunde) und `check` (Prüfung auf ungelernten Tagen).
 
 ## A6 Zuverlässiges Sammeln ⚠️
 Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert. Jede Quelle meldet Lücken sichtbar auf der Sammlerstatus-Seite. **Ein Fehler bei einer Quelle setzt die anderen nicht außer Kraft:** Jede Quelle wird für sich geprüft und gestartet.
@@ -156,7 +165,7 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
 
 - **Ist je Quelle:**
   - **RUC:** fragt zuerst die Modell-Metadaten ab und lädt einen Lauf nur, wenn er neu und seit 10 Minuten verfügbar ist. ✅ Neu im Zweig: Favoriten in einer eigenen ersten Abfrage. Scheitern nur die übrigen Spots, bleiben die Favoriten archiviert.
-  - **Tagesbenchmark:** einmal pro Tag. ✅
+  - **Stationsvalidierung:** alle 3 h; jeder Modelllauf wird genau einmal geladen. ✅
   - **AEMET:** alle 6 h; AEMET liefert die letzten 12 h. ✅
   - **Pudumaps und AEMET:** Liefert die Quelle nur alte Messwerte, greift seit 17.12.2026 dieselbe Pausenstaffel wie bei Fehlern (je 3 veraltete Abrufe eine Stufe: 10, 31, 61, höchstens 121 min), nie kürzer als das normale Intervall. Ein frischer Wert setzt die Zählung zurück. Anlass: Pudumaps lieferte seit 16.12. 08:00 nichts Neues, wurde aber weiter stündlich abgefragt. ✅
   - **Wellen:** Messdateien nur bei geändertem ETag, Vorhersagen nur bei neuem Modelllauf. ✅
@@ -165,17 +174,9 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
 
 ---
 
-## Laufende Bewertungsschleifen
+## Fahrplan bis Jahresende
 
-| Schleife | Seit | Datenstand | Bemerkung |
-|---|---|---|---|
-| Tagesbenchmark Open-Meteo (5 Modelle) | Nov. 2026 | 14 verifizierte Tage | Zeitfenster zu grob für 0–12 / 12–24 h |
-| ICON-D2 RUC (stündliches Modell) | 9.12.2026 | 5 Tage, 13 Läufe | Zelle `nearest` (A2), Lücken (A6) |
-| O’Higgins verifizierte Paare | 9.12.2026 | 156 Paare | nur globale Modelle |
-| Cádiz AEMET | Dez. 2026 | im Aufbau | |
-
-## Reihenfolge der Umsetzung
-1. ~~A2: Gitterwahl in Benchmark und RUC an die App angleichen~~ – erledigt 14.12.2026, neue Messreihe `A2-v1`.
-2. A6: RUC-Sammeln zuverlässig machen.
-3. A5/A1: feinere Zeitfenster im Benchmark, dann die Modellwahl in der App, gesteuert durch die Benchmark-Datei, mit Rückfall auf den Median.
-4. A4/A7: Messreferenz und Welle.
+1. 22.–24.12.: 60 Tage Modellläufe nachladen (läuft automatisch weiter).
+2. Danach: Auswertung je Gebiet gegen A1 prüfen.
+3. Bis 31.12.: Freigegebene Gewichte in die App einbauen, mit Test und Rückfall auf den Median. Ist die Mischung nicht besser, bleibt der Median, und das wird hier festgehalten.
+4. Laufend: Wind und Welle weiter sammeln. Die Welle wird am Messpunkt selbst verglichen (A7).

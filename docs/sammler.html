@@ -63,8 +63,6 @@
       }
     };
     // Mittlerer Fehler je Vorlaufstunde (A1): docs/data/lead-benchmark.json und leadHourly im Wellenvergleich
-    const REGION_NAMES = { favorites_baltic: "Ostsee-Favoriten", baltic: "Ostsee", north_sea: "Nordsee", inland: "Binnen",
-      favorites_hanstholm: "Hanstholm", favorites_cadiz: "Conil und Bolonia", favorites_ohiggins: "O’Higgins" };
     const MODEL_NAMES = { dwd_icon_d2_ruc_native: "RUC", icon_d2: "ICON-D2", icon_seamless: "ICON", dmi_harmonie_arome_europe: "DMI",
       ecmwf_ifs025: "ECMWF", gfs_seamless: "GFS", dwd_ewam: "EWAM", best_match: "Best Match", ecmwf_wam025: "ECMWF WAM",
       meteofrance_wave: "Météo-France", ncep_gfswave025: "GFS Wave" };
@@ -82,9 +80,9 @@
         line(target, "Noch keine Auswertung. Die Werte erscheinen, sobald Messungen zu den Vorhersagen vorliegen.");
         return;
       }
-      const models = Object.keys(MODEL_NAMES).filter(model => group.rows.some(row => row.model === model));
+      const names = group.names || MODEL_NAMES, models = Object.keys(names).filter(model => group.rows.some(row => row.model === model));
       const table = document.createElement("table"), head = table.createTHead().insertRow(), body = table.createTBody();
-      for (const text of ["Vorlauf", ...models.map(model => MODEL_NAMES[model]), "Vergleiche"]) {
+      for (const text of ["Vorlauf", ...models.map(model => names[model]), "Vergleiche"]) {
         const cell = document.createElement("th");
         cell.scope = "col"; cell.textContent = text; head.append(cell);
       }
@@ -102,15 +100,17 @@
       }
       const scroll = document.createElement("div");
       scroll.className = "scroll"; scroll.append(table); target.append(scroll);
-      line(target, `Mittlerer Fehler in ${group.unit}, kleiner ist besser. Grün: bestes Modell. Grau: weniger Vergleiche als die anderen, daher nicht gewertet. Belastbar ab 21 Messtagen.`);
+      line(target, `Mittlerer Fehler in ${group.unit}, kleiner ist besser. Grün: bestes Modell. Grau: weniger Vergleiche als die anderen, daher nicht gewertet. Belastbar ab 21 Messtagen${group.days ? `, bisher ${group.days}` : ""}.`);
     }
-    Promise.allSettled([loadJson("data/lead-benchmark.json"), loadJson("data/wave-benchmark.json")]).then(([wind, wave]) => {
+    Promise.allSettled([loadJson("data/station-validation.json"), loadJson("data/wave-benchmark.json")]).then(([wind, wave]) => {
       const select = document.getElementById("hourly-region"), target = document.getElementById("hourly"), groups = [];
       if (wind.status === "fulfilled") {
-        const rows = [...(wind.value.hourly || []), ...(wind.value.summary || []).filter(row => !["0-6h", "6-12h"].includes(row.band))]
-          .map(row => ({ ...row, mae: row.maeKnots }));
-        for (const [region, name] of Object.entries(REGION_NAMES))
-          groups.push({ name: `Wind: ${name}`, unit: "Knoten", digits: 1, rows: rows.filter(row => row.region === region) });
+        // V1: Vorhersage und Messung am selben Ort. Alle Modelle haben identische Vergleichsfälle.
+        const names = { ...wind.value.modelNames, median: "Median" }, add = (area, label) => groups.push({ name: `Wind: ${label}`, unit: "Knoten", digits: 1, names,
+          days: area.days, rows: area.n.flatMap((n, i) => n && (i < 12 || (i + 1) % 3 === 0) ? Object.entries(area.mae).map(([model, mae]) =>
+            ({ model, band: `${i + 1}h`, mae: mae[i], samples: n, comparable: true })) : []) });
+        for (const area of wind.value.groups) add(area, `${area.name} (alle Stationen)`);
+        for (const area of wind.value.stations) add(area, `Station ${area.name}`);
       }
       if (wave.status === "fulfilled")
         for (const station of (wave.value.stations || []).filter(item => !item.candidate))
@@ -152,11 +152,10 @@
         list.append(row);
       }
       waveBox.append(list);
-      const benchmark = data.sources.benchmark, section = box("Wind-Benchmark");
-      runLine(section, benchmark);
-      line(section, `Letzte Berechnung: ${time(benchmark.lastCalculatedAt)} (${age(benchmark.lastCalculatedAt)}).`);
-      for (const [name, freshness] of Object.entries(benchmark.observationFreshness || {}))
-        line(section, `${name}: Messung beim Benchmark ${time(freshness.latestObservationAt)} – ${freshness.fresh ? "aktuell" : "veraltet oder fehlend"}.`, !freshness.fresh);
+      const validation = data.sources.validation || {}, section = box("Windmodelle an Messstationen");
+      runLine(section, validation);
+      line(section, `Letzte Auswertung: ${time(validation.lastCalculatedAt)} (${age(validation.lastCalculatedAt)}); ${validation.openRuns ?? "?"} ältere Modellläufe noch nachzuladen.`);
+      for (const error of validation.errors || []) line(section, error, true);
       const ruc = data.sources.ruc || {}, rucBox = box("DWD ICON D2 RUC");
       runLine(rucBox, ruc);
       line(rucBox, `Letzte Sammlung: ${time(ruc.lastCollectedAt)} (${age(ruc.lastCollectedAt)}).`);

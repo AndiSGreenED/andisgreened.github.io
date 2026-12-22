@@ -1,24 +1,8 @@
 name: Forecast benchmark
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/forecast-benchmark.yml"
-      - "scripts/forecast-benchmark.mjs"
-      - "scripts/forecast-benchmark.test.mjs"
-      - "scripts/lead-benchmark.mjs"
-      - "scripts/wind-stations.mjs"
-      - "scripts/pudumaps-observations.mjs"
-      - "scripts/aemet-observations.mjs"
-      - "scripts/observation-health.mjs"
-      - "scripts/forecast-watchdog.mjs"
-      - "scripts/sampler-state.sh"
-      - "scripts/coordinate-samplers.mjs"
-  # A6: eigener Zeitplan als unabhängiger Auslöser. Nur so lösen Sammelläufe den zentralen Wächter aus
-  # (von Workflows selbst gestartete Läufe tun das nicht, belegt 14.12.2026 23:17).
-  schedule:
-    - cron: "17 3 * * *"
+  # V1 (22.12.2026): Der Vergleich Spot-Vorhersage gegen entfernte Station ist ersetzt durch station-validation.yml.
+  # Nur noch von Hand startbar; Archiv und bisherige Ergebnisse bleiben erhalten.
   workflow_dispatch:
     inputs:
       only_if_due:

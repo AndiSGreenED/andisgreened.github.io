@@ -1,0 +1,346 @@
+#!/usr/bin/env node
+// Stationsvalidierung (Anforderungen V1–V6 in ANFORDERUNGEN.md)
+//
+// Vorhersage und Messung immer am selben Ort: an der Messstation.
+//   collect  – Modellläufe (Open-Meteo Single Runs API) und Messungen roh und dauerhaft ablegen
+//   evaluate – alles aus den Rohdaten neu berechnen; es gibt keine fortgeschriebenen Summen.
+//              Eine geänderte Auswertung verlangt deshalb nie einen Neustart der Sammlung.
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = resolve(process.env.VALIDATION_DIR || resolve(ROOT, ".validation"));
+const OUT_FILE = resolve(process.env.VALIDATION_OUT || resolve(ROOT, "docs/data/station-validation.json"));
+const HOUR = 3600000, DAY = 24 * HOUR;
+export const MAX_LEAD = 48, HOURLY_LEAD = 12;
+export const MIN_DAYS = 21, MIN_SAMPLES = 200;
+
+// Orte: nur Stationen mit nachgewiesenen Windwerten. spots = Favoriten, für die die Station repräsentativ ist.
+export const STATIONS = [
+  { id: "06101", name: "Bastorf-Kägsdorf", source: "dwd", lat: 54.1323, lon: 11.6719, group: "ostsee", spots: ["Kägsdorf", "Kühlungsborn"] },
+  { id: "05516", name: "Westermarkelsdorf (Fehmarn)", source: "dwd", lat: 54.53, lon: 11.07, group: "ostsee", spots: ["Altenteil"] },
+  { id: "05877", name: "Putlos", source: "dwd", lat: 54.316, lon: 10.8002, group: "ostsee", spots: ["Dazendorf", "Heiligenhafen"] },
+  { id: "03897", name: "Pelzerhaken", source: "dwd", lat: 54.08, lon: 10.88, group: "ostsee", spots: ["Dahmeshöved", "Kellenhusen Südstrand", "Kellenhusen Nordstrand"] },
+  { id: "04271", name: "Warnemünde", source: "dwd", lat: 54.18, lon: 12.08, group: "ostsee", spots: [] },
+  { id: "06097", name: "Darßer Ort", source: "dwd", lat: 54.4738, lon: 12.5014, group: "ostsee", spots: [] },
+  { id: "03032", name: "List auf Sylt", source: "dwd", lat: 55.02, lon: 8.42, group: "nordsee", spots: [] },
+  { id: "04393", name: "St. Peter-Ording", source: "dwd", lat: 54.33, lon: 8.6, group: "nordsee", spots: [] },
+  { id: "06021", name: "Hanstholm", source: "dmi", lat: 57.1248, lon: 8.6023, group: "hanstholm", spots: ["Hanstholm Middles", "Hanstholm Fischfabrik"] },
+  { id: "5995B", name: "Vejer de la Frontera", source: "aemet", lat: 36.245361, lon: -5.965301, group: "cadiz", spots: ["Conil de la Frontera"] },
+  { id: "5996B", name: "Barbate", source: "aemet", lat: 36.184722, lon: -5.909444, group: "cadiz", spots: ["Bolonia"] },
+  { id: "6001", name: "Tarifa", source: "aemet", lat: 36.014396, lon: -5.597174, group: "cadiz", spots: [] }
+];
+export const GROUP_NAMES = { ostsee: "Ostsee", nordsee: "Nordsee", hanstholm: "Hanstholm", cadiz: "Conil/Bolonia" };
+
+// delayH: Zeit vom Modellstart bis zur Verfügbarkeit (meta.json, gemessen 22.12.2026, aufgerundet). Ein Lauf zählt
+// erst ab dann. "icon_seamless" ist im deutschen Gebiet ICON-D2 und enthält dort die ersten ~27 h RUC.
+export const MODELS = {
+  icon_seamless: { name: "ICON (D2/RUC)", every: 3, delayH: 1.5, areas: ["north", "south"], delayBySouth: 5.5 },
+  dmi_harmonie_arome_europe: { name: "DMI", every: 3, delayH: 3, areas: ["north"] },
+  ecmwf_ifs025: { name: "ECMWF", every: 6, delayH: 8, areas: ["north", "south"] },
+  gfs_seamless: { name: "GFS", every: 6, delayH: 5.5, areas: ["north", "south"] }
+};
+const areaOf = station => station.group === "cadiz" ? "south" : "north";
+export const delayOf = (model, area) => (area === "south" && MODELS[model].delayBySouth) || MODELS[model].delayH;
+export const modelsFor = area => Object.keys(MODELS).filter(m => MODELS[m].areas.includes(area));
+const RUN_HOURS = 63; // 48 h Vorlauf plus Alter des ältesten noch gültigen Laufs
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const readJson = async (path, fallback) => {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) { if (error.code === "ENOENT") return fallback; throw error; }
+};
+const saveJson = async (path, data) => {
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, JSON.stringify(data) + "\n");
+};
+const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
+
+// ---------- Sammeln ----------
+
+export function wantedRuns(nowMs, days) {
+  const runs = [];
+  for (const area of ["north", "south"]) {
+    for (const model of modelsFor(area)) {
+      const step = MODELS[model].every * HOUR;
+      for (let t = Math.floor((nowMs - delayOf(model, area) * HOUR) / step) * step; t >= nowMs - days * DAY; t -= step)
+        runs.push({ area, model, init: t });
+    }
+  }
+  return runs.sort((a, b) => b.init - a.init);
+}
+export const runKey = r => `${r.model}|${r.area}|${new Date(r.init).toISOString().slice(11, 13)}`;
+
+let lastRequest = 0;
+async function getJson(url, pauseMs) {
+  for (let attempt = 1; ; attempt++) {
+    const wait = lastRequest + Math.max(pauseMs, 3000) - Date.now(); // V5: nie dichter als 3 s
+    if (wait > 0) await sleep(wait);
+    lastRequest = Date.now();
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
+      const text = await response.text();
+      if (response.ok) return JSON.parse(text);
+      const error = Object.assign(new Error(`HTTP ${response.status}: ${text.slice(0, 200)}`), { status: response.status, body: text });
+      if (response.status < 500 && response.status !== 429) throw Object.assign(error, { final: true });
+      throw error;
+    } catch (error) {
+      if (error.final || error.status === 429 || attempt >= 3) throw error;
+      await sleep(20000);
+    }
+  }
+}
+
+async function collectRuns(nowMs, { days, budget }) {
+  const files = new Map();
+  const load = async day => {
+    if (!files.has(day)) files.set(day, { dirty: false, data: await readJson(resolve(DATA, "runs", `${day}.json`), {}) });
+    return files.get(day);
+  };
+  const save = async () => {
+    for (const [day, f] of files) if (f.dirty) { await saveJson(resolve(DATA, "runs", `${day}.json`), f.data); f.dirty = false; }
+  };
+  let used = 0, fetched = 0, open = 0, failure = null;
+  for (const run of wantedRuns(nowMs, days)) {
+    const file = await load(dayOf(run.init)), key = runKey(run);
+    if (file.data[key]) continue;
+    const stations = STATIONS.filter(s => areaOf(s) === run.area);
+    if (used + stations.length > budget) { open++; continue; }
+    const url = new URL("https://single-runs-api.open-meteo.com/v1/forecast");
+    const params = { latitude: stations.map(s => s.lat), longitude: stations.map(s => s.lon), hourly: "wind_speed_10m,wind_direction_10m",
+      wind_speed_unit: "kn", timezone: "UTC", cell_selection: "nearest", models: run.model,
+      run: new Date(run.init).toISOString().slice(0, 16), forecast_hours: RUN_HOURS };
+    for (const [name, value] of Object.entries(params)) url.searchParams.set(name, String(value));
+    used += stations.length; // jeder Ort zählt als Abruf
+    try {
+      const data = await getJson(url, stations.length * 750); // höchstens 4.800 Orte je Stunde (Limit 5.000)
+      const list = Array.isArray(data) ? data : [data];
+      if (list.length !== stations.length) throw new Error(`expected ${stations.length} locations, received ${list.length}`);
+      const entry = { s: {}, d: {}, cell: {} };
+      list.forEach((location, i) => {
+        const start = Date.parse(`${location.hourly.time[0]}Z`);
+        if (start !== run.init) throw new Error(`unexpected start ${location.hourly.time[0]}`);
+        const trim = values => { const v = values.map(x => Number.isFinite(x) ? x : null); while (v.length && v.at(-1) === null) v.pop(); return v; };
+        entry.s[stations[i].id] = trim(location.hourly.wind_speed_10m);
+        entry.d[stations[i].id] = trim(location.hourly.wind_direction_10m);
+        entry.cell[stations[i].id] = [Number(location.latitude.toFixed(3)), Number(location.longitude.toFixed(3))];
+      });
+      file.data[key] = entry; file.dirty = true; fetched++;
+    } catch (error) {
+      // Ältere, dauerhaft fehlende Läufe merken, damit sie nicht immer wieder abgefragt werden (V5)
+      if (error.status === 400 && nowMs - run.init > 2 * DAY) { file.data[key] = { missing: true }; file.dirty = true; }
+      else open++;
+      console.warn(`[Runs] ${dayOf(run.init)} ${key}: ${error.message}`);
+      // A9: Limit oder Ausfall nach 3 Versuchen: Rest im nächsten 3-h-Fenster, statt weiter anzufragen
+      if (error.status !== 400) { failure = error.message; break; }
+    }
+    if (fetched % 20 === 0) await save();
+  }
+  await save();
+  console.log(`[Runs] ${fetched} neu geladen, ${used} Ortsabrufe, noch offen: ${open}`);
+  return { fetched, used, open, failure };
+}
+
+const hourKey = ms => new Date(ms).toISOString().slice(0, 13);
+
+async function collectObservations(nowMs, days) {
+  const state = await readJson(resolve(DATA, "obs-state.json"), {});
+  const months = new Map();
+  const put = async (station, ms, speed, direction) => {
+    const month = dayOf(ms).slice(0, 7);
+    if (!months.has(month)) months.set(month, await readJson(resolve(DATA, "obs", `${month}.json`), {}));
+    (months.get(month)[station] ??= {})[hourKey(ms)] = [Number(speed.toFixed(1)), Number.isFinite(direction) ? Math.round(direction) : null];
+  };
+  const errors = [];
+  for (const station of STATIONS.filter(s => s.source !== "aemet")) {
+    // Neu ab 4 Tage zurück (Stationen liefern bis zu 2 Tage später), einmalig die ganze Vorgeschichte
+    const from = state[station.id]?.backfilledDays >= days ? nowMs - 4 * DAY : nowMs - days * DAY;
+    try {
+      let count = 0;
+      for (let a = Date.parse(dayOf(from)); a < nowMs; a += 10 * DAY) {
+        const b = Math.min(a + 10 * DAY, Date.parse(dayOf(nowMs)) + DAY);
+        if (station.source === "dwd") {
+          const data = await getJson(`https://api.brightsky.dev/weather?dwd_station_id=${station.id}&date=${dayOf(a)}&last_date=${dayOf(b)}&units=dwd&tz=UTC`, 3000);
+          for (const row of data.weather ?? []) {
+            const t = Date.parse(row.timestamp);
+            if (Number.isFinite(row.wind_speed) && t <= nowMs) { await put(station.id, t, row.wind_speed / 1.852, row.wind_direction); count++; }
+          }
+        } else {
+          const byTime = new Map();
+          for (const parameter of ["wind_speed", "wind_dir"]) {
+            const data = await getJson(`https://opendataapi.dmi.dk/v2/metObs/collections/observation/items?stationId=${station.id}&parameterId=${parameter}&datetime=${dayOf(a)}T00:00:00Z/${dayOf(b)}T00:00:00Z&limit=10000`, 3000);
+            for (const f of data.features ?? []) {
+              if (!f.properties.observed.endsWith(":00:00Z")) continue; // volle Stunde, wie die Vorhersage
+              const t = Date.parse(f.properties.observed);
+              byTime.set(t, { ...byTime.get(t), [parameter]: f.properties.value });
+            }
+          }
+          for (const [t, v] of byTime) if (Number.isFinite(v.wind_speed)) { await put(station.id, t, v.wind_speed * 1.943844, v.wind_dir); count++; }
+        }
+      }
+      state[station.id] = { backfilledDays: Math.max(days, state[station.id]?.backfilledDays ?? 0), checkedAt: new Date(nowMs).toISOString(), count };
+    } catch (error) { errors.push(`${station.name}: ${error.message}`); }
+  }
+  const aemet = await readJson(resolve(ROOT, ".benchmark/aemet-observations.json"), null);
+  const ids = new Set(STATIONS.filter(s => s.source === "aemet").map(s => s.id));
+  for (const row of aemet?.observations ?? [])
+    if (ids.has(row.stationCode) && Number.isFinite(row.windKnots)) await put(row.stationCode, Date.parse(row.timestamp), row.windKnots, row.direction);
+  for (const [month, data] of months) await saveJson(resolve(DATA, "obs", `${month}.json`), data);
+  await saveJson(resolve(DATA, "obs-state.json"), state);
+  for (const error of errors) console.warn(`[Messung] ${error}`);
+  return errors;
+}
+
+// ---------- Auswerten ----------
+
+export function latestRun(inits, issueMs, delayH) {
+  // inits aufsteigend; neuester Lauf, der zum Zeitpunkt der Vorhersage schon verfügbar war
+  const limit = issueMs - delayH * HOUR;
+  let lo = 0, hi = inits.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (inits[mid] <= limit) lo = mid + 1; else hi = mid; }
+  return lo ? inits[lo - 1] : null;
+}
+
+const median = values => { const s = [...values].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+// Gemeinsame Fälle: je Messstunde und Vorlauf nur, wenn alle Modelle eine Vorhersage haben (V2).
+export function buildCases(station, runs, observations) {
+  const area = areaOf(station), models = modelsFor(area), cases = [];
+  const inits = Object.fromEntries(models.map(m => [m, [...(runs[m]?.keys() ?? [])].sort((a, b) => a - b)]));
+  for (const [key, [actual]] of Object.entries(observations)) {
+    const target = Date.parse(`${key}:00:00Z`);
+    for (let lead = 1; lead <= MAX_LEAD; lead++) {
+      const values = [];
+      for (const model of models) {
+        const init = latestRun(inits[model], target - lead * HOUR, delayOf(model, area));
+        // Fehlt ein Lauf im Archiv, nicht auf einen viel älteren ausweichen
+        const tooOld = init === null || target - lead * HOUR - init > (delayOf(model, area) + MODELS[model].every + 0.01) * HOUR;
+        const at = (target - init) / HOUR, speeds = tooOld ? [] : runs[model].get(init);
+        // DWD meldet das Mittel der vergangenen Stunde, DMI und AEMET 10-min-Mittel zur vollen Stunde
+        const value = station.source === "dwd" ? (speeds[at - 1] + speeds[at]) / 2 : speeds[at];
+        if (tooOld || !Number.isFinite(value) || speeds[at - 1] === null) break;
+        values.push(value);
+      }
+      if (values.length === models.length) cases.push({ target, lead, actual, values });
+    }
+  }
+  return { models, cases };
+}
+
+export function errorTable(models, cases) {
+  const table = Object.fromEntries([...models, "median"].map(m => [m, Array.from({ length: MAX_LEAD }, () => ({ n: 0, abs: 0, bias: 0 }))]));
+  for (const c of cases) {
+    const add = (name, value) => { const cell = table[name][c.lead - 1]; cell.n++; cell.abs += Math.abs(value - c.actual); cell.bias += value - c.actual; };
+    models.forEach((m, i) => add(m, c.values[i]));
+    add("median", median(c.values));
+  }
+  return table;
+}
+
+// Gewichte 1/MAE² je Vorlaufstunde, geglättet über die Nachbarstunden: dadurch keine Sprünge (V4)
+export function leadWeights(models, table) {
+  const out = [];
+  for (let lead = 1; lead <= MAX_LEAD; lead++) {
+    const reach = lead <= HOURLY_LEAD ? 1 : 3, raw = models.map(m => {
+      let n = 0, abs = 0;
+      for (let l = Math.max(1, lead - reach); l <= Math.min(MAX_LEAD, lead + reach); l++) {
+        const w = 1 + reach - Math.abs(l - lead);
+        n += w * table[m][l - 1].n; abs += w * table[m][l - 1].abs;
+      }
+      return n ? 1 / Math.max(abs / n, 0.3) ** 2 : 0;
+    });
+    const total = raw.reduce((a, b) => a + b, 0);
+    out.push(total ? raw.map(w => w / total) : null);
+  }
+  return out;
+}
+
+export const blend = (values, weights) => values.reduce((sum, v, i) => sum + v * weights[i], 0);
+
+// V3: Gewichte auf den älteren zwei Dritteln der Tage lernen, auf dem jüngsten Drittel prüfen.
+export function outOfSample(models, cases) {
+  const days = [...new Set(cases.map(c => dayOf(c.target)))].sort();
+  if (days.length < 6) return null;
+  const split = days[Math.floor(days.length * 2 / 3)];
+  const train = cases.filter(c => dayOf(c.target) < split), test = cases.filter(c => dayOf(c.target) >= split);
+  const weights = leadWeights(models, errorTable(models, train)), trained = errorTable(models, train);
+  const best = weights.map((w, i) => w ? models.reduce((a, m) => trained[m][i].abs < trained[a][i].abs ? m : a, models[0]) : null);
+  const biasOf = (lead, w) => models.reduce((s, m, i) => s + w[i] * trained[m][lead - 1].bias / trained[m][lead - 1].n, 0);
+  const bands = { "1-12h": [1, 12], "13-24h": [13, 24], "25-48h": [25, 48] }, out = {};
+  for (const [band, [from, to]] of Object.entries(bands)) {
+    const rows = test.filter(c => c.lead >= from && c.lead <= to && weights[c.lead - 1]);
+    if (!rows.length) continue;
+    const mae = f => Number((rows.reduce((s, c) => s + Math.abs(f(c) - c.actual), 0) / rows.length).toFixed(3));
+    out[band] = { cases: rows.length, median: mae(c => median(c.values)), weighted: mae(c => blend(c.values, weights[c.lead - 1])),
+      corrected: mae(c => { const w = weights[c.lead - 1]; return Math.max(0, blend(c.values, w) - biasOf(c.lead, w)); }),
+      bestModel: mae(c => c.values[models.indexOf(best[c.lead - 1])]) };
+  }
+  return { trainDays: days.filter(d => d < split).length, testDays: days.filter(d => d >= split).length, bands: out };
+}
+
+export function describe(models, cases) {
+  const table = errorTable(models, cases);
+  const days = new Set(cases.map(c => dayOf(c.target))).size;
+  const minN = Math.min(...table.median.slice(0, 44).map(c => c.n));
+  const round = (v, d) => Number(v.toFixed(d));
+  return {
+    days, samplesPerHour: Number.isFinite(minN) ? minN : 0, ready: days >= MIN_DAYS && minN >= MIN_SAMPLES,
+    n: table.median.map(c => c.n),
+    mae: Object.fromEntries(Object.entries(table).map(([m, row]) => [m, row.map(c => c.n ? round(c.abs / c.n, 2) : null)])),
+    bias: Object.fromEntries(Object.entries(table).map(([m, row]) => [m, row.map(c => c.n ? round(c.bias / c.n, 2) : null)])),
+    weights: leadWeights(models, table).map(w => w && w.map(x => round(x, 3))),
+    check: outOfSample(models, cases)
+  };
+}
+
+async function evaluate(nowMs, collection) {
+  const runs = {}; // station -> model -> Map(init -> speeds)
+  let runCount = 0, firstRun = null;
+  for (const name of (await readdir(resolve(DATA, "runs")).catch(() => [])).filter(n => /^\d{4}-\d\d-\d\d\.json$/.test(n)).sort()) {
+    for (const [key, entry] of Object.entries(await readJson(resolve(DATA, "runs", name), {}))) {
+      if (entry.missing) continue;
+      const [model, , hour] = key.split("|"), init = Date.parse(`${name.slice(0, 10)}T${hour}:00:00Z`);
+      if (!MODELS[model]) continue;
+      runCount++; firstRun = Math.min(firstRun ?? init, init);
+      for (const [id, speeds] of Object.entries(entry.s)) ((runs[id] ??= {})[model] ??= new Map()).set(init, speeds);
+    }
+  }
+  const obs = {};
+  for (const name of (await readdir(resolve(DATA, "obs")).catch(() => [])).sort())
+    for (const [id, rows] of Object.entries(await readJson(resolve(DATA, "obs", name), {}))) Object.assign(obs[id] ??= {}, rows);
+
+  const areas = [], byGroup = new Map();
+  for (const station of STATIONS) {
+    const { models, cases } = buildCases(station, runs[station.id] ?? {}, obs[station.id] ?? {});
+    const latest = Object.keys(obs[station.id] ?? {}).sort().at(-1);
+    areas.push({ id: station.id, kind: "station", name: station.name, group: station.group, spots: station.spots, models,
+      latestObservation: latest ? `${latest}:00:00Z` : null, ...describe(models, cases) });
+    if (!byGroup.has(station.group)) byGroup.set(station.group, { models, cases: [] });
+    for (const c of cases) byGroup.get(station.group).cases.push(c);
+  }
+  const groups = [...byGroup].map(([id, g]) => ({ id, kind: "group", name: GROUP_NAMES[id], models: g.models,
+    stations: STATIONS.filter(s => s.group === id).map(s => s.name), ...describe(g.models, g.cases) }));
+  await saveJson(OUT_FILE, { schemaVersion: 1, updatedAt: new Date(nowMs).toISOString(),
+    method: "Vorhersage und Messung am Stationsstandort; je Messstunde und Vorlauf 1–48 h der neueste damals verfügbare Lauf",
+    release: { minDays: MIN_DAYS, minSamples: MIN_SAMPLES }, archive: { runs: runCount, since: firstRun ? dayOf(firstRun) : null, ...collection },
+    modelNames: Object.fromEntries(Object.entries(MODELS).map(([id, m]) => [id, m.name])), groups, stations: areas });
+  for (const a of groups) console.log(`[Auswertung] ${a.name}: ${a.days} Tage, ${a.samplesPerHour} Fälle je Vorlaufstunde`, JSON.stringify(a.check?.bands ?? {}));
+}
+
+async function main() {
+  const now = Date.now(), days = Number(process.env.VALIDATION_DAYS || 60), budget = Number(process.env.VALIDATION_BUDGET || 1200);
+  const mode = process.argv[2] || "all";
+  let collection = {};
+  if (mode !== "evaluate") {
+    const errors = await collectObservations(now, days);
+    const result = await collectRuns(now, { days, budget });
+    collection = { openRuns: result.open, observationErrors: errors };
+    if (result.failure) errors.push(`Vorhersagen: ${result.failure}`);
+    await saveJson(resolve(ROOT, ".benchmark/validation-state.json"), { updatedAt: new Date(now).toISOString(), openRuns: result.open, errors });
+  }
+  await evaluate(now, collection);
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url)
+  main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });

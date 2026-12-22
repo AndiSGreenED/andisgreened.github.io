@@ -1,0 +1,86 @@
+name: Station validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/station-validation.yml"
+      - "scripts/station-validation.mjs"
+      - "scripts/sampler-state.sh"
+  # A6: eigener Zeitplan als unabhängiger Auslöser neben Wächter und Relais
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      only_if_due:
+        description: Skip when this 3-hour slot was already collected
+        type: boolean
+        default: false
+      budget:
+        description: Maximum location calls for this run
+        type: string
+        default: "700"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: station-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check whether validation is due
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
+        run: |
+          bash scripts/sampler-state.sh restore validation-state.json
+          due=true
+          if [ "$ONLY_IF_DUE" = "true" ]; then
+            due="$(node scripts/forecast-watchdog.mjs validation .benchmark/validation-state.json)"
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+      - name: Restore raw archives
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/sampler-state.sh restore-validation
+          bash scripts/sampler-state.sh restore aemet-observations.json
+      - name: Collect at the stations and evaluate
+        if: steps.due.outputs.due == 'true'
+        env:
+          VALIDATION_BUDGET: ${{ inputs.budget || '700' }}
+        run: node scripts/station-validation.mjs
+      - name: Persist raw archives
+        if: always() && steps.due.outputs.due == 'true' && hashFiles('.benchmark/validation-state.json') != ''
+        run: bash scripts/sampler-state.sh publish validation-state.json
+      - name: Publish evaluation
+        if: steps.due.outputs.due == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/station-validation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update station validation"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          echo "Could not publish station validation." >&2
+          exit 1

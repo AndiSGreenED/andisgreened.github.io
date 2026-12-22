@@ -81,7 +81,7 @@ test("fails closed for malformed control state and retry deadlines", () => {
 test("A6: the central watchdog also checks RUC on every run, each source isolated", async () => {
   const { readFileSync } = await import("node:fs");
   const wf = readFileSync(new URL("../.github/workflows/forecast-watchdog.yml", import.meta.url), "utf8");
-  assert.match(wf, /for source in ruc pudumaps aemet benchmark waves downloads; do/);
+  assert.match(wf, /for source in ruc pudumaps aemet validation waves downloads; do/);
   assert.match(wf, /checker=\(node scripts\/ruc-watchdog\.mjs "\$file"\)/);
   assert.doesNotMatch(wf, /github\.event\.workflow_run\.name == 'APK Download Statistik'/);
   // Ein Fehler bei einer Quelle bricht die Schleife nicht ab, sondern markiert nur den Lauf.
@@ -94,8 +94,8 @@ test("A6: the central watchdog also checks RUC on every run, each source isolate
   const { readdirSync } = await import("node:fs");
   const dir = new URL("../.github/workflows/", import.meta.url);
   const scheduled = readdirSync(dir).filter(f => /^\s*schedule:/m.test(readFileSync(new URL(f, dir), "utf8"))).sort();
-  assert.deepEqual(scheduled, ["aemet-observation-sampler.yml", "download-stats.yml", "forecast-benchmark.yml",
-    "forecast-watchdog.yml", "pudumaps-observation-sampler.yml", "ruc-forecast-watchdog.yml", "wave-observation-sampler.yml"]);
+  assert.deepEqual(scheduled, ["aemet-observation-sampler.yml", "download-stats.yml", "forecast-watchdog.yml",
+    "pudumaps-observation-sampler.yml", "ruc-forecast-watchdog.yml", "station-validation.yml", "wave-observation-sampler.yml"]);
 });
 
 test("A6: the relay ticks the watchdog, hands over to itself and ends on the agreed date", async () => {
