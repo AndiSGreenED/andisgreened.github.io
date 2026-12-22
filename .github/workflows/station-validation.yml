@@ -19,7 +19,7 @@ on:
       budget:
         description: Maximum location calls for this run
         type: string
-        default: "700"
+        default: "1000"
 
 permissions:
   actions: read
@@ -63,7 +63,7 @@ jobs:
       - name: Collect at the stations and evaluate
         if: steps.due.outputs.due == 'true'
         env:
-          VALIDATION_BUDGET: ${{ inputs.budget || '700' }}
+          VALIDATION_BUDGET: ${{ inputs.budget || '1000' }}
         run: node scripts/station-validation.mjs
       - name: Persist raw archives
         if: always() && steps.due.outputs.due == 'true' && hashFiles('.benchmark/validation-state.json') != ''
