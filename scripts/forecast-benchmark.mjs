@@ -9,12 +9,14 @@ import { aemetStationFingerprint, mapAemetHistoryToSpots } from "./aemet-observa
 import { observationArchiveFreshness, reportObservationFreshness } from "./observation-health.mjs";
 import { samplerFailureMetadata, throttledFetch } from "./sampler-retry.mjs";
 import { CELL_RULE, cellPlan, effectiveRegion, loadSpotCells, worstQuality } from "./spot-cells.mjs";
+import { addLeadMetric, issueKind, leadReport, readLeadMetrics, SHORT_ISSUE_MAX_LEAD_HOURS, slotOf } from "./lead-benchmark.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SPOTS_FILE = resolve(ROOT, "docs/index.html");
 const SPOT_UPDATES_FILE = resolve(ROOT, "docs/spot-updates.json");
 const STATE_FILE = resolve(process.env.BENCHMARK_STATE_FILE || resolve(ROOT, ".benchmark/forecast-benchmark-pending.json"));
 const METRICS_FILE = resolve(ROOT, "docs/data/forecast-benchmark.json");
+const LEAD_FILE = resolve(ROOT, "docs/data/lead-benchmark.json");
 const DIAGNOSTICS_FILE = resolve(process.env.BENCHMARK_DIAGNOSTICS_FILE ||
   resolve(ROOT, ".benchmark/forecast-benchmark-debug.json"));
 const PUDUMAPS_HISTORY_FILE = resolve(process.env.PUDUMAPS_HISTORY_FILE ||
@@ -908,6 +910,55 @@ async function fetchModelForecasts(region, cohort, model, cells = null) {
   return result;
 }
 
+// RUC im gleichen Vergleich: je Region der neueste Lauf, der beim Abruf verfügbar war und alle Spots enthält.
+export function buildRucPending(runs, spots, stationData, issuedAtMs) {
+  const cohorts = buildCohorts(spots, stationData);
+  const available = runs.filter(run => {
+    const fetched = Date.parse(run?.fetchedAt ?? run?.availableAt);
+    return Number.isFinite(fetched) && fetched <= issuedAtMs && issuedAtMs - fetched <= 6 * 60 * 60 * 1000 &&
+      run.cellRule === CELL_RULE && Array.isArray(run.times) && Array.isArray(run.locations);
+  }).sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
+  const pending = [];
+  for (const region of ["north_sea", "baltic", "inland", "favorites_baltic"]) {
+    const minSpots = FAVORITE_GROUPS[region]?.minSpots ?? MIN_REGION_SPOTS;
+    for (const stationTier of Object.keys(STATION_TIERS)) {
+      const cohort = cohorts.get(`${region}|${stationTier}`);
+      if (!cohort?.length) continue;
+      const run = available.find(candidate => {
+        const keys = new Set(candidate.locations.map(location => location.key));
+        return cohort.every(spot => keys.has(spot.key));
+      });
+      if (!run) continue;
+      const byKey = new Map(run.locations.map(location => [location.key, location]));
+      const forecasts = new Map(cohort.map(spot => {
+        const location = byKey.get(spot.key);
+        const hours = new Map();
+        run.times.forEach((time, index) => {
+          const speed = finiteNumber(location.windSpeedKnots?.[index]);
+          if (speed !== null && speed >= 0)
+            hours.set(time, { speed, direction: finiteNumber(location.windDirectionDeg?.[index]) });
+        });
+        return [spot.key, hours];
+      }));
+      for (const targetTime of run.times) {
+        const leadHours = Math.ceil((Date.parse(targetTime) - issuedAtMs) / 3600000);
+        if (!(leadHours > 0)) continue;
+        const aggregate = aggregateCohort(cohort, forecasts, targetTime, minSpots);
+        if (!aggregate || aggregate.sampleCount !== aggregate.expectedCount) continue;
+        pending.push({
+          issuedAt: new Date(issuedAtMs).toISOString(), modelRunAt: run.issuedAt, targetTime,
+          model: RUC_MODEL_ID, region, stationTier, leadHours, leadDay: Math.ceil(leadHours / 24),
+          meanWindKnots: aggregate.meanWindKnots, meanDirectionDeg: aggregate.meanDirectionDeg,
+          expectedCount: aggregate.expectedCount, cellRule: CELL_RULE,
+          cellQuality: worstQuality(cohort.map(spot => byKey.get(spot.key).cellQuality ?? "L")),
+          ...(FAVORITE_GROUPS[region] ? { cohortFingerprint: cohortFingerprint(cohort) } : {})
+        });
+      }
+    }
+  }
+  return pending;
+}
+
 export async function buildPendingForecasts(spots, stationData, issuedAtMs, fetchForecasts = fetchModelForecasts, cells = null) {
   const cohorts = buildCohorts(spots, stationData);
   const regions = [
@@ -1114,6 +1165,10 @@ async function run() {
     .filter(metric => metric.model !== RUC_MODEL_ID || metric.dataSource === "hourly_archive")
     .map(metric => [metricKey(metric), metric]));
   const verifiedPairs = [...(publicMetrics.verifiedPairs ?? [])];
+  const leadMetrics = readLeadMetrics(await readFile(LEAD_FILE, "utf8").catch(error => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }));
   if (rucArchive) {
     const verifiedAt = new Date(now).toISOString();
     for (const run of rucArchive.runs) {
@@ -1160,21 +1215,32 @@ async function run() {
       remainingPending.push(row);
       continue;
     }
+    if (row.lead) addLeadMetric(leadMetrics, row, actual);
+    if (row.leadOnly) continue;
     addMetric(metrics, row, actual, new Date(now).toISOString());
     const verifiedPair = makeVerifiedPair(row, actual, new Date(now).toISOString());
     if (verifiedPair) verifiedPairs.push(verifiedPair);
   }
 
   const yesterdayData = observationsByDate.get(yesterday);
-  const newPending = await buildPendingForecasts(spots, yesterdayData, now, fetchModelForecasts, cells);
+  // A1/A10: je 6-h-Fenster ein Abruf; einmal täglich voll (168 h), sonst nur die nächsten 48 h.
+  const kind = issueKind(state, now);
+  const newPending = kind === "none" ? [] : await buildPendingForecasts(spots, yesterdayData, now, fetchModelForecasts, cells);
+  if (kind !== "none") newPending.push(...buildRucPending(rucArchive?.runs ?? [], spots, yesterdayData, now));
+  const keptPending = newPending
+    .filter(row => kind === "full" || row.leadHours <= SHORT_ISSUE_MAX_LEAD_HOURS)
+    .map(row => ({ ...row, lead: true, ...(kind === "short" || row.model === RUC_MODEL_ID ? { leadOnly: true } : {}) }));
+  console.log(`[Benchmark] Forecast issue: ${kind}, ${keptPending.length} new aggregates`);
   const deduplicated = new Map();
-  for (const row of [...remainingPending, ...newPending]) deduplicated.set(pendingKey(row), row);
+  for (const row of [...remainingPending, ...keptPending]) deduplicated.set(pendingKey(row), row);
 
   const updatedAt = new Date(now).toISOString();
   const outputState = {
     schemaVersion: 1,
     updatedAt,
     lastAttempt: { status: "success", checkedAt: updatedAt },
+    lastIssueSlot: kind === "none" ? state.lastIssueSlot : slotOf(now),
+    lastFullIssueAt: kind === "full" ? updatedAt : state.lastFullIssueAt ?? null,
     pending: [...deduplicated.values()]
   };
   const outputMetrics = {
@@ -1196,7 +1262,8 @@ async function run() {
   };
 
   await mkdir(dirname(STATE_FILE), { recursive: true });
-  await writeFile(STATE_FILE, `${JSON.stringify(outputState, null, 2)}\n`);
+  await writeFile(STATE_FILE, `${JSON.stringify(outputState)}\n`);
+  await writeFile(LEAD_FILE, `${JSON.stringify(leadReport(leadMetrics, updatedAt))}\n`);
   await writeFile(METRICS_FILE, `${JSON.stringify(outputMetrics, null, 2)}\n`);
   console.log(`[Benchmark] ${outputState.pending.length} pending aggregates; ${outputMetrics.metrics.length} metric buckets`);
 }

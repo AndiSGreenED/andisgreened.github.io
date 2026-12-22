@@ -7,6 +7,7 @@ on:
       - ".github/workflows/forecast-benchmark.yml"
       - "scripts/forecast-benchmark.mjs"
       - "scripts/forecast-benchmark.test.mjs"
+      - "scripts/lead-benchmark.mjs"
       - "scripts/pudumaps-observations.mjs"
       - "scripts/aemet-observations.mjs"
       - "scripts/observation-health.mjs"
@@ -114,7 +115,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/forecast-benchmark.json
+          git add docs/data/forecast-benchmark.json docs/data/lead-benchmark.json
           if git diff --cached --quiet; then
             echo "No benchmark changes to publish."
           else

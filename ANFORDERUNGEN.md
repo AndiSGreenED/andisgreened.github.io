@@ -14,6 +14,16 @@ Für jede Stunde wählt die App die Modelle nach **Region und Vorlaufzeit**: 0�
 - **Abnahme:** Ein Test mit fester Benchmark-Datei zeigt je Region und Zeitfenster die gewählten Modelle bzw. Gewichte. Ohne ausreichende Daten zeigt er den Rückfall auf den Median. Die App zeigt je Stunde, welche Regel gegriffen hat.
 - **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle, unabhängig vom Vorlauf (`scoreRows`, `medianModelEntry` in `docs/index.html`). `forecast-benchmark.json` wird von der App nicht gelesen.
 
+### Messreihe nach Vorlaufzeit und Strategie für die Übergänge (22.12.2026)
+Umgesetzt in `scripts/lead-benchmark.mjs` (Wind) und `scripts/wave_benchmark.py` (Welle). Ergebnisse: `docs/data/lead-benchmark.json` und `leadRows` in `docs/data/wave-benchmark.json`. Die App ist unverändert.
+
+1. **Vorlauf zählt ab dem Abruf**, nicht ab dem Start des Modelllaufs und nicht ab Mitternacht. „In 5 h“ heißt für alle Modelle dasselbe. Das Alter eines Modelllaufs steckt damit im Fehler.
+2. **Vier Abrufe pro Tag** (je 6-h-Fenster ab 00/06/12/18 UTC). Erst dadurch enthält jeder Bereich alle Tageszeiten. Mit nur einem Abruf wäre „0–6 h“ immer der Vormittag gewesen. Einmal täglich 7 Tage, sonst nur die nächsten 48 h.
+3. **Gleiche Bedingungen:** Alle Modelle werden zum selben Zeitpunkt, für dieselben Stunden und Stationen verglichen, auch RUC. Verglichen werden nur Modelle mit mindestens 90 % der größten Stichprobe.
+4. **Gespeichert wird in 3-h-Schritten**, ausgewertet in den Bereichen 0–6, 6–12, 12–24, 24–48 und 48+ h. Die Bereiche lassen sich später ändern, ohne neu zu sammeln.
+5. **Übergänge ohne Sprung:** Jeder Bereich gilt voll in seiner Mitte (3, 9, 18, 36, 72 h); dazwischen werden die Modellgewichte linear überblendet. Referenz mit Test: `blendedWeights`.
+6. **Freigabe** je Region und Bereich ab 21 Messtagen und 200 Werten (A5), sonst Median. Die Zählung beginnt am 22.12.2026, die Freigabe ist damit frühestens Mitte Januar 2027 möglich.
+
 ## A2 Richtiger Gitterpunkt für Küstenspots ⚠️
 **Entschieden 14.12.2026:** App, Tagesbenchmark und RUC-Sammler verwenden dieselbe Zellregel. Mit der Umstellung beginnt eine neue Messreihe; die Altdaten bleiben getrennt markiert.
 

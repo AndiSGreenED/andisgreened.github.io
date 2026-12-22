@@ -78,10 +78,14 @@ test("privacy-friendly page analytics is isolated, opt-in capable and has a fall
   }
   assert.match(privacy,/Meine Geräte von Seitenaufrufen ausschließen/);
 });
-test("Kägsdorf wave star represents only the narrow west sector", () => {
-  const wave = updates.changes.Kägsdorf.waveStar;
-  assert.deepEqual({ ...wave }, {label:"Beste Welle",min:258.75,max:281.25,display:"W"});
-  assert.equal(((wave.max-wave.min)%360+360)%360,22.5);
+test("Kägsdorf wave star applies to southwest only", () => {
+  const { min, max } = updates.changes.Kägsdorf.waveStar;
+  const hit = deg => deg >= min && deg <= max;
+  assert.ok(hit(225), "SW");
+  assert.ok(!hit(202.5), "nicht SSW");
+  assert.ok(!hit(247.5), "nicht WSW");
+  // Sektor SW = 213,75–236,25°; ganze Gradzahlen sind erlaubt
+  assert.ok(min >= 213 && max <= 237, `${min}–${max}`);
 });
 
 test("publishes spot changes to GitHub and retains the token for reuse", async () => {

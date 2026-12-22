@@ -8,7 +8,7 @@ const SOURCES = {
   pudumaps: { interval: HOUR, maxObservationAge: 4 * HOUR },
   aemet: { interval: 6 * HOUR, maxObservationAge: 8 * HOUR },
   waves: { interval: HOUR },
-  benchmark: { interval: 24 * HOUR },
+  benchmark: { slot: 6 * HOUR }, // A1: ein Abruf je 6-h-Fenster (00/06/12/18 UTC)
   downloads: { interval: 24 * HOUR }
 };
 
@@ -23,6 +23,7 @@ export function isDue(source, data, now = Date.now()) {
   const updatedAt = Date.parse(data?.updatedAt);
   const lastAttemptAt = Number.isFinite(checkedAt) ? checkedAt : updatedAt;
   if (!Number.isFinite(lastAttemptAt) || lastAttemptAt > now) return true;
+  if (config.slot) return Math.floor(now / config.slot) > Math.floor(lastAttemptAt / config.slot);
   return now - lastAttemptAt >= config.interval;
 }
 

@@ -4,6 +4,11 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Sammler-Infrastruktur 22.12.2026 (App unverändert, Version 6.0.30)
+- Neue Messreihe nach Vorlaufzeit für Wind und Welle: 3-h-Schritte bis 48 h, Vorlauf ab Abruf, vier Abrufe pro Tag, alle Modelle einschließlich RUC zu denselben Stunden. Die bisherigen Reihen laufen weiter.
+- Strategie für die Übergänge zwischen den Zeitfenstern festgelegt: Gewichte werden überblendet, siehe `ANFORDERUNGEN.md` A1.
+- Kägsdorf: Der Wellenstern gilt nur bei Südwest (213–236°). Der Test prüft das jetzt inhaltlich statt auf feste Kommazahlen.
+
 ## Sammler-Infrastruktur 17.12.2026 (App unverändert, Version 6.0.30)
 - Pudumaps und AEMET pausieren gestaffelt, wenn die Quelle nur alte Messwerte liefert (10, 31, 61, höchstens 121 min, nie kürzer als das normale Intervall). Anlass: Pudumaps lieferte seit 16.12. 08:00 nichts Neues.
 - Beobachtet: Die Boje Darßer Schwelle meldet seit 16.12. 00:30 UTC nicht mehr an Copernicus. Der Wellensammler nimmt sie automatisch wieder auf, sobald Daten kommen. RUC am 16.12.: 24 von 24 Läufen archiviert.
