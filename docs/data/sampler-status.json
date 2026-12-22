@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T11:28:03.272Z",
+  "updatedAt": "2026-12-22T11:37:59.736Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 51044836696,
         "createdAt": "2026-12-22T11:22:51Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 24,
-      "lastCheckedAt": "2026-12-22T10:22:43Z",
+      "runsLast24h": 23,
+      "lastCheckedAt": "2026-12-22T11:23:06Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 116,
-          "latestObservationAt": "2026-12-22T06:30:00Z",
+          "usable": 63,
+          "latestObservationAt": "2026-12-22T07:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 122,
-          "latestObservationAt": "2026-12-22T08:00:00Z",
+          "usable": 67,
+          "latestObservationAt": "2026-12-22T09:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 124,
-          "latestObservationAt": "2026-12-22T08:32:00Z",
+          "usable": 68,
+          "latestObservationAt": "2026-12-22T09:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 32,
-          "latestObservationAt": "2026-12-22T08:00:00Z",
+          "usable": 33,
+          "latestObservationAt": "2026-12-22T09:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 6,
         "candidatesReturned": [],
         "errorStations": 0
       },
