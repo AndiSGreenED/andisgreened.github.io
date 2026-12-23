@@ -20,7 +20,12 @@ Für jede Stunde gewichtet die App die Modelle nach **Gebiet und Vorlaufzeit**. 
 
 - **Auflösung:** 1-h-Schritte von 0 bis 48 h, mit Schwerpunkt auf 0–12 h.
 - **Übergänge ohne Sprung:** Gewichte 1/MAE² je Vorlaufstunde, geglättet über die Nachbarstunden (bis 12 h ±1 h, danach ±3 h).
-- **Freigabe je Gebiet:** mindestens 21 Messtage und 200 Fälle je Vorlaufstunde, **und** auf dem jüngsten Drittel der Tage genauer als der Median. Sonst gilt der Median wie bisher.
+- **Freigabe je Gebiet** (`released` in `station-validation.json`), alle Punkte müssen erfüllt sein; sonst bleibt der Median:
+  1. mindestens 21 Messtage und 200 Fälle je Vorlaufstunde
+  2. auf ungelernten Tagen (5 Zeitblöcke) mindestens 2 % genauer als der Median und an mindestens 60 % der Tage besser, jeweils für 1–12 h und 13–24 h
+  3. dasselbe an einer Station, die beim Lernen fehlte; nur so ist die Übertragung auf einen Spot belegt
+  4. verglichen wird mit genau den Modellen, aus denen die App dort ihren Median bildet, in Deutschland also einschließlich DWD MOSMIX
+- Die Schwellen aus Punkt 2 und 3 sind am 23.12.2026 nach Sicht der ersten Auswertung festgelegt worden.
 - **Abnahme:** Tests V3 und V4 in `scripts/station-validation.test.mjs`; vor dem App-Einbau zusätzlich ein App-Test mit fester Datei, einschließlich Rückfall auf den Median. Die App zeigt an, welche Regel gegriffen hat.
 - **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle (`scoreRows`, `medianModelEntry`).
 
@@ -63,6 +68,7 @@ Umgesetzt in `scripts/station-validation.mjs`, Workflow „Station validation“
 | V2 | Alle Modelle an identischen Fällen: je Messstunde und Vorlauf 1–48 h der neueste Lauf, der damals schon verfügbar war. Fehlt ein Modell, zählt der Fall für keines. | ja |
 | V3 | Gewichte lernen auf den älteren zwei Dritteln der Tage, prüfen auf dem jüngsten Drittel. | ja |
 | V4 | Gewichte ohne Sprung zwischen Vorlaufstunden. | ja |
+| V6 | DWD MOSMIX wird an den Stationen mitgesammelt. Freigabe nur, wenn die Mischung auch an einer ungelernten Station besser ist. | ja |
 | V5 | Neueste Läufe zuerst, jeder Lauf nur einmal, Abstand mindestens 3 s, höchstens 4.800 Ortsabrufe pro Stunde. Rohdaten werden nur ergänzt. | ja |
 
 - **Rückwirkend:** Die [Single Runs API](https://open-meteo.com/en/docs/single-runs-api) von Open-Meteo liefert archivierte Modellläufe. Damit werden 60 Tage nachgeladen, statt 21 Tage zu warten.
@@ -174,9 +180,22 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
 
 ---
 
-## Fahrplan bis Jahresende
+## Ergebnis 23.12.2026 (26 Tage, Cádiz 23; ohne DWD MOSMIX)
 
-1. 22.–24.12.: 60 Tage Modellläufe nachladen (läuft automatisch weiter).
-2. Danach: Auswertung je Gebiet gegen A1 prüfen.
-3. Bis 31.12.: Freigegebene Gewichte in die App einbauen, mit Test und Rückfall auf den Median. Ist die Mischung nicht besser, bleibt der Median, und das wird hier festgehalten.
-4. Laufend: Wind und Welle weiter sammeln. Die Welle wird am Messpunkt selbst verglichen (A7).
+Mittlerer Fehler 1–12 h in kn, ungelernte Tage. „Fremde Station“: Gewichte ohne die geprüfte Station berechnet.
+
+| Gebiet | Median | Mischung | Mischung, fremde Station | Freigabe |
+|---|---|---|---|---|
+| Ostsee | 2,07 | 1,98 (−4 %) | 1,98 (−4 %) | offen: Vergleich mit MOSMIX fehlt |
+| Nordsee | 2,23 | 1,90 (−15 %) | 2,53 (+13 %) | nein, nicht übertragbar |
+| Hanstholm | 1,83 | 1,83 (±0 %) | nur eine Station | nein |
+| Conil/Bolonia | 2,27 | 2,20 (−3 %) | 2,24 (−1 %) | nein, Vorteil zu klein |
+
+Die App behält deshalb den Median. Er ist im jüngsten Drittel der Tage in Ostsee, Hanstholm und Cádiz etwa so gut wie das beste Einzelmodell oder besser.
+
+## Fahrplan
+
+1. Täglich automatisch: Modellläufe bis 60 Tage zurück nachladen, MOSMIX und Messungen sammeln.
+2. Ab etwa 13.01.2027: 21 Tage MOSMIX liegen vor, Freigabe Ostsee entscheiden.
+3. Nur bei Freigabe: Gewichte in die App einbauen, mit Test und Rückfall auf den Median.
+4. Laufend: Welle am Messpunkt selbst vergleichen (A7).

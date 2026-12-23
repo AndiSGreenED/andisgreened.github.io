@@ -109,7 +109,10 @@
         const names = { ...wind.value.modelNames, median: "Median" }, add = (area, label) => groups.push({ name: `Wind: ${label}`, unit: "Knoten", digits: 1, names,
           days: area.days, rows: area.n.flatMap((n, i) => n && (i < 12 || (i + 1) % 3 === 0) ? Object.entries(area.mae).map(([model, mae]) =>
             ({ model, band: `${i + 1}h`, mae: mae[i], samples: n, comparable: true })) : []) });
-        for (const area of wind.value.groups) add(area, `${area.name} (alle Stationen)`);
+        for (const area of wind.value.groups) {
+          add(area, `${area.name} (alle Stationen)`);
+          if (area.app?.days) add(area.app, `${area.name} (mit DWD MOSMIX)`);
+        }
         for (const area of wind.value.stations) add(area, `Station ${area.name}`);
       }
       if (wave.status === "fulfilled")

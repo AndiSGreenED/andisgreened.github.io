@@ -41,8 +41,12 @@ export const MODELS = {
   ecmwf_ifs025: { name: "ECMWF", every: 6, delayH: 8, areas: ["north", "south"] },
   gfs_seamless: { name: "GFS", every: 6, delayH: 5.5, areas: ["north", "south"] }
 };
+// V6: Die App rechnet in Deutschland zusätzlich mit DWD MOSMIX (über Bright Sky). Dafür gibt es kein Archiv alter
+// Vorhersagen; gesammelt wird seit 23.12.2026 an denselben Stationen. Die Zeit gilt ab der vollen Stunde nach dem Abruf.
+export const MOSMIX = "dwd_mosmix";
+const SCHEDULE = { ...MODELS, [MOSMIX]: { name: "DWD MOSMIX", every: 6, delayH: 0 } };
 const areaOf = station => station.group === "cadiz" ? "south" : "north";
-export const delayOf = (model, area) => (area === "south" && MODELS[model].delayBySouth) || MODELS[model].delayH;
+export const delayOf = (model, area) => (area === "south" && SCHEDULE[model].delayBySouth) || SCHEDULE[model].delayH;
 export const modelsFor = area => Object.keys(MODELS).filter(m => MODELS[m].areas.includes(area));
 const RUN_HOURS = 63; // 48 h Vorlauf plus Alter des ältesten noch gültigen Laufs
 
@@ -210,6 +214,34 @@ async function collectObservations(nowMs, days) {
   return errors;
 }
 
+// Nur künftige Stunden und nur Vorhersagen: Bright Sky mischt sonst Messungen darunter
+export function mosmixSeries(data, issueMs) {
+  const forecast = new Set((data.sources ?? []).filter(x => x.observation_type === "forecast").map(x => x.id));
+  const speeds = Array(RUN_HOURS).fill(null);
+  for (const row of data.weather ?? []) {
+    const k = (Date.parse(row.timestamp) - issueMs) / HOUR;
+    if (Number.isInteger(k) && k >= 0 && k < RUN_HOURS && forecast.has(row.source_id) && Number.isFinite(row.wind_speed))
+      speeds[k] = Number((row.wind_speed / 1.852).toFixed(1));
+  }
+  return speeds;
+}
+
+async function collectMosmix(nowMs) {
+  const issue = Math.ceil(nowMs / HOUR) * HOUR, path = resolve(DATA, "mosmix", `${dayOf(issue)}.json`);
+  const day = await readJson(path, {}), entry = {}, errors = [];
+  for (const station of STATIONS.filter(s => s.source === "dwd")) {
+    try {
+      const iso = ms => new Date(ms).toISOString().slice(0, 16) + "Z";
+      const data = await getJson(`https://api.brightsky.dev/weather?dwd_station_id=${station.id}&date=${iso(issue)}&last_date=${iso(issue + RUN_HOURS * HOUR)}&units=dwd&tz=UTC`, 3000);
+      const speeds = mosmixSeries(data, issue);
+      if (speeds.some(Number.isFinite)) entry[station.id] = speeds; else errors.push(`MOSMIX ${station.name}: keine Vorhersage`);
+    } catch (error) { errors.push(`MOSMIX ${station.name}: ${error.message}`); }
+  }
+  if (Object.keys(entry).length) { day[new Date(issue).toISOString().slice(11, 13)] = entry; await saveJson(path, day); }
+  for (const error of errors) console.warn(`[Messung] ${error}`);
+  return errors;
+}
+
 // ---------- Auswerten ----------
 
 export function latestRun(inits, issueMs, delayH) {
@@ -223,8 +255,8 @@ export function latestRun(inits, issueMs, delayH) {
 const median = values => { const s = [...values].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 // Gemeinsame Fälle: je Messstunde und Vorlauf nur, wenn alle Modelle eine Vorhersage haben (V2).
-export function buildCases(station, runs, observations) {
-  const area = areaOf(station), models = modelsFor(area), cases = [];
+export function buildCases(station, runs, observations, models = modelsFor(areaOf(station))) {
+  const area = areaOf(station), cases = [];
   const inits = Object.fromEntries(models.map(m => [m, [...(runs[m]?.keys() ?? [])].sort((a, b) => a - b)]));
   for (const [key, [actual]] of Object.entries(observations)) {
     const target = Date.parse(`${key}:00:00Z`);
@@ -233,7 +265,7 @@ export function buildCases(station, runs, observations) {
       for (const model of models) {
         const init = latestRun(inits[model], target - lead * HOUR, delayOf(model, area));
         // Fehlt ein Lauf im Archiv, nicht auf einen viel älteren ausweichen
-        const tooOld = init === null || target - lead * HOUR - init > (delayOf(model, area) + MODELS[model].every + 0.01) * HOUR;
+        const tooOld = init === null || target - lead * HOUR - init > (delayOf(model, area) + SCHEDULE[model].every + 0.01) * HOUR;
         const at = (target - init) / HOUR, speeds = tooOld ? [] : runs[model].get(init);
         // DWD meldet das Mittel der vergangenen Stunde, DMI und AEMET 10-min-Mittel zur vollen Stunde
         const value = station.source === "dwd" ? (speeds[at - 1] + speeds[at]) / 2 : speeds[at];
@@ -297,6 +329,32 @@ export function outOfSample(models, cases) {
   return { trainDays: days.filter(d => d < split).length, testDays: days.filter(d => d >= split).length, bands: out };
 }
 
+// V3/V6: Hält der Vorteil auf ungelernten Tagen (5 Zeitblöcke) und an einer Station, die beim Lernen fehlte?
+// Nur das zweite zeigt, ob sich Gewichte auf einen Spot ohne eigene Messstation übertragen lassen.
+export const RELEASE = { minGain: 0.02, minDaysBetter: 0.6 };
+export function robustness(models, parts, leaveStationOut) {
+  const cases = parts.flatMap((p, i) => p.map(c => ({ ...c, part: i, day: dayOf(c.target) })));
+  const days = [...new Set(cases.map(c => c.day))].sort(), fold = new Map(days.map((d, i) => [d, Math.floor(i * 5 / days.length)]));
+  if (days.length < 10 || (leaveStationOut && parts.length < 2)) return null;
+  const sums = {};
+  for (let part = 0; part < (leaveStationOut ? parts.length : 1); part++) for (let k = 0; k < 5; k++) {
+    const weights = leadWeights(models, errorTable(models, cases.filter(c => fold.get(c.day) !== k && (!leaveStationOut || c.part !== part))));
+    for (const c of cases) {
+      if (fold.get(c.day) !== k || (leaveStationOut && c.part !== part) || !weights[c.lead - 1]) continue;
+      const sum = sums[c.lead <= 12 ? "1-12h" : c.lead <= 24 ? "13-24h" : "25-48h"] ??= { n: 0, m: 0, w: 0, days: {} };
+      const m = Math.abs(median(c.values) - c.actual), w = Math.abs(blend(c.values, weights[c.lead - 1]) - c.actual), day = sum.days[c.day] ??= [0, 0];
+      sum.n++; sum.m += m; sum.w += w; day[0] += m; day[1] += w;
+    }
+  }
+  return Object.fromEntries(Object.entries(sums).map(([band, x]) => { const d = Object.values(x.days);
+    return [band, { median: Number((x.m / x.n).toFixed(2)), weighted: Number((x.w / x.n).toFixed(2)), gain: Number((1 - x.w / x.m).toFixed(3)),
+      daysBetter: d.filter(v => v[1] < v[0]).length, days: d.length }]; }));
+}
+export function isReleased(ready, checks) {
+  const bands = checks.flatMap(check => check ? [check["1-12h"], check["13-24h"]] : [null]);
+  return Boolean(ready && bands.length && bands.every(b => b && b.gain >= RELEASE.minGain && b.daysBetter / b.days >= RELEASE.minDaysBetter));
+}
+
 export function describe(models, cases) {
   const table = errorTable(models, cases);
   const days = new Set(cases.map(c => dayOf(c.target))).size;
@@ -324,6 +382,9 @@ async function evaluate(nowMs, collection) {
       for (const [id, speeds] of Object.entries(entry.s)) ((runs[id] ??= {})[model] ??= new Map()).set(init, speeds);
     }
   }
+  for (const name of (await readdir(resolve(DATA, "mosmix")).catch(() => [])).sort())
+    for (const [hour, entry] of Object.entries(await readJson(resolve(DATA, "mosmix", name), {})))
+      for (const [id, speeds] of Object.entries(entry)) ((runs[id] ??= {})[MOSMIX] ??= new Map()).set(Date.parse(`${name.slice(0, 10)}T${hour}:00:00Z`), speeds);
   const obs = {};
   for (const name of (await readdir(resolve(DATA, "obs")).catch(() => [])).sort())
     for (const [id, rows] of Object.entries(await readJson(resolve(DATA, "obs", name), {}))) Object.assign(obs[id] ??= {}, rows);
@@ -334,16 +395,25 @@ async function evaluate(nowMs, collection) {
     const latest = Object.keys(obs[station.id] ?? {}).sort().at(-1);
     areas.push({ id: station.id, kind: "station", name: station.name, group: station.group, spots: station.spots, models,
       latestObservation: latest ? `${latest}:00:00Z` : null, ...describe(models, cases) });
-    if (!byGroup.has(station.group)) byGroup.set(station.group, { models, cases: [] });
-    for (const c of cases) byGroup.get(station.group).cases.push(c);
+    if (!byGroup.has(station.group)) byGroup.set(station.group, { models, parts: [], appParts: [] });
+    byGroup.get(station.group).parts.push(cases);
+    if (station.source === "dwd") byGroup.get(station.group).appParts.push(buildCases(station, runs[station.id] ?? {}, obs[station.id] ?? {}, [...models, MOSMIX]).cases);
   }
-  const groups = [...byGroup].map(([id, g]) => ({ id, kind: "group", name: GROUP_NAMES[id], models: g.models,
-    stations: STATIONS.filter(s => s.group === id).map(s => s.name), ...describe(g.models, g.cases) }));
+  const groups = [...byGroup].map(([id, g]) => {
+    const report = (models, parts) => {
+      const result = describe(models, parts.flat()), time = robustness(models, parts, false), station = robustness(models, parts, true);
+      return { models, ...result, time, station, released: isReleased(result.ready, parts.length > 1 ? [time, station] : [time]) };
+    };
+    // app: genau die Modelle, aus denen die App dort heute den Median bildet; nur das entscheidet über die Freigabe
+    const base = report(g.models, g.parts), app = g.appParts.length ? report([...g.models, MOSMIX], g.appParts) : null;
+    return { id, kind: "group", name: GROUP_NAMES[id], stations: STATIONS.filter(s => s.group === id).map(s => s.name), ...base, app,
+      released: app ? app.released : base.released };
+  });
   await saveJson(OUT_FILE, { schemaVersion: 1, updatedAt: new Date(nowMs).toISOString(),
     method: "Vorhersage und Messung am Stationsstandort; je Messstunde und Vorlauf 1–48 h der neueste damals verfügbare Lauf",
-    release: { minDays: MIN_DAYS, minSamples: MIN_SAMPLES }, archive: { runs: runCount, since: firstRun ? dayOf(firstRun) : null, ...collection },
-    modelNames: Object.fromEntries(Object.entries(MODELS).map(([id, m]) => [id, m.name])), groups, stations: areas });
-  for (const a of groups) console.log(`[Auswertung] ${a.name}: ${a.days} Tage, ${a.samplesPerHour} Fälle je Vorlaufstunde`, JSON.stringify(a.check?.bands ?? {}));
+    release: { minDays: MIN_DAYS, minSamples: MIN_SAMPLES, ...RELEASE }, archive: { runs: runCount, since: firstRun ? dayOf(firstRun) : null, ...collection },
+    modelNames: Object.fromEntries(Object.entries(SCHEDULE).map(([id, m]) => [id, m.name])), groups, stations: areas });
+  for (const a of groups) console.log(`[Auswertung] ${a.name}: ${a.days} Tage, ${a.samplesPerHour} Fälle je Vorlaufstunde`, `frei: ${a.released}`, JSON.stringify({ zeit: a.time, station: a.station, mitDwdTage: a.app?.days }));
 }
 
 async function main() {
@@ -351,7 +421,7 @@ async function main() {
   const mode = process.argv[2] || "all";
   let collection = {};
   if (mode !== "evaluate") {
-    const errors = await collectObservations(now, days);
+    const errors = [...await collectMosmix(now), ...await collectObservations(now, days)];
     const result = await collectRuns(now, { days, budget, parallel: 4, minutes: Number(process.env.VALIDATION_MINUTES || 60) });
     collection = { openRuns: result.open, observationErrors: errors };
     if (result.failure) errors.push(`Vorhersagen: ${result.failure}`);

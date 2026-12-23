@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCases, delayOf, describe, errorTable, failedEntry, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, STATIONS, wantedRuns } from "./station-validation.mjs";
+import { buildCases, delayOf, describe, errorTable, failedEntry, isReleased, MOSMIX, mosmixSeries, robustness, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, STATIONS, wantedRuns } from "./station-validation.mjs";
 
 const H = 3600000, at = t => Date.parse(t);
 const station = STATIONS.find(s => s.id === "06101");
@@ -94,4 +94,34 @@ test("V5: a broken archived run cannot block the backfill, a rate limit never ma
   assert.deepEqual(failedEntry(undefined, Object.assign(new Error("x"), { status: 400 }), 9 * day), { missing: true });
   assert.deepEqual(failedEntry({ fails: 1 }, down, 9 * day), { fails: 2 });
   assert.equal(failedEntry({ fails: 2 }, down, 9 * day).missing, true);
+});
+
+test("V6: MOSMIX keeps only forecasts from the first full hour after the request", () => {
+  const issue = at("2026-12-23T08:00Z"), row = (h, id) => ({ timestamp: new Date(issue + h * H).toISOString(), wind_speed: 18.52, source_id: id });
+  const series = mosmixSeries({ sources: [{ id: 1, observation_type: "forecast" }, { id: 2, observation_type: "current" }],
+    weather: [row(-1, 1), row(0, 2), row(1, 1), row(2, 1)] }, issue);
+  assert.deepEqual(series.slice(0, 4), [null, 10, 10, null]);
+});
+
+test("V6: MOSMIX counts only for cases it was really collected for", () => {
+  const from = at("2026-12-01T00:00Z"), runs = fakeRuns(from, 10, [1, 1, 1, 1]), start = from + 5 * 24 * H;
+  const models = [...modelsFor("north"), MOSMIX];
+  assert.equal(buildCases(station, runs, fakeObs(start, 24), models).cases.length, 0);
+  runs[MOSMIX] = new Map([[start, Array(63).fill(10)]]);
+  const { cases } = buildCases(station, runs, fakeObs(start, 24), models);
+  assert.ok(cases.length && cases.every(c => c.target - c.lead * H >= start));
+});
+
+test("V6: weights that fail at an unseen station are not released", () => {
+  const good = { gain: 0.05, daysBetter: 20, days: 25 }, bad = { gain: -0.1, daysBetter: 3, days: 25 };
+  const both = b => ({ "1-12h": b, "13-24h": b });
+  assert.equal(isReleased(true, [both(good), both(good)]), true);
+  assert.equal(isReleased(true, [both(good), both(bad)]), false);
+  assert.equal(isReleased(true, [both(good), null]), false);
+  assert.equal(isReleased(false, [both(good)]), false);
+  // Modell a ist an Station 1 perfekt und an Station 2 schlecht, b umgekehrt: zeitlich gut, nicht übertragbar
+  const part = best => Array.from({ length: 20 * 24 }, (_, i) => ({ target: at("2026-12-01T00:00Z") + i * H, lead: 1 + i % 48, actual: 10,
+    values: best ? [10, 16, 13] : [16, 10, 13] }));
+  const result = robustness(["a", "b", "c"], [part(true), part(false)], true);
+  assert.ok(result["1-12h"].weighted > result["1-12h"].median);
 });

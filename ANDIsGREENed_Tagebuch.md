@@ -4,6 +4,11 @@
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
 Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
 
+## Stationsvalidierung 23.12.2026 (App unverändert, Version 6.0.30)
+- Erste belastbare Auswertung über 26 Tage: Eine nach Vorlauf gewichtete Mischung bringt in der Ostsee rund 4 %, versagt aber in der Nordsee an Stationen, die beim Lernen fehlten. Kein Gebiet ist freigegeben, die App behält den Median. Zahlen in `ANFORDERUNGEN.md`.
+- Freigabe verschärft: Der Vorteil muss auch an einer ungelernten Station halten.
+- DWD MOSMIX, das die App in Deutschland in den Median einrechnet, fehlte im Vergleich und wird jetzt an den Stationen gesammelt.
+
 ## Stationsvalidierung 22.12.2026 (App unverändert, Version 6.0.30)
 - Modelle werden nur noch dort verglichen, wo gemessen wird: Vorhersage für den Stationsstandort gegen die Messung derselben Station (12 Stationen, Vorlauf 1–48 h in 1-h-Schritten). Der Vergleich Spot gegen entfernte Station ist abgeschaltet, seine Daten bleiben erhalten.
 - Archivierte Modellläufe werden bis 60 Tage rückwirkend geladen. Rohdaten bleiben dauerhaft im Zweig `sampler-state`, die Auswertung wird jedes Mal neu gerechnet.
