@@ -246,6 +246,7 @@ const scoreRows = vm.runInNewContext(`${source.slice(scoreRowsStart, scoreRowsEn
   WAVE_BM: "Best Match",
   selectWaveValue,
   waveSrcOf: () => "ewam",
+  WAVE_LOCAL: "local", hasLocalWave: () => false, localWave: () => NaN,
   compass: dir => String(dir)
 });
 const medianStart = source.indexOf("function medianModelEntry(");

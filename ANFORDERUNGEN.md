@@ -178,6 +178,15 @@ Eine Quelle wird erst wieder abgefragt, wenn dort neue Daten zu erwarten sind. F
   - **App:** Daten gelten, bis das Modell einen neuen Lauf veröffentlicht, höchstens 3 h (Version 5.17.0). ✅
 - **Entschieden 14.12.2026:** RUC fragt die Favoriten bei jedem Lauf ab. Die übrigen Spots folgen nur, wenn ihr letzter Abruf mindestens 3 h zurückliegt (Test in `scripts/ruc-forecast-sampler.test.mjs`).
 
+## A11 Welle an geschützten Flachwasserspots ⚠️
+Seegangsmodelle (EWAM, Best Match) kennen kleine Buchten nicht und liefern dort die Welle der offenen See. Beispiel Gold am 24.12.2026: Best Match 0,7–0,8 m.
+
+- **Regel:** An geschützten Spots zeigt die App die örtliche Windwelle aus Medianwind, Windrichtung, Windwirklänge und Wassertiefe. Verfahren Young & Verhagen (1996), Tiefen EMODnet Bathymetry (rund 115 m Raster), erzeugt mit `scripts/local_wave.py`. Die Modellwerte bleiben in den Einzelwerten sichtbar.
+- **Spots:** Gold, Orth, Lemkenhafen, Großenbrode Westufer, Wormshöfter Noor, Füsing, Ückeritz Achterwasser, Ummanz, Ludwigsburg, Sennels (2), Thisted Fjord, Amtoft, Krik Vig.
+- **Keine Wellenangabe** an Flachwasserspots im Ringkøbing Fjord und an den niederländischen Dammseen (Veerse Meer, Oostvoornse Meer, Haringvliet, Amstelmeer, Gooimeer, De Punt): Die Tiefendaten dort sind lückenhaft.
+- **Abnahme:** `scripts/local-wave.test.mjs`.
+- **Offen:** Es gibt dort keine Wellenmessung. Die Höhen sind gerechnet, nicht validiert; Wasserstand und Seegras fehlen. Plausibilität: Das surf-Magazin nennt für Gold höchstens etwa einen halben Meter.
+
 ---
 
 ## Ergebnis 23.12.2026 (26 Tage, Cádiz 23; ohne DWD MOSMIX)

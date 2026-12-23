@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.30</title>
+<title>ANDIsGREENed 6.0.31</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -136,7 +136,7 @@
   </div>
   <details class="sub"><summary>Datenquellen und Infos</summary>
   <p class="note">Es werden nur Spots mit mindestens einer passenden Stunde angezeigt. Für die Trefferwertung zählt je Stunde der Median aller aktiven Modelle. Wochenbalken, Stundenleiste, Windbereich und Windrose verwenden denselben Median der aktiven Modelle. Bei einer geraden Modellanzahl wird der Mittelwert der beiden mittleren Modelle verwendet. Für den Ranking-Score zählen nur zusammenhängende Trefferfenster ab 3 Stunden; eine Stunde ohne Treffer unterbricht das Fenster. Innerhalb dieser Fenster werden die stündlichen Beiträge aus Windfaktor × Wellenfaktor × Richtungsfaktor addiert. Die Hauptwindrichtung erhält ×2 ab 3 zusammenhängenden Stunden aus dieser Richtung. Der Wellenstern ★ erhält pro Stunde im exakten Winkelbereich ×2, ohne eigene 3-h-Serie. Als „möglich“ markierte Richtungen zählen ×0,5.</p>
-  <p class="note legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> · <a href="sammler.html" target="_blank" rel="noopener">Sammlerstatus</a> · Wetterdaten: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), DWD/Bright Sky</p>
+  <p class="note legal"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> · <a href="sammler.html" target="_blank" rel="noopener">Sammlerstatus</a> · Wetterdaten: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), DWD/Bright Sky · Wassertiefen: <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Bathymetry</a></p>
   </details>
   <div class="diagrow"><button type="button" id="diag">Verbindung prüfen</button><span class="note" id="appver"></span></div>
   <div class="note" id="diagout"></div>
@@ -1544,6 +1544,20 @@ function selectWaveValue(ewam, bestMatch, preference = "ewam"){
   const selected = Number.isFinite(first[1]) ? first : Number.isFinite(second[1]) ? second : null;
   return selected ? {source:selected[0],value:selected[1]} : null;
 }
+// 6.0.31: Geschützte Flachwasserspots. Die Seegangsmodelle liefern dort die Welle der offenen See; stattdessen gilt die
+// örtliche Windwelle aus Wind, Windwirklänge und Wassertiefe (cm je Windstärke und Richtung, erzeugt mit scripts/local_wave.py).
+const WAVE_LOCAL = "Örtlich berechnet (geschütztes Flachwasser)";
+const LOCAL_WAVE = {"winds":[10,15,20,25,30,40],"spots":{"Gold":{"lat":54.4245,"lon":11.0981,"cm":[[9,8,7,6,5,5,6,8,11,14,15,16,16,15,13,11],[14,12,10,9,8,7,8,11,15,19,22,23,22,21,18,16],[18,15,13,12,10,9,11,15,20,24,27,29,28,26,24,21],[22,19,17,14,12,11,13,18,24,29,32,34,34,32,29,25],[26,22,20,17,14,13,16,21,28,33,37,39,39,37,33,29],[33,29,25,22,19,17,20,27,35,42,46,48,48,46,42,38]]},"Orth":{"lat":54.4471,"lon":11.0515,"cm":[[4,4,5,5,7,8,10,11,10,9,8,6,6,5,5,5],[7,6,7,8,10,12,14,15,15,13,11,9,8,8,7,7],[9,9,9,10,13,16,18,19,19,17,15,12,11,10,10,9],[11,11,11,13,15,19,22,23,23,21,18,15,13,12,12,11],[13,13,13,15,18,22,25,27,27,24,21,18,16,15,14,13],[17,17,18,20,23,28,32,34,34,31,27,23,21,19,18,18]]},"Lemkenhafen Orther Reede":{"lat":54.4467,"lon":11.0882,"cm":[[4,4,4,4,4,4,4,5,5,6,7,7,7,7,6,5],[6,6,6,6,6,6,6,7,8,9,10,10,10,10,9,8],[9,8,8,8,8,8,8,9,10,11,12,13,13,13,11,10],[11,10,9,10,10,10,10,11,12,14,15,16,16,16,14,12],[13,12,11,12,12,12,12,12,14,16,18,19,19,18,17,15],[17,15,15,16,16,16,16,16,18,20,23,24,25,24,22,19]]},"Großenbrode Westufer":{"lat":54.3823,"lon":11.0815,"cm":[[16,14,11,8,6,5,4,5,6,8,11,15,18,19,20,19],[23,20,15,12,8,7,7,7,9,12,16,21,25,27,27,26],[30,25,20,15,11,9,9,10,12,16,21,26,31,34,34,33],[36,31,25,19,14,11,11,12,15,19,25,31,37,40,41,39],[41,36,29,22,16,13,13,14,17,23,30,36,42,46,47,45],[52,45,37,28,21,18,17,18,23,29,38,46,52,56,58,56]]},"Wormshöfter Noor":{"lat":54.699,"lon":9.9838,"cm":[[7,7,7,6,5,4,3,2,2,2,2,3,3,4,5,6],[10,11,11,10,8,7,5,3,2,2,3,4,5,6,8,9],[14,15,14,13,11,9,7,5,3,3,4,5,6,8,10,12],[17,18,18,16,14,11,8,6,4,4,5,6,8,10,13,15],[21,22,21,19,16,13,10,7,5,5,6,8,10,12,15,18],[28,29,28,25,22,17,13,9,7,6,8,10,13,16,20,24]]},"Füsing":{"lat":54.5285,"lon":9.6315,"cm":[[3,3,3,3,4,5,6,7,8,9,10,10,8,6,5,4],[5,4,4,5,6,7,8,10,12,14,15,14,12,10,7,6],[7,6,6,7,8,9,11,13,16,18,20,19,16,13,10,8],[8,7,7,8,10,12,14,16,20,23,24,23,20,16,12,10],[10,9,9,10,12,14,16,19,24,27,29,28,24,19,14,12],[13,12,11,13,15,18,21,26,31,36,38,37,32,25,19,16]]},"Ückeritz Achterwasser":{"lat":54.01,"lon":14.05,"cm":[[3,2,2,2,2,2,3,4,6,8,10,11,10,9,7,5],[5,3,3,3,3,3,4,5,8,11,13,15,14,13,10,7],[6,5,4,3,3,4,5,7,10,13,17,18,18,16,13,9],[8,6,5,4,4,5,6,8,12,16,20,22,22,19,16,11],[9,7,6,5,5,6,7,10,14,19,23,25,25,22,18,13],[12,9,8,7,7,8,10,13,18,23,28,31,31,28,23,17]]},"Ummanz Suhrendorf":{"lat":54.4678,"lon":13.1379,"cm":[[12,10,8,6,4,3,4,6,8,10,12,13,14,14,14,13],[16,14,11,8,6,5,6,8,11,14,17,18,19,20,19,18],[20,17,13,10,8,7,8,11,14,18,21,23,24,24,24,23],[24,20,16,12,9,8,10,13,17,21,25,27,29,29,28,27],[27,23,18,14,11,10,11,15,20,24,28,31,33,33,33,31],[34,28,23,18,14,13,15,19,25,30,35,39,41,41,40,38]]},"Ludwigsburg":{"lat":54.112,"lon":13.4825,"cm":[[8,6,4,3,4,5,7,9,10,11,12,12,12,12,11,10],[12,8,6,5,6,8,11,13,16,17,17,17,17,17,16,14],[15,11,8,7,8,11,14,18,20,22,23,23,23,23,21,19],[18,13,10,8,10,13,18,22,25,27,28,28,28,28,26,23],[22,16,11,10,12,16,21,26,30,32,33,33,33,33,30,27],[28,21,15,13,16,21,27,34,38,41,42,43,43,42,39,34]]},"Sennels":{"lat":56.96,"lon":8.791,"cm":[[5,8,11,14,15,16,17,17,17,15,12,9,5,3,3,3],[7,11,16,21,23,25,25,26,25,23,18,13,8,5,5,5],[9,15,22,27,31,33,34,34,34,30,25,17,10,7,6,7],[11,19,27,34,38,41,42,43,42,38,31,21,13,9,8,8],[14,22,32,40,46,49,51,51,50,45,36,25,15,10,10,10],[18,30,42,53,60,64,67,68,66,59,47,33,20,14,13,13]]},"Sennels Strand":{"lat":56.96,"lon":8.791,"cm":[[5,8,11,14,15,16,17,17,17,15,12,9,5,3,3,3],[7,11,16,21,23,25,25,26,25,23,18,13,8,5,5,5],[9,15,22,27,31,33,34,34,34,30,25,17,10,7,6,7],[11,19,27,34,38,41,42,43,42,38,31,21,13,9,8,8],[14,22,32,40,46,49,51,51,50,45,36,25,15,10,10,10],[18,30,42,53,60,64,67,68,66,59,47,33,20,14,13,13]]},"Thisted Fjord":{"lat":56.9505,"lon":8.7291,"cm":[[3,3,5,9,13,16,18,20,20,20,19,17,13,10,6,4],[5,5,8,13,19,24,27,30,30,30,28,25,20,15,10,6],[6,7,11,18,25,32,37,39,40,40,38,34,27,20,13,8],[8,9,13,22,32,40,46,49,51,50,47,42,34,25,16,10],[9,10,16,26,38,48,55,59,61,60,57,50,41,30,19,12],[13,14,21,35,50,63,73,79,81,80,75,67,54,39,26,16]]},"Amtoft Havn":{"lat":57.0075,"lon":8.9392,"cm":[[2,3,6,12,17,22,24,23,21,16,12,8,6,3,2,2],[3,5,9,16,23,30,33,32,29,23,18,13,9,5,3,3],[5,6,11,20,29,36,40,40,36,30,23,17,11,7,5,4],[6,7,13,23,34,43,48,48,43,36,28,21,14,9,6,5],[7,9,15,26,39,49,54,55,50,42,33,25,17,10,7,6],[9,12,19,33,47,60,67,68,63,54,43,33,23,14,9,8]]},"Krik Vig":{"lat":56.7714,"lon":8.2741,"cm":[[3,3,3,4,6,10,13,15,15,14,12,10,8,7,5,4],[4,4,4,6,9,14,18,21,22,21,18,15,12,10,8,6],[6,5,6,8,12,18,23,27,28,26,23,19,16,13,11,8],[7,6,7,10,15,22,28,33,34,32,28,24,20,17,13,10],[9,8,9,12,18,26,33,38,39,37,33,28,24,20,16,12],[12,10,12,16,24,34,43,48,50,47,42,36,31,26,21,16]]}}};
+const hasLocalWave = spot => { const e = spot && !spot.custom && LOCAL_WAVE.spots[spot.name];
+  return !!e && Math.abs(spot.lat-e.lat) < 0.015 && Math.abs(spot.lon-e.lon) < 0.025; }; // verschobener Spot: Tabelle gilt nicht mehr
+function localWave(spot, wind, dir){
+  if(!hasLocalWave(spot) || !Number.isFinite(wind) || !Number.isFinite(dir)) return NaN;
+  const cm = LOCAL_WAVE.spots[spot.name].cm, winds = LOCAL_WAVE.winds, d = (((dir%360)+360)%360)/22.5, k = Math.floor(d)%16, f = d-Math.floor(d);
+  const at = i => i<0 ? 0 : cm[i][k]*(1-f)+cm[i][(k+1)%16]*f;
+  const w = Math.max(0,Math.min(wind,winds[winds.length-1]));
+  let i = winds.findIndex(x => x>=w); const lo = i ? winds[i-1] : 0;
+  return (at(i-1)+(at(i)-at(i-1))*(w-lo)/(winds[i]-lo))/100;
+}
 const EXTRA_MODELS = [
   {id:"icon_d2", label:"ICON-D2", days:3, maxCell:8, box:[46,58,2,18]},
   {id:"dmi_harmonie_arome_europe", label:"DMI", days:3, maxCell:8, box:[50,66,3,18]}
@@ -1688,7 +1702,10 @@ async function getAllData(spots,date){
         || /\briver\b/i.test(type)
         || (/\b(?:rio|río)\b/i.test(name) && !/\bwave\b/i.test(type));
     });
-    const lagoon = chunk.map(s => /lagun|lagoon|\blac bay\b/i.test(s.name || ""));
+    // 6.0.31: auch abgedeichte Reviere hinter dem Damm; dort wäre die Modellwelle die der offenen Nordsee
+    const lagoon = chunk.map(s => /lagun|lagoon|\blac bay\b|^brouwersdam de punt$/i.test(s.name || "")
+      || /veerse meer|oostvoornse meer|haringvliet|amstelmeer|gooimeer/i.test(s.area || "") || /^ruiterplaat surfstrand$/i.test(s.name || "")
+      || (/ringkøbing fjord/i.test(s.area || "") && /^flachwasser/i.test(s.type || "")));
     for(const model of MODEL_IDS){
       try{
         const prm = {...common, models:model.id, hourly:"wind_speed_10m,wind_direction_10m"+(model.id==="icon_seamless"?",temperature_2m,precipitation":""), daily:"sunrise,sunset", wind_speed_unit:"kn"};
@@ -1803,7 +1820,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.30";
+const APP_VERSION = "6.0.31";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -1891,8 +1908,9 @@ function scoreRows(rows,f,spot){
     if(mid) models[mid[0]]=mid[1];
     // 5.13.0: Wellenquelle je Spot (Standard DWD EWAM, sonst Best Match), jeweils mit der anderen als Ersatz
     const wm=row.waveModels||{}, ew=wm[WAVE_EWAM], bm=wm[WAVE_BM], pref=waveSrcOf(spot&&spot.name);
-    const wsel=selectWaveValue(ew,bm,pref);
-    return {...row,allModels,models,medLabel:mid?mid[0]:"",wind:mid?mid[1].wind:NaN,dir:mid?mid[1].dir:NaN,
+    const local=hasLocalWave(spot), lw=local?localWave(spot,mid?mid[1].wind:NaN,mid?mid[1].dir:NaN):NaN;
+    const wsel=local?{source:WAVE_LOCAL,value:lw}:selectWaveValue(ew,bm,pref);
+    return {...row,...(local?{waveModels:{[WAVE_LOCAL]:lw,...wm}}:{}),allModels,models,medLabel:mid?mid[0]:"",wind:mid?mid[1].wind:NaN,dir:mid?mid[1].dir:NaN,
       wave:wsel?wsel.value:row.wave,waveSource:wsel?wsel.source:row.waveSource};
   });
   // alle Stunden mit Tageslicht (inkl. Stunde von Sonnenaufgang/-untergang)
@@ -2096,7 +2114,7 @@ function card(spot,r,f){
     <div class="metrics">
       <details class="metric metric-wind-details" style="${windBoxStyle(dayWinds)}"><summary><b>${windRange(dayWinds)}<small class="u">kn</small></b><span>Wind · Einzelwerte ↗</span></summary><div class="wind-range-panel"><div class="region">Je Stunde: Temperatur, Niederschlag und Segel, darunter alle Modelle. „Stundenanzeige“ ist der Median der aktiven Modelle${arch ? "; „Prognose“ = gespeicherte Vorhersage vom Vortag" : ""}.</div><div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wind</th><th>Böen</th><th>Richtung</th></tr></thead><tbody>${windRows}</tbody></table></div></div></details>
       <div class="metric win-box"><b>${winMain}</b><span>Beste Zeit</span>${winSail ? `<small class="sail">⛵ ${esc(winSail)}</small>` : ""}${winMore ? `<small>auch ${winMore}</small>` : ""}</div>
-      <details class="metric metric-wave-details"><summary><b>${r.waveKnown ? rng(dayWaves,1)+'<small class="u">m</small>' : "n. v."}</b><span>Welle · Einzelwerte ↗</span></summary><div class="wave-range-panel"><div class="region">Stündliche Wellenhöhe je Modell. Verwendet wird ${waveSrcOf(spot.name)==="bm" ? "für diesen Spot Best Match" : "DWD EWAM (~5 km, bis ca. 3 Tage)"}; fehlt der Wert, springt das andere Modell ein.</div>${$("devmode").checked ? `<div class="dir-editor-tools">Wellenquelle für diesen Spot: <button type="button" class="${waveSrcOf(spot.name)==="ewam"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="ewam">DWD EWAM</button><button type="button" class="${waveSrcOf(spot.name)==="bm"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="bm">Best Match</button></div>` : ""}<div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wellenhöhe</th><th>Verwendet</th></tr></thead><tbody>${waveRows}</tbody></table></div></div></details>
+      <details class="metric metric-wave-details"><summary><b>${r.waveKnown ? rng(dayWaves,1)+'<small class="u">m</small>' : "n. v."}</b><span>Welle · Einzelwerte ↗</span></summary><div class="wave-range-panel"><div class="region">${hasLocalWave(spot) ? "Geschütztes Flachwasser: Die Welle wird aus Wind, Windrichtung, Windwirklänge und Wassertiefe berechnet. Die Modellwerte daneben gelten für die offene See." : `Stündliche Wellenhöhe je Modell. Verwendet wird ${waveSrcOf(spot.name)==="bm" ? "für diesen Spot Best Match" : "DWD EWAM (~5 km, bis ca. 3 Tage)"}; fehlt der Wert, springt das andere Modell ein.`}</div>${$("devmode").checked && !hasLocalWave(spot) ? `<div class="dir-editor-tools">Wellenquelle für diesen Spot: <button type="button" class="${waveSrcOf(spot.name)==="ewam"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="ewam">DWD EWAM</button><button type="button" class="${waveSrcOf(spot.name)==="bm"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="bm">Best Match</button></div>` : ""}<div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wellenhöhe</th><th>Verwendet</th></tr></thead><tbody>${waveRows}</tbody></table></div></div></details>
       <div class="metric"><b>${fmt(dayWinds.length ? dayWinds.reduce((a,b)=>a+b,0)/dayWinds.length : NaN)}${r.waveKnown ? "\u202f·\u202f"+fmt(r.meanWave) : ""}</b><span>Ø Wind kn${r.waveKnown ? " · Welle m" : ""}</span></div>
     </div>
     <div class="edit-dir"><span>Hauptwindrichtung: <b>${esc(spot.mainDir && spot.mainDir!=="-" ? spot.mainDir : "–")}</b></span>${$("devmode").checked ? `<button type="button" class="dir-edit-toggle" data-spot-action="toggle-main-dir-edit" data-spot="${esc(spot.name)}">${dirtySpots.has(spot.name) ? "Speichern" : editingMainDirs.has(spot.name) ? "Fertig" : "Bearbeiten"}</button>` : ""}</div>

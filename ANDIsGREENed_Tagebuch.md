@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.30** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.0.31** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.0.31
+- Geschützte Flachwasserspots (Gold, Orth, Lemkenhafen und elf weitere) zeigen nicht mehr die Welle der offenen See, sondern die örtlich berechnete Windwelle aus Wind, Windrichtung, Windwirklänge und Wassertiefe. Einzelheiten in `ANFORDERUNGEN.md` A11.
+- An Flachwasserspots im Ringkøbing Fjord und an niederländischen Dammseen entfällt die Wellenangabe, weil dort die Nordseewelle angezeigt wurde.
 
 ## Stationsvalidierung 23.12.2026 (App unverändert, Version 6.0.30)
 - Erste belastbare Auswertung über 26 Tage: Eine nach Vorlauf gewichtete Mischung bringt in der Ostsee rund 4 %, versagt aber in der Nordsee an Stationen, die beim Lernen fehlten. Kein Gebiet ist freigegeben, die App behält den Median. Zahlen in `ANFORDERUNGEN.md`.
