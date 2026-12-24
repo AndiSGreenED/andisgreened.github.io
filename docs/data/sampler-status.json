@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T00:13:24.515Z",
+  "updatedAt": "2026-12-24T00:28:10.549Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 19,
+      "runsLast24h": 18,
       "lastCollectedAt": "2026-12-23T23:27:32.435Z",
       "lastAttempt": {
         "status": "stale",
@@ -144,44 +144,46 @@
       "lastRun": {
         "id": 51470864438,
         "createdAt": "2026-12-24T00:13:12Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCalculatedAt": "2026-12-23T21:13:33.397Z",
-      "openRuns": 898,
-      "errors": []
+      "lastCalculatedAt": "2026-12-24T00:13:29.159Z",
+      "openRuns": 884,
+      "errors": [
+        "Vorhersagen: The operation was aborted due to timeout"
+      ]
     },
     "ruc": {
       "lastRun": {
         "id": 51470846308,
         "createdAt": "2026-12-24T00:13:05Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 35,
-      "lastCollectedAt": "2026-12-23T23:29:37.751Z",
+      "lastCollectedAt": "2026-12-24T00:17:43.668Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-23T23:29:37.751Z",
-        "issuedAt": "2026-12-23T22:00:00.000Z",
-        "availableAt": "2026-12-23T22:48:37.000Z",
+        "checkedAt": "2026-12-24T00:17:43.668Z",
+        "issuedAt": "2026-12-23T23:00:00.000Z",
+        "availableAt": "2026-12-23T23:46:55.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 23
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 24
       },
-      "latestModelRunInitializedAt": "2026-12-23T22:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-23T22:48:37.000Z",
+      "latestModelRunInitializedAt": "2026-12-23T23:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-23T23:46:55.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 224
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 225
     }
   }
 }
