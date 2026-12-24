@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:30:09.741Z",
+  "updatedAt": "2026-12-24T12:44:53.920Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 51585291128,
         "createdAt": "2026-12-24T12:29:59Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-24T11:15:14Z",
+      "lastCheckedAt": "2026-12-24T12:30:15Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 64,
-          "latestObservationAt": "2026-12-24T07:30:00Z",
+          "usable": 66,
+          "latestObservationAt": "2026-12-24T08:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 67,
-          "latestObservationAt": "2026-12-24T09:00:00Z",
+          "usable": 69,
+          "latestObservationAt": "2026-12-24T10:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 68,
-          "latestObservationAt": "2026-12-24T09:32:00Z",
+          "usable": 70,
+          "latestObservationAt": "2026-12-24T10:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 34,
-          "latestObservationAt": "2026-12-24T09:00:00Z",
+          "usable": 35,
+          "latestObservationAt": "2026-12-24T10:00:00Z",
           "candidate": false
         }
       ],
@@ -138,50 +138,52 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
         "id": 51582809275,
         "createdAt": "2026-12-24T12:14:39Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
-      "lastCalculatedAt": "2026-12-24T09:14:37.898Z",
-      "openRuns": 632,
-      "errors": []
+      "lastCalculatedAt": "2026-12-24T12:14:54.720Z",
+      "openRuns": 512,
+      "errors": [
+        "Vorhersagen: fetch failed"
+      ]
     },
     "ruc": {
       "lastRun": {
         "id": 51585272944,
         "createdAt": "2026-12-24T12:29:52Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 35,
-      "lastCollectedAt": "2026-12-24T11:31:55.921Z",
+      "lastCollectedAt": "2026-12-24T12:34:29.190Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-24T11:31:55.921Z",
-        "issuedAt": "2026-12-24T10:00:00.000Z",
-        "availableAt": "2026-12-24T11:05:57.000Z",
+        "checkedAt": "2026-12-24T12:34:29.190Z",
+        "issuedAt": "2026-12-24T11:00:00.000Z",
+        "availableAt": "2026-12-24T11:53:51.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 11
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 12
       },
-      "latestModelRunInitializedAt": "2026-12-24T10:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-24T11:05:57.000Z",
+      "latestModelRunInitializedAt": "2026-12-24T11:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-24T11:53:51.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 236
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 237
     }
   }
 }
