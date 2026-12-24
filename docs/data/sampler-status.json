@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-24T06:14:03.721Z",
+  "updatedAt": "2026-12-24T06:28:56.868Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 51524625388,
         "createdAt": "2026-12-24T06:13:45Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 19,
-      "lastCollectedAt": "2026-12-24T03:58:52.752Z",
+      "lastCollectedAt": "2026-12-24T06:14:03.885Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-24T03:58:52.752Z",
+        "checkedAt": "2026-12-24T06:14:03.885Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 9898,
-        "staleChecks": 79,
+        "ageMinutes": 10034,
+        "staleChecks": 80,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-24T05:59:52.752Z"
+        "nextAttemptAt": "2026-12-24T08:15:03.885Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
@@ -33,7 +33,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 11,
+      "runsLast24h": 10,
       "lastCollectedAt": "2026-12-24T03:14:11.974Z",
       "lastAttempt": {
         "status": "fresh",
@@ -54,7 +54,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 25,
+      "runsLast24h": 24,
       "lastCheckedAt": "2026-12-24T05:29:03Z",
       "lastChecks": [
         {
@@ -138,21 +138,21 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 20
     },
     "validation": {
       "lastRun": {
         "id": 51524637726,
         "createdAt": "2026-12-24T06:13:50Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCalculatedAt": "2026-12-24T03:14:07.496Z",
-      "openRuns": 847,
+      "lastCalculatedAt": "2026-12-24T06:14:12.170Z",
+      "openRuns": 781,
       "errors": [
-        "Vorhersagen: The operation was aborted due to timeout"
+        "Vorhersagen: fetch failed"
       ]
     },
     "ruc": {
