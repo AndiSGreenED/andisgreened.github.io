@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T21:10:46.890Z",
+  "updatedAt": "2026-12-24T21:16:08.283Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 18,
+      "runsLast24h": 17,
       "lastCollectedAt": "2026-12-24T19:46:15.323Z",
       "lastAttempt": {
         "status": "stale",
@@ -27,11 +27,11 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 51652652267,
-        "createdAt": "2026-12-24T19:26:24Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 51668364478,
+        "createdAt": "2026-12-24T21:15:54Z",
+        "status": "queued",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
       "lastCollectedAt": "2026-12-24T15:15:23.526Z",
@@ -144,26 +144,24 @@
       "lastRun": {
         "id": 51666209534,
         "createdAt": "2026-12-24T21:00:53Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 10,
-      "lastCalculatedAt": "2026-12-24T18:00:42.865Z",
-      "openRuns": 445,
-      "errors": [
-        "Vorhersagen: fetch failed"
-      ]
+      "runsLast24h": 9,
+      "lastCalculatedAt": "2026-12-24T21:01:25.887Z",
+      "openRuns": 296,
+      "errors": []
     },
     "ruc": {
       "lastRun": {
-        "id": 51667592408,
-        "createdAt": "2026-12-24T21:10:28Z",
-        "status": "in_progress",
+        "id": 51668351166,
+        "createdAt": "2026-12-24T21:15:48Z",
+        "status": "queued",
         "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 35,
+      "runsLast24h": 36,
       "lastCollectedAt": "2026-12-24T20:18:26.244Z",
       "lastAttempt": {
         "status": "complete",
