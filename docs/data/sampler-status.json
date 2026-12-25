@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-25T00:01:48.407Z",
+  "updatedAt": "2026-12-25T00:16:47.590Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 51690594743,
         "createdAt": "2026-12-25T00:01:30Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 18,
-      "lastCollectedAt": "2026-12-24T21:57:29.487Z",
+      "lastCollectedAt": "2026-12-25T00:02:00.570Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-24T21:57:29.487Z",
+        "checkedAt": "2026-12-25T00:02:00.570Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 10977,
-        "staleChecks": 87,
+        "ageMinutes": 11102,
+        "staleChecks": 88,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-24T23:58:29.487Z"
+        "nextAttemptAt": "2026-12-25T02:03:00.570Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
@@ -144,14 +144,16 @@
       "lastRun": {
         "id": 51690605248,
         "createdAt": "2026-12-25T00:01:35Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 10,
-      "lastCalculatedAt": "2026-12-24T21:01:25.887Z",
-      "openRuns": 296,
-      "errors": []
+      "runsLast24h": 9,
+      "lastCalculatedAt": "2026-12-25T00:01:53.505Z",
+      "openRuns": 277,
+      "errors": [
+        "Vorhersagen: fetch failed"
+      ]
     },
     "ruc": {
       "lastRun": {
@@ -161,7 +163,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 36,
+      "runsLast24h": 35,
       "lastCollectedAt": "2026-12-24T23:48:38.107Z",
       "lastAttempt": {
         "status": "complete",
