@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-25T20:49:38.979Z",
+  "updatedAt": "2026-12-25T20:52:27.320Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 51835965993,
-        "createdAt": "2026-12-25T19:23:44Z",
+        "id": 51846236996,
+        "createdAt": "2026-12-25T20:51:03Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
-      "runsLast24h": 16,
+      "runsLast24h": 17,
       "lastCollectedAt": "2026-12-25T19:24:01.492Z",
       "lastAttempt": {
         "status": "stale",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 51846047942,
         "createdAt": "2026-12-25T20:49:27Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-25T19:34:37Z",
+      "lastCheckedAt": "2026-12-25T20:50:06Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 77,
-          "latestObservationAt": "2026-12-25T15:30:00Z",
+          "usable": 154,
+          "latestObservationAt": "2026-12-25T16:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 83,
-          "latestObservationAt": "2026-12-25T17:00:00Z",
+          "usable": 166,
+          "latestObservationAt": "2026-12-25T18:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 84,
-          "latestObservationAt": "2026-12-25T17:32:00Z",
+          "usable": 168,
+          "latestObservationAt": "2026-12-25T18:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 42,
-          "latestObservationAt": "2026-12-25T17:00:00Z",
+          "usable": 43,
+          "latestObservationAt": "2026-12-25T18:00:00Z",
           "candidate": false
         }
       ],
@@ -138,7 +138,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
