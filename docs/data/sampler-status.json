@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:01:56.726Z",
+  "updatedAt": "2026-12-25T01:16:57.298Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 51698410050,
         "createdAt": "2026-12-25T01:01:43Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 24,
-      "lastCheckedAt": "2026-12-24T23:47:07Z",
+      "lastCheckedAt": "2026-12-25T01:02:03Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 86,
-          "latestObservationAt": "2026-12-24T19:00:00Z",
+          "usable": 42,
+          "latestObservationAt": "2026-12-24T21:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 91,
-          "latestObservationAt": "2026-12-24T21:00:00Z",
+          "usable": 47,
+          "latestObservationAt": "2026-12-24T23:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 92,
-          "latestObservationAt": "2026-12-24T21:32:00Z",
+          "usable": 48,
+          "latestObservationAt": "2026-12-24T23:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 46,
-          "latestObservationAt": "2026-12-24T21:00:00Z",
+          "usable": 24,
+          "latestObservationAt": "2026-12-24T23:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 6,
+        "observationsCollected": 14,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
@@ -157,13 +157,13 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 51693454359,
-        "createdAt": "2026-12-25T00:23:29Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 51700353343,
+        "createdAt": "2026-12-25T01:16:35Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 35,
+      "runsLast24h": 36,
       "lastCollectedAt": "2026-12-25T00:28:09.163Z",
       "lastAttempt": {
         "status": "complete",
