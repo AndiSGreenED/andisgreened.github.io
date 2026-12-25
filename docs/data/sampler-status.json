@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:19:22.673Z",
+  "updatedAt": "2026-12-25T16:23:43.024Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -48,13 +48,13 @@
     },
     "waves": {
       "lastRun": {
-        "id": 51813376181,
-        "createdAt": "2026-12-25T16:18:37Z",
-        "status": "in_progress",
+        "id": 51813777969,
+        "createdAt": "2026-12-25T16:21:50Z",
+        "status": "pending",
         "conclusion": "",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
-      "runsLast24h": 24,
+      "runsLast24h": 25,
       "lastCheckedAt": "2026-12-25T15:03:50Z",
       "lastChecks": [
         {
@@ -157,31 +157,31 @@
       "lastRun": {
         "id": 51813360715,
         "createdAt": "2026-12-25T16:18:29Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 35,
-      "lastCollectedAt": "2026-12-25T15:06:55.139Z",
+      "lastCollectedAt": "2026-12-25T16:20:57.026Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-25T15:06:55.139Z",
-        "issuedAt": "2026-12-25T14:00:00.000Z",
-        "availableAt": "2026-12-25T14:49:27.000Z",
+        "checkedAt": "2026-12-25T16:20:57.026Z",
+        "issuedAt": "2026-12-25T15:00:00.000Z",
+        "availableAt": "2026-12-25T15:59:54.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 65,
-        "storedLocations": 65,
-        "archivedRuns": 15
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 16
       },
-      "latestModelRunInitializedAt": "2026-12-25T14:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-25T14:49:27.000Z",
+      "latestModelRunInitializedAt": "2026-12-25T15:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-25T15:59:54.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 65,
-      "storedLocations": 65,
-      "archivedRuns": 264
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 265
     }
   }
 }
