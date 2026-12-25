@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T03:02:07.316Z",
+  "updatedAt": "2026-12-25T03:17:07.355Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,10 +27,10 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 51668364478,
-        "createdAt": "2026-12-24T21:15:54Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 51715682079,
+        "createdAt": "2026-12-25T03:16:51Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 8,
@@ -144,22 +144,22 @@
       "lastRun": {
         "id": 51713741523,
         "createdAt": "2026-12-25T03:01:52Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 10,
-      "lastCalculatedAt": "2026-12-25T00:01:53.505Z",
-      "openRuns": 277,
+      "runsLast24h": 9,
+      "lastCalculatedAt": "2026-12-25T03:02:20.068Z",
+      "openRuns": 269,
       "errors": [
-        "Vorhersagen: fetch failed"
+        "Vorhersagen: HTTP 429: {\"error\":true,\"reason\":\"Too many concurrent requests\"}"
       ]
     },
     "ruc": {
       "lastRun": {
-        "id": 51713724169,
-        "createdAt": "2026-12-25T03:01:44Z",
-        "status": "queued",
+        "id": 51715669731,
+        "createdAt": "2026-12-25T03:16:44Z",
+        "status": "in_progress",
         "conclusion": "",
         "event": "workflow_dispatch"
       },
