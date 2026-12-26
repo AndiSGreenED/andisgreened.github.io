@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-26T21:23:57.371Z",
+  "updatedAt": "2026-12-26T21:37:53.328Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 52010713147,
         "createdAt": "2026-12-26T21:23:41Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 21,
-      "lastCollectedAt": "2026-12-26T19:22:38.692Z",
+      "runsLast24h": 20,
+      "lastCollectedAt": "2026-12-26T21:23:58.018Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-26T19:22:38.692Z",
+        "checkedAt": "2026-12-26T21:23:58.018Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 13702,
-        "staleChecks": 108,
+        "ageMinutes": 13823,
+        "staleChecks": 109,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-26T21:23:38.692Z"
+        "nextAttemptAt": "2026-12-26T23:24:58.018Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
     },
     "aemet": {
       "lastRun": {
-        "id": 51986025643,
-        "createdAt": "2026-12-26T17:56:45Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 52012329729,
+        "createdAt": "2026-12-26T21:37:39Z",
+        "status": "queued",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 7,
+      "runsLast24h": 8,
       "lastCollectedAt": "2026-12-26T15:24:13.549Z",
       "lastAttempt": {
         "status": "fresh",
@@ -54,7 +54,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 26,
+      "runsLast24h": 25,
       "lastCheckedAt": "2026-12-26T21:08:09Z",
       "lastChecks": [
         {
