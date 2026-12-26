@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:06:45.047Z",
+  "updatedAt": "2026-12-26T12:21:42.747Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 51945301855,
         "createdAt": "2026-12-26T12:06:32Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-26T10:51:35Z",
+      "lastCheckedAt": "2026-12-26T12:06:49Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 110,
-          "latestObservationAt": "2026-12-26T06:30:00Z",
+          "usable": 63,
+          "latestObservationAt": "2026-12-26T08:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 122,
-          "latestObservationAt": "2026-12-26T08:00:00Z",
+          "usable": 69,
+          "latestObservationAt": "2026-12-26T10:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 124,
-          "latestObservationAt": "2026-12-26T08:32:00Z",
+          "usable": 70,
+          "latestObservationAt": "2026-12-26T10:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 33,
-          "latestObservationAt": "2026-12-26T08:00:00Z",
+          "usable": 35,
+          "latestObservationAt": "2026-12-26T10:00:00Z",
           "candidate": false
         }
       ],
@@ -134,22 +134,22 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 14,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
         "id": 51945296181,
         "createdAt": "2026-12-26T12:06:29Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
-      "lastCalculatedAt": "2026-12-26T09:02:51.933Z",
+      "lastCalculatedAt": "2026-12-26T12:06:45.360Z",
       "openRuns": 0,
       "errors": []
     },
@@ -157,31 +157,31 @@
       "lastRun": {
         "id": 51945282280,
         "createdAt": "2026-12-26T12:06:21Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 27,
-      "lastCollectedAt": "2026-12-26T11:08:37.068Z",
+      "lastCollectedAt": "2026-12-26T12:10:57.503Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-26T11:08:37.068Z",
-        "issuedAt": "2026-12-26T10:00:00.000Z",
-        "availableAt": "2026-12-26T10:44:24.000Z",
+        "checkedAt": "2026-12-26T12:10:57.503Z",
+        "issuedAt": "2026-12-26T11:00:00.000Z",
+        "availableAt": "2026-12-26T11:44:09.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 11
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 12
       },
-      "latestModelRunInitializedAt": "2026-12-26T10:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-26T10:44:24.000Z",
+      "latestModelRunInitializedAt": "2026-12-26T11:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-26T11:44:09.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 284
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 285
     }
   }
 }
