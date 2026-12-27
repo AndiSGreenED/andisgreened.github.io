@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-27T06:09:05.828Z",
+  "updatedAt": "2026-12-27T06:23:50.589Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 52066913429,
         "createdAt": "2026-12-27T06:08:50Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 19,
-      "lastCollectedAt": "2026-12-27T03:54:17.257Z",
+      "lastCollectedAt": "2026-12-27T06:09:10.209Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-27T03:54:17.257Z",
+        "checkedAt": "2026-12-27T06:09:10.209Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 14214,
-        "staleChecks": 112,
+        "ageMinutes": 14349,
+        "staleChecks": 113,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-27T05:55:17.257Z"
+        "nextAttemptAt": "2026-12-27T08:10:10.209Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
     },
     "aemet": {
       "lastRun": {
-        "id": 52051779490,
-        "createdAt": "2026-12-27T03:38:47Z",
+        "id": 52068418774,
+        "createdAt": "2026-12-27T06:23:19Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
-      "runsLast24h": 10,
+      "runsLast24h": 11,
       "lastCollectedAt": "2026-12-27T03:39:02.696Z",
       "lastAttempt": {
         "status": "fresh",
@@ -48,10 +48,10 @@
     },
     "waves": {
       "lastRun": {
-        "id": 52060853686,
-        "createdAt": "2026-12-27T05:08:46Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52068450266,
+        "createdAt": "2026-12-27T06:23:38Z",
+        "status": "queued",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
@@ -138,30 +138,30 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 20
     },
     "validation": {
       "lastRun": {
         "id": 52066920756,
         "createdAt": "2026-12-27T06:08:54Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
-      "lastCalculatedAt": "2026-12-27T03:09:01.257Z",
+      "lastCalculatedAt": "2026-12-27T06:09:26.402Z",
       "openRuns": 0,
       "errors": []
     },
     "ruc": {
       "lastRun": {
-        "id": 52063913999,
-        "createdAt": "2026-12-27T05:38:48Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52068434955,
+        "createdAt": "2026-12-27T06:23:29Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 29,
+      "runsLast24h": 30,
       "lastCollectedAt": "2026-12-27T05:41:14.741Z",
       "lastAttempt": {
         "status": "complete",
