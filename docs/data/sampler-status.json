@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:13:48.217Z",
+  "updatedAt": "2026-12-28T14:24:10.066Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -33,7 +33,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 9,
+      "runsLast24h": 8,
       "lastCollectedAt": "2026-12-28T09:42:42.091Z",
       "lastAttempt": {
         "status": "fresh",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 52312677028,
         "createdAt": "2026-12-28T14:13:36Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 27,
-      "lastCheckedAt": "2026-12-28T12:58:24Z",
+      "runsLast24h": 26,
+      "lastCheckedAt": "2026-12-28T14:13:54Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 61,
-          "latestObservationAt": "2026-12-28T09:30:00Z",
+          "usable": 122,
+          "latestObservationAt": "2026-12-28T10:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 71,
-          "latestObservationAt": "2026-12-28T11:00:00Z",
+          "usable": 142,
+          "latestObservationAt": "2026-12-28T12:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 61,
-          "latestObservationAt": "2026-12-28T11:32:00Z",
+          "usable": 122,
+          "latestObservationAt": "2026-12-28T12:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 36,
-          "latestObservationAt": "2026-12-28T11:00:00Z",
+          "usable": 37,
+          "latestObservationAt": "2026-12-28T12:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 14,
+        "observationsCollected": 7,
         "candidatesReturned": [],
         "errorStations": 0
       },
@@ -159,31 +159,31 @@
       "lastRun": {
         "id": 52312650192,
         "createdAt": "2026-12-28T14:13:27Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 39,
-      "lastCollectedAt": "2026-12-28T13:15:40.854Z",
+      "lastCollectedAt": "2026-12-28T14:15:52.914Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-28T13:15:40.854Z",
-        "issuedAt": "2026-12-28T12:00:00.000Z",
-        "availableAt": "2026-12-28T12:48:43.000Z",
+        "checkedAt": "2026-12-28T14:15:52.914Z",
+        "issuedAt": "2026-12-28T13:00:00.000Z",
+        "availableAt": "2026-12-28T13:46:35.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
         "requestedLocations": 8,
         "storedLocations": 8,
-        "archivedRuns": 12
+        "archivedRuns": 13
       },
-      "latestModelRunInitializedAt": "2026-12-28T12:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-28T12:48:43.000Z",
+      "latestModelRunInitializedAt": "2026-12-28T13:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-28T13:46:35.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
       "requestedLocations": 8,
       "storedLocations": 8,
-      "archivedRuns": 333
+      "archivedRuns": 334
     }
   }
 }
