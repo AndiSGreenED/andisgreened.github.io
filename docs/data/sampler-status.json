@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T18:44:34.833Z",
+  "updatedAt": "2026-12-28T18:59:20.861Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 52361040084,
         "createdAt": "2026-12-28T18:44:25Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-28T17:29:10Z",
+      "lastCheckedAt": "2026-12-28T18:44:41Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 69,
-          "latestObservationAt": "2026-12-28T13:30:00Z",
+          "usable": 71,
+          "latestObservationAt": "2026-12-28T14:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 79,
-          "latestObservationAt": "2026-12-28T15:00:00Z",
+          "usable": 81,
+          "latestObservationAt": "2026-12-28T16:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 69,
-          "latestObservationAt": "2026-12-28T15:32:00Z",
+          "usable": 71,
+          "latestObservationAt": "2026-12-28T16:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 40,
-          "latestObservationAt": "2026-12-28T15:00:00Z",
+          "usable": 41,
+          "latestObservationAt": "2026-12-28T16:00:00Z",
           "candidate": false
         }
       ],
@@ -138,7 +138,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
@@ -163,7 +163,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 41,
+      "runsLast24h": 40,
       "lastCollectedAt": "2026-12-28T18:26:54.406Z",
       "lastAttempt": {
         "status": "complete",
