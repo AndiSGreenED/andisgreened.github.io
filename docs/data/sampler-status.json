@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T00:23:50.135Z",
+  "updatedAt": "2026-12-28T00:26:40.121Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 52194546950,
         "createdAt": "2026-12-28T00:23:39Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 24,
-      "lastCheckedAt": "2026-12-27T23:11:39Z",
+      "lastCheckedAt": "2026-12-28T00:24:14Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 82,
-          "latestObservationAt": "2026-12-27T19:30:00Z",
+          "usable": 36,
+          "latestObservationAt": "2026-12-27T20:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 91,
-          "latestObservationAt": "2026-12-27T21:00:00Z",
+          "usable": 45,
+          "latestObservationAt": "2026-12-27T22:00:00Z",
           "candidate": false
         },
         {
@@ -80,7 +80,7 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 86,
+          "usable": 38,
           "latestObservationAt": "2026-12-27T21:32:00Z",
           "candidate": false
         },
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 46,
-          "latestObservationAt": "2026-12-27T21:00:00Z",
+          "usable": 23,
+          "latestObservationAt": "2026-12-27T22:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 6,
+        "observationsCollected": 5,
         "candidatesReturned": [],
         "errorStations": 0
       },
