@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-28T05:58:34.983Z",
+  "updatedAt": "2026-12-28T06:09:11.108Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 52222306994,
-        "createdAt": "2026-12-28T04:11:43Z",
+        "id": 52236934844,
+        "createdAt": "2026-12-28T06:08:09Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
       "runsLast24h": 19,
       "lastCollectedAt": "2026-12-28T04:13:22.931Z",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 52235647641,
         "createdAt": "2026-12-28T05:58:21Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 26,
-      "lastCheckedAt": "2026-12-28T04:57:57Z",
+      "lastCheckedAt": "2026-12-28T05:58:55Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 46,
-          "latestObservationAt": "2026-12-28T01:30:00Z",
+          "usable": 48,
+          "latestObservationAt": "2026-12-28T02:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 55,
-          "latestObservationAt": "2026-12-28T03:00:00Z",
+          "usable": 57,
+          "latestObservationAt": "2026-12-28T04:00:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 46,
-          "latestObservationAt": "2026-12-28T03:32:00Z",
+          "usable": 48,
+          "latestObservationAt": "2026-12-28T04:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 24,
-          "latestObservationAt": "2026-12-27T23:00:00Z",
+          "usable": 29,
+          "latestObservationAt": "2026-12-28T04:00:00Z",
           "candidate": false
         }
       ],
@@ -134,18 +134,18 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 6,
+        "observationsCollected": 8,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 22
     },
     "validation": {
       "lastRun": {
-        "id": 52214999782,
-        "createdAt": "2026-12-28T03:11:41Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52237037642,
+        "createdAt": "2026-12-28T06:08:56Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
@@ -162,26 +162,26 @@
         "event": "workflow_dispatch"
       },
       "runsLast24h": 39,
-      "lastCollectedAt": "2026-12-28T03:00:13.429Z",
+      "lastCollectedAt": "2026-12-28T05:58:21.703Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-28T03:00:13.429Z",
-        "issuedAt": "2026-12-28T02:00:00.000Z",
-        "availableAt": "2026-12-28T02:46:36.000Z",
+        "checkedAt": "2026-12-28T05:58:21.703Z",
+        "issuedAt": "2026-12-28T04:00:00.000Z",
+        "availableAt": "2026-12-28T05:36:45.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 65,
-        "storedLocations": 65,
-        "archivedRuns": 3
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 4
       },
-      "latestModelRunInitializedAt": "2026-12-28T02:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-28T02:46:36.000Z",
+      "latestModelRunInitializedAt": "2026-12-28T04:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-28T05:36:45.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 65,
-      "storedLocations": 65,
-      "archivedRuns": 324
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 325
     }
   }
 }
