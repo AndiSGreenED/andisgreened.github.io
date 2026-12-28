@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28T10:28:42.479Z",
+  "updatedAt": "2026-12-28T10:43:08.049Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 52256684490,
-        "createdAt": "2026-12-28T08:27:13Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52278226443,
+        "createdAt": "2026-12-28T10:42:51Z",
+        "status": "queued",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 18,
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 52275957216,
         "createdAt": "2026-12-28T10:28:31Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 27,
-      "lastCheckedAt": "2026-12-28T09:27:57Z",
+      "lastCheckedAt": "2026-12-28T10:28:48Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 54,
-          "latestObservationAt": "2026-12-28T05:30:00Z",
+          "usable": 103,
+          "latestObservationAt": "2026-12-28T06:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 63,
-          "latestObservationAt": "2026-12-28T07:00:00Z",
+          "usable": 121,
+          "latestObservationAt": "2026-12-28T07:30:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 54,
-          "latestObservationAt": "2026-12-28T07:32:00Z",
+          "usable": 103,
+          "latestObservationAt": "2026-12-28T08:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 32,
-          "latestObservationAt": "2026-12-28T07:00:00Z",
+          "usable": 33,
+          "latestObservationAt": "2026-12-28T08:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 4,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 22
     },
     "validation": {
       "lastRun": {
@@ -159,31 +159,31 @@
       "lastRun": {
         "id": 52275838319,
         "createdAt": "2026-12-28T10:27:44Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 39,
-      "lastCollectedAt": "2026-12-28T09:32:08.464Z",
+      "lastCollectedAt": "2026-12-28T10:30:10.557Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-28T09:32:08.464Z",
-        "issuedAt": "2026-12-28T08:00:00.000Z",
-        "availableAt": "2026-12-28T09:14:54.000Z",
+        "checkedAt": "2026-12-28T10:30:10.557Z",
+        "issuedAt": "2026-12-28T09:00:00.000Z",
+        "availableAt": "2026-12-28T10:13:58.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 65,
-        "storedLocations": 65,
-        "archivedRuns": 8
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 9
       },
-      "latestModelRunInitializedAt": "2026-12-28T08:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-28T09:14:54.000Z",
+      "latestModelRunInitializedAt": "2026-12-28T09:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-28T10:13:58.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 65,
-      "storedLocations": 65,
-      "archivedRuns": 329
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 330
     }
   }
 }
