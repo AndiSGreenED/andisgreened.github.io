@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:46:06.547Z",
+  "updatedAt": "2026-12-29T04:00:49.853Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -29,41 +29,41 @@
       "lastRun": {
         "id": 52443469664,
         "createdAt": "2026-12-29T03:45:50Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 8,
-      "lastCollectedAt": "2026-12-28T21:44:49.956Z",
+      "lastCollectedAt": "2026-12-29T03:46:24.584Z",
       "lastAttempt": {
         "status": "fresh",
-        "checkedAt": "2026-12-28T21:44:49.956Z",
-        "responseRecords": 10582,
+        "checkedAt": "2026-12-29T03:46:24.584Z",
+        "responseRecords": 10567,
         "usableObservations": 63,
-        "latestObservationAt": "2026-12-28T21:00:00.000Z",
-        "ageMinutes": 44
+        "latestObservationAt": "2026-12-29T03:00:00.000Z",
+        "ageMinutes": 46
       },
-      "latestObservationAt": "2026-12-28T21:00:00.000Z",
-      "archivedObservations": 3198
+      "latestObservationAt": "2026-12-29T03:00:00.000Z",
+      "archivedObservations": 3228
     },
     "waves": {
       "lastRun": {
         "id": 52443479289,
         "createdAt": "2026-12-29T03:45:54Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 26,
-      "lastCheckedAt": "2026-12-29T02:45:36Z",
+      "runsLast24h": 25,
+      "lastCheckedAt": "2026-12-29T03:46:09Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 44,
-          "latestObservationAt": "2026-12-28T22:30:00Z",
+          "usable": 86,
+          "latestObservationAt": "2026-12-28T23:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 49,
-          "latestObservationAt": "2026-12-29T00:00:00Z",
+          "usable": 95,
+          "latestObservationAt": "2026-12-29T00:30:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 49,
-          "latestObservationAt": "2026-12-29T00:32:00Z",
+          "usable": 96,
+          "latestObservationAt": "2026-12-29T01:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 25,
-          "latestObservationAt": "2026-12-29T00:00:00Z",
+          "usable": 27,
+          "latestObservationAt": "2026-12-29T02:00:00Z",
           "candidate": false
         }
       ],
@@ -155,10 +155,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 52437426050,
-        "createdAt": "2026-12-29T02:59:55Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52445334028,
+        "createdAt": "2026-12-29T04:00:28Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 39,
