@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-29T00:00:05.840Z",
+  "updatedAt": "2026-12-29T00:14:56.327Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
         "id": 52413009811,
         "createdAt": "2026-12-28T23:59:46Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 16,
-      "lastCollectedAt": "2026-12-28T21:44:46.842Z",
+      "lastCollectedAt": "2026-12-29T00:00:14.435Z",
       "lastAttempt": {
         "status": "stale",
-        "checkedAt": "2026-12-28T21:44:46.842Z",
+        "checkedAt": "2026-12-29T00:00:14.435Z",
         "responseRecords": 5,
         "usableObservations": 1,
         "latestObservationAt": "2026-12-17T07:00:00.000Z",
-        "ageMinutes": 16724,
-        "staleChecks": 131,
+        "ageMinutes": 16860,
+        "staleChecks": 132,
         "pauseMinutes": 121,
-        "nextAttemptAt": "2026-12-28T23:45:46.842Z"
+        "nextAttemptAt": "2026-12-29T02:01:14.435Z"
       },
       "latestObservationAt": "2026-12-17T07:00:00.000Z",
       "archivedObservations": 49
@@ -142,13 +142,13 @@
     },
     "validation": {
       "lastRun": {
-        "id": 52386942754,
-        "createdAt": "2026-12-28T21:14:17Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52415196712,
+        "createdAt": "2026-12-29T00:14:44Z",
+        "status": "queued",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 8,
+      "runsLast24h": 9,
       "lastCalculatedAt": "2026-12-28T21:14:33.127Z",
       "openRuns": 1,
       "errors": []
@@ -157,31 +157,31 @@
       "lastRun": {
         "id": 52413000611,
         "createdAt": "2026-12-28T23:59:41Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 40,
-      "lastCollectedAt": "2026-12-28T23:01:08.854Z",
+      "runsLast24h": 39,
+      "lastCollectedAt": "2026-12-29T00:04:15.283Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2026-12-28T23:01:08.854Z",
-        "issuedAt": "2026-12-28T22:00:00.000Z",
-        "availableAt": "2026-12-28T22:47:26.000Z",
+        "checkedAt": "2026-12-29T00:04:15.283Z",
+        "issuedAt": "2026-12-28T23:00:00.000Z",
+        "availableAt": "2026-12-28T23:43:56.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
-        "storedLocations": 8,
-        "archivedRuns": 22
+        "requestedLocations": 65,
+        "storedLocations": 65,
+        "archivedRuns": 23
       },
-      "latestModelRunInitializedAt": "2026-12-28T22:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-28T22:47:26.000Z",
+      "latestModelRunInitializedAt": "2026-12-28T23:00:00.000Z",
+      "latestModelRunAvailableAt": "2026-12-28T23:43:56.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 8,
-      "storedLocations": 8,
-      "archivedRuns": 343
+      "requestedLocations": 65,
+      "storedLocations": 65,
+      "archivedRuns": 344
     }
   }
 }
