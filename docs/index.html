@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.1.0</title>
+<title>ANDIsGREENed 6.1.1</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1836,7 +1836,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.1.0";
+const APP_VERSION = "6.1.1";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2040,7 +2040,7 @@ function card(spot,r,f){
   };
   const hourWind = h => { const m=hourWindModel(h); return m ? m.wind : NaN; };
   let bestHours=new Set(), bestWindowScore=-Infinity, bestWindowLength=0;
-  const usable=r.day.filter(h=>Number.isFinite(hourWind(h)) && Number.isFinite(h.wave));
+  const usable=(r.good.length?r.day:[]).filter(h=>Number.isFinite(hourWind(h)) && Number.isFinite(h.wave));
   for(let i=0;i<usable.length;i++){
     let window=[];
     for(let j=i;j<usable.length;j++){
@@ -2074,7 +2074,7 @@ function card(spot,r,f){
   const winWinds = r.day.filter(h => bestArr.includes(h.hour)).map(h => hourWind(h)).filter(Number.isFinite);
   const winSail = winWinds.length ? sailFor(winWinds.reduce((a,b)=>a+b,0)/winWinds.length) : "";
   const winMore = r.windows.filter(w => !bestArr.length || w.end <= bestArr[0] || w.start > bestArr[bestArr.length-1]).slice(0,2).map(w => `${pad(w.start)}–${pad(w.end)}`).join(", ");
-  const roseHours = bestArr.length ? r.day.filter(x => bestHours.has(x.hour)) : r.good;
+  const roseHours = bestArr.length ? r.day.filter(x => bestHours.has(x.hour)) : r.good.length ? r.good : r.day;
   const roseSvg = windRoseSvg(spot, roseHours.map(x => hourWindModel(x)).filter(m => m && Number.isFinite(m.dir)).map(m => m.dir));
   const modelSummary = Object.entries(r.modelStats||{}).map(([name,m])=>{
     const style=`${m.active?"":"opacity:.45;text-decoration:line-through;"}${$("devmode").checked?"cursor:pointer;border:1px solid #45616b;background:#14252c;color:inherit;padding:4px 7px;border-radius:7px;":""}`;
@@ -2127,11 +2127,12 @@ function card(spot,r,f){
   const rng = (v,d=0) => v.length ? (Math.round(Math.min(...v)*10**d)/10**d===Math.round(Math.max(...v)*10**d)/10**d ? fmt(v[0],d) : fmt(Math.min(...v),d)+"–"+fmt(Math.max(...v),d)) : "n. v.";
   return `<article class="spot">
     <div class="spotTop"><div><div class="spot-title-row"><h3><a class="spot-map-link" data-spot-action="open-maps" data-lat="${spot.lat}" data-lon="${spot.lon}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.lat},${spot.lon}`)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(spot.name)} in Google Maps öffnen">${esc(spot.name)}</a></h3><a class="webcam-link${spot.cam ? " set" : ""}" href="${esc(webcamUrl(spot))}" target="_blank" rel="noopener noreferrer" aria-label="${spot.cam ? "Webcam von" : "Webcams suchen für"} ${esc(spot.name)} öffnen" title="${spot.cam ? "Eigene Webcam öffnen" : "Webcams suchen (Google)"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-3v10l-6-3"/><rect x="3" y="6" width="11" height="12" rx="2"/><circle cx="8.5" cy="12" r="2.2"/></svg></a></div><div class="region area" title="${esc(spot.area)}">${km} km · ${esc(shortArea(spot.area))}</div>${hasBestWaveDirection(spot,r,f) ? `<div class="wave-star">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)}</div>` : (spot.waveStar && $("devmode").checked ? `<div class="wave-star inactive">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)} · heute nicht aktiv</div>` : "")}</div><div class="spotRight">${badge}${roseSvg}</div></div>
+    ${r.good.length ? "" : `<div class="warn dirwarn">⚠ ${esc(noMatchText([{spot,res:r}],f))}</div>`}
     <div class="metrics">
       <details class="metric metric-wind-details" style="${windBoxStyle(dayWinds)}"><summary><b>${windRange(dayWinds)}<small class="u">kn</small></b><span>Wind · Einzelwerte ↗</span></summary><div class="wind-range-panel"><div class="region">Je Stunde: Temperatur, Niederschlag und Segel, darunter alle Modelle. „Stundenanzeige“ ist der Median der aktiven Modelle${arch ? "; „Prognose“ = gespeicherte Vorhersage vom Vortag" : ""}.</div><div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wind</th><th>Böen</th><th>Richtung</th></tr></thead><tbody>${windRows}</tbody></table></div></div></details>
       <div class="metric win-box"><b>${winMain}</b><span>Beste Zeit</span>${winSail ? `<small class="sail">⛵ ${esc(winSail)}</small>` : ""}${winMore ? `<small>auch ${winMore}</small>` : ""}</div>
       <details class="metric metric-wave-details"><summary><b>${r.waveKnown ? rng(dayWaves,1)+'<small class="u">m</small>' : "n. v."}</b><span>Welle · Einzelwerte ↗</span></summary><div class="wave-range-panel"><div class="region">${hasLocalWave(spot) ? "Geschütztes Flachwasser: Die Welle wird aus Wind, Windrichtung, Windwirklänge und Wassertiefe berechnet. Die Modellwerte daneben gelten für die offene See." : `Stündliche Wellenhöhe je Modell. Verwendet wird ${waveSrcOf(spot.name)==="bm" ? "für diesen Spot Best Match" : "DWD EWAM (~5 km, bis ca. 3 Tage)"}; fehlt der Wert, springt das andere Modell ein.`}</div>${$("devmode").checked && !hasLocalWave(spot) ? `<div class="dir-editor-tools">Wellenquelle für diesen Spot: <button type="button" class="${waveSrcOf(spot.name)==="ewam"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="ewam">DWD EWAM</button><button type="button" class="${waveSrcOf(spot.name)==="bm"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="bm">Best Match</button></div>` : ""}<div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wellenhöhe</th><th>Verwendet</th></tr></thead><tbody>${waveRows}</tbody></table></div></div></details>
-      <div class="metric"><b>${fmt(dayWinds.length ? dayWinds.reduce((a,b)=>a+b,0)/dayWinds.length : NaN)}${r.waveKnown ? "\u202f·\u202f"+fmt(r.meanWave) : ""}</b><span>Ø Wind kn${r.waveKnown ? " · Welle m" : ""}</span></div>
+      <div class="metric"><b>${fmt(dayWinds.length ? dayWinds.reduce((a,b)=>a+b,0)/dayWinds.length : NaN)}${Number.isFinite(r.meanWave) ? "\u202f·\u202f"+fmt(r.meanWave) : ""}</b><span>Ø Wind kn${Number.isFinite(r.meanWave) ? " · Welle m" : ""}</span></div>
     </div>
     <div class="edit-dir"><span>Hauptwindrichtung: <b>${esc(spot.mainDir && spot.mainDir!=="-" ? spot.mainDir : "–")}</b></span>${$("devmode").checked ? `<button type="button" class="dir-edit-toggle" data-spot-action="toggle-main-dir-edit" data-spot="${esc(spot.name)}">${dirtySpots.has(spot.name) ? "Speichern" : editingMainDirs.has(spot.name) ? "Fertig" : "Bearbeiten"}</button>` : ""}</div>
     ${$("devmode").checked && editingMainDirs.has(spot.name) ? dirEditorHtml(spot) : ""}
@@ -2205,7 +2206,7 @@ function restoreCards(st){
 function focusSpotCard(name){
   if(!name) return;
   const cards = $("cards");
-  const spot = [...cards.querySelectorAll(".spot")].find(c => (c.querySelector("h3")?.textContent || "").trim() === name) || cards.querySelector(".spot");
+  const spot = [...cards.querySelectorAll(".spot")].find(c => (c.querySelector("h3")?.textContent || "").trim() === name) || (name === pinnedSpot ? null : cards.querySelector(".spot"));
   if(spot){
     lastTouchedSpot = (spot.querySelector("h3")?.textContent || "").trim();
     cards.prepend(spot);
@@ -2225,12 +2226,14 @@ function noMatchText(results,f){
   }
   return "Wind oder Welle außerhalb deiner Filter.";
 }
+// 6.1.1: Auf der Karte angetippter Spot; bleibt bis zur nächsten Suche in der Liste, auch wenn er nicht passt
+let pinnedSpot = "";
 function paintResults(results,errors,selectedCount,f,focusSpot=""){
   const keepUi = uiState || captureCards(); uiState = null;
-  const relevant = results.filter(x => x.res.good.length > 0);
+  const relevant = results.filter(x => x.res.good.length > 0 || x.spot.name === pinnedSpot);
   const longest = r => r.windows.reduce((m,w)=>Math.max(m,w.end-w.start),0);
   const modelSupport = (r,spot) => { const am = getActiveModels(spot.name); return Math.max(0,...Object.entries(r.modelStats||{}).filter(([label])=>am.has(label)).map(([,m])=>m.good)); };
-  relevant.sort((a,b) => Number(b.spot.name===focusSpot)-Number(a.spot.name===focusSpot) || rankScore(b.spot,b.res,f)-rankScore(a.spot,a.res,f) || b.res.good.length-a.res.good.length || longest(b.res)-longest(a.res) || modelSupport(b.res,b.spot)-modelSupport(a.res,a.spot));
+  relevant.sort((a,b) => Number(b.spot.name===focusSpot)-Number(a.spot.name===focusSpot) || Number(b.spot.name===pinnedSpot)-Number(a.spot.name===pinnedSpot) || rankScore(b.spot,b.res,f)-rankScore(a.spot,a.res,f) || b.res.good.length-a.res.good.length || longest(b.res)-longest(a.res) || modelSupport(b.res,b.spot)-modelSupport(a.res,a.spot));
   $("cards").innerHTML = relevant.map(x => card(x.spot,x.res,f)).join("") || `<div class="empty">${!results.length && errors.length ? "Keine Daten geladen. Verbindung prüfen und erneut versuchen." : results.length ? esc(noMatchText(results,f)) : "Keine Spots im gewählten Umkreis."}</div>`;
   if(errors.length) $("cards").insertAdjacentHTML("beforeend", `<div class="empty">${errors.length} Spots ohne Daten. Beispiel:<br>${esc(errors[0])}</div>`);
   else if(!results.length) $("cards").innerHTML = "<div class='empty'>Keine Spots im gewählten Umkreis.</div>";
@@ -2402,6 +2405,7 @@ async function openSpotFromMap(name, edit=false){
   if(!sp) return;
   const overlay = $("whereov");
   if(overlay) overlay.style.display = "none";
+  pinnedSpot = name;
   if(edit && !$("devmode").checked){
     $("devmode").checked = true;
     syncSpotAdmin();
@@ -2412,6 +2416,7 @@ async function openSpotFromMap(name, edit=false){
     focusSpotCard(name);
   }else{
     await run(false,name);
+    if(pinnedSpot === name && !(lastResults || []).some(x => x.spot.name === name)) toast(`${name}: keine Daten geladen`);
   }
   if(edit && $("devmode").checked){
     editingMainDirs.add(name);
@@ -2424,6 +2429,7 @@ $("whereami").addEventListener("click", () => { showWhereAmI().catch(e => { toas
 let runGeneration = 0;
 async function run(force=false,focusSpot="",navigating=false){
   const generation = ++runGeneration;
+  if(focusSpot !== pinnedSpot) pinnedSpot = "";
   const requestedDate = $("date").value;
   const btn = $("apply");
   btn.disabled = true; btn.textContent = "Lade Vorhersagen …";

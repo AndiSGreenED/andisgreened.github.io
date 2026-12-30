@@ -158,7 +158,7 @@ test("returning to a visited day reuses its forecast until an explicit refresh",
     META_CACHE:new Map(), dayDataCache:new Map(), API_CACHE_TTL:600000,
     CACHE_STATS:{}, extraNotes:[], googleApiStatus:"", spotModels:{},
     lastSuccessfulLoadAt:null, lastRaw:null, lastResults:null, lastErrors:[], lastSelectedCount:0,
-    lastFilters:null, weekReferenceRaw:null, weekContext:"",
+    lastFilters:null, weekReferenceRaw:null, weekContext:"", pinnedSpot:"",
     SPOTS:[spot], HOME:{lat:54,lon:11}, distanceKm:() => 0,
     getActiveModels:() => new Set(["ICON"]),
     getFilters:() => ({date:elements.date.value,startHour:null,distance:100,usedir:false}),
@@ -183,6 +183,12 @@ test("returning to a visited day reuses its forecast until an explicit refresh",
   await run(true);
   assert.equal(requests,3);
   assert.equal(context.lastRaw[0].rows[0].wind,3);
+  // Auf der Karte angetippter Spot bleibt beim eigenen Lauf erhalten, die nächste Suche löst ihn
+  context.pinnedSpot = "Test";
+  await run(false,"Test");
+  assert.equal(context.pinnedSpot,"Test");
+  await run();
+  assert.equal(context.pinnedSpot,"");
 });
 test("card wind median uses the same active models as ranking", () => {
   const helperStart = source.indexOf("function getActiveModels(");
