@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:34:04.071Z",
+  "updatedAt": "2026-12-30T02:46:18.997Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,12 +50,12 @@
       "lastRun": {
         "id": 52663827598,
         "createdAt": "2026-12-30T02:33:52Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 26,
-      "lastCheckedAt": "2026-12-30T01:23:54Z",
+      "runsLast24h": 25,
+      "lastCheckedAt": "2026-12-30T02:34:31Z",
       "lastChecks": [
         {
           "source": "copernicus",
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 47,
-          "latestObservationAt": "2026-12-29T23:00:00Z",
+          "usable": 48,
+          "latestObservationAt": "2026-12-29T23:30:00Z",
           "candidate": false
         },
         {
@@ -80,8 +80,8 @@
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
           "status": "available",
-          "usable": 48,
-          "latestObservationAt": "2026-12-29T23:32:00Z",
+          "usable": 49,
+          "latestObservationAt": "2026-12-30T00:32:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 24,
-          "latestObservationAt": "2026-12-29T23:00:00Z",
+          "usable": 25,
+          "latestObservationAt": "2026-12-30T00:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 3,
         "candidatesReturned": [],
         "errorStations": 0
       },
