@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCases, delayOf, describe, errorTable, failedEntry, isReleased, MOSMIX, mosmixSeries, robustness, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, STATIONS, wantedRuns } from "./station-validation.mjs";
+import { buildCases, delayOf, describe, errorTable, failedEntry, isReleased, MOSMIX, mosmixSeries, robustness, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, stationsToLoad, STATIONS, wantedRuns } from "./station-validation.mjs";
 
 const H = 3600000, at = t => Date.parse(t);
 const station = STATIONS.find(s => s.id === "06101");
@@ -124,4 +124,17 @@ test("V6: weights that fail at an unseen station are not released", () => {
     values: best ? [10, 16, 13] : [16, 10, 13] }));
   const result = robustness(["a", "b", "c"], [part(true), part(false)], true);
   assert.ok(result["1-12h"].weighted > result["1-12h"].median);
+});
+
+test("V5: a station added later is completed without reloading or losing stored runs", () => {
+  const run = { area: "south", model: "gfs_seamless", init: at("2026-12-10T00:00Z") };
+  const ids = known => stationsToLoad(run, known).map(s => s.id);
+  const stored = { s: { "5995B": [1], "5996B": [1], "6001": [1] } };
+  assert.deepEqual(ids(stored), ["5972Y"]);
+  assert.deepEqual(ids({ s: { ...stored.s, "5972Y": [1] } }), []);
+  assert.deepEqual(ids({ ...stored, late: { "5972Y": { missing: true } } }), []);
+  assert.deepEqual(ids({ ...stored, late: { "5972Y": { fails: 1 } } }), ["5972Y"]);
+  assert.equal(ids(undefined).length, 4);
+  assert.deepEqual(ids({ missing: true }), []);
+  assert.equal(stationsToLoad({ ...run, init: at("2026-11-01T00:00Z") }, stored).length, 0);
 });

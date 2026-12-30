@@ -90,6 +90,7 @@ Umgesetzt in `scripts/station-validation.mjs`, Workflow „Station validation“
 | Hanstholm | DMI 06021 | Hanstholm Middles, Fischfabrik |
 | Cádiz | Vejer 5995B | Conil |
 | Cádiz | Barbate 5996B, Tarifa 6001 | Bolonia (17 km zu beiden) |
+| Cádiz | San Fernando 5972Y (seit 30.12.2026) | Sancti Petri, La Barrosa, Cortadura (6–11 km) |
 
 - **Übertragen wird nur die Modellgewichtung des Gebiets**, nie ein Messwert oder Korrekturfaktor einer Station auf einen Spot.
 - **Leuchtturm Dahmeshöved:** Windfinder zeigt dort Messwerte. Betreiber, Messhöhe und eine freie Schnittstelle sind nicht genannt, in den DWD-Daten von Bright Sky kommt die Station nicht vor. Sie wird deshalb nicht verwendet. Ein Faktor von etwa 0,8 ist plausibel, aber nicht belegt.

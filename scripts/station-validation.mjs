@@ -29,7 +29,10 @@ export const STATIONS = [
   { id: "06021", name: "Hanstholm", source: "dmi", lat: 57.1248, lon: 8.6023, group: "hanstholm", spots: ["Hanstholm Middles", "Hanstholm Fischfabrik"] },
   { id: "5995B", name: "Vejer de la Frontera", source: "aemet", lat: 36.245361, lon: -5.965301, group: "cadiz", spots: ["Conil de la Frontera"] },
   { id: "5996B", name: "Barbate", source: "aemet", lat: 36.184722, lon: -5.909444, group: "cadiz", spots: ["Bolonia"] },
-  { id: "6001", name: "Tarifa", source: "aemet", lat: 36.014396, lon: -5.597174, group: "cadiz", spots: [] }
+  { id: "6001", name: "Tarifa", source: "aemet", lat: 36.014396, lon: -5.597174, group: "cadiz", spots: [] },
+  // Nachträglich aufgenommen (30.12.2026); AEMET-Messwerte liegen ab 01.12.2026 vor, ältere Läufe wären ohne Nutzen
+  { id: "5972Y", name: "San Fernando", source: "aemet", lat: 36.462883, lon: -6.206294, group: "cadiz", since: "2026-11-28",
+    spots: ["Sancti Petri", "La Barrosa", "Cortadura"] }
 ];
 export const GROUP_NAMES = { ostsee: "Ostsee", nordsee: "Nordsee", hanstholm: "Hanstholm", cadiz: "Conil/Bolonia" };
 
@@ -108,6 +111,13 @@ export function failedEntry(known, error, ageMs) {
   return fails >= 3 ? { missing: true, reason: error.message.slice(0, 120) } : { fails };
 }
 
+// Welche Stationen fehlen in einem Lauf noch? Neue Stationen werden ergänzt, Vorhandenes bleibt unangetastet.
+export function stationsToLoad(run, known, stations = STATIONS) {
+  if (known?.missing) return [];
+  return stations.filter(s => areaOf(s) === run.area && !(s.since && run.init < Date.parse(s.since)) &&
+    !known?.s?.[s.id] && !known?.late?.[s.id]?.missing);
+}
+
 async function collectRuns(nowMs, { days, budget, minutes, parallel }) {
   const deadline = Date.now() + minutes * 60000;
   const files = new Map();
@@ -123,8 +133,8 @@ async function collectRuns(nowMs, { days, budget, minutes, parallel }) {
   const loadRun = async run => {
     const file = await load(dayOf(run.init)), key = runKey(run);
     const known = file.data[key];
-    if (known && !known.fails) return;
-    const stations = STATIONS.filter(s => areaOf(s) === run.area);
+    const stations = stationsToLoad(run, known);
+    if (!stations.length) return;
     if (failure || Date.now() > deadline || used + stations.length > budget) { open++; return; }
     const url = new URL("https://single-runs-api.open-meteo.com/v1/forecast");
     const params = { latitude: stations.map(s => s.lat), longitude: stations.map(s => s.lon), hourly: "wind_speed_10m,wind_direction_10m",
@@ -136,7 +146,7 @@ async function collectRuns(nowMs, { days, budget, minutes, parallel }) {
       const data = await getJson(url, stations.length * 750); // höchstens 4.800 Orte je Stunde (Limit 5.000)
       const list = Array.isArray(data) ? data : [data];
       if (list.length !== stations.length) throw new Error(`expected ${stations.length} locations, received ${list.length}`);
-      const entry = { s: {}, d: {}, cell: {} };
+      const entry = { s: { ...known?.s }, d: { ...known?.d }, cell: { ...known?.cell }, ...(known?.late ? { late: known.late } : {}) };
       list.forEach((location, i) => {
         const start = Date.parse(`${location.hourly.time[0]}Z`);
         if (start !== run.init) throw new Error(`unexpected start ${location.hourly.time[0]}`);
@@ -148,8 +158,12 @@ async function collectRuns(nowMs, { days, budget, minutes, parallel }) {
       file.data[key] = entry; file.dirty = true; fetched++;
     } catch (error) {
       console.warn(`[Runs] ${dayOf(run.init)} ${key}: ${error.message}`);
-      const entry = failedEntry(known, error, nowMs - run.init);
-      if (entry) { file.data[key] = entry; file.dirty = true; }
+      const entry = failedEntry(known?.s ? known.late?.[stations[0].id] : known, error, nowMs - run.init);
+      if (entry) {
+        // Ein Fehler beim Ergänzen darf den schon gespeicherten Lauf nie ersetzen
+        file.data[key] = known?.s ? { ...known, late: { ...known.late, ...Object.fromEntries(stations.map(s => [s.id, entry])) } } : entry;
+        file.dirty = true;
+      }
       if (!entry?.missing) open++;
       // A9: Limit oder Ausfall nach 3 Versuchen: Rest im nächsten 3-h-Fenster, statt weiter anzufragen
       if (error.status !== 400) failure = error.message;
