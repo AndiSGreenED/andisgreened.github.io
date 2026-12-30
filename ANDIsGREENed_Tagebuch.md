@@ -2,7 +2,10 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.2.0** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.2.1** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.2.1
+- Das Herz steht auf der Spot-Kachel immer in der ersten Zeile direkt nach dem Kamerasymbol, auch bei langen Namen.
 
 ## 6.2.0
 - Persönliche Favoriten: Das Herz neben dem Spotnamen markiert einen Spot. Die Karte zeigt Favoriten als rotes Herz statt als gelben Punkt. Gespeichert wird nur auf dem eigenen Gerät; Die Reihenfolge der Liste bleibt unverändert.
