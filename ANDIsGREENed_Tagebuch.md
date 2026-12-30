@@ -2,7 +2,12 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.2.1** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.2.2** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.2.2
+- Entfernungen gelten ab dem eingestellten Standort. Ist keiner eingestellt, fragt die App beim Start nach dem tatsächlichen Standort (GPS) statt still Lübeck zu nehmen; Lübeck bleibt nur der Ersatz ohne Freigabe.
+- Nach einem Standortwechsel wird die Liste sofort neu berechnet. Bisher blieben Entfernungen und Auswahl bis zur nächsten Suche beim alten Standort.
+- Knöpfe Standort/Karte/Favoriten: Breite richtet sich nach dem Text, bei großer Schrift ragt nichts mehr heraus.
 
 ## 6.2.1
 - Das Herz steht auf der Spot-Kachel immer in der ersten Zeile direkt nach dem Kamerasymbol, auch bei langen Namen.

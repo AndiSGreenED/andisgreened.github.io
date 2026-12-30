@@ -446,8 +446,8 @@ details.sub[open]>summary{margin-bottom:6px}
 .fav-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #3c6470;border-radius:9px;background:transparent;color:#9fb5bf;font-size:1.35rem;line-height:1;flex:0 0 auto}
 .fav-btn.on{border-color:#ff6b81;background:#3a1f2a;color:#ff6b81}
 .fav-marker.leaflet-marker-icon{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:2px solid #d81e45;color:#d81e45;font-size:18px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)}
-.locrow{grid-template-columns:repeat(3,minmax(0,1fr))}
-.locrow button{padding-left:4px;padding-right:4px;white-space:nowrap}
+.locrow{grid-template-columns:auto auto auto}
+.locrow button{padding-left:4px;padding-right:4px;white-space:nowrap;word-spacing:-.08em}
 .favonly{min-height:44px;background:#29414c;color:#edf4f7;font-size:.85rem}
 .favonly i{font-style:normal}
 .favonly.on i{color:#ff6b81}

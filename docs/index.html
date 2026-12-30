@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.2.1</title>
+<title>ANDIsGREENed 6.2.2</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1863,7 +1863,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.2.1";
+const APP_VERSION = "6.2.2";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2545,15 +2545,27 @@ document.addEventListener("visibilitychange", () => { if(document.visibilityStat
 new MutationObserver(() => { const t = $("ns-note").textContent; document.querySelectorAll(".sec-note").forEach(x => { x.textContent = t; }); }).observe($("ns-note"), {childList:true, characterData:true, subtree:true});
 new MutationObserver(syncStatusSummary).observe($("status"), {childList:true, characterData:true, subtree:true});
 $("statussum").addEventListener("click", e => { if($("statusbox").classList.contains("plain")) e.preventDefault(); });
-function setHome(lat,lon,label){
+// 6.2.2: Entfernungen gelten ab dem eingestellten Standort; ist keiner eingestellt, ab dem tatsächlichen (GPS).
+// Der automatische Standort wird nicht gespeichert, damit er bei jedem Start neu bestimmt wird.
+let homeSet = false;
+function setHome(lat,lon,label,auto=false){
+  const moved = HOME.lat !== lat || HOME.lon !== lon;
   HOME = {lat,lon};
   $("locnote").textContent = `Standort: ${label || lat.toFixed(2)+", "+lon.toFixed(2)}`;
-  try{ localStorage.setItem("andisgreened-home", JSON.stringify({lat,lon,label:label||""})); }catch(e){}
+  if(!auto){
+    homeSet = true;
+    try{ localStorage.setItem("andisgreened-home", JSON.stringify({lat,lon,label:label||""})); }catch(e){}
+  }
+  // Eine sichtbare Liste sofort neu berechnen, sonst stehen dort Entfernungen vom alten Standort
+  if(moved && lastResults) run().catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
 }
 try{
   const h = JSON.parse(localStorage.getItem("andisgreened-home") || "null");
   if(h && Number.isFinite(h.lat) && Number.isFinite(h.lon)) setHome(h.lat,h.lon,h.label);
 }catch(e){}
+if(!homeSet && navigator.geolocation) navigator.geolocation.getCurrentPosition(
+  p => { if(!homeSet) setHome(p.coords.latitude, p.coords.longitude, "aktueller Standort", true); },
+  () => {}, {timeout:10000, maximumAge:600000});
 $("loc").addEventListener("click", () => {
   if(!navigator.geolocation){ $("locnote").textContent = "Standort im Browser nicht verfügbar."; return; }
   $("locnote").textContent = "Standort wird ermittelt …";
