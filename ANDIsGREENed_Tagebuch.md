@@ -2,7 +2,11 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.1.1** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.2.0** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.2.0
+- Persönliche Favoriten: Das Herz neben dem Spotnamen markiert einen Spot. Die Karte zeigt Favoriten als rotes Herz statt als gelben Punkt. Gespeichert wird nur auf dem eigenen Gerät; Die Reihenfolge der Liste bleibt unverändert.
+- Schalter „Favoriten“ neben Standort und Karte: Liste, Wochenbalken und Karte zeigen dann nur Favoriten im eingestellten Umkreis; es werden auch nur deren Daten geladen. Die Wahl bleibt gespeichert.
 
 ## 6.1.1
 - Ein auf der Karte angetippter Spot öffnet sich immer. Passt er nicht zu den Filtern, steht der Grund oben auf der Kachel. Bisher sprang die App dann zum ersten Spot der Liste oder zeigte nichts. Bei der nächsten Suche verschwindet er wieder.

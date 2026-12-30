@@ -159,7 +159,7 @@ test("returning to a visited day reuses its forecast until an explicit refresh",
     CACHE_STATS:{}, extraNotes:[], googleApiStatus:"", spotModels:{},
     lastSuccessfulLoadAt:null, lastRaw:null, lastResults:null, lastErrors:[], lastSelectedCount:0,
     lastFilters:null, weekReferenceRaw:null, weekContext:"", pinnedSpot:"",
-    SPOTS:[spot], HOME:{lat:54,lon:11}, distanceKm:() => 0,
+    SPOTS:[spot], HOME:{lat:54,lon:11}, distanceKm:() => 0, spotsInRange:() => [spot],
     getActiveModels:() => new Set(["ICON"]),
     getFilters:() => ({date:elements.date.value,startHour:null,distance:100,usedir:false}),
     saveSettings(){}, idbClear(){}, localStorage:{setItem(){}},
@@ -524,4 +524,33 @@ test("explains an empty list by direction or by filters", () => {
   assert.equal(noMatchText(x(225,true),{usedir:true}), "Windrichtung passt nicht (SW).");
   assert.equal(noMatchText(x(90,false),{usedir:true}), "Wind oder Welle außerhalb deiner Filter.");
   assert.equal(noMatchText([{spot:{dirs:[]},res:{day:[],goodNoDir:[]}}],{usedir:true}), "Keine Winddaten für diesen Zeitraum.");
+});
+test("favorites toggle, persist on the device and survive broken storage", () => {
+  const a = source.indexOf("const FAV_KEY ="), b = source.indexOf("\nconst CAM_KEY", a);
+  const load = stored => {
+    const store = {"andisgreened-favorites-v1":stored};
+    const button = {classList:{toggle(){}}, setAttribute(){}};
+    const api = vm.runInNewContext(`${source.slice(a,b)}; ({toggleFavorite, list:() => [...favSpots]})`,
+      {localStorage:{getItem:k => store[k] ?? null, setItem:(k,v) => { store[k] = v; }}, toast(){}});
+    return {store, button, ...api};
+  };
+  const first = load(undefined);
+  first.toggleFavorite("Conil de la Frontera",first.button);
+  assert.equal(first.button.textContent,"♥");
+  const saved = first.store["andisgreened-favorites-v1"];
+  const second = load(saved);
+  assert.equal(second.list().join(),"Conil de la Frontera");
+  second.toggleFavorite("Conil de la Frontera",second.button);
+  assert.equal(second.store["andisgreened-favorites-v1"],"[]");
+  assert.equal(load("{kaputt").list().length,0);
+});
+test("favorites-only keeps the radius and marks an empty selection", () => {
+  const a = source.indexOf("const FAV_KEY ="), b = source.indexOf("\nconst CAM_KEY", a);
+  const check = only => vm.runInNewContext(`${source.slice(a,b)}; ({names:spotsInRange(100).map(s => s.name).join(), empty:noSpotsText()})`, {
+    localStorage:{getItem:k => k.includes("only") ? only : '["Nah","Fern"]'}, HOME:{lat:0,lon:0},
+    SPOTS:[{name:"Nah",lat:50},{name:"Fern",lat:500},{name:"Andere",lat:10}], distanceKm:(_a,_b,lat) => lat
+  });
+  assert.equal(check("1").names,"Nah");
+  assert.equal(check("0").names,"Nah,Andere");
+  assert.equal(check("1").empty,"Keine Favoriten im gewählten Umkreis.");
 });

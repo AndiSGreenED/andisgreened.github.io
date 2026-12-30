@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.1.1</title>
+<title>ANDIsGREENed 6.2.0</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -41,9 +41,10 @@
   </div>
   <input type="hidden" id="distance" value="100">
   <div class="distslide"><input type="range" id="distslider" min="5" max="505" step="5" value="100" aria-label="Maximale Entfernung"><output id="distlabel" for="distslider">100 km</output></div>
-  <div class="grid2" style="margin-top:12px">
+  <div class="grid2 locrow" style="margin-top:12px">
     <button type="button" id="loc" style="font-size:.85rem;background:#29414c;color:#edf4f7;min-height:44px">📍 Standort</button>
     <button type="button" id="whereami" style="font-size:.85rem;background:#29414c;color:#edf4f7;min-height:44px">🗺️ Karte</button>
+    <button type="button" id="favonly" class="favonly" aria-pressed="false" aria-label="Nur Favoriten anzeigen"><i>♡</i> Favoriten</button>
   </div>
   <p class="note" id="locnote" style="margin-top:6px">Standort: Lübeck (Standard)</p>
   <button class="primary" id="apply">Suchen</button>
@@ -738,6 +739,32 @@ SPOTS.forEach(sp => { const o = spotOverrides[sp.name]; if(o && !sp.custom){
 } });
 SPOTS.forEach(sp => { sp.mainDir = mainDirs[sp.name] || sp.dirs[0] || ""; });
 // ---- Webcams (5.1.0): eigener Link je Spot, sonst Google-Suche "<Spot> Webcam live" (nie ein toter Link) ----
+// 6.2.0: Persönliche Favoriten (♥), nur auf diesem Gerät gespeichert; nicht mit dem Wellenstern ★ verwechseln
+const FAV_KEY = "andisgreened-favorites-v1";
+let favSpots = new Set();
+try { const saved = JSON.parse(localStorage.getItem(FAV_KEY)||"[]"); if(Array.isArray(saved)) favSpots = new Set(saved.filter(n => typeof n === "string")); } catch(e) {}
+// „Nur Favoriten“: Suche, Wochenbalken und Karte verwenden dann nur Favoriten im eingestellten Umkreis
+const FAV_ONLY_KEY = "andisgreened-favorites-only-v1";
+let favOnly = false;
+try { favOnly = localStorage.getItem(FAV_ONLY_KEY) === "1"; } catch(e) {}
+const spotsInRange = km => SPOTS.filter(s => (!favOnly || favSpots.has(s.name)) && distanceKm(HOME.lat,HOME.lon,s.lat,s.lon) <= km);
+const noSpotsText = () => !favOnly ? "Keine Spots im gewählten Umkreis." : favSpots.size ? "Keine Favoriten im gewählten Umkreis." : "Noch keine Favoriten. „Favoriten“ ausschalten und das Herz neben einem Spotnamen antippen.";
+function syncFavOnly(){
+  const b = $("favonly");
+  b.classList.toggle("on",favOnly); b.setAttribute("aria-pressed",String(favOnly));
+  b.firstElementChild.textContent = favOnly ? "♥" : "♡";
+}
+const favLabel = name => `${name} ${favSpots.has(name) ? "aus Favoriten entfernen" : "als Favorit markieren"}`;
+function toggleFavorite(name,button){
+  if(!name) return;
+  if(favSpots.has(name)) favSpots.delete(name); else favSpots.add(name);
+  try{ localStorage.setItem(FAV_KEY, JSON.stringify([...favSpots])); }catch(e){ toast("Favorit konnte nicht gespeichert werden."); }
+  const on = favSpots.has(name);
+  button.classList.toggle("on",on);
+  button.textContent = on ? "♥" : "♡";
+  button.setAttribute("aria-pressed",String(on));
+  button.setAttribute("aria-label",favLabel(name));
+}
 const CAM_KEY = "andisgreened-cams-v1";
 let camLinks = {};
 try { camLinks = JSON.parse(localStorage.getItem(CAM_KEY)||"{}") || {}; } catch(e) {}
@@ -1836,7 +1863,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.1.1";
+const APP_VERSION = "6.2.0";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2126,7 +2153,7 @@ function card(spot,r,f){
   }).join("");
   const rng = (v,d=0) => v.length ? (Math.round(Math.min(...v)*10**d)/10**d===Math.round(Math.max(...v)*10**d)/10**d ? fmt(v[0],d) : fmt(Math.min(...v),d)+"–"+fmt(Math.max(...v),d)) : "n. v.";
   return `<article class="spot">
-    <div class="spotTop"><div><div class="spot-title-row"><h3><a class="spot-map-link" data-spot-action="open-maps" data-lat="${spot.lat}" data-lon="${spot.lon}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.lat},${spot.lon}`)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(spot.name)} in Google Maps öffnen">${esc(spot.name)}</a></h3><a class="webcam-link${spot.cam ? " set" : ""}" href="${esc(webcamUrl(spot))}" target="_blank" rel="noopener noreferrer" aria-label="${spot.cam ? "Webcam von" : "Webcams suchen für"} ${esc(spot.name)} öffnen" title="${spot.cam ? "Eigene Webcam öffnen" : "Webcams suchen (Google)"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-3v10l-6-3"/><rect x="3" y="6" width="11" height="12" rx="2"/><circle cx="8.5" cy="12" r="2.2"/></svg></a></div><div class="region area" title="${esc(spot.area)}">${km} km · ${esc(shortArea(spot.area))}</div>${hasBestWaveDirection(spot,r,f) ? `<div class="wave-star">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)}</div>` : (spot.waveStar && $("devmode").checked ? `<div class="wave-star inactive">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)} · heute nicht aktiv</div>` : "")}</div><div class="spotRight">${badge}${roseSvg}</div></div>
+    <div class="spotTop"><div><div class="spot-title-row"><h3><a class="spot-map-link" data-spot-action="open-maps" data-lat="${spot.lat}" data-lon="${spot.lon}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.lat},${spot.lon}`)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(spot.name)} in Google Maps öffnen">${esc(spot.name)}</a></h3><a class="webcam-link${spot.cam ? " set" : ""}" href="${esc(webcamUrl(spot))}" target="_blank" rel="noopener noreferrer" aria-label="${spot.cam ? "Webcam von" : "Webcams suchen für"} ${esc(spot.name)} öffnen" title="${spot.cam ? "Eigene Webcam öffnen" : "Webcams suchen (Google)"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-3v10l-6-3"/><rect x="3" y="6" width="11" height="12" rx="2"/><circle cx="8.5" cy="12" r="2.2"/></svg></a><button type="button" class="fav-btn${favSpots.has(spot.name) ? " on" : ""}" data-spot-action="toggle-favorite" data-spot="${esc(spot.name)}" aria-pressed="${favSpots.has(spot.name)}" aria-label="${esc(favLabel(spot.name))}">${favSpots.has(spot.name) ? "♥" : "♡"}</button></div><div class="region area" title="${esc(spot.area)}">${km} km · ${esc(shortArea(spot.area))}</div>${hasBestWaveDirection(spot,r,f) ? `<div class="wave-star">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)}</div>` : (spot.waveStar && $("devmode").checked ? `<div class="wave-star inactive">★ ${esc(spot.waveStar.label)} · ${esc(spot.waveStar.display)} · heute nicht aktiv</div>` : "")}</div><div class="spotRight">${badge}${roseSvg}</div></div>
     ${r.good.length ? "" : `<div class="warn dirwarn">⚠ ${esc(noMatchText([{spot,res:r}],f))}</div>`}
     <div class="metrics">
       <details class="metric metric-wind-details" style="${windBoxStyle(dayWinds)}"><summary><b>${windRange(dayWinds)}<small class="u">kn</small></b><span>Wind · Einzelwerte ↗</span></summary><div class="wind-range-panel"><div class="region">Je Stunde: Temperatur, Niederschlag und Segel, darunter alle Modelle. „Stundenanzeige“ ist der Median der aktiven Modelle${arch ? "; „Prognose“ = gespeicherte Vorhersage vom Vortag" : ""}.</div><div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wind</th><th>Böen</th><th>Richtung</th></tr></thead><tbody>${windRows}</tbody></table></div></div></details>
@@ -2159,6 +2186,7 @@ let uiState = null, lastTouchedSpot = "";
 function handleSpotAction(e,target){
   const name = target.dataset.spot || "";
   switch(target.dataset.spotAction){
+    case "toggle-favorite": toggleFavorite(name,target); break;
     case "cycle-dir": cycleDir(name,target.dataset.dir); break;
     case "set-wave-star-degrees": setWaveStarDegrees(name,target.dataset.minId,target.dataset.maxId); break;
     case "clear-wave-star": clearWaveStar(name); break;
@@ -2234,10 +2262,10 @@ function paintResults(results,errors,selectedCount,f,focusSpot=""){
   const longest = r => r.windows.reduce((m,w)=>Math.max(m,w.end-w.start),0);
   const modelSupport = (r,spot) => { const am = getActiveModels(spot.name); return Math.max(0,...Object.entries(r.modelStats||{}).filter(([label])=>am.has(label)).map(([,m])=>m.good)); };
   relevant.sort((a,b) => Number(b.spot.name===focusSpot)-Number(a.spot.name===focusSpot) || Number(b.spot.name===pinnedSpot)-Number(a.spot.name===pinnedSpot) || rankScore(b.spot,b.res,f)-rankScore(a.spot,a.res,f) || b.res.good.length-a.res.good.length || longest(b.res)-longest(a.res) || modelSupport(b.res,b.spot)-modelSupport(a.res,a.spot));
-  $("cards").innerHTML = relevant.map(x => card(x.spot,x.res,f)).join("") || `<div class="empty">${!results.length && errors.length ? "Keine Daten geladen. Verbindung prüfen und erneut versuchen." : results.length ? esc(noMatchText(results,f)) : "Keine Spots im gewählten Umkreis."}</div>`;
+  $("cards").innerHTML = relevant.map(x => card(x.spot,x.res,f)).join("") || `<div class="empty">${!results.length && errors.length ? "Keine Daten geladen. Verbindung prüfen und erneut versuchen." : results.length ? esc(noMatchText(results,f)) : esc(noSpotsText())}</div>`;
   if(errors.length) $("cards").insertAdjacentHTML("beforeend", `<div class="empty">${errors.length} Spots ohne Daten. Beispiel:<br>${esc(errors[0])}</div>`);
-  else if(!results.length) $("cards").innerHTML = "<div class='empty'>Keine Spots im gewählten Umkreis.</div>";
-  $("count").textContent = `${results.filter(x => x.res.good.length > 0).length} von ${selectedCount} Spots passen`;
+  else if(!results.length) $("cards").innerHTML = `<div class="empty">${esc(noSpotsText())}</div>`;
+  $("count").textContent = `${results.filter(x => x.res.good.length > 0).length} von ${selectedCount} ${favOnly ? "Favoriten" : "Spots"} passen`;
   if(keepUi && !paintResults.fresh && !focusSpot) restoreCards(keepUi); paintResults.fresh = false;
   try{ paintWeek(); }catch(e){}
   return relevant;
@@ -2354,6 +2382,12 @@ $("distslider").addEventListener("input", () => {
 });
 $("distslider").addEventListener("change", saveSettings);
 syncDistUi();
+syncFavOnly();
+$("favonly").addEventListener("click", () => {
+  favOnly = !favOnly; syncFavOnly();
+  try{ localStorage.setItem(FAV_ONLY_KEY, favOnly ? "1" : "0"); }catch(e){}
+  run().catch(e => { $("status").textContent = "Fehler: " + (e && e.message || e); });
+});
 restoreWeek();
 
 // Dev-Modus: „Wo bin ich“ – Karte mit Standort, Umkreis und allen Spots darin
@@ -2382,8 +2416,8 @@ async function showWhereAmI(){
   try{ await loadLeaflet(); }catch(e){ $("whtitle").textContent = "Karte nicht ladbar (Internet prüfen)"; return; }
   if(whereMap){ whereMap.remove(); whereMap = null; }
   const km = Number($("distance").value);
-  const inR = SPOTS.filter(s => distanceKm(HOME.lat,HOME.lon,s.lat,s.lon) <= km);
-  $("whtitle").textContent = `Wo bin ich · ${inR.length} Spots im Umkreis (${distLabel(km)})`;
+  const inR = spotsInRange(km);
+  $("whtitle").textContent = `Wo bin ich · ${inR.length} ${favOnly ? "Favoriten" : "Spots"} im Umkreis (${distLabel(km)})`;
   whereMap = L.map("whmap");
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"© OpenStreetMap"}).addTo(whereMap);
   const pts = [[HOME.lat,HOME.lon]];
@@ -2392,11 +2426,13 @@ async function showWhereAmI(){
   inR.forEach(s => {
     pts.push([s.lat,s.lon]);
     const d = Math.round(distanceKm(HOME.lat,HOME.lon,s.lat,s.lon));
-    L.circleMarker([s.lat,s.lon], {radius:7, color:"#06232a", weight:1.5, fillColor:"#ffcf40", fillOpacity:1}).addTo(whereMap)
-      .bindTooltip(s.name).on("click", () => openSpotFromMap(s.name));
+    const marker = favSpots.has(s.name)
+      ? L.marker([s.lat,s.lon], {icon:L.divIcon({className:"fav-marker", html:"♥", iconSize:[30,30]}), zIndexOffset:1000, title:s.name, alt:`Favorit ${s.name}`})
+      : L.circleMarker([s.lat,s.lon], {radius:7, color:"#06232a", weight:1.5, fillColor:"#ffcf40", fillOpacity:1});
+    marker.addTo(whereMap).bindTooltip(s.name).on("click", () => openSpotFromMap(s.name));
   });
   L.circleMarker([HOME.lat,HOME.lon], {radius:10, color:"#ffffff", weight:3, fillColor:"#2f7bff", fillOpacity:1}).addTo(whereMap)
-    .bindTooltip("Standort", {permanent:true, direction:"top"});
+    .bindTooltip("Standort", {permanent:true, direction:"top", offset:[0,-12]});
   if(pts.length > 1) whereMap.fitBounds(pts, {padding:[30,30], maxZoom:14}); else whereMap.setView(pts[0], 10);
   setTimeout(() => whereMap && whereMap.invalidateSize(), 60);
 }
@@ -2444,7 +2480,7 @@ async function run(force=false,focusSpot="",navigating=false){
     const metaPromise = checkModelRuns(); // läuft parallel zum Datenabruf
     const f = getFilters(); saveSettings();
     if(generation !== runGeneration || f.date !== $("date").value || f.date !== requestedDate) return;
-    const selected = SPOTS.filter(s => distanceKm(HOME.lat,HOME.lon,s.lat,s.lon) <= f.distance);
+    const selected = spotsInRange(f.distance);
     const cacheKey = JSON.stringify([f.date,selected.map(s => [s.name,s.lat,s.lon]),
       [...getActiveModels()],spotModels,($("googleApiKey")?.value||"").trim()]);
     const cached = navigating && weekReferenceRaw && weekContextOf(f,selected) === weekContext
