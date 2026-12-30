@@ -31,8 +31,7 @@ export const STATIONS = [
   { id: "5996B", name: "Barbate", source: "aemet", lat: 36.184722, lon: -5.909444, group: "cadiz", spots: ["Bolonia"] },
   { id: "6001", name: "Tarifa", source: "aemet", lat: 36.014396, lon: -5.597174, group: "cadiz", spots: [] },
   // Nachträglich aufgenommen (30.12.2026); AEMET-Messwerte liegen ab 01.12.2026 vor, ältere Läufe wären ohne Nutzen
-  { id: "5972Y", name: "San Fernando", source: "aemet", lat: 36.462883, lon: -6.206294, group: "cadiz", since: "2026-11-28",
-    spots: ["Sancti Petri", "La Barrosa", "Cortadura"] }
+  { id: "5972Y", name: "San Fernando", source: "aemet", lat: 36.462883, lon: -6.206294, group: "cadiz", since: "2026-11-28", spots: [] }
 ];
 export const GROUP_NAMES = { ostsee: "Ostsee", nordsee: "Nordsee", hanstholm: "Hanstholm", cadiz: "Conil/Bolonia" };
 
