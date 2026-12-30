@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.0.31</title>
+<title>ANDIsGREENed 6.1.0</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -519,8 +519,8 @@ const SPOTS_RAW = [
 {name:"Guincho",area:"Cascais, Portugal",lat:38.7333,lon:-9.4741,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Guincho",verified:false,wf:"https://www.windfinder.com/forecast/guincho"},
 {name:"Meia Praia",area:"Lagos, Portugal",lat:37.1175,lon:-8.6456,dirs:["W", "NW", "N"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Meia%20Praia",verified:false,wf:"https://www.windfinder.com/forecast/meia_praia"},
 {name:"Tätö",area:"Småland, Schweden",lat:57.8905,lon:16.7065,dirs:["W", "SW", "NW"],type:"Flachwasser",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=T%C3%A4t%C3%B6",verified:false,wf:"https://www.windfinder.com/forecast/tato"},
-{name:"Bolonia",area:"Cádiz, Spain",lat:36.0844,lon:-5.7669,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Bucht%20von%20Bolonia",verified:false,wf:"https://www.windfinder.com/forecast/bolonia"},
-{name:"Campo de Futbol",area:"Tarifa, Spanien",lat:36.0224,lon:-5.6172,dirs:["E", "SE", "S"],type:"Flachwasser",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Campo%20de%20Futbol",verified:false,wf:"https://www.windfinder.com/forecast/campo_futbol"},
+{name:"Bolonia",area:"Cádiz, Spain",lat:36.0844,lon:-5.7669,dirs:["E","SE","S","W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Bucht%20von%20Bolonia",verified:false,wf:"https://www.windfinder.com/forecast/bolonia"},
+{name:"Campo de Futbol",area:"Tarifa, Spanien",lat:36.0224,lon:-5.6172,dirs:["E","SE","S","W"],type:"Flachwasser",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Campo%20de%20Futbol",verified:false,wf:"https://www.windfinder.com/forecast/campo_futbol"},
 {name:"Marsa Alam",area:"Red Sea, Egypt",lat:24.6907,lon:35.0845,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Marsa%20Alam",verified:false,wf:"https://www.windfinder.com/forecast/marsa_alam"},
 {name:"Safaga",area:"Red Sea, Egypt",lat:26.7992,lon:33.9443,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Safaga",verified:false,wf:"https://www.windfinder.com/forecast/safaga"},
 {name:"Zaafarana",area:"Red Sea, Egypt",lat:29.0078,lon:32.6227,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Zaafarana",verified:false,wf:"https://www.windfinder.com/forecast/zaafarana"},
@@ -619,13 +619,13 @@ const SPOTS_RAW = [
 {name:"Trechtingshausen",area:"Rhineland-Palatinate, Germany",lat:50.01,lon:7.8522,dirs:["W", "SW", "NW"],type:"River",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Trechtingshausen",verified:false,wf:"https://www.windfinder.com/forecast/trechtingshausen"},
 {name:"Süßer See",area:"Seeburg, Saxony-Anhalt, Germany",lat:51.4941,lon:11.6909,dirs:["W", "SW", "NW"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=S%C3%BC%C3%9Fer%20See",verified:false,wf:"https://www.windfinder.com/forecast/suer_see"},
 {name:"Strand Horst",area:"Veluwemeer, Netherlands",lat:52.3118,lon:5.5609,dirs:["W", "SW", "NW"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Strand%20Horst",verified:false,wf:"https://www.windfinder.com/forecast/strand_horst"},
-{name:"Caños de Meca",area:"Cádiz, Spain",lat:36.19,lon:-6.01,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ca%C3%B1os%20de%20Meca",verified:false,wf:"https://www.windfinder.com/forecast/canos_de_meca"},
-{name:"Casa de Porro",area:"Tarifa, Spain",lat:36.0667,lon:-5.6857,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Casa%20de%20Porro",verified:false,wf:"https://www.windfinder.com/forecast/casa_de_porro"},
-{name:"El Palmar",area:"Cádiz, Spain",lat:36.23,lon:-6.07,dirs:["W", "NW", "N"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=El%20Palmar",verified:false,wf:"https://www.windfinder.com/forecast/el_palmar"},
-{name:"Getares Punta Carnero",area:"Algeciras, Spain",lat:36.1,lon:-5.43,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Getares%20Punta%20Carnero",verified:false,wf:"https://www.windfinder.com/forecast/getares_punta_carnero"},
+{name:"Caños de Meca",area:"Cádiz, Spain",lat:36.19,lon:-6.01,dirs:["E","ESE","SE","SSE","S","W","WNW"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ca%C3%B1os%20de%20Meca",verified:false,wf:"https://www.windfinder.com/forecast/canos_de_meca"},
+{name:"Casa de Porro",area:"Tarifa, Spain",lat:36.0667,lon:-5.6857,dirs:["E","SE","S","W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Casa%20de%20Porro",verified:false,wf:"https://www.windfinder.com/forecast/casa_de_porro"},
+{name:"El Palmar",area:"Cádiz, Spain",lat:36.23,lon:-6.07,dirs:["W","NW","N","SE"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=El%20Palmar",verified:false,wf:"https://www.windfinder.com/forecast/el_palmar"},
+{name:"Getares Punta Carnero",area:"Algeciras, Spain",lat:36.1,lon:-5.43,dirs:["E","SE","S","NE"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Getares%20Punta%20Carnero",verified:false,wf:"https://www.windfinder.com/forecast/getares_punta_carnero"},
 {name:"Millón",area:"Tarifa, Spain",lat:36.0,lon:-5.61,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Mill%C3%B3n",verified:false,wf:"https://www.windfinder.com/forecast/millon"},
 {name:"Punta Paloma",area:"Tarifa, Spain",lat:36.07,lon:-5.69,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Punta%20Paloma",verified:false,wf:"https://www.windfinder.com/forecast/punta_paloma"},
-{name:"Río Jara",area:"Tarifa, Spain",lat:36.02,lon:-5.61,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=R%C3%ADo%20Jara",verified:false,wf:"https://www.windfinder.com/forecast/rio_jara"},
+{name:"Río Jara",area:"Tarifa, Spain",lat:36.02,lon:-5.61,dirs:["E","SE","S","W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=R%C3%ADo%20Jara",verified:false,wf:"https://www.windfinder.com/forecast/rio_jara"},
 {name:"Cabopino",area:"Marbella, Spain",lat:36.4842,lon:-4.7427,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Cabopino",verified:false,wf:"https://www.windfinder.com/forecast/cabopino"},
 {name:"Illetas",area:"Formentera, Spain",lat:38.7578,lon:1.4355,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Illetas",verified:false,wf:"https://www.windfinder.com/forecast/illetas"},
 {name:"Mitjorn",area:"Formentera, Spain",lat:38.6851,lon:1.4632,dirs:["E", "SE", "S"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Mitjorn",verified:false,wf:"https://www.windfinder.com/forecast/mitjorn"},
@@ -635,7 +635,7 @@ const SPOTS_RAW = [
 {name:"Pals",area:"Costa Brava, Spain",lat:42.0011,lon:3.1976,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Pals",verified:false,wf:"https://www.windfinder.com/forecast/pals"},
 {name:"St Pere Pescador",area:"Costa Brava, Spain",lat:42.19,lon:3.11,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=St%20Pere%20Pescador",verified:false,wf:"https://www.windfinder.com/forecast/st_pere_pescador"},
 {name:"Playa de las Canteras",area:"Gran Canaria, Spain",lat:28.14,lon:-15.43,dirs:["N", "NE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Playa%20de%20las%20Canteras",verified:false,wf:"https://www.windfinder.com/forecast/playa_de_las_canteras"},
-{name:"Tarifa Los Lances",area:"Tarifa, Spain",lat:36.02,lon:-5.61,dirs:["E", "SE", "S"],type:"Flatwater + chop",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Tarifa%20Los%20Lances",verified:false,wf:"https://www.windfinder.com/forecast/tarifa_los_lances"},
+{name:"Tarifa Los Lances",area:"Tarifa, Spain",lat:36.02,lon:-5.61,dirs:["E","SE","S","W"],weakDirs:["W"],type:"Flatwater + chop",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Tarifa%20Los%20Lances",verified:false,wf:"https://www.windfinder.com/forecast/tarifa_los_lances"},
 {name:"El Médano La Jaquita",area:"Tenerife, Spain",lat:28.04,lon:-16.54,dirs:["N", "NE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=El%20M%C3%A9dano%20La%20Jaquita",verified:false,wf:"https://www.windfinder.com/forecast/el_medano_la_jaquita"},
 {name:"Prasonisi North Beach",area:"Rhodes, Greece",lat:35.89,lon:27.77,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Prasonisi%20North%20Beach",verified:false,wf:"https://www.windfinder.com/forecast/prasonisi_north_beach"},
 {name:"Theologos Beach",area:"Rhodes, Greece",lat:36.39,lon:28.02,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Theologos%20Beach",verified:false,wf:"https://www.windfinder.com/forecast/theologos_beach"},
@@ -653,7 +653,16 @@ const SPOTS_RAW = [
 {name:"Vassiliki",area:"Lefkada, Greece",lat:38.63,lon:20.61,dirs:["N", "NW", "W"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Vassiliki",verified:false,wf:"https://www.windfinder.com/forecast/vassiliki"},
 {name:"Ponta do Ouro",area:"Mozambique",lat:-26.85,lon:32.89,dirs:["S", "SE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ponta%20do%20Ouro",verified:false,wf:"https://www.windfinder.com/forecast/ponta_do_ouro"},
 {name:"Sotavento Tarifa",area:"Tarifa, Spain",lat:36.0,lon:-5.61,dirs:["E", "SE", "S"],type:"Flatwater",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Sotavento%20Tarifa",verified:false,wf:"https://www.windfinder.com/forecast/sotavento_tarifa"},
-{name:"Conil de la Frontera",area:"Cádiz, Spain",lat:36.2734,lon:-6.0935,dirs:["NE"],type:"Wave",verified:false},
+{name:"Valdevaqueros",area:"Tarifa, Spain",lat:36.068,lon:-5.681,dirs:["E","W"],type:"Freeride + Freestyle",verified:false},
+{name:"Arte Vida",area:"Tarifa, Spain",lat:36.049,lon:-5.648,dirs:["W","WNW","NW"],type:"Wave",verified:false},
+{name:"Zahara de los Atunes",area:"Cádiz, Spain",lat:36.137,lon:-5.85,dirs:["E","N","NNW"],type:"Wave",verified:false},
+{name:"La Barrosa",area:"Chiclana, Cádiz, Spain",lat:36.37,lon:-6.185,dirs:["NW"],type:"Wave",verified:false},
+{name:"Sancti Petri",area:"Chiclana, Cádiz, Spain",lat:36.389,lon:-6.21,dirs:["E","W"],type:"Flachwasser",verified:false},
+{name:"Cortadura",area:"Cádiz, Spain",lat:36.489,lon:-6.271,dirs:["E","SE","W"],type:"Wave",verified:false},
+{name:"Valdelagrana",area:"El Puerto de Santa María, Cádiz, Spain",lat:36.572,lon:-6.228,dirs:["SE","S","W"],type:"Wave",verified:false},
+{name:"Punta Candor",area:"Rota, Cádiz, Spain",lat:36.632,lon:-6.391,dirs:["S","N"],type:"Wave",verified:false},
+{name:"Palmones",area:"Bucht von Algeciras, Spain",lat:36.174,lon:-5.428,dirs:["E","W"],type:"Kleine Welle + Kabbel",verified:false},
+{name:"Conil de la Frontera",area:"Cádiz, Spain",lat:36.2734,lon:-6.0935,dirs:["NE","ENE","E","ESE","SE","SSE","S","W","WNW","NW"],type:"Wave",verified:false},
 {name:"El Cabezo South",area:"Tenerife, Spain",lat:28.04,lon:-16.54,dirs:["N", "NE", "E"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=El%20Cabezo%20South",verified:false,wf:"https://www.windfinder.com/forecast/el_cabezo_south"},
 {name:"Praia do Guincho North",area:"Cascais, Portugal",lat:38.73,lon:-9.47,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Praia%20do%20Guincho%20North",verified:false,wf:"https://www.windfinder.com/forecast/praia_do_guincho_north"},
 {name:"Viana do Castelo",area:"Portugal",lat:41.69,lon:-8.84,dirs:["N", "NW", "W"],type:"Wave",dd:"https://www.dailydose.de/spotguide/spotguide.php?spot_a=Viana%20do%20Castelo",verified:false,wf:"https://www.windfinder.com/forecast/viana_do_castelo"},
@@ -669,7 +678,14 @@ const SPOTS_RAW = [
 ];
 // Richtungen vereinheitlichen: manche Einträge nutzen englische Kürzel (E, NE, SE ...), die App vergleicht deutsch (O, NO, SO ...).
 const DIRMAP = {NNE:"NNO",NE:"NO",ENE:"ONO",E:"O",ESE:"OSO",SE:"SO",SSE:"SSO"};
-const SPOTS = SPOTS_RAW.filter(Boolean).map(sp => ({...sp, dirs:[...new Set((sp.dirs||[]).map(d => DIRMAP[d] || d))]}));
+// 6.1.0: Sind nur Haupt- und Nebenrichtungen eingetragen (z. B. O + SO), gilt auch die Richtung dazwischen (OSO).
+// Fein eingetragene Spots (mit Zwischenrichtungen) bleiben unverändert; Ergänztes steht hinten, damit die Hauptrichtung bleibt.
+function fillDirs(dirs){
+  const ring = ["N","NNO","NO","ONO","O","OSO","SO","SSO","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  if(dirs.some(d => ring.indexOf(d)%2 === 1)) return dirs;
+  return [...dirs, ...ring.filter((d,i) => i%2 === 1 && dirs.includes(ring[i-1]) && dirs.includes(ring[(i+1)%16]))];
+}
+const SPOTS = SPOTS_RAW.filter(Boolean).map(sp => ({...sp, dirs:fillDirs([...new Set((sp.dirs||[]).map(d => DIRMAP[d] || d))])}));
 function safeHttpsUrl(value, allowedHosts, validPath){
   if(typeof value !== "string") return null;
   const raw = value.trim();
@@ -1820,7 +1836,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.0.31";
+const APP_VERSION = "6.1.0";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -2196,13 +2212,26 @@ function focusSpotCard(name){
     spot.scrollIntoView({behavior:"smooth",block:"start"});
   }
 }
+// 6.1.0: Kurzer Grund statt leerer Liste: falsche Richtung oder Wind/Welle außerhalb der Filter
+function noMatchText(results,f){
+  const all = results.flatMap(x => x.res.day.filter(r => Number.isFinite(r.wind)).map(r => ({r, spot:x.spot})));
+  if(!all.length) return "Keine Winddaten für diesen Zeitraum.";
+  const dirFits = all.some(({r,spot}) => spot.dirs.includes(compass(r.dir)));
+  if(f.usedir && (!dirFits || results.some(x => x.res.goodNoDir.length))){
+    const count = {};
+    all.forEach(({r}) => { if(Number.isFinite(r.dir)){ const d = compass(r.dir); count[d] = (count[d]||0)+1; } });
+    const main = Object.keys(count).sort((a,b) => count[b]-count[a])[0];
+    return `Windrichtung passt nicht${main ? ` (${main})` : ""}.`;
+  }
+  return "Wind oder Welle außerhalb deiner Filter.";
+}
 function paintResults(results,errors,selectedCount,f,focusSpot=""){
   const keepUi = uiState || captureCards(); uiState = null;
   const relevant = results.filter(x => x.res.good.length > 0);
   const longest = r => r.windows.reduce((m,w)=>Math.max(m,w.end-w.start),0);
   const modelSupport = (r,spot) => { const am = getActiveModels(spot.name); return Math.max(0,...Object.entries(r.modelStats||{}).filter(([label])=>am.has(label)).map(([,m])=>m.good)); };
   relevant.sort((a,b) => Number(b.spot.name===focusSpot)-Number(a.spot.name===focusSpot) || rankScore(b.spot,b.res,f)-rankScore(a.spot,a.res,f) || b.res.good.length-a.res.good.length || longest(b.res)-longest(a.res) || modelSupport(b.res,b.spot)-modelSupport(a.res,a.spot));
-  $("cards").innerHTML = relevant.map(x => card(x.spot,x.res,f)).join("") || `<div class="empty">${!results.length && errors.length ? "Keine Daten geladen. Verbindung prüfen und erneut versuchen." : "Kein Spot erfüllt gleichzeitig Windrichtung, Windstärke und Wellenfilter."}</div>`;
+  $("cards").innerHTML = relevant.map(x => card(x.spot,x.res,f)).join("") || `<div class="empty">${!results.length && errors.length ? "Keine Daten geladen. Verbindung prüfen und erneut versuchen." : results.length ? esc(noMatchText(results,f)) : "Keine Spots im gewählten Umkreis."}</div>`;
   if(errors.length) $("cards").insertAdjacentHTML("beforeend", `<div class="empty">${errors.length} Spots ohne Daten. Beispiel:<br>${esc(errors[0])}</div>`);
   else if(!results.length) $("cards").innerHTML = "<div class='empty'>Keine Spots im gewählten Umkreis.</div>";
   $("count").textContent = `${results.filter(x => x.res.good.length > 0).length} von ${selectedCount} Spots passen`;
@@ -2229,7 +2258,7 @@ function best3Median(rows){
   });
   return best;
 }
-const WEEK_KEY = "andisgreened-week-v5";
+const WEEK_KEY = "andisgreened-week-v6";
 let weekReferenceRaw = null, weekContext = "";
 const weekDataByDate = new Map(), dayDataCache = new Map();
 function weekContextOf(f,selected){
@@ -2256,16 +2285,16 @@ function weekModel(){
     const startHour = date === lastFilters.date ? lastFilters.startHour :
       savedHour !== "" && savedHour != null && Number.isFinite(Number(savedHour)) ? Number(savedHour) : null;
     const f = {...lastFilters, date, startHour, minwind:0, minwave:0};
-    const vals = [];
-    (weekDataByDate.get(date) || weekReferenceRaw || lastRaw).forEach(d => {
-      if(!d.rows) return;
-      let day = scoreRows(d.rows,f,d.spot).good;
+    const bestOf = filters => (weekDataByDate.get(date) || weekReferenceRaw || lastRaw).reduce((winner,d) => {
+      if(!d.rows) return winner;
+      let day = scoreRows(d.rows,filters,d.spot).good;
       if(i === 0) day = day.filter(r => r.hour >= nowH); // heute nur noch die kommenden Stunden
       const b = best3Median(day);
-      if(b) vals.push({kn:b.kn, wave:b.wave, start:b.start, name:d.spot.name});
-    });
-    const best = vals.reduce((winner,v) => !winner || v.kn>winner.kn ? v : winner, null);
-    days.push(best ? {date, n:1, kn:best.kn, wave:best.wave, name:best.name, start:best.start} : {date, n:0});
+      return b && (!winner || b.kn>winner.kn) ? {kn:b.kn, wave:b.wave, start:b.start, name:d.spot.name} : winner;
+    }, null);
+    // 6.1.0: Passt kein Spot, zeigt der Balken trotzdem den stärksten Wind der Region (blass, ohne Spotzuordnung)
+    const fit = bestOf(f), best = fit || bestOf({...f, usedir:false, maxwind:Infinity, maxwave:Infinity});
+    days.push(best ? {date, n:1, kn:best.kn, wave:best.wave, name:fit ? best.name : "", start:best.start, off:!fit} : {date, n:0});
   }
   return {at:Date.now(), days};
 }
@@ -2277,7 +2306,7 @@ function weekRender(m){
   const sel = $("date").value, wd = ["So","Mo","Di","Mi","Do","Fr","Sa"], MAXKN = 40;
   const cols = days.map(d => {
     const lab = d.date === today ? "Heute" : wd[new Date(d.date+"T12:00:00").getDay()];
-    const cls = "wk" + (d.date === sel ? " sel" : "");
+    const cls = "wk" + (d.date === sel ? " sel" : "") + (d.off ? " off" : "");
     if(!d.n) return `<button type="button" class="${cls}" data-date="${d.date}"><b>–</b><span>${lab}</span><small>&nbsp;</small></button>`;
     const h = Math.round(6 + Math.min(1, d.kn/MAXKN) * 62);
     const wave = Number.isFinite(d.wave) ? d.wave.toFixed(1).replace(".",",") : "";

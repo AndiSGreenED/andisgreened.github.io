@@ -503,3 +503,19 @@ test("star-mode direction selection opens the angle dialog and applies only one 
   assert.equal(spot.waveStar,null);
   assert.equal(editor.starMode.has("Kühlungsborn"),false);
 });
+test("fills the direction between two coarse neighbours only", () => {
+  const a = source.indexOf("function fillDirs("), b = source.indexOf("\nconst SPOTS =", a);
+  const fillDirs = vm.runInNewContext(`${source.slice(a,b)}; fillDirs`);
+  assert.equal(fillDirs(["O","SO","S"]).join(), "O,SO,S,OSO,SSO");
+  assert.equal(fillDirs(["NW","N"]).join(), "NW,N,NNW");
+  assert.equal(fillDirs(["S","W"]).join(), "S,W");
+  assert.equal(fillDirs(["O","SO","WNW"]).join(), "O,SO,WNW");
+});
+test("explains an empty list by direction or by filters", () => {
+  const a = source.indexOf("function noMatchText("), b = source.indexOf("\nfunction paintResults(", a);
+  const noMatchText = vm.runInNewContext(`${source.slice(a,b)}; noMatchText`, {compass:d => d === 90 ? "O" : "SW"});
+  const x = (dir,ok) => { const r = {wind:20,dir}; return [{spot:{dirs:["O"]},res:{day:[r],goodNoDir:ok ? [r] : []}}]; };
+  assert.equal(noMatchText(x(225,true),{usedir:true}), "Windrichtung passt nicht (SW).");
+  assert.equal(noMatchText(x(90,false),{usedir:true}), "Wind oder Welle außerhalb deiner Filter.");
+  assert.equal(noMatchText([{spot:{dirs:[]},res:{day:[],goodNoDir:[]}}],{usedir:true}), "Keine Winddaten für diesen Zeitraum.");
+});

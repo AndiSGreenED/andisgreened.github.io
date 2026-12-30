@@ -2,7 +2,13 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.0.31** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.1.0** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.1.0
+- Wochenbalken zeigen immer den Wind der Region. Passt kein Spot, ist der Balken blass; „–“ heißt nur noch: keine Daten oder keine drei Tagesstunden mehr übrig.
+- Statt der leeren Liste steht der Grund: „Windrichtung passt nicht (OSO).“ oder „Wind oder Welle außerhalb deiner Filter.“
+- Sind bei einem Spot zwei benachbarte Haupt-/Nebenrichtungen eingetragen (O + SO), gilt auch die Richtung dazwischen (OSO). Spots mit fein eingetragenen oder selbst geänderten Richtungen bleiben unverändert.
+- Region Cádiz mit Spotführern abgeglichen (surf-magazin.de, windsurf.co.uk, unplug-kitesurf.com, kitefuntarifa.com): Richtungen von Conil, El Palmar, Caños de Meca, Bolonia, Getares und vier Tarifa-Spots ergänzt; neu: Valdevaqueros, Arte Vida, Zahara de los Atunes, La Barrosa, Sancti Petri, Cortadura, Valdelagrana, Punta Candor, Palmones. Alle weiterhin als ungeprüft markiert.
 
 ## 6.0.31
 - Geschützte Flachwasserspots (Gold, Orth, Lemkenhafen und elf weitere) zeigen nicht mehr die Welle der offenen See, sondern die örtlich berechnete Windwelle aus Wind, Windrichtung, Windwirklänge und Wassertiefe. Einzelheiten in `ANFORDERUNGEN.md` A11.
