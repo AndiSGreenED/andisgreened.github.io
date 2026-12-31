@@ -460,9 +460,9 @@ def main():
     status = load(STATUS_FILE, {"checks": []})
     checks = []
     added = collect_observations(state, now, checks)
-    known = len(pending)
     new_runs = capture_forecasts(state, pending, now)
-    store_raw(pending[known:])
+    # Alle offenen Vorhersagen prüfen: ergänzt auch, was ein früherer Lauf nicht ablegen konnte; Vorhandenes bleibt
+    store_raw([e for e in pending if not e.get("snap")])
     observations = load_recent_observations(now)
     metrics_doc = load(METRICS_FILE, {"rows": []})
     metrics = {f"{r['month']}|{r['model']}|{r['station']}|{r['leadBand']}": {k: r[k] for k in ("samples", "sumAbs", "sumSq", "sumBias")}
