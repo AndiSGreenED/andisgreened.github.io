@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T16:24:22.392Z",
+  "updatedAt": "2026-12-31T16:39:22.016Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,21 +27,21 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 52999003798,
-        "createdAt": "2026-12-31T16:24:03Z",
-        "status": "queued",
+        "id": 53001259149,
+        "createdAt": "2026-12-31T16:39:06Z",
+        "status": "in_progress",
         "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 8,
+      "runsLast24h": 9,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
-        "status": "fresh",
-        "checkedAt": "2026-12-31T10:23:55.544Z",
-        "responseRecords": 9760,
-        "usableObservations": 58,
-        "latestObservationAt": "2026-12-31T09:00:00.000Z",
-        "ageMinutes": 83
+        "status": "error",
+        "checkedAt": "2026-12-31T16:28:54.738Z",
+        "failedAttempts": 3,
+        "nextAttemptAt": "2026-12-31T16:38:54.738Z",
+        "pauseMinutes": 10,
+        "error": "The operation was aborted due to timeout"
       },
       "latestObservationAt": "2026-12-31T09:00:00.000Z",
       "archivedObservations": 3498
@@ -54,7 +54,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 27,
+      "runsLast24h": 26,
       "lastCheckedAt": "2026-12-31T15:54:18Z",
       "lastChecks": [
         {
@@ -157,13 +157,13 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 52992243090,
-        "createdAt": "2026-12-31T15:38:40Z",
+        "id": 53001246861,
+        "createdAt": "2026-12-31T16:39:01Z",
         "status": "completed",
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 37,
+      "runsLast24h": 36,
       "lastCollectedAt": "2026-12-31T15:42:05.889Z",
       "lastAttempt": {
         "status": "complete",
