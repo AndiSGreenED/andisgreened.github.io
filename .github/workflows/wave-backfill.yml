@@ -1,0 +1,22 @@
+name: Wave backfill
+on:
+  push:
+    branches: [wellen-rueckblick]
+    paths: ["scripts/wave_backfill.py"]
+permissions:
+  contents: write
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install netCDF4 numpy
+      - run: python scripts/wave_backfill.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/waves/backfill.json
+          git commit -m "Wave backfill" && git push
