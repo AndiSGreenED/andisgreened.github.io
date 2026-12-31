@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCases, delayOf, describe, errorTable, failedEntry, isReleased, MOSMIX, mosmixSeries, robustness, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, stationsToLoad, STATIONS, wantedRuns } from "./station-validation.mjs";
+import { nearestStation, buildCases, delayOf, describe, errorTable, failedEntry, isReleased, MOSMIX, mosmixSeries, robustness, latestRun, leadWeights, MODELS, modelsFor, outOfSample, reserveStart, runKey, stationsToLoad, STATIONS, wantedRuns } from "./station-validation.mjs";
 
 const H = 3600000, at = t => Date.parse(t);
 const station = STATIONS.find(s => s.id === "06101");
@@ -137,4 +137,21 @@ test("V5: a station added later is completed without reloading or losing stored 
   assert.equal(ids(undefined).length, 4);
   assert.deepEqual(ids({ missing: true }), []);
   assert.equal(stationsToLoad({ ...run, init: at("2026-11-01T00:00Z") }, stored).length, 0);
+});
+
+test("V7: a gain that needs the station's own MOSMIX does not count for a spot", () => {
+  const start = Date.parse("2026-11-01T00:00:00Z");
+  // Modell b trifft an der Station genau, am Spot (Wert der Nachbarstation) liegt es weit daneben
+  const part = b => Array.from({ length: 20 * 24 }, (_, i) => ({ target: start + i * 3600000, lead: 1 + i % 12, actual: 10, values: [13, b, 12] }));
+  const own = [part(10), part(10)], spot = [part(20), part(20)];
+  const at = robustness(["a", "b", "c"], own, true), far = robustness(["a", "b", "c"], own, true, spot);
+  assert.ok(at["1-12h"].gain > 0.5);
+  assert.ok(far["1-12h"].gain < 0);
+  assert.equal(isReleased(true, [at, at, far]), false);
+});
+
+test("V7: the neighbour is the closest other station", () => {
+  const list = [{ id: "a", lat: 54, lon: 11 }, { id: "b", lat: 54.1, lon: 11 }, { id: "c", lat: 55, lon: 11 }];
+  assert.equal(nearestStation(list[0], list).id, "b");
+  assert.equal(nearestStation(list[0], [list[0]]), null);
 });

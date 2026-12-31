@@ -2,7 +2,12 @@
 
 Änderungsprotokoll der App. Versionierung: **Major.Minor.Patch**
 (Patch = Fehlerbehebung/Kleinigkeit, Minor = neue Funktion, Major = größerer Umbau).
-Aktuelle Version: **6.2.2** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+Aktuelle Version: **6.3.0** (Verteilpaket `ANDIsGREENed_Verteilpaket_5.5.0.zip`, Repository `andisgreened/andisgreened.github.io`)
+
+## 6.3.0
+- Genauere Welle: Rund um Tarifa/Conil, an der dänischen Westküste bis Hanstholm und in Mecklenburg von Kägsdorf bis zum Darß nutzt die App jetzt ECMWF WAM statt DWD EWAM. An den Messbojen dort war der Fehler über Wochen 18–51 % kleiner. Vor Sylt und überall sonst bleibt EWAM. Eine eigene Wellenwahl je Spot geht vor.
+- Wind unverändert (Median): Die gewichtete Mischung wäre an Spots ohne eigene DWD-Station schlechter. Die Freigabeprüfung erkennt das jetzt (V7).
+- Sammler: Relais bis 31.01.2027 verlängert. Wellenvorhersagen bleiben dauerhaft roh gespeichert, der Bestand ab 14.12. ist wiederhergestellt. Einzelheiten und Fahrplan ab 25.01. in `ANFORDERUNGEN.md`.
 
 ## 6.2.2
 - Entfernungen gelten ab dem eingestellten Standort. Ist keiner eingestellt, fragt die App beim Start nach dem tatsächlichen Standort (GPS) statt still Lübeck zu nehmen; Lübeck bleibt nur der Ersatz ohne Freigabe.

@@ -345,14 +345,16 @@ export function outOfSample(models, cases) {
 // V3/V6: Hält der Vorteil auf ungelernten Tagen (5 Zeitblöcke) und an einer Station, die beim Lernen fehlte?
 // Nur das zweite zeigt, ob sich Gewichte auf einen Spot ohne eigene Messstation übertragen lassen.
 export const RELEASE = { minGain: 0.02, minDaysBetter: 0.6 };
-export function robustness(models, parts, leaveStationOut) {
-  const cases = parts.flatMap((p, i) => p.map(c => ({ ...c, part: i, day: dayOf(c.target) })));
+// testParts: dieselben Stationen, aber mit den Eingangswerten, die ein Spot hätte (V7); gelernt wird weiter auf parts.
+export function robustness(models, parts, leaveStationOut, testParts = parts) {
+  const label = list => list.flatMap((p, i) => p.map(c => ({ ...c, part: i, day: dayOf(c.target) })));
+  const cases = label(parts), tests = testParts === parts ? cases : label(testParts);
   const days = [...new Set(cases.map(c => c.day))].sort(), fold = new Map(days.map((d, i) => [d, Math.floor(i * 5 / days.length)]));
   if (days.length < 10 || (leaveStationOut && parts.length < 2)) return null;
   const sums = {};
   for (let part = 0; part < (leaveStationOut ? parts.length : 1); part++) for (let k = 0; k < 5; k++) {
     const weights = leadWeights(models, errorTable(models, cases.filter(c => fold.get(c.day) !== k && (!leaveStationOut || c.part !== part))));
-    for (const c of cases) {
+    for (const c of tests) {
       if (fold.get(c.day) !== k || (leaveStationOut && c.part !== part) || !weights[c.lead - 1]) continue;
       const sum = sums[c.lead <= 12 ? "1-12h" : c.lead <= 24 ? "13-24h" : "25-48h"] ??= { n: 0, m: 0, w: 0, days: {} };
       const m = Math.abs(median(c.values) - c.actual), w = Math.abs(blend(c.values, weights[c.lead - 1]) - c.actual), day = sum.days[c.day] ??= [0, 0];
@@ -383,6 +385,11 @@ export function describe(models, cases) {
   };
 }
 
+// V7: DWD MOSMIX ist auf die Station selbst zugeschnitten. Ein Spot bekommt den Wert einer Station in der Umgebung.
+// Geprüft wird deshalb auch mit dem MOSMIX-Wert der nächsten Nachbarstation im selben Gebiet.
+const distanceKm = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos(a.lat * Math.PI / 180));
+export const nearestStation = (station, list) => list.filter(s => s.id !== station.id).sort((a, b) => distanceKm(station, a) - distanceKm(station, b))[0] ?? null;
+
 async function evaluate(nowMs, collection) {
   const runs = {}; // station -> model -> Map(init -> speeds)
   let runCount = 0, firstRun = null;
@@ -408,17 +415,24 @@ async function evaluate(nowMs, collection) {
     const latest = Object.keys(obs[station.id] ?? {}).sort().at(-1);
     areas.push({ id: station.id, kind: "station", name: station.name, group: station.group, spots: station.spots, models,
       latestObservation: latest ? `${latest}:00:00Z` : null, ...describe(models, cases) });
-    if (!byGroup.has(station.group)) byGroup.set(station.group, { models, parts: [], appParts: [] });
+    if (!byGroup.has(station.group)) byGroup.set(station.group, { models, parts: [], appParts: [], spotParts: [] });
     byGroup.get(station.group).parts.push(cases);
-    if (station.source === "dwd") byGroup.get(station.group).appParts.push(buildCases(station, runs[station.id] ?? {}, obs[station.id] ?? {}, [...models, MOSMIX]).cases);
+    if (station.source === "dwd") {
+      const neighbour = nearestStation(station, STATIONS.filter(s => s.group === station.group && s.source === "dwd"));
+      const g = byGroup.get(station.group), withMosmix = source => buildCases(station, { ...runs[station.id], [MOSMIX]: source }, obs[station.id] ?? {}, [...models, MOSMIX]).cases;
+      g.appParts.push(withMosmix(runs[station.id]?.[MOSMIX]));
+      g.spotParts.push(neighbour ? withMosmix(runs[neighbour.id]?.[MOSMIX]) : []);
+    }
   }
   const groups = [...byGroup].map(([id, g]) => {
-    const report = (models, parts) => {
+    const report = (models, parts, spotParts) => {
       const result = describe(models, parts.flat()), time = robustness(models, parts, false), station = robustness(models, parts, true);
-      return { models, ...result, time, station, released: isReleased(result.ready, parts.length > 1 ? [time, station] : [time]) };
+      const spot = spotParts ? robustness(models, parts, true, spotParts) : undefined;
+      // Ohne zweite Station ist die Übertragung auf einen Spot nicht belegt (A1 Punkt 3): keine Freigabe
+      return { models, ...result, time, station, ...(spotParts ? { spot } : {}), released: isReleased(result.ready, spotParts ? [time, station, spot] : [time, station]) };
     };
     // app: genau die Modelle, aus denen die App dort heute den Median bildet; nur das entscheidet über die Freigabe
-    const base = report(g.models, g.parts), app = g.appParts.length ? report([...g.models, MOSMIX], g.appParts) : null;
+    const base = report(g.models, g.parts), app = g.appParts.length ? report([...g.models, MOSMIX], g.appParts, g.spotParts) : null;
     return { id, kind: "group", name: GROUP_NAMES[id], stations: STATIONS.filter(s => s.group === id).map(s => s.name), ...base, app,
       released: app ? app.released : base.released };
   });
@@ -426,7 +440,7 @@ async function evaluate(nowMs, collection) {
     method: "Vorhersage und Messung am Stationsstandort; je Messstunde und Vorlauf 1–48 h der neueste damals verfügbare Lauf",
     release: { minDays: MIN_DAYS, minSamples: MIN_SAMPLES, ...RELEASE }, archive: { runs: runCount, since: firstRun ? dayOf(firstRun) : null, ...collection },
     modelNames: Object.fromEntries(Object.entries(SCHEDULE).map(([id, m]) => [id, m.name])), groups, stations: areas });
-  for (const a of groups) console.log(`[Auswertung] ${a.name}: ${a.days} Tage, ${a.samplesPerHour} Fälle je Vorlaufstunde`, `frei: ${a.released}`, JSON.stringify({ zeit: a.time, station: a.station, mitDwdTage: a.app?.days }));
+  for (const a of groups) console.log(`[Auswertung] ${a.name}: ${a.days} Tage, ${a.samplesPerHour} Fälle je Vorlaufstunde`, `frei: ${a.released}`, JSON.stringify({ zeit: a.time, station: a.station, mitDwdTage: a.app?.days, spot: a.app?.spot }));
 }
 
 async function main() {

@@ -90,6 +90,19 @@ class WaveBenchmarkTest(unittest.TestCase):
         self.assertEqual(wb.lead_table(lead)[0]["step"], 0)
         self.assertEqual({r["band"] for r in wb.hourly_table(lead)}, {"1h", "4h"})
 
+    def test_raw_forecasts_are_only_added_never_changed(self):
+        import json
+        import tempfile
+        entry = {"model": "dwd_ewam", "station": "sylt", "issuedAt": "2026-12-31T00:00:00Z", "capturedAt": "2026-12-31T04:00:00Z",
+                 "times": ["2026-12-31T05:00:00Z", "2026-12-31T07:00:00Z"], "values": [1.0, 1.2]}
+        with tempfile.TemporaryDirectory() as raw:
+            wb.store_raw([entry], raw)
+            wb.store_raw([{**entry, "values": [9, 9]}, {**entry, "capturedAt": "2026-12-31T06:00:00Z"}], raw)
+            with open(f"{raw}/2026-12-31.json") as f:
+                doc = json.load(f)
+        self.assertEqual(len(doc), 2)
+        self.assertEqual(doc["dwd_ewam|sylt|2026-12-31T00:00:00Z|2026-12-31T04:00:00Z"], {"start": "2026-12-31T05:00:00Z", "v": [1.0, None, 1.2]})
+
     def test_each_favorite_has_at_most_one_primary_station(self):
         seen = {}
         for station in wb.STATIONS:

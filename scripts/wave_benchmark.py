@@ -24,6 +24,7 @@ WAVES = os.environ.get("WAVE_DATA_DIR") or os.path.join(ROOT, "docs", "data", "w
 STATE_FILE = os.path.join(WAVES, "copernicus-state.json")
 PENDING_FILE = os.path.join(WAVES, "wave-forecasts-pending.json")
 STATUS_FILE = os.path.join(WAVES, "status.json")
+RAW_DIR = os.path.join(WAVES, "forecasts")  # dauerhaft, je Abruftag eine Datei; wird nur ergänzt
 METRICS_FILE = os.path.join(ROOT, "docs", "data", "wave-benchmark.json")
 
 S3 = "https://s3.waw3-1.cloudferro.com"
@@ -375,6 +376,32 @@ def load_recent_observations(now):
     return out
 
 
+def raw_entry(entry):
+    """Kompakte Reihe ab der ersten Stunde; fehlende Stunden als None."""
+    hours = [int(parse_time(t).timestamp() // 3600) for t in entry["times"]]
+    by_hour = dict(zip(hours, entry["values"]))
+    return {"start": iso(dt.datetime.fromtimestamp(min(hours) * 3600, dt.timezone.utc)),
+            "v": [by_hour.get(h) for h in range(min(hours), max(hours) + 1)]}
+
+
+def store_raw(entries, raw_dir=None):
+    """Grundregel 2: Jede Vorhersage bleibt roh erhalten, damit jede spätere Auswertung neu rechnen kann."""
+    raw_dir = raw_dir or RAW_DIR
+    by_day = {}
+    for e in entries:
+        if e["times"]:
+            by_day.setdefault(e["capturedAt"][:10], []).append(e)
+    for day, items in by_day.items():
+        path = os.path.join(raw_dir, f"{day}.json")
+        doc = load(path, {})
+        for e in items:
+            doc.setdefault("|".join((e["model"], e["station"], e["issuedAt"], e["capturedAt"])), raw_entry(e))
+        os.makedirs(raw_dir, exist_ok=True)
+        with open(path, "w") as f:
+            json.dump(doc, f, separators=(",", ":"), sort_keys=True)
+            f.write("\n")
+
+
 def model_run(model_ids):
     inits = []
     for mid in model_ids:
@@ -433,7 +460,9 @@ def main():
     status = load(STATUS_FILE, {"checks": []})
     checks = []
     added = collect_observations(state, now, checks)
+    known = len(pending)
     new_runs = capture_forecasts(state, pending, now)
+    store_raw(pending[known:])
     observations = load_recent_observations(now)
     metrics_doc = load(METRICS_FILE, {"rows": []})
     metrics = {f"{r['month']}|{r['model']}|{r['station']}|{r['leadBand']}": {k: r[k] for k in ("samples", "sumAbs", "sumSq", "sumBias")}

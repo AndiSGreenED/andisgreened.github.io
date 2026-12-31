@@ -35,7 +35,22 @@ test("uses one consistent per-spot wave-source preference with fallback", () => 
   check([NaN, 1.8], "Best Match", 1.8);
   check([1.2, 1.8, "bm"], "Best Match", 1.8);
   check([1.2, NaN, "bm"], "DWD EWAM (~5 km)", 1.2);
+  check([1.2, 1.8, "ec", 0.9], "ECMWF WAM", 0.9);
+  check([1.2, 1.8, "ec", NaN], "DWD EWAM (~5 km)", 1.2);
+  check([NaN, 1.8, "ec"], "Best Match", 1.8);
+  check([NaN, NaN, "ewam", 0.9], null);
   assert.equal(selectWaveValue(NaN, NaN), null);
+});
+test("ECMWF WAM is the default only near buoys where it proved better", () => {
+  const km = (a,b,c,d) => Math.hypot((a-c)*111.2, (b-d)*111.2*Math.cos(a*Math.PI/180));
+  const waveDefault = vm.runInNewContext(`${source.slice(waveStart,waveEnd)}; waveDefault`, { distanceKm: km });
+  const at = (lat,lon) => waveDefault({lat,lon});
+  assert.equal(at(36.277,-6.088), "ec");   // Conil
+  assert.equal(at(54.152,11.76), "ec");    // Kühlungsborn
+  assert.equal(at(57.12,8.62), "ec");      // Hanstholm
+  assert.equal(at(54.91,8.29), "ewam");    // Westerland: dort war ECMWF nicht besser
+  assert.equal(at(54.53,11.07), "ewam");   // Fehmarn: über 90 km zur Boje
+  assert.equal(at(28.68,-14.01), "ewam");  // Fuerteventura: keine Messung
 });
 const starDirsStart = source.indexOf("const starDirsOf =");
 const starDirsEnd = source.indexOf("\nconst WIND_LEVEL_COLORS", starDirsStart);
@@ -249,7 +264,7 @@ const scoreRowsEnd = source.indexOf("\nconst pad =", scoreRowsStart);
 const scoreRows = vm.runInNewContext(`${source.slice(scoreRowsStart, scoreRowsEnd)}; scoreRows`, {
   getActiveModels: () => new Set(["ICON","GFS","ECMWF"]),
   WAVE_EWAM: "DWD EWAM (~5 km)",
-  WAVE_BM: "Best Match",
+  WAVE_BM: "Best Match", WAVE_ECMWF: "ECMWF WAM",
   selectWaveValue,
   waveSrcOf: () => "ewam",
   WAVE_LOCAL: "local", hasLocalWave: () => false, localWave: () => NaN,

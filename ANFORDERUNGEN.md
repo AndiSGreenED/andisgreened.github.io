@@ -4,7 +4,7 @@ Ziel: die genaueste **Nahvorhersage** für die eigenen Spots. Entscheidend sind 
 
 Jede Anforderung hat ein prüfbares Abnahmekriterium und einen automatischen Test. Der Status beruht nur auf Belegen aus Code, Daten oder Workflow-Läufen.
 
-Stand: 22.12.2026 · Status: ✅ erfüllt · ⚠️ teilweise · ❌ nicht erfüllt
+Stand: 31.12.2026 · Status: ✅ erfüllt · ⚠️ teilweise · ❌ nicht erfüllt
 
 ## Grundregeln (22.12.2026, gelten vor allem anderen)
 
@@ -24,7 +24,8 @@ Für jede Stunde gewichtet die App die Modelle nach **Gebiet und Vorlaufzeit**. 
   1. mindestens 21 Messtage und 200 Fälle je Vorlaufstunde
   2. auf ungelernten Tagen (5 Zeitblöcke) mindestens 2 % genauer als der Median und an mindestens 60 % der Tage besser, jeweils für 1–12 h und 13–24 h
   3. dasselbe an einer Station, die beim Lernen fehlte; nur so ist die Übertragung auf einen Spot belegt
-  4. verglichen wird mit genau den Modellen, aus denen die App dort ihren Median bildet, in Deutschland also einschließlich DWD MOSMIX
+  4. dasselbe, wenn DWD MOSMIX am geprüften Ort von der nächsten Nachbarstation kommt (V7, seit 31.12.2026). Ein Spot hat keine eigene Station; ohne diese Prüfung zählt ein Vorteil, den es nur direkt an der Station gibt
+  5. verglichen wird mit genau den Modellen, aus denen die App dort ihren Median bildet, in Deutschland also einschließlich DWD MOSMIX
 - Die Schwellen aus Punkt 2 und 3 sind am 23.12.2026 nach Sicht der ersten Auswertung festgelegt worden.
 - **Abnahme:** Tests V3 und V4 in `scripts/station-validation.test.mjs`; vor dem App-Einbau zusätzlich ein App-Test mit fester Datei, einschließlich Rückfall auf den Median. Die App zeigt an, welche Regel gegriffen hat.
 - **Ist:** Die App nimmt für jede Stunde den Median aller aktiven Modelle (`scoreRows`, `medianModelEntry`).
@@ -49,7 +50,7 @@ Ein **Küstenspot** ist ein Spot mit einer ICON-Meereszelle in höchstens 8 km E
   - Küstenspots, die das Namensmuster verfehlt, kommen in ihre Küstenregion, z. B. Januskopf und Norddorf → Nordsee.
   - Neue Werte tragen `cellRule: A2-v1` und die schlechteste Qualitätsstufe der Spotgruppe. Sie bilden eine eigene Messreihe; Altdaten bleiben unverändert und an der fehlenden `cellRule` erkennbar.
   - Stand der Qualitätsstufen bei den Benchmark-Spots: ICON, ICON-D2, DMI und RUC durchweg A. ECMWF: 9 A, 20 B, 25 C. GFS: 45 A, 6 B, 3 C. Binnenspots: L.
-- **Offen in der App:** Die App nimmt ICON-D2 und DMI nur bis 8 km und verwirft sie darüber, statt sie mit B oder C zu kennzeichnen. Eine Anpassung ändert sichtbare Werte und braucht eine neue App-Version.
+- **Offen in der App:** Die App nimmt ICON-D2 und DMI nur bis 8 km und verwirft sie darüber, statt sie mit B oder C zu kennzeichnen. Eine Anpassung ändert sichtbare Werte und braucht eine neue App-Version. **Geprüft 31.12.2026:** Kein Küstenspot im Gitter-Audit ist betroffen, deshalb keine Änderung nötig.
 - **Ist:**
   - Die **App** setzt die Regel um (`docs/index.html`, Kommentar 5.17.0, „Küstenspot = ICON-Wasserzelle höchstens 8 km entfernt“). ICON-D2 und DMI nutzen die Meereszelle nur innerhalb von 8 km.
   - Der **Tagesbenchmark** fragt `cell_selection=sea` für alle Nicht-Binnen-Regionen ab, ohne Abstandsprüfung. Ob ein Spot Küste ist, entscheidet ein Namensmuster (`regionForSpot`), nicht die 8-km-Regel.
@@ -69,6 +70,7 @@ Umgesetzt in `scripts/station-validation.mjs`, Workflow „Station validation“
 | V3 | Gewichte lernen auf den älteren zwei Dritteln der Tage, prüfen auf dem jüngsten Drittel. | ja |
 | V4 | Gewichte ohne Sprung zwischen Vorlaufstunden. | ja |
 | V6 | DWD MOSMIX wird an den Stationen mitgesammelt. Freigabe nur, wenn die Mischung auch an einer ungelernten Station besser ist. | ja |
+| V7 | Übertragung auf Spots: MOSMIX kommt am geprüften Ort von der nächsten Nachbarstation. | ja |
 | V5 | Neueste Läufe zuerst, jeder Lauf nur einmal, Abstand mindestens 3 s, höchstens 4.800 Ortsabrufe pro Stunde. Rohdaten werden nur ergänzt. | ja |
 
 - **Rückwirkend:** Die [Single Runs API](https://open-meteo.com/en/docs/single-runs-api) von Open-Meteo liefert archivierte Modellläufe. Damit werden 60 Tage nachgeladen, statt 21 Tage zu warten.
@@ -113,11 +115,11 @@ Der stündliche RUC-Lauf wird an mindestens 20 von 24 Läufen pro Tag archiviert
   - Ergebnis: von 22:17 bis 08:00 UTC kein einziger Lauf.
   - Am 15.12. zurückgenommen.
 - **Stand seit 15.12.2026:** Jeder Sammler hat wieder seinen eigenen Zeitplan. Der zentrale Wächter prüft zusätzlich alle Quellen einschließlich RUC und startet fällige Sammler, und zwar bei jedem seiner Läufe. Jede Quelle wird einzeln geprüft; ein Fehler setzt die anderen nicht außer Kraft. Ein Test stellt sicher, dass alle Sammler ihren Zeitplan behalten.
-- **Relais (15.12.2026, befristet bis 14.01.2027):** `ruc-relay.yml` läuft knapp 6 h und stößt alle 15 min den zentralen Wächter an, der nur Fälliges startet. Danach startet es sich selbst neu. Läuft es nicht, startet der Wächter es wieder. Nach der Frist endet es von selbst. Das belegt dauerhaft einen GitHub-Runner (für öffentliche Repos kostenlos, aber nicht der vorgesehene Einsatz von Actions); deshalb ist es befristet.
+- **Relais (seit 15.12.2026, am 31.12.2026 verlängert bis 31.01.2027):** `ruc-relay.yml` läuft knapp 6 h und stößt alle 15 min den zentralen Wächter an, der nur Fälliges startet. Danach startet es sich selbst neu. Läuft es nicht, startet der Wächter es wieder. Nach der Frist endet es von selbst. Das belegt dauerhaft einen GitHub-Runner (für öffentliche Repos kostenlos, aber nicht der vorgesehene Einsatz von Actions); deshalb ist es befristet.
 - **Geplanter Backup:** ein externer Zeitgeber, der den Wächter stündlich anstößt, falls das Relais ausfällt.
 
-## A7 Welle ❌
-Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Dafür braucht es eine verlässliche, frei abrufbare Messquelle nahe den Favoriten.
+## A7 Welle ⚠️
+Auch die Wellenvorhersage (EWAM, Best Match, ECMWF WAM) wird gegen Messungen bewertet. Dafür braucht es eine verlässliche, frei abrufbare Messquelle nahe den Favoriten.
 
 - **Ist:** Der bisherige Wellensammler (REOLA Andalusien, Kystatlas DK) liefert seit mindestens 06.12.2026 keine Messwerte (`docs/data/waves/status.json`: 0 von 7 Stationen).
 - **Erkundung 14.12.2026** (Workflow „Wave source probe“ im Zweig `wellenquelle`, Berichte unter `docs/data/waves/source-probe*.json`):
@@ -140,6 +142,19 @@ Auch die Wellenvorhersage (EWAM, Best Match) wird gegen Messungen bewertet. Daf�
   - **Vergleich:** Jede archivierte Vorhersagestunde wird mit der Messung derselben Stunde (±30 min) verglichen. Ausgewertet wird MAE, RMSE und Bias je Modell × Messpunkt × Vorlaufzeit (0–6, 6–12, 12–24, 24–48, 48+ h). `docs/data/wave-benchmark.json` nennt das beste Modell je Messpunkt und Vorlaufzeit, sobald mindestens 24 Vergleiche vorliegen.
   - **Zuordnung zu den Favoriten:** Kühlungsborn und Kägsdorf → Darßer Schwelle (rund 60 km). Bolonia → Tarifa (rund 15 km). Nur regional übertragen: die Fehmarn-Favoriten → Darßer Schwelle (rund 100 km), Hanstholm → Fjaltring (rund 75 km), Conil → Tarifa (rund 40 km).
   - REOLA und Kystatlas entfallen (Entscheidung 14.12.2026).
+- **Ergebnis und Einbau (31.12.2026, App 6.3.0):** Rückblick über 92 Tage (`scripts/wave_backfill.py`, Auswertung `scripts/wave_compare.py`), alle Modelle an denselben Stunden. Entscheidend sind die Tage vor dem 14.12., weil der Befund aus der Messreihe danach stammt:
+
+| Boje | EWAM (bisher) | Best Match | ECMWF WAM | ECMWF besser als EWAM |
+|---|---|---|---|---|
+| Darßer Schwelle | 0,136 m | 0,147 m | 0,111 m (−18 %) | 44 von 58 Tagen |
+| Fjaltring | 0,209 m | 0,149 m | 0,113 m (−46 %) | 52 von 75 Tagen |
+| Tarifa | 0,285 m | 0,298 m | 0,139 m (−51 %) | 64 von 75 Tagen |
+| Sylt | 0,266 m | 0,223 m | 0,267 m (±0) | 26 von 75 Tagen |
+
+  - **Regel:** Bis 90 km um Darßer Schwelle, Fjaltring und Tarifa ist ECMWF WAM die Standardquelle, sofern die Boje Sylt nicht näher liegt. Überall sonst bleibt EWAM. Eine eigene Wahl je Spot geht vor.
+  - **Sylt:** Best Match ist im Mittel 16 % besser, aber nur an 30 von 75 Tagen. Das reicht nicht (Schwelle 60 %).
+  - **Grenzen:** Der Rückblick nutzt kurze Vorläufe. Für 1–48 h bestätigt die laufende Messreihe die Reihenfolge an allen drei Bojen (18 Tage). Die Bojen liegen im freien Wasser; für Buchten ist die Übertragung nicht belegt. Conil liegt 54 km von der Boje, Hanstholm rund 80 km, Kühlungsborn und Kägsdorf knapp 90 km.
+- **Rohdaten:** Jede Wellenvorhersage bleibt seit 31.12.2026 dauerhaft in `docs/data/waves/forecasts/`. Vorher wurden sie nach dem Vergleich gelöscht; der Bestand ab 14.12. ist aus der Git-Historie wiederhergestellt.
 - **Lücken und wartende Stationen** (Copernicus-Index `index_platform.txt` und `index_history.txt`, 14.12.2026):
   - **Heiligenhafen-Boje** (LKN.SH, 54,40 N 10,93 E): bis 20.02.2024.
   - **Stohl-Boje** (LKN.SH, Kieler Bucht): bis 20.02.2024.
@@ -203,9 +218,29 @@ Mittlerer Fehler 1–12 h in kn, ungelernte Tage. „Fremde Station“: Gewichte
 
 Die App behält deshalb den Median. Er ist im jüngsten Drittel der Tage in Ostsee, Hanstholm und Cádiz etwa so gut wie das beste Einzelmodell oder besser.
 
+## Ergebnis 31.12.2026 (67 Tage, Cádiz 31; DWD MOSMIX 9 Tage)
+
+Mittlerer Fehler 1–12 h in kn auf ungelernten Tagen, Mischung ohne die geprüfte Station gelernt.
+
+| Gebiet | Median | Mischung | Entscheidung |
+|---|---|---|---|
+| Ostsee ohne MOSMIX | 2,42 | 2,29 (−5 %) | gilt nicht für die App, sie rechnet dort mit MOSMIX |
+| Ostsee mit MOSMIX der eigenen Station | 2,35 | 1,82 (−23 %) | sieht gut aus, gilt aber nur direkt an der Station |
+| Ostsee mit MOSMIX der Nachbarstation (27–43 km) | 2,70 | 3,06 (**+13 %**) | nein, an einem Spot schlechter |
+| Nordsee | 2,24 | 2,43 (+9 %) | nein |
+| Hanstholm | 2,08 | nur eine Station | nein, Übertragung nicht belegt |
+| Conil/Bolonia | 2,58 | 2,53 (−1,9 %) | nein, knapp unter der Schwelle von 2 % |
+
+**Die App behält beim Wind den Median.** Mit der alten Prüfung wäre die Ostsee um den 13.01. vermutlich freigegeben worden, obwohl die Mischung an Spots ohne eigene Station schadet. Deshalb gibt es jetzt V7.
+
+**Offene Idee:** MOSMIX ist an der eigenen Station mit Abstand das beste Modell (1,5 kn), 27 km weiter das schlechteste (4,0 kn). Vielversprechend ist deshalb ein Gewicht nach Entfernung zur DWD-Station. Neun Tage reichen dafür nicht.
+
 ## Fahrplan
 
-1. Täglich automatisch: Modellläufe bis 60 Tage zurück nachladen, MOSMIX und Messungen sammeln.
-2. Ab etwa 13.01.2027: 21 Tage MOSMIX liegen vor, Freigabe Ostsee entscheiden.
+1. Bis 31.01.2027 läuft alles automatisch weiter: Modellläufe, MOSMIX, Messungen, RUC, Wellen. Danach endet nur das Relais; die eigenen Zeitpläne der Sammler bleiben.
+2. Ab 25.01.2027 auswerten: MOSMIX hat dann rund 33 Tage.
+   - Wind: Freigabe je Gebiet einschließlich V7 lesen (`station-validation.json`, Feld `app.spot`).
+   - Wind: Gewicht von MOSMIX nach Entfernung zur Station prüfen.
+   - Wind: Conil/Bolonia erneut prüfen, dann mit rund 55 Tagen.
+   - Welle: Workflow „Wave backfill“ von Hand starten, dann `scripts/wave_compare.py` mit Stichtag 31.12.2026. So wird die neue Regel an neuen Tagen geprüft.
 3. Nur bei Freigabe: Gewichte in die App einbauen, mit Test und Rückfall auf den Median.
-4. Laufend: Welle am Messpunkt selbst vergleichen (A7).

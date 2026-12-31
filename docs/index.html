@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANDIsGREENed 6.2.2</title>
+<title>ANDIsGREENed 6.3.0</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -1156,7 +1156,7 @@ function showSpotUpdateBanner(pending){
   document.body.appendChild(b);
   const done = accept => {
     pending.forEach(([n, c]) => {
-      if(accept){ const sp = SPOTS.find(x => x.name === n); if(sp) applySpotEdit(sp, c.dirs, c.mainDir, c.waveStar && validWave(c.waveStar) ? cleanWave(c.waveStar) : null, Array.isArray(c.weakDirs) ? c.weakDirs : [], {fromSync: true}); if(Array.isArray(c.models) && c.models.length) applySpotModels(n, c.models); else if(c.models === null){ delete spotModels[n]; saveSpotModels(); } if(c.wave !== undefined){ if(c.wave === "bm") spotWave[n] = "bm"; else delete spotWave[n]; try{ localStorage.setItem(SPOT_WAVE_KEY, JSON.stringify(spotWave)); }catch(e){} } if(Number.isFinite(c.lat) && Number.isFinite(c.lon)){ const s2 = SPOTS.find(x => x.name === n); if(s2 && (s2.lat !== c.lat || s2.lon !== c.lon)) applySpotPos(s2, c.lat, c.lon, {fromSync: true}); } }
+      if(accept){ const sp = SPOTS.find(x => x.name === n); if(sp) applySpotEdit(sp, c.dirs, c.mainDir, c.waveStar && validWave(c.waveStar) ? cleanWave(c.waveStar) : null, Array.isArray(c.weakDirs) ? c.weakDirs : [], {fromSync: true}); if(Array.isArray(c.models) && c.models.length) applySpotModels(n, c.models); else if(c.models === null){ delete spotModels[n]; saveSpotModels(); } if(c.wave !== undefined){ if(WAVE_SOURCES[c.wave]) spotWave[n] = c.wave; else delete spotWave[n]; try{ localStorage.setItem(SPOT_WAVE_KEY, JSON.stringify(spotWave)); }catch(e){} } if(Number.isFinite(c.lat) && Number.isFinite(c.lon)){ const s2 = SPOTS.find(x => x.name === n); if(s2 && (s2.lat !== c.lat || s2.lon !== c.lon)) applySpotPos(s2, c.lat, c.lon, {fromSync: true}); } }
       seenUpdates[n] = c.at;
     });
     try{ localStorage.setItem(SEEN_KEY, JSON.stringify(seenUpdates)); }catch(e){}
@@ -1468,7 +1468,7 @@ const asArr = x => Array.isArray(x) ? x : [x];
 // Der Speicher liegt in IndexedDB und überlebt das Schließen der App. „Neu laden“ leert ihn.
 const CK = "v517", CACHE_MAX = 3*3600e3, CACHE_GRACE = CACHE_MAX + 10*60e3;
 const META_IDS = {icon_seamless:["dwd_icon_d2","dwd_icon_eu","dwd_icon"], gfs_seamless:["ncep_gfs013"], ecmwf_ifs025:["ecmwf_ifs025"],
-  icon_d2:["dwd_icon_d2"], dmi_harmonie_arome_europe:["dmi_harmonie_arome_europe"], dwd_ewam:["@dwd_ewam"], best_match:["@ecmwf_wam025","@meteofrance_wave","@ncep_gfswave025"]};
+  icon_d2:["dwd_icon_d2"], dmi_harmonie_arome_europe:["dmi_harmonie_arome_europe"], dwd_ewam:["@dwd_ewam"], best_match:["@ecmwf_wam025","@meteofrance_wave","@ncep_gfswave025"], ecmwf_wam025:["@ecmwf_wam025"]};
 const META_CACHE = new Map();
 async function modelRun(kind){
   const id = kind.split(":").pop(), ids = META_IDS[id]; if(!ids) return null;
@@ -1581,10 +1581,22 @@ document.querySelectorAll(".step[data-step]").forEach(b => b.addEventListener("c
 // ---- Zusätzliche, kostenlose Windquellen (ohne API-Key) ----
 // Hochaufgelöste Küstenmodelle (Open-Meteo, Meereszelle) + DWD-Stationsprognose (Bright Sky).
 const WAVE_EWAM = "DWD EWAM (~5 km)", WAVE_BM = "Best Match", SPOT_WAVE_KEY = "andisgreened-spot-wave-v1";
-function selectWaveValue(ewam, bestMatch, preference = "ewam"){
-  const first = preference === "bm" ? [WAVE_BM,bestMatch] : [WAVE_EWAM,ewam];
-  const second = preference === "bm" ? [WAVE_EWAM,ewam] : [WAVE_BM,bestMatch];
-  const selected = Number.isFinite(first[1]) ? first : Number.isFinite(second[1]) ? second : null;
+const WAVE_ECMWF = "ECMWF WAM";
+// 6.3.0: Wellenquelle nach dem Vergleich mit Messbojen (92 Tage, ANFORDERUNGEN.md A7). ECMWF WAM war an diesen drei Bojen
+// genauer als EWAM, an der Boje Sylt nicht. Es gilt deshalb nur bis 90 km um diese Bojen, wenn keine andere näher liegt.
+const WAVE_BUOYS = [
+  {name:"Darßer Schwelle", lat:54.687, lon:12.689, src:"ec"}, {name:"Fjaltring", lat:56.475, lon:8.048, src:"ec"},
+  {name:"Tarifa", lat:36.0025, lon:-5.5924, src:"ec"}, {name:"Sylt", lat:54.9189, lon:8.0893, src:"ewam"}];
+const WAVE_BUOY_KM = 90;
+function waveDefault(spot){
+  if(!spot) return "ewam";
+  const near = WAVE_BUOYS.map(b => ({b, km:distanceKm(spot.lat,spot.lon,b.lat,b.lon)})).sort((x,y) => x.km-y.km)[0];
+  return near.km <= WAVE_BUOY_KM ? near.b.src : "ewam";
+}
+function selectWaveValue(ewam, bestMatch, preference = "ewam", ecmwf = NaN){
+  const all = {ewam:[WAVE_EWAM,ewam], bm:[WAVE_BM,bestMatch], ec:[WAVE_ECMWF,ecmwf]};
+  const order = preference === "ec" ? ["ec","ewam","bm"] : preference === "bm" ? ["bm","ewam"] : ["ewam","bm"];
+  const selected = order.map(k => all[k]).find(x => Number.isFinite(x[1]));
   return selected ? {source:selected[0],value:selected[1]} : null;
 }
 // 6.0.31: Geschützte Flachwasserspots. Die Seegangsmodelle liefern dort die Welle der offenen See; stattdessen gilt die
@@ -1766,7 +1778,7 @@ async function getAllData(spots,date){
         windByModel.set(model.label,result);
       }catch(e){ if(/429|Limit/.test(e.message)) limitHit = true; modelErrors.push(model.label+": "+e.message); }
     }
-    let waveNear = chunk.map(() => null), waveFallback = chunk.map(() => null);
+    let waveNear = chunk.map(() => null), waveFallback = chunk.map(() => null), waveEcmwf = chunk.map(() => null);
     const waveErrors = [];
     const waveIndices = chunk.map((_,i) => coastal && coastal[i] && !inlandWater[i] && !lagoon[i] ? i : -1).filter(i => i >= 0);
     if(windByModel.size && waveIndices.length){
@@ -1778,6 +1790,16 @@ async function getAllData(spots,date){
       try{ fallbackResults = await multiCached(CK+"m:best_match", "https://marine-api.open-meteo.com/v1/marine",
         {...common, models:"best_match", hourly:"wave_height", cell_selection:"sea"}, waveSpots); }
       catch(e){ waveErrors.push(WAVE_BM+": "+(e.message||e)); }
+      // ECMWF WAM nur für Spots laden, an denen es belegt genauer ist oder ausgewählt wurde
+      const ecIndices = waveIndices.filter(i => waveDefault(chunk[i]) === "ec" || waveSrcOf(chunk[i].name) === "ec");
+      if(ecIndices.length){
+        try{
+          const ec = await multiCached(CK+"m:ecmwf_wam025", "https://marine-api.open-meteo.com/v1/marine",
+            {...common, models:"ecmwf_wam025", hourly:"wave_height", cell_selection:"sea"}, ecIndices.map(i => chunk[i]));
+          if(ec.length === ecIndices.length) ecIndices.forEach((i,j) => { waveEcmwf[i] = ec[j]; });
+          else waveErrors.push(WAVE_ECMWF+": unexpected response count");
+        }catch(e){ waveErrors.push(WAVE_ECMWF+": "+(e.message||e)); }
+      }
       if(nearResults && nearResults.length === waveIndices.length) waveIndices.forEach((i,j) => { waveNear[i] = nearResults[j]; });
       else if(nearResults) waveErrors.push(WAVE_EWAM+": unexpected response count");
       if(fallbackResults && fallbackResults.length === waveIndices.length) waveIndices.forEach((i,j) => { waveFallback[i] = fallbackResults[j]; });
@@ -1801,6 +1823,8 @@ async function getAllData(spots,date){
       const waveNearHourly = waveNear[i] && waveNear[i].hourly;
       const waveFallbackHourly = waveFallback[i] && waveFallback[i].hourly;
       const wi = new Map(waveNearHourly ? waveNearHourly.time.map((t,n) => [t,n]) : []);
+      const waveEcmwfHourly = waveEcmwf[i] && waveEcmwf[i].hourly;
+      const wei = new Map(waveEcmwfHourly ? waveEcmwfHourly.time.map((t,n) => [t,n]) : []);
       const wfi = new Map(waveFallbackHourly ? waveFallbackHourly.time.map((t,n) => [t,n]) : []);
       const rows = base.hourly.time.map((time,n) => {
         const j = wi.get(time), fj = wfi.get(time), d = sun.get(time.slice(0,10)) || {sr:NaN, ss:NaN};
@@ -1819,7 +1843,8 @@ async function getAllData(spots,date){
         const strongest = vals.reduce((a,b)=>!a || b.wind>a.wind ? b : a,null);
         const waveNearValue = j!==undefined && waveNearHourly ? num(waveNearHourly.wave_height[j]) : NaN;
         const waveFallbackValue = fj!==undefined && waveFallbackHourly ? num(waveFallbackHourly.wave_height[fj]) : NaN;
-        const waveModels = {"DWD EWAM (~5 km)":waveNearValue, "Best Match":waveFallbackValue};
+        const ej = wei.get(time), waveEcmwfValue = ej!==undefined ? num(waveEcmwfHourly.wave_height[ej]) : NaN;
+        const waveModels = {...(waveEcmwfHourly ? {[WAVE_ECMWF]:waveEcmwfValue} : {}), "DWD EWAM (~5 km)":waveNearValue, "Best Match":waveFallbackValue};
         const selectedWave = selectWaveValue(waveNearValue,waveFallbackValue);
         return {time, hour:Number(time.slice(11,13)), sr:d.sr, ss:d.ss, dl, temp, precip,
           wind:strongest ? strongest.wind : NaN, dir:strongest ? strongest.dir : NaN, models,
@@ -1863,7 +1888,7 @@ const MODEL_CHOICES = [
 ];
 const MODEL_PREF_KEY = "andisgreened-active-models-v2";
 const DEFAULT_ACTIVE_MODELS = ["ICON","GFS","ECMWF","DMI","DWD","Google"];
-const APP_VERSION = "6.2.2";
+const APP_VERSION = "6.3.0";
 const SPOT_MODELS_KEY = "andisgreened-spot-models-v1";
 let spotModels = {};
 try { spotModels = JSON.parse(localStorage.getItem(SPOT_MODELS_KEY)||"{}") || {}; } catch(e) {}
@@ -1924,9 +1949,11 @@ function getFilters(){
 
 let spotWave = {};
 try { spotWave = JSON.parse(localStorage.getItem(SPOT_WAVE_KEY)||"{}") || {}; } catch(e) {}
-const waveSrcOf = name => (name && (spotWave[name]==="bm" || spotWave[name]==="ewam")) ? spotWave[name] : "ewam";
+const WAVE_SOURCES = {ewam:"DWD EWAM", bm:"Best Match", ec:"ECMWF WAM"};
+// Eigene Wahl vor Standard; der Standard folgt der nächsten Messboje
+const waveSrcOf = name => name && WAVE_SOURCES[spotWave[name]] ? spotWave[name] : waveDefault(SPOTS.find(x => x.name === name));
 function setSpotWave(name, v){
-  if(v === "ewam") delete spotWave[name]; else spotWave[name] = v;
+  if(v === waveDefault(SPOTS.find(x => x.name === name))) delete spotWave[name]; else spotWave[name] = v;
   try{ localStorage.setItem(SPOT_WAVE_KEY, JSON.stringify(spotWave)); }catch(e){}
   markSpotDirty(name); rerunAfterModelChange();
 }
@@ -1941,7 +1968,7 @@ function medianModelEntry(entries){
   return ["Median",{wind:(left[1].wind+right[1].wind)/2,dir,gust:gusts.length?gusts.reduce((a,b)=>a+b,0)/gusts.length:NaN}];
 }
 function scoreRows(rows,f,spot){
-  const active=getActiveModels(spot && spot.name);
+  const active=getActiveModels(spot && spot.name), pref=waveSrcOf(spot&&spot.name);
   rows=rows.map(row=>{
     const allModels = row.models || {};
     const models=Object.fromEntries(Object.entries(allModels).filter(([label])=>active.has(label)));
@@ -1949,10 +1976,10 @@ function scoreRows(rows,f,spot){
     const vals=Object.entries(models).filter(([,v])=>Number.isFinite(v.wind)).sort((a,b)=>a[1].wind-b[1].wind);
     const mid=medianModelEntry(vals);
     if(mid) models[mid[0]]=mid[1];
-    // 5.13.0: Wellenquelle je Spot (Standard DWD EWAM, sonst Best Match), jeweils mit der anderen als Ersatz
-    const wm=row.waveModels||{}, ew=wm[WAVE_EWAM], bm=wm[WAVE_BM], pref=waveSrcOf(spot&&spot.name);
+    // Wellenquelle je Spot (eigene Wahl, sonst waveDefault), mit den anderen als Ersatz
+    const wm=row.waveModels||{}, ew=wm[WAVE_EWAM], bm=wm[WAVE_BM];
     const local=hasLocalWave(spot), lw=local?localWave(spot,mid?mid[1].wind:NaN,mid?mid[1].dir:NaN):NaN;
-    const wsel=local?{source:WAVE_LOCAL,value:lw}:selectWaveValue(ew,bm,pref);
+    const wsel=local?{source:WAVE_LOCAL,value:lw}:selectWaveValue(ew,bm,pref,wm[WAVE_ECMWF]);
     return {...row,...(local?{waveModels:{[WAVE_LOCAL]:lw,...wm}}:{}),allModels,models,medLabel:mid?mid[0]:"",wind:mid?mid[1].wind:NaN,dir:mid?mid[1].dir:NaN,
       wave:wsel?wsel.value:row.wave,waveSource:wsel?wsel.source:row.waveSource};
   });
@@ -2158,7 +2185,7 @@ function card(spot,r,f){
     <div class="metrics">
       <details class="metric metric-wind-details" style="${windBoxStyle(dayWinds)}"><summary><b>${windRange(dayWinds)}<small class="u">kn</small></b><span>Wind · Einzelwerte ↗</span></summary><div class="wind-range-panel"><div class="region">Je Stunde: Temperatur, Niederschlag und Segel, darunter alle Modelle. „Stundenanzeige“ ist der Median der aktiven Modelle${arch ? "; „Prognose“ = gespeicherte Vorhersage vom Vortag" : ""}.</div><div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wind</th><th>Böen</th><th>Richtung</th></tr></thead><tbody>${windRows}</tbody></table></div></div></details>
       <div class="metric win-box"><b>${winMain}</b><span>Beste Zeit</span>${winSail ? `<small class="sail">⛵ ${esc(winSail)}</small>` : ""}${winMore ? `<small>auch ${winMore}</small>` : ""}</div>
-      <details class="metric metric-wave-details"><summary><b>${r.waveKnown ? rng(dayWaves,1)+'<small class="u">m</small>' : "n. v."}</b><span>Welle · Einzelwerte ↗</span></summary><div class="wave-range-panel"><div class="region">${hasLocalWave(spot) ? "Geschütztes Flachwasser: Die Welle wird aus Wind, Windrichtung, Windwirklänge und Wassertiefe berechnet. Die Modellwerte daneben gelten für die offene See." : `Stündliche Wellenhöhe je Modell. Verwendet wird ${waveSrcOf(spot.name)==="bm" ? "für diesen Spot Best Match" : "DWD EWAM (~5 km, bis ca. 3 Tage)"}; fehlt der Wert, springt das andere Modell ein.`}</div>${$("devmode").checked && !hasLocalWave(spot) ? `<div class="dir-editor-tools">Wellenquelle für diesen Spot: <button type="button" class="${waveSrcOf(spot.name)==="ewam"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="ewam">DWD EWAM</button><button type="button" class="${waveSrcOf(spot.name)==="bm"?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="bm">Best Match</button></div>` : ""}<div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wellenhöhe</th><th>Verwendet</th></tr></thead><tbody>${waveRows}</tbody></table></div></div></details>
+      <details class="metric metric-wave-details"><summary><b>${r.waveKnown ? rng(dayWaves,1)+'<small class="u">m</small>' : "n. v."}</b><span>Welle · Einzelwerte ↗</span></summary><div class="wave-range-panel"><div class="region">${hasLocalWave(spot) ? "Geschütztes Flachwasser: Die Welle wird aus Wind, Windrichtung, Windwirklänge und Wassertiefe berechnet. Die Modellwerte daneben gelten für die offene See." : `Stündliche Wellenhöhe je Modell. Verwendet wird ${({bm:"für diesen Spot Best Match", ec:"ECMWF WAM"+(waveDefault(spot)==="ec" ? ", an der nächsten Messboje das genaueste Modell" : ""), ewam:"DWD EWAM (~5 km, bis ca. 3 Tage)"})[waveSrcOf(spot.name)]}; fehlt der Wert, springt ein anderes Modell ein.`}</div>${$("devmode").checked && !hasLocalWave(spot) ? `<div class="dir-editor-tools">Wellenquelle für diesen Spot: ${Object.entries(WAVE_SOURCES).map(([id,label]) => `<button type="button" class="${waveSrcOf(spot.name)===id?"active":""}" data-spot-action="set-spot-wave" data-spot="${esc(spot.name)}" data-wave="${id}">${label}</button>`).join("")}</div>` : ""}<div style="overflow-x:auto"><table><thead><tr><th>Uhrzeit</th><th>Modell</th><th>Wellenhöhe</th><th>Verwendet</th></tr></thead><tbody>${waveRows}</tbody></table></div></div></details>
       <div class="metric"><b>${fmt(dayWinds.length ? dayWinds.reduce((a,b)=>a+b,0)/dayWinds.length : NaN)}${Number.isFinite(r.meanWave) ? "\u202f·\u202f"+fmt(r.meanWave) : ""}</b><span>Ø Wind kn${Number.isFinite(r.meanWave) ? " · Welle m" : ""}</span></div>
     </div>
     <div class="edit-dir"><span>Hauptwindrichtung: <b>${esc(spot.mainDir && spot.mainDir!=="-" ? spot.mainDir : "–")}</b></span>${$("devmode").checked ? `<button type="button" class="dir-edit-toggle" data-spot-action="toggle-main-dir-edit" data-spot="${esc(spot.name)}">${dirtySpots.has(spot.name) ? "Speichern" : editingMainDirs.has(spot.name) ? "Fertig" : "Bearbeiten"}</button>` : ""}</div>
