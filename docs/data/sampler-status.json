@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T16:39:22.016Z",
+  "updatedAt": "2026-12-31T16:54:24.704Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -29,19 +29,19 @@
       "lastRun": {
         "id": 53001259149,
         "createdAt": "2026-12-31T16:39:06Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 9,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
-        "checkedAt": "2026-12-31T16:28:54.738Z",
-        "failedAttempts": 3,
-        "nextAttemptAt": "2026-12-31T16:38:54.738Z",
-        "pauseMinutes": 10,
-        "error": "The operation was aborted due to timeout"
+        "checkedAt": "2026-12-31T16:42:54.974Z",
+        "failedAttempts": 6,
+        "nextAttemptAt": "2026-12-31T17:13:54.974Z",
+        "pauseMinutes": 31,
+        "error": "AEMET request failed: HTTP 429"
       },
       "latestObservationAt": "2026-12-31T09:00:00.000Z",
       "archivedObservations": 3498
@@ -157,10 +157,10 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 53001246861,
-        "createdAt": "2026-12-31T16:39:01Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 53003447507,
+        "createdAt": "2026-12-31T16:54:04Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 36,
