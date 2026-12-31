@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T08:53:28.911Z",
+  "updatedAt": "2026-12-31T08:55:55.127Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -48,40 +48,40 @@
     },
     "waves": {
       "lastRun": {
-        "id": 52934440317,
-        "createdAt": "2026-12-31T08:50:13Z",
-        "status": "in_progress",
+        "id": 52935177466,
+        "createdAt": "2026-12-31T08:55:45Z",
+        "status": "queued",
         "conclusion": "",
-        "event": "push"
+        "event": "workflow_dispatch"
       },
-      "runsLast24h": 25,
-      "lastCheckedAt": "2026-12-31T08:23:18Z",
+      "runsLast24h": 26,
+      "lastCheckedAt": "2026-12-31T08:50:28Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
-          "status": "available",
-          "usable": 56,
-          "latestObservationAt": "2026-12-31T04:30:00Z",
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
           "candidate": false
         },
         {
           "source": "copernicus",
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
-          "status": "available",
-          "usable": 61,
-          "latestObservationAt": "2026-12-31T06:00:00Z",
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
           "candidate": false
         },
         {
           "source": "copernicus",
           "stationId": "sylt",
           "name": "Boje Sylt (LKN.SH)",
-          "status": "available",
-          "usable": 62,
-          "latestObservationAt": "2026-12-31T06:32:00Z",
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
           "candidate": false
         },
         {
@@ -124,9 +124,9 @@
           "source": "copernicus",
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
-          "status": "available",
-          "usable": 31,
-          "latestObservationAt": "2026-12-31T06:00:00Z",
+          "status": "unchanged",
+          "usable": 0,
+          "latestObservationAt": null,
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 0,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 22
     },
     "validation": {
       "lastRun": {
