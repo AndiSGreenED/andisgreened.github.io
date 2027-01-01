@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:25:39.191Z",
+  "updatedAt": "2027-01-01T02:40:40.815Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53075622281,
         "createdAt": "2027-01-01T02:25:26Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 28,
-      "lastCheckedAt": "2027-01-01T01:23:47Z",
+      "runsLast24h": 27,
+      "lastCheckedAt": "2027-01-01T02:25:39Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 43,
-          "latestObservationAt": "2026-12-31T21:30:00Z",
+          "usable": 45,
+          "latestObservationAt": "2026-12-31T22:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 47,
-          "latestObservationAt": "2026-12-31T23:00:00Z",
+          "usable": 49,
+          "latestObservationAt": "2027-01-01T00:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 24,
-          "latestObservationAt": "2026-12-31T23:00:00Z",
+          "usable": 25,
+          "latestObservationAt": "2027-01-01T00:00:00Z",
           "candidate": false
         }
       ],
@@ -134,7 +134,7 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 7,
+        "observationsCollected": 5,
         "candidatesReturned": [],
         "errorStations": 0
       },
