@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:11:53.786Z",
+  "updatedAt": "2027-01-01T10:23:50.522Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,10 +27,10 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 53111364946,
-        "createdAt": "2027-01-01T08:11:21Z",
-        "status": "completed",
-        "conclusion": "failure",
+        "id": 53125173416,
+        "createdAt": "2027-01-01T10:23:32Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 15,
@@ -157,31 +157,31 @@
       "lastRun": {
         "id": 53123899431,
         "createdAt": "2027-01-01T10:11:35Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 37,
-      "lastCollectedAt": "2027-01-01T09:16:03.351Z",
+      "runsLast24h": 36,
+      "lastCollectedAt": "2027-01-01T10:13:58.059Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2027-01-01T09:16:03.351Z",
-        "issuedAt": "2027-01-01T08:00:00.000Z",
-        "availableAt": "2027-01-01T08:48:22.000Z",
+        "checkedAt": "2027-01-01T10:13:58.059Z",
+        "issuedAt": "2027-01-01T09:00:00.000Z",
+        "availableAt": "2027-01-01T09:48:18.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 65,
-        "storedLocations": 65,
-        "archivedRuns": 9
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 10
       },
-      "latestModelRunInitializedAt": "2027-01-01T08:00:00.000Z",
-      "latestModelRunAvailableAt": "2027-01-01T08:48:22.000Z",
+      "latestModelRunInitializedAt": "2027-01-01T09:00:00.000Z",
+      "latestModelRunAvailableAt": "2027-01-01T09:48:18.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 65,
-      "storedLocations": 65,
-      "archivedRuns": 424
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 425
     }
   }
 }
