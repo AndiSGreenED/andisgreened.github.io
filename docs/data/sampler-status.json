@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:10:32.834Z",
+  "updatedAt": "2027-01-01T01:23:47.037Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,13 +27,13 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 53053400051,
-        "createdAt": "2026-12-31T23:10:06Z",
-        "status": "completed",
-        "conclusion": "failure",
+        "id": 53068709851,
+        "createdAt": "2027-01-01T01:23:30Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 12,
+      "runsLast24h": 13,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
@@ -48,10 +48,10 @@
     },
     "waves": {
       "lastRun": {
-        "id": 53060202218,
-        "createdAt": "2027-01-01T00:10:37Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 53068720366,
+        "createdAt": "2027-01-01T01:23:35Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 27,
@@ -138,7 +138,7 @@
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 23
+      "checksLast24h": 22
     },
     "validation": {
       "lastRun": {
@@ -157,31 +157,31 @@
       "lastRun": {
         "id": 53067163233,
         "createdAt": "2027-01-01T01:10:14Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 38,
-      "lastCollectedAt": "2027-01-01T00:13:45.718Z",
+      "runsLast24h": 37,
+      "lastCollectedAt": "2027-01-01T01:12:36.389Z",
       "lastAttempt": {
         "status": "complete",
-        "checkedAt": "2027-01-01T00:13:45.718Z",
-        "issuedAt": "2026-12-31T23:00:00.000Z",
-        "availableAt": "2026-12-31T23:45:50.000Z",
+        "checkedAt": "2027-01-01T01:12:36.389Z",
+        "issuedAt": "2027-01-01T00:00:00.000Z",
+        "availableAt": "2027-01-01T00:47:16.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 65,
-        "storedLocations": 65,
-        "archivedRuns": 23
+        "requestedLocations": 8,
+        "storedLocations": 8,
+        "archivedRuns": 1
       },
-      "latestModelRunInitializedAt": "2026-12-31T23:00:00.000Z",
-      "latestModelRunAvailableAt": "2026-12-31T23:45:50.000Z",
+      "latestModelRunInitializedAt": "2027-01-01T00:00:00.000Z",
+      "latestModelRunAvailableAt": "2027-01-01T00:47:16.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
       "latestRunStatus": "complete",
-      "requestedLocations": 65,
-      "storedLocations": 65,
-      "archivedRuns": 415
+      "requestedLocations": 8,
+      "storedLocations": 8,
+      "archivedRuns": 416
     }
   }
 }
