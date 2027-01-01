@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:24:10.489Z",
+  "updatedAt": "2027-01-01T16:27:35.812Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53165483193,
         "createdAt": "2027-01-01T16:23:58Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 25,
-      "lastCheckedAt": "2027-01-01T15:13:02Z",
+      "lastCheckedAt": "2027-01-01T16:24:32Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 69,
-          "latestObservationAt": "2027-01-01T11:30:00Z",
+          "usable": 71,
+          "latestObservationAt": "2027-01-01T12:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 75,
-          "latestObservationAt": "2027-01-01T13:00:00Z",
+          "usable": 77,
+          "latestObservationAt": "2027-01-01T14:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 38,
-          "latestObservationAt": "2027-01-01T13:00:00Z",
+          "usable": 39,
+          "latestObservationAt": "2027-01-01T14:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 6,
+        "observationsCollected": 5,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
