@@ -1,17 +1,17 @@
 {
- "updatedAt": "2027-01-01T18:43:02Z",
+ "updatedAt": "2027-01-01T19:43:26Z",
  "source": "Copernicus Marine In Situ NRT",
  "health": {
   "status": "healthy",
   "stationsChecked": 4,
   "stationsWithData": 4,
-  "observationsCollected": 4,
+  "observationsCollected": 5,
   "candidatesReturned": [],
   "errorStations": 0
  },
  "lastAttempt": {
   "status": "healthy",
-  "checkedAt": "2027-01-01T18:43:02Z"
+  "checkedAt": "2027-01-01T19:43:26Z"
  },
  "checks": [
   {
@@ -31633,6 +31633,91 @@
      "status": "available",
      "usable": 41,
      "latestObservationAt": "2027-01-01T16:00:00Z",
+     "candidate": false
+    }
+   ]
+  },
+  {
+   "checkedAt": "2027-01-01T19:43:26Z",
+   "health": {
+    "status": "healthy",
+    "stationsChecked": 4,
+    "stationsWithData": 4,
+    "observationsCollected": 5,
+    "candidatesReturned": [],
+    "errorStations": 0
+   },
+   "sources": [
+    {
+     "source": "copernicus",
+     "stationId": "darss",
+     "name": "Boje Darßer Schwelle (BSH)",
+     "status": "available",
+     "usable": 76,
+     "latestObservationAt": "2027-01-01T15:30:00Z",
+     "candidate": false
+    },
+    {
+     "source": "copernicus",
+     "stationId": "fjaltring",
+     "name": "Fjaltring (Kystdirektoratet)",
+     "status": "available",
+     "usable": 83,
+     "latestObservationAt": "2027-01-01T17:00:00Z",
+     "candidate": false
+    },
+    {
+     "source": "copernicus",
+     "stationId": "sylt",
+     "name": "Boje Sylt (LKN.SH)",
+     "status": "available",
+     "usable": 48,
+     "latestObservationAt": "2026-12-31T23:32:00Z",
+     "candidate": false
+    },
+    {
+     "source": "copernicus",
+     "stationId": "heiligenhafen",
+     "name": "Boje Heiligenhafen (LKN.SH)",
+     "status": "empty",
+     "usable": 0,
+     "latestObservationAt": null,
+     "candidate": true
+    },
+    {
+     "source": "copernicus",
+     "stationId": "stohl",
+     "name": "Boje Stohl (LKN.SH)",
+     "status": "empty",
+     "usable": 0,
+     "latestObservationAt": null,
+     "candidate": true
+    },
+    {
+     "source": "copernicus",
+     "stationId": "kiel",
+     "name": "Kiel Leuchtturm (BSH)",
+     "status": "empty",
+     "usable": 0,
+     "latestObservationAt": null,
+     "candidate": true
+    },
+    {
+     "source": "copernicus",
+     "stationId": "hanstholm",
+     "name": "Waverider Hanstholm (Kystdirektoratet)",
+     "status": "empty",
+     "usable": 0,
+     "latestObservationAt": null,
+     "candidate": true
+    },
+    {
+     "source": "copernicus",
+     "stationId": "tarifa",
+     "name": "Tarifa Küstenboje (Puertos del Estado)",
+     "status": "available",
+     "usable": 42,
+     "latestObservationAt": "2027-01-01T17:00:00Z",
      "candidate": false
     }
    ]
