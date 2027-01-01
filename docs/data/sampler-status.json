@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:13:50.619Z",
+  "updatedAt": "2027-01-01T03:23:44.026Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -144,19 +144,21 @@
       "lastRun": {
         "id": 53080448793,
         "createdAt": "2027-01-01T03:11:01Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 10,
-      "lastCalculatedAt": "2027-01-01T00:10:47.526Z",
-      "openRuns": 0,
-      "errors": []
+      "lastCalculatedAt": "2027-01-01T03:11:14.542Z",
+      "openRuns": 1,
+      "errors": [
+        "Vorhersagen: fetch failed"
+      ]
     },
     "ruc": {
       "lastRun": {
-        "id": 53080711134,
-        "createdAt": "2027-01-01T03:13:29Z",
+        "id": 53081765384,
+        "createdAt": "2027-01-01T03:23:24Z",
         "status": "completed",
         "conclusion": "success",
         "event": "workflow_dispatch"
