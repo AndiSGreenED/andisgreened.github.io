@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2027-01-01T11:42:05.139Z",
+  "updatedAt": "2027-01-01T11:50:14.425Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 53128798591,
-        "createdAt": "2027-01-01T10:58:32Z",
+        "id": 53134268364,
+        "createdAt": "2027-01-01T11:49:19Z",
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_dispatch"
+        "event": "schedule"
       },
-      "runsLast24h": 17,
+      "runsLast24h": 18,
       "lastCollectedAt": "2027-01-01T10:58:49.378Z",
       "lastAttempt": {
         "status": "stale",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53133480904,
         "createdAt": "2027-01-01T11:41:52Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 24,
-      "lastCheckedAt": "2027-01-01T10:26:58Z",
+      "lastCheckedAt": "2027-01-01T11:42:08Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 60,
-          "latestObservationAt": "2027-01-01T06:30:00Z",
+          "usable": 61,
+          "latestObservationAt": "2027-01-01T07:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 65,
-          "latestObservationAt": "2027-01-01T08:00:00Z",
+          "usable": 67,
+          "latestObservationAt": "2027-01-01T09:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 33,
-          "latestObservationAt": "2027-01-01T08:00:00Z",
+          "usable": 34,
+          "latestObservationAt": "2027-01-01T09:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "healthy",
         "stationsChecked": 4,
         "stationsWithData": 4,
-        "observationsCollected": 5,
+        "observationsCollected": 4,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 20
+      "checksLast24h": 21
     },
     "validation": {
       "lastRun": {
