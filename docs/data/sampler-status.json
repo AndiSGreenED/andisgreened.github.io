@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:57:49.163Z",
+  "updatedAt": "2027-01-01T19:12:55.305Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -27,13 +27,13 @@
     },
     "aemet": {
       "lastRun": {
-        "id": 53169488218,
-        "createdAt": "2027-01-01T16:57:24Z",
-        "status": "completed",
-        "conclusion": "failure",
+        "id": 53186029276,
+        "createdAt": "2027-01-01T19:12:38Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 14,
+      "runsLast24h": 15,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
@@ -159,31 +159,31 @@
       "lastRun": {
         "id": 53184170076,
         "createdAt": "2027-01-01T18:57:30Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 43,
-      "lastCollectedAt": "2027-01-01T17:59:47.541Z",
+      "lastCollectedAt": "2027-01-01T19:00:52.174Z",
       "lastAttempt": {
-        "status": "complete",
-        "checkedAt": "2027-01-01T17:59:47.541Z",
-        "issuedAt": "2027-01-01T16:00:00.000Z",
-        "availableAt": "2027-01-01T17:35:47.000Z",
+        "status": "partial",
+        "checkedAt": "2027-01-01T19:00:52.174Z",
+        "issuedAt": "2027-01-01T17:00:00.000Z",
+        "availableAt": "2027-01-01T18:26:54.000Z",
         "updateIntervalSeconds": 3600,
         "temporalResolutionSeconds": 3600,
-        "requestedLocations": 8,
+        "requestedLocations": 65,
         "storedLocations": 8,
-        "archivedRuns": 16
+        "archivedRuns": 17
       },
-      "latestModelRunInitializedAt": "2027-01-01T16:00:00.000Z",
-      "latestModelRunAvailableAt": "2027-01-01T17:35:47.000Z",
+      "latestModelRunInitializedAt": "2027-01-01T17:00:00.000Z",
+      "latestModelRunAvailableAt": "2027-01-01T18:26:54.000Z",
       "updateIntervalSeconds": 3600,
       "temporalResolutionSeconds": 3600,
-      "latestRunStatus": "complete",
-      "requestedLocations": 8,
+      "latestRunStatus": "partial",
+      "requestedLocations": 65,
       "storedLocations": 8,
-      "archivedRuns": 431
+      "archivedRuns": 432
     }
   }
 }
