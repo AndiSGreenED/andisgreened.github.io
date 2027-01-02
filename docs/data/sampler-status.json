@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-02T10:45:01.437Z",
+  "updatedAt": "2027-01-02T11:00:00.020Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
-        "id": 53275603188,
-        "createdAt": "2027-01-02T09:01:10Z",
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule"
+        "id": 53287898828,
+        "createdAt": "2027-01-02T10:59:43Z",
+        "status": "in_progress",
+        "conclusion": "",
+        "event": "workflow_dispatch"
       },
       "runsLast24h": 19,
       "lastCollectedAt": "2027-01-02T08:52:51.756Z",
@@ -29,19 +29,19 @@
       "lastRun": {
         "id": 53286394155,
         "createdAt": "2027-01-02T10:44:46Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 15,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
-        "checkedAt": "2027-01-02T08:33:02.773Z",
-        "failedAttempts": 63,
-        "nextAttemptAt": "2027-01-02T10:34:02.773Z",
+        "checkedAt": "2027-01-02T10:49:10.540Z",
+        "failedAttempts": 66,
+        "nextAttemptAt": "2027-01-02T12:50:10.540Z",
         "pauseMinutes": 121,
-        "error": "AEMET request failed: HTTP 502"
+        "error": "The operation was aborted due to timeout"
       },
       "latestObservationAt": "2026-12-31T09:00:00.000Z",
       "archivedObservations": 3498
@@ -148,7 +148,7 @@
         "conclusion": "success",
         "event": "schedule"
       },
-      "runsLast24h": 10,
+      "runsLast24h": 9,
       "lastCalculatedAt": "2027-01-02T09:02:23.789Z",
       "openRuns": 1,
       "errors": [
@@ -163,7 +163,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 50,
+      "runsLast24h": 49,
       "lastCollectedAt": "2027-01-02T10:19:11.043Z",
       "lastAttempt": {
         "status": "complete",
