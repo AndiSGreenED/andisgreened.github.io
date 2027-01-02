@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T12:30:18.872Z",
+  "updatedAt": "2027-01-02T12:45:20.568Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -9,7 +9,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 18,
+      "runsLast24h": 17,
       "lastCollectedAt": "2027-01-02T11:00:00.868Z",
       "lastAttempt": {
         "status": "stale",
@@ -33,7 +33,7 @@
         "conclusion": "failure",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 15,
+      "runsLast24h": 14,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53297585168,
         "createdAt": "2027-01-02T12:30:08Z",
-        "status": "queued",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 26,
-      "lastCheckedAt": "2027-01-02T11:23:48Z",
+      "runsLast24h": 25,
+      "lastCheckedAt": "2027-01-02T12:30:50Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 62,
-          "latestObservationAt": "2027-01-02T07:30:00Z",
+          "usable": 64,
+          "latestObservationAt": "2027-01-02T08:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 67,
-          "latestObservationAt": "2027-01-02T09:00:00Z",
+          "usable": 69,
+          "latestObservationAt": "2027-01-02T10:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 34,
-          "latestObservationAt": "2027-01-02T09:00:00Z",
+          "usable": 35,
+          "latestObservationAt": "2027-01-02T10:00:00Z",
           "candidate": false
         }
       ],
