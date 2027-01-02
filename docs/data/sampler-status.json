@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:58:03.372Z",
+  "updatedAt": "2027-01-02T02:14:03.664Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -29,19 +29,19 @@
       "lastRun": {
         "id": 53232643306,
         "createdAt": "2027-01-02T01:57:48Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "failure",
         "event": "workflow_dispatch"
       },
       "runsLast24h": 15,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
-        "checkedAt": "2027-01-01T23:48:04.803Z",
-        "failedAttempts": 51,
-        "nextAttemptAt": "2027-01-02T01:49:04.803Z",
+        "checkedAt": "2027-01-02T02:01:32.060Z",
+        "failedAttempts": 54,
+        "nextAttemptAt": "2027-01-02T04:02:32.060Z",
         "pauseMinutes": 121,
-        "error": "The operation was aborted due to timeout"
+        "error": "AEMET request failed: HTTP 502"
       },
       "latestObservationAt": "2026-12-31T09:00:00.000Z",
       "archivedObservations": 3498
@@ -161,7 +161,7 @@
         "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 46,
+      "runsLast24h": 45,
       "lastCollectedAt": "2027-01-02T01:27:56.919Z",
       "lastAttempt": {
         "status": "complete",
