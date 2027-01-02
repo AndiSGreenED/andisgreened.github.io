@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:44:23.909Z",
+  "updatedAt": "2027-01-02T05:59:24.517Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -33,7 +33,7 @@
         "conclusion": "failure",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 15,
+      "runsLast24h": 14,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53255795870,
         "createdAt": "2027-01-02T05:44:13Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 26,
-      "lastCheckedAt": "2027-01-02T04:29:40Z",
+      "runsLast24h": 24,
+      "lastCheckedAt": "2027-01-02T05:44:28Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 88,
-          "latestObservationAt": "2027-01-02T00:30:00Z",
+          "usable": 50,
+          "latestObservationAt": "2027-01-02T01:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 98,
-          "latestObservationAt": "2027-01-02T02:00:00Z",
+          "usable": 55,
+          "latestObservationAt": "2027-01-02T03:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 27,
-          "latestObservationAt": "2027-01-02T02:00:00Z",
+          "usable": 28,
+          "latestObservationAt": "2027-01-02T03:00:00Z",
           "candidate": false
         }
       ],
@@ -157,13 +157,13 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 53252797764,
-        "createdAt": "2027-01-02T05:14:04Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 53257216943,
+        "createdAt": "2027-01-02T05:59:04Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 47,
+      "runsLast24h": 48,
       "lastCollectedAt": "2027-01-02T05:17:26.033Z",
       "lastAttempt": {
         "status": "complete",
