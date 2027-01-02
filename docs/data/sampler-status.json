@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:14:07.327Z",
+  "updatedAt": "2027-01-02T01:23:41.255Z",
   "sources": {
     "pudumaps": {
       "lastRun": {
@@ -33,7 +33,7 @@
         "conclusion": "failure",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 15,
+      "runsLast24h": 14,
       "lastCollectedAt": "2026-12-31T10:23:55.544Z",
       "lastAttempt": {
         "status": "error",
@@ -50,20 +50,20 @@
       "lastRun": {
         "id": 53227990826,
         "createdAt": "2027-01-02T01:13:54Z",
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 25,
-      "lastCheckedAt": "2027-01-02T00:13:49Z",
+      "runsLast24h": 24,
+      "lastCheckedAt": "2027-01-02T01:14:05Z",
       "lastChecks": [
         {
           "source": "copernicus",
           "stationId": "darss",
           "name": "Boje Darßer Schwelle (BSH)",
           "status": "available",
-          "usable": 40,
-          "latestObservationAt": "2027-01-01T20:30:00Z",
+          "usable": 42,
+          "latestObservationAt": "2027-01-01T21:30:00Z",
           "candidate": false
         },
         {
@@ -71,8 +71,8 @@
           "stationId": "fjaltring",
           "name": "Fjaltring (Kystdirektoratet)",
           "status": "available",
-          "usable": 45,
-          "latestObservationAt": "2027-01-01T22:00:00Z",
+          "usable": 47,
+          "latestObservationAt": "2027-01-01T23:00:00Z",
           "candidate": false
         },
         {
@@ -125,8 +125,8 @@
           "stationId": "tarifa",
           "name": "Tarifa Küstenboje (Puertos del Estado)",
           "status": "available",
-          "usable": 23,
-          "latestObservationAt": "2027-01-01T22:00:00Z",
+          "usable": 24,
+          "latestObservationAt": "2027-01-01T23:00:00Z",
           "candidate": false
         }
       ],
@@ -134,11 +134,11 @@
         "status": "partial",
         "stationsChecked": 4,
         "stationsWithData": 3,
-        "observationsCollected": 6,
+        "observationsCollected": 5,
         "candidatesReturned": [],
         "errorStations": 0
       },
-      "checksLast24h": 21
+      "checksLast24h": 22
     },
     "validation": {
       "lastRun": {
@@ -155,13 +155,13 @@
     },
     "ruc": {
       "lastRun": {
-        "id": 53224659091,
-        "createdAt": "2027-01-02T00:43:26Z",
-        "status": "completed",
-        "conclusion": "success",
+        "id": 53229031182,
+        "createdAt": "2027-01-02T01:23:22Z",
+        "status": "in_progress",
+        "conclusion": "",
         "event": "workflow_dispatch"
       },
-      "runsLast24h": 45,
+      "runsLast24h": 46,
       "lastCollectedAt": "2027-01-02T00:45:47.843Z",
       "lastAttempt": {
         "status": "complete",
